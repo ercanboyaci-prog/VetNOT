@@ -1,0 +1,77 @@
+{
+  "version": "3.6.1",
+  "generatedAt": "2026-12-06T14:39:59.821Z",
+  "demoVideo": "public/vetnot-v361-character-demo.mp4",
+  "demoDurationSec": 20,
+  "fps": 30,
+  "resolution": "1080x1920",
+  "segments": [
+    {
+      "range": "0-4s",
+      "character": "VETNOT_CAT_01",
+      "actions": [
+        "walk",
+        "headTilt"
+      ],
+      "expression": "curiosity",
+      "status": "PASS"
+    },
+    {
+      "range": "4-8s",
+      "character": "VETNOT_DOG_01",
+      "mode": "naturalQuadruped",
+      "actions": [
+        "walk",
+        "sit",
+        "headTilt"
+      ],
+      "expression": "curiosity",
+      "status": "PASS"
+    },
+    {
+      "range": "8-12s",
+      "characters": [
+        "VETNOT_OWNER_FEMALE_01",
+        "VETNOT_CAT_01"
+      ],
+      "actions": [
+        "bendDown",
+        "petCat",
+        "sit"
+      ],
+      "handToCatHeadDistPx": 19.55,
+      "status": "PASS"
+    },
+    {
+      "range": "12-16s",
+      "characters": [
+        "VETNOT_OWNER_MALE_01",
+        "VETNOT_DOG_01"
+      ],
+      "actions": [
+        "lookAtPet",
+        "petDog",
+        "tailWag",
+        "pawGive"
+      ],
+      "status": "PASS"
+    },
+    {
+      "range": "16-20s",
+      "characters": [
+        "VETNOT_VET_FEMALE_01",
+        "VETNOT_CAT_01"
+      ],
+      "actions": [
+        "examinePet",
+        "reassure",
+        "sit"
+      ],
+      "handToCatChestDistPx": 0,
+      "status": "PASS"
+    }
+  ],
+  "emotionAwareCanineTail": true,
+  "felineGrimaceScaleDiscomfort": true,
+  "browserAutomationE2E": "NOT_TESTED (Chromium/Playwright not installed in container)"
+}

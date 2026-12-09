@@ -1,0 +1,88 @@
+{
+  "version": "3.6.1-defect-audit",
+  "targetUpgrade": "3.6.2",
+  "generatedAt": "2026-12-06T14:50:00.000Z",
+  "acceptanceVerdict": "FAIL — Visual quality insufficient; fundamental organic geometry reconstruction required before re-rendering bathroom video.",
+  "inspectedSources": [
+    "assets/character-references/cat-01.png",
+    "assets/character-references/dog-01.png",
+    "assets/character-references/veterinarian-female-01.png",
+    "assets/character-references/pet-owners-01.png",
+    "public/vetnot-v361-reference-comparison.png",
+    "public/bathroom-v361-contact-sheet.png"
+  ],
+  "defects": [
+    {
+      "id": "DEF-01",
+      "severity": "CRITICAL",
+      "affected": ["VETNOT_VET_FEMALE_01", "VETNOT_OWNER_FEMALE_01", "VETNOT_OWNER_MALE_01"],
+      "category": "Side Profile Collapse",
+      "evidence": "bathroom-v361-contact-sheet.png @ t=14.0s and vetnot-v361-reference-comparison.png right column",
+      "description": "Human side profile collapsed to a razor-thin vertical rectangle (~20-24px torso width) with no ribcage depth, no lumbar S-curve, no pelvis/glute volume, flat stick leg, and no sculpted nose/chin/brow profile."
+    },
+    {
+      "id": "DEF-02",
+      "severity": "CRITICAL",
+      "affected": ["VETNOT_VET_FEMALE_01", "VETNOT_OWNER_FEMALE_01", "VETNOT_OWNER_MALE_01"],
+      "category": "Stick Limbs & Parallel Tube Legs",
+      "evidence": "vetnot-v361-reference-comparison.png center/right columns",
+      "description": "Arms drawn as fixed-width rounded rectangles without deltoid shoulder volume, bicep/forearm taper, elbow bend deformation, or wrist narrowing. Legs drawn as two stiff parallel straight tubes without thigh curve, knee taper, calf fullness, ankle taper, or natural weight-bearing stance."
+    },
+    {
+      "id": "DEF-03",
+      "severity": "CRITICAL",
+      "affected": ["VETNOT_VET_FEMALE_01", "VETNOT_OWNER_FEMALE_01", "VETNOT_OWNER_MALE_01"],
+      "category": "Rectangular Boxy Torso",
+      "evidence": "vetnot-v361-reference-comparison.png center column",
+      "description": "Human torsos constructed from rigid flat-sided boxes/trapezoids instead of curved shoulder-clavicle line, ribcage fullness, natural waist taper, pelvis curve, and spine deformation during bending."
+    },
+    {
+      "id": "DEF-04",
+      "severity": "HIGH",
+      "affected": ["VETNOT_VET_FEMALE_01", "VETNOT_OWNER_FEMALE_01", "VETNOT_OWNER_MALE_01"],
+      "category": "Circle Hands",
+      "evidence": "vetnot-v361-reference-comparison.png & vetnot-v361-character-contact-sheet.png",
+      "description": "Hands rendered as plain circles with zero palm, thumb, or finger anatomy. Missing dedicated hand poses for open palm, pointing, gripping, door handle grip, petting, clipboard, stethoscope, and animal support."
+    },
+    {
+      "id": "DEF-05",
+      "severity": "HIGH",
+      "affected": ["VETNOT_VET_FEMALE_01", "VETNOT_OWNER_FEMALE_01", "VETNOT_OWNER_MALE_01"],
+      "category": "Detached Head / Narrow Peg Neck",
+      "evidence": "vetnot-v361-reference-comparison.png & bathroom-v361-contact-sheet.png",
+      "description": "Head sat over a small abrupt cylinder without trapezius/collarbone transition, looking floating/mechanical when rotated or leaning."
+    },
+    {
+      "id": "DEF-06",
+      "severity": "CRITICAL",
+      "affected": ["VETNOT_CAT_01"],
+      "category": "Cylindrical Torso & Non-Digitigrade Limbs",
+      "evidence": "vetnot-v361-reference-comparison.png row 1 right column",
+      "description": "Walking cat used a rigid horizontal pill body with 4 uniform vertical pegs lacking scapular shoulder rise, chest fullness, lumbar waist tuck, muscular femur thigh, forward-pointing stifle/knee, and backward-pointing digitigrade tarsus/hock."
+    },
+    {
+      "id": "DEF-07",
+      "severity": "CRITICAL",
+      "affected": ["VETNOT_DOG_01"],
+      "category": "Off-Model Ear & Muzzle Silhouette",
+      "evidence": "vetnot-v361-reference-comparison.png row 2 & dog-01-turnaround.png",
+      "description": "Dog ears rendered as round koala/mouse-like side discs instead of long, soft floppy teardrop ears draping below the jawline. Snout lacked sculpted forward projection; quadruped torso lacked deep canine chest and angled hindlimb."
+    },
+    {
+      "id": "DEF-08",
+      "severity": "MEDIUM",
+      "affected": ["ALL"],
+      "category": "Heavy Uniform Contours & Flat Internal Seams",
+      "evidence": "vetnot-v361-reference-comparison.png & bathroom-v361-contact-sheet.png",
+      "description": "Thick uniform dark outlines applied equally to outer silhouettes and minor internal details, giving a rigid clipart appearance instead of controlled, hierarchical cartoon line weights."
+    },
+    {
+      "id": "DEF-09",
+      "severity": "MEDIUM",
+      "affected": ["bathroom-v361-contact-sheet.png"],
+      "category": "Low Character Screen Occupancy",
+      "evidence": "bathroom-v361-contact-sheet.png @ t=0.0s, 10.0s, 14.0s, 34.0s, 44.0s",
+      "description": "Characters occupied a relatively small share of vertical 1080x1920 frames; V3.6.2 character sheets and demo should frame closer (full-body generous fill, medium shot, eye-level pet framing, face close-ups)."
+    }
+  ]
+}

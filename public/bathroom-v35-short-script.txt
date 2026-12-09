@@ -1,0 +1,45 @@
+# VET NOT V3.5 — KISA SENARYO ALTERNATİFİ (HEDEF: 35–42 SANİYE)
+# Video ID: bathroom (Kediler Neden Tuvalete Peşimizden Gelir?)
+# Durum: TASLAK ALTERNATİF — Mevcut 47.57 sn'lik referans ElevenLabs seslendirmesi KORUNMUŞTUR.
+# Not: Kullanıcı onayı olmadan ücretli ElevenLabs seslendirme çağrısı yapılmamıştır.
+# Kalibrasyon: Zuhal - Turkish Narrator ölçümlü hızı (~6.68 aktif hece/sn + cümle duraklamaları)
+# Tahmini okuma süresi: ~38.4 sn (72 kelime · ~222 hece · 10 cümle/sahne)
+
+[T1_DOOR_PEEK · 0.0–3.2 sn · HOOK]
+Kapıyı kapattığınız an kediniz yine tuvalet kapısında mı?
+
+[T2_THREE_INSTINCTS · 3.2–6.5 sn · MERAK BOŞLUĞU]
+Bunun arkasında çoğu zaman üç doğal kedi içgüdüsü var.
+
+[T3_TERRITORY_HOME · 6.5–10.8 sn · 1. BÖLGE HİSSİ]
+İlki, bölge hissidir. Kediler tüm evi kendi güvenli alanları sayar.
+
+[T4_CLOSED_DOOR · 10.8–14.8 sn · KAPALI KAPI]
+Kapalı bir kapı, kontrol edemedikleri gizemli bir oda demektir.
+
+[T5_SOCIAL_BOND · 14.8–19.8 sn · 2. GÜVEN BAĞI]
+İkincisi, güven bağıdır. Yanınızda kalıp sizi izlerken kendilerini güvende hissederler.
+
+[T6_BATHROOM_APPEAL · 19.8–23.0 sn · 3. BANYO ORTAMI]
+Üçüncüsü, banyo ortamıdır. Serin fayanslar,
+
+[T6B_FAUCET_WATER · 23.0–26.8 sn · AKAN SU]
+akan su sesi ve sakin duruşunuz onlara çok cazip gelir.
+
+[T7_TRUST_SUMMARY · 26.8–30.5 sn · ÖZET]
+Yani bu alışkanlık genellikle güçlü bir güven ve merak işaretidir.
+
+[T8_WATCH_CHANGES · 30.5–35.0 sn · KLİNİK UYARI]
+Ancak aniden aşırı yapışkanlık, huzursuzluk veya sık miyavlama başlarsa,
+
+[T9_VET_CLOSING · 35.0–38.4 sn · KAPANIŞ & LOOP]
+stres ya da sağlık riskine karşı veteriner hekiminize danışın.
+
+---
+DÖNGÜ BAĞLANTISI (LOOP):
+T9 sonunda klinik sahnesi kapanan banyo kapısına yumuşak geçiş yapar ve doğrudan T1'in ilk cümlesine ("Kapıyı kapattığınız an...") doğal olarak bağlanır.
+
+YENİDEN ÜRETİM KURALI (BÖLÜM 14):
+1. Kullanıcı onayı alındıktan sonra `POST /v1/text-to-speech/:voice_id/with-timestamps` ile seslendirme + gerçek alignment üret.
+2. Gerçek MP3 süresini `ffprobe` ile ölç; 35–42 sn aralığını doğrula (sesi asla hızlandırma).
+3. Maksimum otomatik yeniden deneme sınırı: 2.

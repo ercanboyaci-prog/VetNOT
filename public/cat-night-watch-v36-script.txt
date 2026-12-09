@@ -1,0 +1,43 @@
+VET NOT V3.6 — TASLAK SESLENDİRME METNİ (VIDEO 4 · VIDEO 3 FORMATI)
+Konu: Kediniz Gece Sizi İzliyorsa Bunun Bir Sebebi Var!
+Video ID: catNightWatch
+Kategori: catBehavior
+Durum: not_recorded_draft | Yayına Hazır: HAYIR (ElevenLabs ses dosyası bekleniyor)
+Tahmini Süre: ~39.5 sn (84 kelime, hedef aralık: 35–42 sn)
+
+--- TAM SESLENDİRME METNİ (ELEVENLABS'E KOPYALA) ---
+Gece uyanıp kedinizin karanlıkta sizi izlediğini gördünüz mü? Bu ürkütücü değil; arkasında üç doğal neden var. İlki biyolojik saatleri. Kediler özellikle alacakaranlıkta aktiftir; siz uyurken hâlâ uyanık olabilirler. Göz yapıları sayesinde loş ışıkta çok iyi görürler. İkincisi merak ve güven. Sessiz odada nefesinizi, hafif hareketlerinizi ve alanı kontrol ederler. Üçüncüsü rutin beklentisi. Mama, oyun ya da ilgi saati yaklaştığında uyanmanızı gözlerler. Yani sizi izlemesi çoğu zaman bağ ve rutinle ilgilidir. Ancak gece aşırı miyavlama ve huzursuzluk aniden başladıysa, özellikle yaşlı kedilerde veteriner hekime danışın.
+
+--- 8 SAHNELİ PLAN (VIDEO 3 STANDARDI) ---
+[0.0-4.2s] CN1_HOOK: Gece uyanıp kedinizin karanlıkta sizi izlediğini gördünüz mü?
+  Görsel: Gece yatak odası (loş mavi-petrol ışık), yatağın başında parlayan iki sarı-yeşil kedi gözü ve uyanan sahip.
+[4.2-7.8s] CN2_CURIOSITY: Bu ürkütücü değil; arkasında üç doğal neden var.
+  Görsel: Sıcak ışık geçişi, meraklı tekir kedi ve 3 numaralı bilimsel ikon kartı (saat, kalp/göz, mama kabı).
+[7.8-13.0s] CN3_CREPUSCULAR: İlki biyolojik saatleri. Kediler özellikle alacakaranlıkta aktiftir; siz uyurken hâlâ uyanık olabilirler.
+  Görsel: 24 saatlik dairesel aktivite grafiği — alacakaranlık (gün batımı & şafak) pikleri vurgulanır.
+[13.0-17.8s] CN4_NIGHT_VISION: Göz yapıları sayesinde loş ışıkta çok iyi görürler.
+  Görsel: Kedi gözü anatomik kesiti — genişleyen göz bebeği, ışık yansıtan tapetum lucidum ve çubuk hücre vurgusu.
+[17.8-23.8s] CN5_BOND_SECURITY: İkincisi merak ve güven. Sessiz odada nefesinizi, hafif hareketlerinizi ve alanı kontrol ederler.
+  Görsel: Uyuyan sahibin düzenli nefes dalgası, odanın sessiz alan taraması ve yatağın kenarında sakin oturan kedi.
+[23.8-29.4s] CN6_ROUTINE: Üçüncüsü rutin beklentisi. Mama, oyun ya da ilgi saati yaklaştığında uyanmanızı gözlerler.
+  Görsel: Şafak penceresi + kedi düşünce balonunda mama kabı, oyuncak ve okşama ikonları.
+[29.4-33.6s] CN7_PAYOFF: Yani sizi izlemesi çoğu zaman bağ ve rutinle ilgilidir.
+  Görsel: Yavaş göz kırpan (slow blink) mutlu kedi ve sahibine sokulma anı.
+[33.6-39.5s] CN8_CLINICAL_NOTE: Ancak gece aşırı miyavlama ve huzursuzluk aniden başladıysa, özellikle yaşlı kedilerde veteriner hekime danışın.
+  Görsel: Klinik bilgi kartı + veteriner hekim simgesi + Vet Not kapanış bandı.
+
+--- YOUTUBE SHORTS METADATA ---
+Önerilen Başlık: Kediniz Gece Sizi İzliyorsa Bunun Bir Sebebi Var!
+Alternatif Başlıklar:
+  2. Kediler Neden Gece Uyurken Sizi İzler? (3 Bilimsel Neden)
+  3. Gece Karanlıkta Size Bakan Kediniz Ne Düşünüyor?
+  4. Kediniz Uyurken Başucunuzda mı Bekliyor? İşte Nedeni!
+  5. Ürkütücü Değil! Kedilerin Gece Bakışının 3 Nedeni
+Hashtagler: #VetNot #KediDavranışları #Kediler #EvcilHayvan #VeterinerBilgi #Shorts
+Sabit Yorum: Kediniz gece uyandığınızda sizi en çok nerede izlerken yakalıyorsunuz?
+Kapak Karesi: 1.5 sn | 0. Kare Metni: Gece sizi neden izler?
+
+Açıklama:
+Gece uyanıp kedinizin sizi izlediğini görmek ürkütücü olabilir ama bunun arkasında üç doğal neden vardır: alacakaranlıkta aktif biyolojik saatleri (ve loş ışıkta güçlü görme yetenekleri), sessiz ortamda sizi ve alanı kontrol etme içgüdüleri, ve mama/oyun/ilgi rutini beklentisi. Ancak gece aşırı miyavlama, huzursuzluk veya davranış değişikliği aniden başladıysa — özellikle yaşlı kedilerde — veteriner hekiminize danışmanız önerilir.
+
+Not: Genel bilgilendirme amaçlıdır; tanı ve tedavi yerine geçmez.

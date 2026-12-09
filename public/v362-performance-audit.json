@@ -1,0 +1,18 @@
+{
+  "version": "3.6.2",
+  "generatedAt": "2026-12-06T15:14:43.951Z",
+  "runtime": "Node.js v22.23.5 + @napi-rs/canvas + ffmpeg libx264 veryfast crf=20",
+  "heapUsedMb": 12.6,
+  "rssMb": 289.7,
+  "demoEncode": {
+    "bytes": 1827251,
+    "frames": 660,
+    "meanFrameMs": 36.33,
+    "maxFrameMs": 98.44,
+    "totalSec": 30.63,
+    "effectiveFps": 21.55,
+    "doorDistPx": 103.76,
+    "petDistPx": 110.05,
+    "vetDistPx": 145.44
+  }
+}

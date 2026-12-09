@@ -1,0 +1,43 @@
+VET NOT V3.6 — TASLAK SESLENDİRME METNİ (VIDEO 9 · VIDEO 3 FORMATI)
+Konu: Kedi Mırlaması Her Zaman Mutluluk mu? Çoğu Kişi Yanılıyor
+Video ID: catPurrMyth
+Kategori: catBehavior (mythVsFact)
+Durum: not_recorded_draft | Yayına Hazır: HAYIR (ElevenLabs ses dosyası bekleniyor)
+Tahmini Süre: ~25–28 sn (59 kelime — doğal, akıcı Shorts temposu)
+
+--- TAM SESLENDİRME METNİ (ELEVENLABS'E KOPYALA) ---
+Kediniz mırladığında her zaman mutlu olduğunu sanıyorsanız yanılıyorsunuz. Evet, kediler kendilerini güvende ve huzurlu hissettiklerinde mırlar. Ancak bunun tek sebebi mutluluk değildir. Kediler stres yaşadığında, korktuğunda ya da ağrı hissettiğinde de mırlar. Çünkü mırlamak, zor anlarda kendilerini sakinleştirme yöntemlerinden biridir. Kediniz mırlarken saklanıyor, yemek yemiyor veya halsiz görünüyorsa mutlu değil, bir rahatsızlığı olabilir. Bu durumda gecikmeden veteriner hekime danışın.
+
+--- 6 SAHNELİ PLAN (VIDEO 3 STANDARDI · KALIN KONTURLU ALTYAZI) ---
+[0.0-4.2s] CPM1_HOOK: Kediniz mırladığında her zaman mutlu olduğunu sanıyorsanız yanılıyorsunuz.
+  Görsel: Ev koltuğunda kıvrılıp mırlayan kedi + dalga titreşim halkaları; üstte "MIRLAMA = HER ZAMAN MUTLULUK?" etiketi.
+[4.2-8.4s] CPM2_HAPPY_PURR: Evet, kediler kendilerini güvende ve huzurlu hissettiklerinde mırlar.
+  Görsel: Sahibinin sevdiği huzurlu, mutlu kedi ('happiness') + yeşil onay kartı ("✓ HUZUR & GÜVEN").
+[8.4-12.0s] CPM3_MYTH_BREAK: Ancak bunun tek sebebi mutluluk değildir.
+  Görsel: İki yüzlü karşılaştırma kartı — "😊 Keyif & Güven" vs "⚠️ Stres & Ağrı" geçişi.
+[12.0-17.2s] CPM4_STRESS_PAIN: Kediler stres yaşadığında, korktuğunda ya da ağrı hissettiğinde de mırlar. Çünkü mırlamak, zor anlarda kendilerini sakinleştirme yöntemlerinden biridir.
+  Görsel: 3 uyarı kartı ("Stres", "Korku", "Ağrı / Hastalık") + kendi kendini yatıştırma titreşim dalgası animasyonu (25–150 Hz).
+[17.2-22.5s] CPM5_WARNING_CUES: Kediniz mırlarken saklanıyor, yemek yemiyor veya halsiz görünüyorsa mutlu değil, bir rahatsızlığı olabilir.
+  Görsel: 3 belirti kartı ("Saklanma", "İştahsızlık", "Halsizlik") + ağrı/rahatsızlık duruşundaki kedi ('discomfort').
+[22.5-27.0s] CPM6_CLINICAL_NOTE: Bu durumda gecikmeden veteriner hekime danışın.
+  Görsel: Vet Not kliniği, kırmızı haçlı uyarı kartı ("NE ZAMAN VETERİNER?" — mırlama + saklanma/iştahsızlık/halsizlik), veteriner hekim + sakin kedi + yasal uyarı bandı.
+
+--- YOUTUBE SHORTS METADATA ---
+Önerilen Başlık: Kedi Mırlaması Her Zaman Mutluluk mu? Çoğu Kişi Yanılıyor
+Alternatif Başlıklar:
+  2. Kediler Sadece Mutluyken mi Mırlar? (Şaşırtıcı Gerçek)
+  3. Kediniz Mırlıyor ama Mutlu Olmayabilir! ⚠️
+  4. Kedi Mırlamasının Bilinmeyen Nedeni 🐱
+Hashtagler: #VetNot #KediDavranışları #Kediler #KediSağlığı #EvcilHayvan #VeterinerBilgi #Shorts
+Sabit Yorum: Kedinizin farklı durumlarda mırladığına hiç şahit oldunuz mu? 🐱💛
+Kapak Karesi: 1.5 sn | 0. Kare Metni: Mırlama = Mutluluk mu? ❌
+
+Açıklama:
+Kediniz mırladığında her zaman mutlu olduğunu sanıyorsanız yanılıyorsunuz! 🐱
+
+Evet, kediler kendilerini güvende ve huzurlu hissettiklerinde mırlar; ancak mırlama aynı zamanda:
+- Stres, korku veya ağrı anlarında devreye giren bir **kendi kendini sakinleştirme** yöntemidir.
+
+Kediniz mırlarken **saklanıyor, yemek yemiyor veya halsiz görünüyorsa** bir rahatsızlığı olabilir. Bu belirtilerde gecikmeden veteriner hekime danışın.
+
+Not: Genel bilgilendirme amaçlıdır; tanı ve tedavi yerine geçmez.

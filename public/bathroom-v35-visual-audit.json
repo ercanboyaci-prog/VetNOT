@@ -1,0 +1,272 @@
+{
+  "engineVersion": "3.5",
+  "videoId": "bathroom",
+  "generatedAt": "2026-12-05T13:22:33.583Z",
+  "resolution": "1080x1920",
+  "fps": 30,
+  "durationSec": 47.568938,
+  "subtitleMode": "semanticKinetic",
+  "renderBackend": "@napi-rs/canvas (native Skia Canvas 2D)",
+  "browserAutomationStatus": "NOT_TESTED",
+  "browserAutomationNote": "Chromium / Chrome / Playwright kurulu değildir; gerçek piksel rasterizasyonu yerel Skia Canvas 2D ile doğrulanmıştır ve canlı tarayıcı testi yerine geçmez.",
+  "performance": {
+    "avgKeyframeRenderMs": 6.31,
+    "maxKeyframeRenderMs": 17.77,
+    "blackKeyframes": 0,
+    "mp4Export": {
+      "totalFrames": 1428,
+      "totalSec": 78.9,
+      "effectiveFps": 18.1,
+      "sizeBytes": 13050480,
+      "videoDurationSec": 47.6,
+      "audioDurationSec": 47.569,
+      "avDurationDeltaSec": 0.031,
+      "finalMp4Loudness": {
+        "integratedLufs": -15,
+        "thresholdLufs": -25.3,
+        "loudnessRangeLu": 2,
+        "truePeakDbtp": -1.5
+      }
+    }
+  },
+  "subtitleOverflowCheck": {
+    "overflowCount": 0,
+    "minFontPx": 70,
+    "details": [
+      {
+        "cueId": "t-cue-1",
+        "sceneId": "T1_DOOR_PEEK",
+        "estimatedFontPx": 70,
+        "maxLineWidthPx": 733,
+        "maxAllowedWidthPx": 822,
+        "overflows": false,
+        "pageCount": 2
+      },
+      {
+        "cueId": "t-cue-2",
+        "sceneId": "T2_THREE_INSTINCTS",
+        "estimatedFontPx": 70,
+        "maxLineWidthPx": 772,
+        "maxAllowedWidthPx": 822,
+        "overflows": false,
+        "pageCount": 2
+      },
+      {
+        "cueId": "t-cue-3",
+        "sceneId": "T3_TERRITORY_HOME",
+        "estimatedFontPx": 70,
+        "maxLineWidthPx": 800,
+        "maxAllowedWidthPx": 822,
+        "overflows": false,
+        "pageCount": 2
+      },
+      {
+        "cueId": "t-cue-4",
+        "sceneId": "T4_CLOSED_DOOR",
+        "estimatedFontPx": 70,
+        "maxLineWidthPx": 772,
+        "maxAllowedWidthPx": 822,
+        "overflows": false,
+        "pageCount": 2
+      },
+      {
+        "cueId": "t-cue-5",
+        "sceneId": "T5_SOCIAL_BOND",
+        "estimatedFontPx": 70,
+        "maxLineWidthPx": 733,
+        "maxAllowedWidthPx": 822,
+        "overflows": false,
+        "pageCount": 3
+      },
+      {
+        "cueId": "t-cue-6",
+        "sceneId": "T6_BATHROOM_APPEAL",
+        "estimatedFontPx": 70,
+        "maxLineWidthPx": 616,
+        "maxAllowedWidthPx": 822,
+        "overflows": false,
+        "pageCount": 2
+      },
+      {
+        "cueId": "t-cue-7",
+        "sceneId": "T6B_FAUCET_WATER",
+        "estimatedFontPx": 70,
+        "maxLineWidthPx": 800,
+        "maxAllowedWidthPx": 822,
+        "overflows": false,
+        "pageCount": 2
+      },
+      {
+        "cueId": "t-cue-8",
+        "sceneId": "T7_TRUST_SUMMARY",
+        "estimatedFontPx": 70,
+        "maxLineWidthPx": 800,
+        "maxAllowedWidthPx": 822,
+        "overflows": false,
+        "pageCount": 2
+      },
+      {
+        "cueId": "t-cue-9",
+        "sceneId": "T8_WATCH_CHANGES",
+        "estimatedFontPx": 70,
+        "maxLineWidthPx": 761,
+        "maxAllowedWidthPx": 822,
+        "overflows": false,
+        "pageCount": 3
+      },
+      {
+        "cueId": "t-cue-10",
+        "sceneId": "T9_VET_CLOSING",
+        "estimatedFontPx": 70,
+        "maxLineWidthPx": 772,
+        "maxAllowedWidthPx": 822,
+        "overflows": false,
+        "pageCount": 2
+      }
+    ]
+  },
+  "keyframeMetrics": [
+    {
+      "t": 0,
+      "sceneId": "T1_DOOR_PEEK",
+      "meanLuma": 196.4,
+      "isBlack": false,
+      "renderMs": 17.77
+    },
+    {
+      "t": 0.5,
+      "sceneId": "T1_DOOR_PEEK",
+      "meanLuma": 194.8,
+      "isBlack": false,
+      "renderMs": 4.82
+    },
+    {
+      "t": 1,
+      "sceneId": "T1_DOOR_PEEK",
+      "meanLuma": 193.4,
+      "isBlack": false,
+      "renderMs": 4.37
+    },
+    {
+      "t": 1.5,
+      "sceneId": "T1_DOOR_PEEK",
+      "meanLuma": 192.7,
+      "isBlack": false,
+      "renderMs": 10.04
+    },
+    {
+      "t": 2,
+      "sceneId": "T1_DOOR_PEEK",
+      "meanLuma": 191.8,
+      "isBlack": false,
+      "renderMs": 8.29
+    },
+    {
+      "t": 2.5,
+      "sceneId": "T1_DOOR_PEEK",
+      "meanLuma": 195.8,
+      "isBlack": false,
+      "renderMs": 4.13
+    },
+    {
+      "t": 3,
+      "sceneId": "T1_DOOR_PEEK",
+      "meanLuma": 197,
+      "isBlack": false,
+      "renderMs": 4.79
+    },
+    {
+      "t": 5,
+      "sceneId": "T2_THREE_INSTINCTS",
+      "meanLuma": 184.7,
+      "isBlack": false,
+      "renderMs": 4.55
+    },
+    {
+      "t": 10,
+      "sceneId": "T3_TERRITORY_HOME",
+      "meanLuma": 194,
+      "isBlack": false,
+      "renderMs": 9.13
+    },
+    {
+      "t": 15,
+      "sceneId": "T4_CLOSED_DOOR",
+      "meanLuma": 204,
+      "isBlack": false,
+      "renderMs": 5.28
+    },
+    {
+      "t": 20,
+      "sceneId": "T5_SOCIAL_BOND",
+      "meanLuma": 202.1,
+      "isBlack": false,
+      "renderMs": 4.93
+    },
+    {
+      "t": 25,
+      "sceneId": "T6_BATHROOM_APPEAL",
+      "meanLuma": 215.1,
+      "isBlack": false,
+      "renderMs": 5.32
+    },
+    {
+      "t": 30,
+      "sceneId": "T6B_FAUCET_WATER",
+      "meanLuma": 213.2,
+      "isBlack": false,
+      "renderMs": 4.14
+    },
+    {
+      "t": 35,
+      "sceneId": "T7_TRUST_SUMMARY",
+      "meanLuma": 201.4,
+      "isBlack": false,
+      "renderMs": 2.97
+    },
+    {
+      "t": 40,
+      "sceneId": "T8_WATCH_CHANGES",
+      "meanLuma": 202.7,
+      "isBlack": false,
+      "renderMs": 6.38
+    },
+    {
+      "t": 45,
+      "sceneId": "T9_VET_CLOSING",
+      "meanLuma": 205.6,
+      "isBlack": false,
+      "renderMs": 6.05
+    },
+    {
+      "t": 47.56,
+      "sceneId": "T9_VET_CLOSING",
+      "meanLuma": 193.5,
+      "isBlack": false,
+      "renderMs": 4.23
+    }
+  ],
+  "preservedWarnings": [
+    {
+      "id": "subtitle_audio_sync",
+      "status": "warn",
+      "metric": "estimated_sentence_alignment",
+      "detail": "Orijinal ElevenLabs alignment JSON mevcut değil, ELEVENLABS_API_KEY ortamda tanımlı değil (ayrıca kullanıcı onayı olmadan ücretli çağrı yasak) ve yerel ASR (whisper/vosk) kurulu değil. Gerçek FFmpeg silencedetect alt-cümle konuşma aralıkları + Türkçe hece ağırlığı (Seviye 4: estimated_sentence_alignment) kullanıldı."
+    },
+    {
+      "id": "duration_target",
+      "status": "warn",
+      "metric": "47.57s",
+      "detail": "Orijinal ElevenLabs ses hızı (1.0x) korunmuştur; süre 48 sn üst sınırı içinde ancak normal davranış ideal hedefi (35–42 sn) üzerindedir. 35–42 sn alternatif senaryo `public/bathroom-v35-short-script.txt` dosyasına kaydedilmiştir."
+    }
+  ],
+  "securityCheck": {
+    "apiKeyExposedInArtifacts": false,
+    "note": "ELEVENLABS_API_KEY hiçbir JSON raporu, offline HTML veya MP4 metadata içine yazılmaz."
+  },
+  "notTested": [
+    "Headless Chromium / Chrome / Playwright live browser playback",
+    "Automated ASR transcript completeness & language detection (whisper/vosk not installed)",
+    "Live ElevenLabs paid /with-timestamps & /forced-alignment API calls (no API key & requires explicit user approval)"
+  ]
+}

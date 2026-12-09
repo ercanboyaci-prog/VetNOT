@@ -1,0 +1,1415 @@
+{
+  "engineVersion": "3.6",
+  "generatedAt": "2026-12-05T13:38:16.204Z",
+  "noteTr": "3 yeni konu üzerinde çoklu-konu genelleme testi gerçekleştirildi. Bilimsel kaynakları doğrulanmamış (NEEDS_VERIFICATION) hiçbir senaryo yayına hazır (publishReady: true) olarak işaretlenmedi.",
+  "topics": [
+    {
+      "id": "cat_purring",
+      "topicTr": "Kediler neden mırlar?",
+      "primaryCategory": "catBehavior",
+      "categoryLabelTr": "Kedi davranışları",
+      "topicEvaluation": {
+        "editorialTopicScore": 87,
+        "scoreType": "estimated_editorial_evaluation",
+        "isRealTrendData": false,
+        "disclaimerTr": "Bu puan gerçek YouTube arama/trend verisi veya viral olma olasılığı değildir; tahmini editoryal değerlendirmedir.",
+        "tier": "strong",
+        "dimensions": {
+          "ownerRelevance": 9.6,
+          "dailyEncounterLikelihood": 9.8,
+          "curiosityPotential": 9.1,
+          "visualizationPotential": 8.8,
+          "scientificValue": 9.2,
+          "surprisePotential": 8.7,
+          "shareability": 8.9,
+          "savePotential": 8.2,
+          "clinicalImportance": 7.4,
+          "channelSimilarity": 3.5,
+          "repetitionRisk": 2
+        }
+      },
+      "hookCount": 7,
+      "selectedHook": {
+        "id": "cp-h1",
+        "archetype": "mythVsFact",
+        "archetypeLabelTr": "Yanlış bilinen bilgi",
+        "spokenText": "Kediniz mırladığında her zaman mutlu olmayabilir. Peki başka neden mırlar?",
+        "frameZeroVisualTr": "Mırlayan kedinin boğazında yumuşak ses dalgaları; iki yüz ifadesi karşılaştırması.",
+        "silentAttentionNoteTr": "Mutlu/gergin yüz ayrımı + mırlama dalgası sessiz izlemede merak uyandırır.",
+        "scores": {
+          "firstSecondClarity": 9.5,
+          "topicRelevance": 10,
+          "visualizability": 9.3,
+          "curiosity": 9.6,
+          "scientificAccuracy": 9.4,
+          "nonMisleading": 9.7,
+          "audienceFit": 9.6
+        },
+        "totalEditorialScore": 95.8,
+        "selected": true
+      },
+      "hooks": [
+        {
+          "id": "cp-h1",
+          "archetype": "mythVsFact",
+          "archetypeLabelTr": "Yanlış bilinen bilgi",
+          "spokenText": "Kediniz mırladığında her zaman mutlu olmayabilir. Peki başka neden mırlar?",
+          "frameZeroVisualTr": "Mırlayan kedinin boğazında yumuşak ses dalgaları; iki yüz ifadesi karşılaştırması.",
+          "silentAttentionNoteTr": "Mutlu/gergin yüz ayrımı + mırlama dalgası sessiz izlemede merak uyandırır.",
+          "scores": {
+            "firstSecondClarity": 9.5,
+            "topicRelevance": 10,
+            "visualizability": 9.3,
+            "curiosity": 9.6,
+            "scientificAccuracy": 9.4,
+            "nonMisleading": 9.7,
+            "audienceFit": 9.6
+          },
+          "totalEditorialScore": 95.8,
+          "selected": true
+        },
+        {
+          "id": "cp-h2",
+          "archetype": "familiarBehavior",
+          "archetypeLabelTr": "Tanıdık davranış",
+          "spokenText": "Kucağınıza çıkıp motor gibi mırlayan kediniz bunu nasıl yapıyor?",
+          "frameZeroVisualTr": "Sahibinin yanında kıvrılan kedi + göğüs titreşimi.",
+          "silentAttentionNoteTr": "Sıcak ve tanıdık.",
+          "scores": {
+            "firstSecondClarity": 9.2,
+            "topicRelevance": 9.4,
+            "visualizability": 9,
+            "curiosity": 8.6,
+            "scientificAccuracy": 9.5,
+            "nonMisleading": 9.8,
+            "audienceFit": 9.4
+          },
+          "totalEditorialScore": 92.5,
+          "selected": false
+        },
+        {
+          "id": "cp-h3",
+          "archetype": "surprisingFact",
+          "archetypeLabelTr": "Şaşırtıcı gerçek",
+          "spokenText": "Bazı kediler veteriner masasında stresliyken de mırlayabilir.",
+          "frameZeroVisualTr": "Muayene masasında mırlama dalgaları çıkan hafif gergin kedi.",
+          "silentAttentionNoteTr": "Şaşırtıcı klinik gözlem.",
+          "scores": {
+            "firstSecondClarity": 9.1,
+            "topicRelevance": 9.2,
+            "visualizability": 9.2,
+            "curiosity": 9.3,
+            "scientificAccuracy": 9.2,
+            "nonMisleading": 9.5,
+            "audienceFit": 9.2
+          },
+          "totalEditorialScore": 92.3,
+          "selected": false
+        },
+        {
+          "id": "cp-h4",
+          "archetype": "scientificMystery",
+          "archetypeLabelTr": "Bilimsel gizem",
+          "spokenText": "Kediler hem nefes alırken hem verirken nasıl kesintisiz mırlayabilir?",
+          "frameZeroVisualTr": "Gırtlak (larynx) vektör şeması + çift yönlü hava akışı.",
+          "silentAttentionNoteTr": "Anatomik merak.",
+          "scores": {
+            "firstSecondClarity": 8.4,
+            "topicRelevance": 9,
+            "visualizability": 9.1,
+            "curiosity": 8.9,
+            "scientificAccuracy": 9,
+            "nonMisleading": 9.6,
+            "audienceFit": 8.5
+          },
+          "totalEditorialScore": 89.2,
+          "selected": false
+        },
+        {
+          "id": "cp-h5",
+          "archetype": "curiosityQuestion",
+          "archetypeLabelTr": "Merak sorusu",
+          "spokenText": "Mırlama sadece mutluluk sesi mi, yoksa bir sakinleşme yöntemi mi?",
+          "frameZeroVisualTr": "İkiye bölünmüş yumuşak ikon: kalp vs sakin nefes dalgası.",
+          "silentAttentionNoteTr": "Net ikili soru.",
+          "scores": {
+            "firstSecondClarity": 9,
+            "topicRelevance": 9.6,
+            "visualizability": 8.5,
+            "curiosity": 8.8,
+            "scientificAccuracy": 9.3,
+            "nonMisleading": 9.8,
+            "audienceFit": 9.2
+          },
+          "totalEditorialScore": 91.5,
+          "selected": false
+        },
+        {
+          "id": "cp-h6",
+          "archetype": "visualEvent",
+          "archetypeLabelTr": "Görsel olay",
+          "spokenText": "Bu düşük frekanslı titreşim kediniz için düşündüğünüzden fazlası olabilir.",
+          "frameZeroVisualTr": "Kedinin boğazına yaklaşan kamera ve konsantrik titreşim halkaları.",
+          "silentAttentionNoteTr": "Güçlü yakın çekim.",
+          "scores": {
+            "firstSecondClarity": 8.2,
+            "topicRelevance": 8.7,
+            "visualizability": 9.4,
+            "curiosity": 8.7,
+            "scientificAccuracy": 8.6,
+            "nonMisleading": 9.1,
+            "audienceFit": 8.6
+          },
+          "totalEditorialScore": 87.4,
+          "selected": false
+        },
+        {
+          "id": "cp-h7",
+          "archetype": "clinicalWarning",
+          "archetypeLabelTr": "Klinik uyarı",
+          "spokenText": "Saklanarak ve iştahsızken mırlayan bir kediye dikkat etmelisiniz.",
+          "frameZeroVisualTr": "Gölgede büzülmüş kedi + hafif uyarı ikonu.",
+          "silentAttentionNoteTr": "Yüksek klinik değer; tüm konuyu daraltır.",
+          "scores": {
+            "firstSecondClarity": 8.9,
+            "topicRelevance": 8.5,
+            "visualizability": 8.8,
+            "curiosity": 8.5,
+            "scientificAccuracy": 9.2,
+            "nonMisleading": 9.5,
+            "audienceFit": 8.9
+          },
+          "totalEditorialScore": 88.9,
+          "selected": false
+        }
+      ],
+      "scriptText": "Kediniz mırladığında her zaman mutlu olmayabilir. Peki başka neden mırlar? Evet, sevildiğinde veya dinlenirken mırlama çoğu zaman rahatlık ve sosyal bağ işaretidir. Bu ses, gırtlak bölgesindeki ritmik titreşimlerle oluşur; bazı araştırmalar bu frekansın kendini sakinleştirmede rol oynayabileceğini inceler. Bu yüzden kediler bazen stresliyken, korktuğunda ya da ağrı hissettiğinde de mırlayabilir. Kısacası mırlamayı tek başına değil, kedinizin beden dili ve ortamıyla birlikte okumak gerekir. Mırlamaya saklanma, iştahsızlık veya halsizlik eşlik ediyorsa veteriner hekiminize danışın.",
+      "scriptDurationEstimate": {
+        "wordCount": 73,
+        "syllableCount": 209,
+        "sentenceCount": 7,
+        "estimatedSec": 35.14,
+        "targetRangeSec": [
+          35,
+          42
+        ],
+        "maxSec": 48,
+        "status": "in_target",
+        "recommendedWordDelta": 0,
+        "regenGuard": {
+          "requireUserApproval": true,
+          "maxRegenAttempts": 2,
+          "neverSpeedUpAudio": true
+        }
+      },
+      "audienceLanguageCheck": {
+        "passed": true,
+        "avgWordsPerSentence": 10.4,
+        "issues": []
+      },
+      "claims": [
+        {
+          "id": "cl-cp-1",
+          "claimTr": "Mırlama rahatlama ve sosyal iletişim yanında stres/ağrı durumlarında da gözlenebilir.",
+          "status": "NEEDS_VERIFICATION",
+          "sourceRef": null,
+          "hedgingAppropriate": true,
+          "noteTr": "Doğrulanmış hakemli kaynak eklenmeden yayına hazır işaretlenemez."
+        },
+        {
+          "id": "cl-cp-2",
+          "claimTr": "Mırlama sesi gırtlak (larynx) dokularının düşük frekanslı ritmik titreşimiyle oluşur.",
+          "status": "NEEDS_VERIFICATION",
+          "sourceRef": null,
+          "hedgingAppropriate": true,
+          "noteTr": "Güncel biyomekanik çalışma referansı (doğrulama sonrası) eklenmelidir."
+        },
+        {
+          "id": "cl-cp-3",
+          "claimTr": "Kendini sakinleştirme / iyileşme hipotezi kesin gerçek gibi değil, araştırılan olasılık olarak sunulmalıdır.",
+          "status": "NEEDS_VERIFICATION",
+          "sourceRef": null,
+          "hedgingAppropriate": true,
+          "noteTr": "İhtiyatlı dil kullanıldı; kaynak doğrulaması bekleniyor."
+        }
+      ],
+      "scientificGuard": {
+        "safeToPublish": false,
+        "allClaimsVerified": false,
+        "verifiedCount": 0,
+        "needsVerificationCount": 3,
+        "unverifiedCount": 0,
+        "checks": [
+          {
+            "id": "claims_sourced",
+            "labelTr": "Bilimsel iddialar doğrulanmış kaynakla destekleniyor mu?",
+            "status": "warn",
+            "detailTr": "0 doğrulandı, 3 doğrulama bekliyor, 0 doğrulanmamış. Kaynak doğrulaması olmadan VERIFIED veya yayına hazır işaretlenemez."
+          },
+          {
+            "id": "hedging_language",
+            "labelTr": "Kesin olmayan bilgiler uygun ifadelerle sunuluyor mu?",
+            "status": "pass",
+            "detailTr": "Abartılı kesinlik ifadesi tespit edilmedi."
+          },
+          {
+            "id": "no_anthropomorphism",
+            "labelTr": "Hayvan davranışları yanlış yorumlanıyor mu?",
+            "status": "pass",
+            "detailTr": "Yanlış antropomorfizm tespit edilmedi."
+          },
+          {
+            "id": "clinical_routing",
+            "labelTr": "Klinik belirtiler ve yönlendirme doğru mu?",
+            "status": "pass",
+            "detailTr": "Konu türüne uygun veteriner hekim yönlendirmesi mevcut."
+          },
+          {
+            "id": "no_dangerous_remedy",
+            "labelTr": "Evde tehlikeli uygulama öneriliyor mu?",
+            "status": "pass",
+            "detailTr": "Tehlikeli ev uygulaması tespit edilmedi."
+          },
+          {
+            "id": "visual_representation",
+            "labelTr": "Görseller bilimsel bilgiyi doğru temsil ediyor mu?",
+            "status": "pass",
+            "detailTr": "Sahne planı ve bilimsel motion grafikler metinle uyumlu eşleştirildi."
+          },
+          {
+            "id": "no_misleading_hook",
+            "labelTr": "Başlık ve hook bilimsel açıdan yanıltıcı mı?",
+            "status": "pass",
+            "detailTr": "Tıklama tuzağı veya yanıltıcı sağlık iddiası yok."
+          }
+        ]
+      },
+      "storyboard": [
+        {
+          "sceneId": "P1_HOOK",
+          "index": 1,
+          "storyBeat": "familiarEvent",
+          "startSec": 0,
+          "endSec": 4.2,
+          "spokenText": "Kediniz mırladığında her zaman mutlu olmayabilir. Peki başka neden mırlar?",
+          "mainEventTr": "Mırlayan kedi yakın plan, hafif merak işareti.",
+          "characterGoalTr": "Dikkat çekmek.",
+          "characterMotionTr": "lieDown + throat wave.",
+          "characterReactionTr": "Huzurlu → meraklı geçiş.",
+          "cameraCompositionTr": "focusZoom.",
+          "environmentTr": "Güneşli salon.",
+          "scientificGraphic": "soundWave",
+          "semanticKeyword": "her zaman mutlu",
+          "soundEffect": "scientificAccent"
+        },
+        {
+          "sceneId": "P2_HAPPY",
+          "index": 2,
+          "storyBeat": "firstExplanation",
+          "startSec": 4.2,
+          "endSec": 11.5,
+          "spokenText": "Evet, sevildiğinde veya dinlenirken mırlama çoğu zaman rahatlık ve sosyal bağ işaretidir.",
+          "mainEventTr": "Sahip kediyi severken yumuşak mırlama dalgaları.",
+          "characterGoalTr": "Bağlanma göstermek.",
+          "characterMotionTr": "bendDownAndPet.",
+          "characterReactionTr": "Mutluluk ifadesi.",
+          "cameraCompositionTr": "eyeLevel.",
+          "environmentTr": "Salon.",
+          "scientificGraphic": "soundWave",
+          "semanticKeyword": "rahatlık ve sosyal bağ",
+          "soundEffect": "scientificAccent"
+        },
+        {
+          "sceneId": "P3_MECHANISM",
+          "index": 3,
+          "storyBeat": "newScientificInfo",
+          "startSec": 11.5,
+          "endSec": 19.8,
+          "spokenText": "Bu ses, gırtlak bölgesindeki ritmik titreşimlerle oluşur; bazı araştırmalar bu frekansın kendini sakinleştirmede rol oynayabileceğini inceler.",
+          "mainEventTr": "Sadeleştirilmiş gırtlak (larynx) vektör katmanı.",
+          "characterGoalTr": "Mekanizmayı sadeleştirmek.",
+          "characterMotionTr": "Anatomik reveal.",
+          "characterReactionTr": "Sakin nefes.",
+          "cameraCompositionTr": "scientificFocusZoom.",
+          "environmentTr": "Nötr krem arka plan.",
+          "scientificGraphic": "anatomicalReveal (larynx)",
+          "semanticKeyword": "gırtlak",
+          "soundEffect": "scientificAccent"
+        },
+        {
+          "sceneId": "P4_STRESS",
+          "index": 4,
+          "storyBeat": "newScientificInfo",
+          "startSec": 19.8,
+          "endSec": 27.5,
+          "spokenText": "Bu yüzden kediler bazen stresliyken, korktuğunda ya da ağrı hissettiğinde de mırlayabilir.",
+          "mainEventTr": "Taşıma çantası / klinik masasında hafif gergin mırlayan kedi.",
+          "characterGoalTr": "Bağlamı öğretmek.",
+          "characterMotionTr": "crouch + kulak rotasyonu.",
+          "characterReactionTr": "worry / discomfort.",
+          "cameraCompositionTr": "centerFocus.",
+          "environmentTr": "Veteriner kliniği.",
+          "scientificGraphic": "warningPulse",
+          "semanticKeyword": "stresliyken",
+          "soundEffect": "clinicAmbience"
+        },
+        {
+          "sceneId": "P5_PAYOFF",
+          "index": 5,
+          "storyBeat": "mainConclusion",
+          "startSec": 27.5,
+          "endSec": 34,
+          "spokenText": "Kısacası mırlamayı tek başına değil, kedinizin beden dili ve ortamıyla birlikte okumak gerekir.",
+          "mainEventTr": "Yan yana karşılaştırma: gevşek duruş vs büzülmüş duruş.",
+          "characterGoalTr": "Net cevap vermek.",
+          "characterMotionTr": "comparison.",
+          "characterReactionTr": "Net kontrast.",
+          "cameraCompositionTr": "ruleOfThirds.",
+          "environmentTr": "Bölünmüş kart.",
+          "scientificGraphic": "comparison",
+          "semanticKeyword": "beden dili",
+          "soundEffect": "scientificAccent"
+        },
+        {
+          "sceneId": "P6_VET_LOOP",
+          "index": 6,
+          "storyBeat": "clinicalWarning",
+          "startSec": 34,
+          "endSec": 39.2,
+          "spokenText": "Mırlamaya saklanma, iştahsızlık veya halsizlik eşlik ediyorsa veteriner hekiminize danışın.",
+          "mainEventTr": "Veteriner muayenesi + yumuşak P1 dönüşü.",
+          "characterGoalTr": "Güvenli yönlendirme.",
+          "characterMotionTr": "vetReassure.",
+          "characterReactionTr": "Güven veren sakinlik.",
+          "cameraCompositionTr": "eyeLevelCalm.",
+          "environmentTr": "Klinik.",
+          "scientificGraphic": null,
+          "semanticKeyword": "veteriner hekiminize",
+          "soundEffect": "softTransition"
+        }
+      ],
+      "visualBeats": [
+        {
+          "beatId": "cp-vb-1",
+          "timeSec": 0.5,
+          "sceneId": "P1_HOOK",
+          "beatType": "scientificGraphicStart",
+          "descriptionTr": "Mırlayan kedi yakın plan, hafif merak işareti.",
+          "supportsSpokenKeyword": "her zaman mutlu"
+        },
+        {
+          "beatId": "cp-vb-2",
+          "timeSec": 4.7,
+          "sceneId": "P2_HAPPY",
+          "beatType": "scientificGraphicStart",
+          "descriptionTr": "Sahip kediyi severken yumuşak mırlama dalgaları.",
+          "supportsSpokenKeyword": "rahatlık ve sosyal bağ"
+        },
+        {
+          "beatId": "cp-vb-3",
+          "timeSec": 12,
+          "sceneId": "P3_MECHANISM",
+          "beatType": "scientificGraphicStart",
+          "descriptionTr": "Sadeleştirilmiş gırtlak (larynx) vektör katmanı.",
+          "supportsSpokenKeyword": "gırtlak"
+        },
+        {
+          "beatId": "cp-vb-4",
+          "timeSec": 20.3,
+          "sceneId": "P4_STRESS",
+          "beatType": "scientificGraphicStart",
+          "descriptionTr": "Taşıma çantası / klinik masasında hafif gergin mırlayan kedi.",
+          "supportsSpokenKeyword": "stresliyken"
+        },
+        {
+          "beatId": "cp-vb-5",
+          "timeSec": 28,
+          "sceneId": "P5_PAYOFF",
+          "beatType": "scientificGraphicStart",
+          "descriptionTr": "Yan yana karşılaştırma: gevşek duruş vs büzülmüş duruş.",
+          "supportsSpokenKeyword": "beden dili"
+        },
+        {
+          "beatId": "cp-vb-6",
+          "timeSec": 34.5,
+          "sceneId": "P6_VET_LOOP",
+          "beatType": "characterMotion",
+          "descriptionTr": "Veteriner muayenesi + yumuşak P1 dönüşü.",
+          "supportsSpokenKeyword": "veteriner hekiminize"
+        }
+      ],
+      "payoffTr": "Mırlamayı tek başına değil, kedinizin beden dili ve ortamıyla birlikte okumak gerekir.",
+      "loop": {
+        "enabled": true,
+        "type": "semanticLink",
+        "bridgeDescriptionTr": "Kapanış sakin mırlama karesi P1 sorusuna bağlanır."
+      },
+      "titles": [
+        "Kediler Sadece Mutlu Olunca mı Mırlar?",
+        "Kediler Neden Mırlar? (Şaşırtıcı Stres Detayı)",
+        "Kedinizin Mırlaması Ne Anlama Gelir?",
+        "Mırlayan Her Kedi Mutlu mudur? (Beden Diline Bakın)",
+        "Kediler Nasıl Mırlar ve Ne Zaman Dikkat Etmeli?"
+      ],
+      "selectedTitle": "Kediler Sadece Mutlu Olunca mı Mırlar?",
+      "editorialScore": {
+        "totalScore": 90.2,
+        "breakdown": {
+          "hookStrength": 18.2,
+          "audienceFit": 14.2,
+          "storyFlow": 13.6,
+          "visualStorytelling": 13.5,
+          "scientificClarity": 13,
+          "payoffSatisfaction": 9,
+          "shareability": 4.5,
+          "closingAndLoop": 4.2
+        },
+        "scoreDisclaimerTr": "Bu 100 puanlık skor tahmini editoryal değerlendirmedir; gerçek YouTube izleyici tutma oranı veya viral olma garantisi değildir.",
+        "isRealYouTubeRetention": false,
+        "scientificSafetyGatePassed": false,
+        "publishReady": false,
+        "publishBlockersTr": [
+          "Bilimsel kaynak doğrulaması eksik (3 doğrulama bekliyor, 0 doğrulanmamış).",
+          "Yeni 35–42 sn senaryo için kullanıcı onaylı ElevenLabs seslendirmesi henüz üretilmedi."
+        ]
+      },
+      "publishReady": false
+    },
+    {
+      "id": "dog_head_tilt",
+      "topicTr": "Köpekler neden başlarını yana eğer?",
+      "primaryCategory": "dogBehavior",
+      "categoryLabelTr": "Köpek davranışları",
+      "topicEvaluation": {
+        "editorialTopicScore": 87,
+        "scoreType": "estimated_editorial_evaluation",
+        "isRealTrendData": false,
+        "disclaimerTr": "Bu puan gerçek YouTube arama/trend verisi veya viral olma olasılığı değildir; tahmini editoryal değerlendirmedir.",
+        "tier": "strong",
+        "dimensions": {
+          "ownerRelevance": 9.4,
+          "dailyEncounterLikelihood": 9.1,
+          "curiosityPotential": 9.3,
+          "visualizationPotential": 9.4,
+          "scientificValue": 8.5,
+          "surprisePotential": 8.4,
+          "shareability": 9.2,
+          "savePotential": 7.7,
+          "clinicalImportance": 7.6,
+          "channelSimilarity": 1,
+          "repetitionRisk": 0.5
+        }
+      },
+      "hookCount": 7,
+      "selectedHook": {
+        "id": "dh-h1",
+        "archetype": "familiarBehavior",
+        "archetypeLabelTr": "Tanıdık davranış",
+        "spokenText": "Köpeğinizle konuşurken başını aniden yana eğmesinin nedeni ne olabilir?",
+        "frameZeroVisualTr": "Köpek sahibi konuşurken başını belirgin şekilde yana eğer; kulak çevresinde ses dalgası.",
+        "silentAttentionNoteTr": "Baş eğme hareketi ses kapalıyken bile anında tanınır.",
+        "scores": {
+          "firstSecondClarity": 9.7,
+          "topicRelevance": 10,
+          "visualizability": 9.8,
+          "curiosity": 9.1,
+          "scientificAccuracy": 9.6,
+          "nonMisleading": 9.9,
+          "audienceFit": 9.7
+        },
+        "totalEditorialScore": 96.7,
+        "selected": true
+      },
+      "hooks": [
+        {
+          "id": "dh-h1",
+          "archetype": "familiarBehavior",
+          "archetypeLabelTr": "Tanıdık davranış",
+          "spokenText": "Köpeğinizle konuşurken başını aniden yana eğmesinin nedeni ne olabilir?",
+          "frameZeroVisualTr": "Köpek sahibi konuşurken başını belirgin şekilde yana eğer; kulak çevresinde ses dalgası.",
+          "silentAttentionNoteTr": "Baş eğme hareketi ses kapalıyken bile anında tanınır.",
+          "scores": {
+            "firstSecondClarity": 9.7,
+            "topicRelevance": 10,
+            "visualizability": 9.8,
+            "curiosity": 9.1,
+            "scientificAccuracy": 9.6,
+            "nonMisleading": 9.9,
+            "audienceFit": 9.7
+          },
+          "totalEditorialScore": 96.7,
+          "selected": true
+        },
+        {
+          "id": "dh-h2",
+          "archetype": "surprisingFact",
+          "archetypeLabelTr": "Şaşırtıcı gerçek",
+          "spokenText": "Köpeğinizin başını yana eğmesi sadece sevimli görünmek için değildir.",
+          "frameZeroVisualTr": "Yakın plan baş eğen köpek + kulak odak halkası.",
+          "silentAttentionNoteTr": "Net kontrast.",
+          "scores": {
+            "firstSecondClarity": 9,
+            "topicRelevance": 9.4,
+            "visualizability": 9,
+            "curiosity": 8.8,
+            "scientificAccuracy": 9.4,
+            "nonMisleading": 9.6,
+            "audienceFit": 9.3
+          },
+          "totalEditorialScore": 92,
+          "selected": false
+        },
+        {
+          "id": "dh-h3",
+          "archetype": "unexpectedComparison",
+          "archetypeLabelTr": "Beklenmedik karşılaştırma",
+          "spokenText": "Bir köpek başını yana eğdiğinde hem kulağını hem görüş açısını ayarlayabilir.",
+          "frameZeroVisualTr": "Burun hizası görüş alanı + ses dalgası çizgisi.",
+          "silentAttentionNoteTr": "Görsel ipucu güçlü ama cevabı biraz erken veriyor.",
+          "scores": {
+            "firstSecondClarity": 8.6,
+            "topicRelevance": 9.3,
+            "visualizability": 9.2,
+            "curiosity": 8.2,
+            "scientificAccuracy": 9.1,
+            "nonMisleading": 9.5,
+            "audienceFit": 8.9
+          },
+          "totalEditorialScore": 89.5,
+          "selected": false
+        },
+        {
+          "id": "dh-h4",
+          "archetype": "scientificMystery",
+          "archetypeLabelTr": "Bilimsel gizem",
+          "spokenText": "Köpekler özellikle tanıdık kelimeler duyduğunda neden başlarını yana eğer?",
+          "frameZeroVisualTr": "Sahipten çıkan kelime dalgası → köpeğin baş eğmesi.",
+          "silentAttentionNoteTr": "Bilimsel merak uyandırır.",
+          "scores": {
+            "firstSecondClarity": 9,
+            "topicRelevance": 9.5,
+            "visualizability": 9,
+            "curiosity": 9.2,
+            "scientificAccuracy": 9,
+            "nonMisleading": 9.5,
+            "audienceFit": 9.1
+          },
+          "totalEditorialScore": 91.7,
+          "selected": false
+        },
+        {
+          "id": "dh-h5",
+          "archetype": "curiosityQuestion",
+          "archetypeLabelTr": "Merak sorusu",
+          "spokenText": "Köpeğiniz sizi gerçekten anlamaya mı çalışıyor, yoksa sesi mi odaklanıyor?",
+          "frameZeroVisualTr": "Kulak ikonu vs beyin odak ikonu.",
+          "silentAttentionNoteTr": "İkili merak.",
+          "scores": {
+            "firstSecondClarity": 8.9,
+            "topicRelevance": 9.3,
+            "visualizability": 8.7,
+            "curiosity": 9,
+            "scientificAccuracy": 9.2,
+            "nonMisleading": 9.6,
+            "audienceFit": 9.1
+          },
+          "totalEditorialScore": 91,
+          "selected": false
+        },
+        {
+          "id": "dh-h6",
+          "archetype": "visualEvent",
+          "archetypeLabelTr": "Görsel olay",
+          "spokenText": "Tek bir kelime söylediniz ve o baş hemen yana yattı.",
+          "frameZeroVisualTr": "Hızlı baş eğme reaksiyonu yakın plan.",
+          "silentAttentionNoteTr": "Dinamik açılış.",
+          "scores": {
+            "firstSecondClarity": 8.7,
+            "topicRelevance": 9,
+            "visualizability": 9.5,
+            "curiosity": 8.6,
+            "scientificAccuracy": 9.5,
+            "nonMisleading": 9.7,
+            "audienceFit": 9.1
+          },
+          "totalEditorialScore": 91.4,
+          "selected": false
+        },
+        {
+          "id": "dh-h7",
+          "archetype": "clinicalWarning",
+          "archetypeLabelTr": "Klinik uyarı",
+          "spokenText": "Baş eğme sevimlidir; ancak kalıcıysa kulak veya denge sorunu olabilir.",
+          "frameZeroVisualTr": "Normal anlık eğme vs sürekli eğik duruş.",
+          "silentAttentionNoteTr": "Önemli klinik ayrım.",
+          "scores": {
+            "firstSecondClarity": 8.8,
+            "topicRelevance": 8.9,
+            "visualizability": 8.6,
+            "curiosity": 8.4,
+            "scientificAccuracy": 9.5,
+            "nonMisleading": 9.8,
+            "audienceFit": 8.8
+          },
+          "totalEditorialScore": 89.6,
+          "selected": false
+        }
+      ],
+      "scriptText": "Köpeğinizle konuşurken başını aniden yana eğmesinin nedeni ne olabilir? İlk olasılık sesin yönünü ve tonunu daha net ayırt etmektir; kulak pozisyonu değiştikçe ses farkı kolaylaşır. Ayrıca uzun burunlu bazı köpeklerde başı eğmek, yüz ifadenizi ve ağzınızı daha rahat görmeye yardımcı olabilir. Bazı araştırmalar bu hareketin tanıdık kelimeleri işlerken artan dikkatle de ilişkili olabileceğini gösterir. Yani anlık baş eğme genellikle sizi dikkatle dinlediğinin doğal bir işaretidir. Ancak baş sürekli eğik kalıyorsa, denge kaybı veya kulak kaşıntısı varsa veteriner hekiminize başvurun.",
+      "scriptDurationEstimate": {
+        "wordCount": 79,
+        "syllableCount": 221,
+        "sentenceCount": 6,
+        "estimatedSec": 35.99,
+        "targetRangeSec": [
+          35,
+          42
+        ],
+        "maxSec": 48,
+        "status": "in_target",
+        "recommendedWordDelta": 0,
+        "regenGuard": {
+          "requireUserApproval": true,
+          "maxRegenAttempts": 2,
+          "neverSpeedUpAudio": true
+        }
+      },
+      "audienceLanguageCheck": {
+        "passed": true,
+        "avgWordsPerSentence": 13.2,
+        "issues": []
+      },
+      "claims": [
+        {
+          "id": "cl-dh-1",
+          "claimTr": "Baş eğme ses lokalizasyonu, görüş açısı (muzzle hipotezi) veya dikkat/işitsel işleme ile ilişkili olabilir.",
+          "status": "NEEDS_VERIFICATION",
+          "sourceRef": null,
+          "hedgingAppropriate": true,
+          "noteTr": "Mekanizma kesinleştirilmeden \"olasılık\" olarak sunuldu; hakemli kaynak doğrulaması gerekli."
+        },
+        {
+          "id": "cl-dh-2",
+          "claimTr": "Kalıcı/sürekli baş eğme kulak enfeksiyonu veya vestibüler sorun belirtisi olabilir.",
+          "status": "NEEDS_VERIFICATION",
+          "sourceRef": null,
+          "hedgingAppropriate": true,
+          "noteTr": "Veteriner klinik kaynak bağlantısı doğrulama sonrası eklenmelidir."
+        }
+      ],
+      "scientificGuard": {
+        "safeToPublish": false,
+        "allClaimsVerified": false,
+        "verifiedCount": 0,
+        "needsVerificationCount": 2,
+        "unverifiedCount": 0,
+        "checks": [
+          {
+            "id": "claims_sourced",
+            "labelTr": "Bilimsel iddialar doğrulanmış kaynakla destekleniyor mu?",
+            "status": "warn",
+            "detailTr": "0 doğrulandı, 2 doğrulama bekliyor, 0 doğrulanmamış. Kaynak doğrulaması olmadan VERIFIED veya yayına hazır işaretlenemez."
+          },
+          {
+            "id": "hedging_language",
+            "labelTr": "Kesin olmayan bilgiler uygun ifadelerle sunuluyor mu?",
+            "status": "pass",
+            "detailTr": "Abartılı kesinlik ifadesi tespit edilmedi."
+          },
+          {
+            "id": "no_anthropomorphism",
+            "labelTr": "Hayvan davranışları yanlış yorumlanıyor mu?",
+            "status": "pass",
+            "detailTr": "Yanlış antropomorfizm tespit edilmedi."
+          },
+          {
+            "id": "clinical_routing",
+            "labelTr": "Klinik belirtiler ve yönlendirme doğru mu?",
+            "status": "pass",
+            "detailTr": "Konu türüne uygun veteriner hekim yönlendirmesi mevcut."
+          },
+          {
+            "id": "no_dangerous_remedy",
+            "labelTr": "Evde tehlikeli uygulama öneriliyor mu?",
+            "status": "pass",
+            "detailTr": "Tehlikeli ev uygulaması tespit edilmedi."
+          },
+          {
+            "id": "visual_representation",
+            "labelTr": "Görseller bilimsel bilgiyi doğru temsil ediyor mu?",
+            "status": "pass",
+            "detailTr": "Sahne planı ve bilimsel motion grafikler metinle uyumlu eşleştirildi."
+          },
+          {
+            "id": "no_misleading_hook",
+            "labelTr": "Başlık ve hook bilimsel açıdan yanıltıcı mı?",
+            "status": "pass",
+            "detailTr": "Tıklama tuzağı veya yanıltıcı sağlık iddiası yok."
+          }
+        ]
+      },
+      "storyboard": [
+        {
+          "sceneId": "D1_HOOK",
+          "index": 1,
+          "storyBeat": "familiarEvent",
+          "startSec": 0,
+          "endSec": 4,
+          "spokenText": "Köpeğinizle konuşurken başını aniden yana eğmesinin nedeni ne olabilir?",
+          "mainEventTr": "Köpek başını yana eğer.",
+          "characterGoalTr": "Ses kaynağına odaklanmak.",
+          "characterMotionTr": "headTilt (köpek rig taslağı).",
+          "characterReactionTr": "Merak.",
+          "cameraCompositionTr": "focusZoom.",
+          "environmentTr": "Ev salonu.",
+          "scientificGraphic": "soundWave",
+          "semanticKeyword": "başını aniden yana",
+          "soundEffect": "scientificAccent"
+        },
+        {
+          "sceneId": "D2_SOUND",
+          "index": 2,
+          "storyBeat": "firstExplanation",
+          "startSec": 4,
+          "endSec": 12.2,
+          "spokenText": "İlk olasılık sesin yönünü ve tonunu daha net ayırt etmektir; kulak pozisyonu değiştikçe ses farkı kolaylaşır.",
+          "mainEventTr": "Ses dalgalarının kulaklara geliş açısı.",
+          "characterGoalTr": "Sesi lokalize etmek.",
+          "characterMotionTr": "earTwitch + headTilt.",
+          "characterReactionTr": "Dikkat.",
+          "cameraCompositionTr": "eyeLevel.",
+          "environmentTr": "Sade arka plan.",
+          "scientificGraphic": "soundWave",
+          "semanticKeyword": "sesin yönünü",
+          "soundEffect": "scientificAccent"
+        },
+        {
+          "sceneId": "D3_VISION",
+          "index": 3,
+          "storyBeat": "newScientificInfo",
+          "startSec": 12.2,
+          "endSec": 19.5,
+          "spokenText": "Ayrıca uzun burunlu bazı köpeklerde başı eğmek, yüz ifadenizi ve ağzınızı daha rahat görmeye yardımcı olabilir.",
+          "mainEventTr": "Köpek bakış açısı (POV) görüş çizgisi.",
+          "characterGoalTr": "Sahibin yüzünü görmek.",
+          "characterMotionTr": "cameraPerspectiveShift.",
+          "characterReactionTr": "Odak.",
+          "cameraCompositionTr": "characterPov.",
+          "environmentTr": "Salon.",
+          "scientificGraphic": "scientificArrow",
+          "semanticKeyword": "yüz ifadenizi",
+          "soundEffect": "softTransition"
+        },
+        {
+          "sceneId": "D4_ATTENTION",
+          "index": 4,
+          "storyBeat": "newScientificInfo",
+          "startSec": 19.5,
+          "endSec": 27,
+          "spokenText": "Bazı araştırmalar bu hareketin tanıdık kelimeleri işlerken artan dikkatle de ilişkili olabileceğini gösterir.",
+          "mainEventTr": "Hafif neuralSignal odak grafiği.",
+          "characterGoalTr": "Kelimeyi işlemek.",
+          "characterMotionTr": "headTilt.",
+          "characterReactionTr": "Merak.",
+          "cameraCompositionTr": "scientificFocusZoom.",
+          "environmentTr": "Salon.",
+          "scientificGraphic": "neuralSignal",
+          "semanticKeyword": "artan dikkat",
+          "soundEffect": "scientificAccent"
+        },
+        {
+          "sceneId": "D5_PAYOFF",
+          "index": 5,
+          "storyBeat": "mainConclusion",
+          "startSec": 27,
+          "endSec": 32.5,
+          "spokenText": "Yani anlık baş eğme genellikle sizi dikkatle dinlediğinin doğal bir işaretidir.",
+          "mainEventTr": "Mutlu köpek ve gülümseyen sahip.",
+          "characterGoalTr": "Net cevap.",
+          "characterMotionTr": "tailWag.",
+          "characterReactionTr": "Mutluluk.",
+          "cameraCompositionTr": "ruleOfThirds.",
+          "environmentTr": "Salon.",
+          "scientificGraphic": null,
+          "semanticKeyword": "dikkatle dinlediğinin",
+          "soundEffect": "scientificAccent"
+        },
+        {
+          "sceneId": "D6_VET",
+          "index": 6,
+          "storyBeat": "clinicalWarning",
+          "startSec": 32.5,
+          "endSec": 38.8,
+          "spokenText": "Ancak baş sürekli eğik kalıyorsa, denge kaybı veya kulak kaşıntısı varsa veteriner hekiminize başvurun.",
+          "mainEventTr": "Klinik uyarı notu ve veteriner sahnesi.",
+          "characterGoalTr": "Vestibüler/kulak uyarısı.",
+          "characterMotionTr": "vetReassure.",
+          "characterReactionTr": "Sakin güven.",
+          "cameraCompositionTr": "eyeLevelCalm.",
+          "environmentTr": "Klinik.",
+          "scientificGraphic": "warningPulse",
+          "semanticKeyword": "sürekli eğik",
+          "soundEffect": "clinicAmbience"
+        }
+      ],
+      "visualBeats": [
+        {
+          "beatId": "dh-vb-1",
+          "timeSec": 0.5,
+          "sceneId": "D1_HOOK",
+          "beatType": "scientificGraphicStart",
+          "descriptionTr": "Köpek başını yana eğer.",
+          "supportsSpokenKeyword": "başını aniden yana"
+        },
+        {
+          "beatId": "dh-vb-2",
+          "timeSec": 4.5,
+          "sceneId": "D2_SOUND",
+          "beatType": "scientificGraphicStart",
+          "descriptionTr": "Ses dalgalarının kulaklara geliş açısı.",
+          "supportsSpokenKeyword": "sesin yönünü"
+        },
+        {
+          "beatId": "dh-vb-3",
+          "timeSec": 12.7,
+          "sceneId": "D3_VISION",
+          "beatType": "scientificGraphicStart",
+          "descriptionTr": "Köpek bakış açısı (POV) görüş çizgisi.",
+          "supportsSpokenKeyword": "yüz ifadenizi"
+        },
+        {
+          "beatId": "dh-vb-4",
+          "timeSec": 20,
+          "sceneId": "D4_ATTENTION",
+          "beatType": "scientificGraphicStart",
+          "descriptionTr": "Hafif neuralSignal odak grafiği.",
+          "supportsSpokenKeyword": "artan dikkat"
+        },
+        {
+          "beatId": "dh-vb-5",
+          "timeSec": 27.5,
+          "sceneId": "D5_PAYOFF",
+          "beatType": "characterMotion",
+          "descriptionTr": "Mutlu köpek ve gülümseyen sahip.",
+          "supportsSpokenKeyword": "dikkatle dinlediğinin"
+        },
+        {
+          "beatId": "dh-vb-6",
+          "timeSec": 33,
+          "sceneId": "D6_VET",
+          "beatType": "scientificGraphicStart",
+          "descriptionTr": "Klinik uyarı notu ve veteriner sahnesi.",
+          "supportsSpokenKeyword": "sürekli eğik"
+        }
+      ],
+      "payoffTr": "Anlık baş eğme genellikle köpeğinizin sizi dikkatle dinlediğinin doğal bir işaretidir.",
+      "loop": {
+        "enabled": true,
+        "type": "returnToOpeningQuestion",
+        "bridgeDescriptionTr": "Kapanış sakin köpek portresi açılış baş eğme hareketine bağlanır."
+      },
+      "titles": [
+        "Köpekler Neden Başlarını Yana Eğer?",
+        "Köpeğiniz Sizi Dinlerken Neden Başını Yana Yatırır?",
+        "Sevimli Baş Eğmenin Arkasındaki 3 Olası Neden",
+        "Köpeklerde Baş Eğme: Normal mi, Ne Zaman Uyarı İşareti?",
+        "Köpeğinizle Konuşunca Başını Neden Yana Eğer?"
+      ],
+      "selectedTitle": "Köpekler Neden Başlarını Yana Eğer?",
+      "editorialScore": {
+        "totalScore": 90.3,
+        "breakdown": {
+          "hookStrength": 18,
+          "audienceFit": 14.3,
+          "storyFlow": 13.7,
+          "visualStorytelling": 13.8,
+          "scientificClarity": 12.8,
+          "payoffSatisfaction": 9,
+          "shareability": 4.6,
+          "closingAndLoop": 4.1
+        },
+        "scoreDisclaimerTr": "Bu 100 puanlık skor tahmini editoryal değerlendirmedir; gerçek YouTube izleyici tutma oranı veya viral olma garantisi değildir.",
+        "isRealYouTubeRetention": false,
+        "scientificSafetyGatePassed": false,
+        "publishReady": false,
+        "publishBlockersTr": [
+          "Bilimsel kaynak doğrulaması eksik (2 doğrulama bekliyor, 0 doğrulanmamış).",
+          "Yeni 35–42 sn senaryo için kullanıcı onaylı ElevenLabs seslendirmesi henüz üretilmedi."
+        ]
+      },
+      "publishReady": false
+    },
+    {
+      "id": "cat_zoomies",
+      "topicTr": "Kediler neden gece aniden koşmaya başlar?",
+      "primaryCategory": "catBehavior",
+      "categoryLabelTr": "Kedi davranışları",
+      "topicEvaluation": {
+        "editorialTopicScore": 88,
+        "scoreType": "estimated_editorial_evaluation",
+        "isRealTrendData": false,
+        "disclaimerTr": "Bu puan gerçek YouTube arama/trend verisi veya viral olma olasılığı değildir; tahmini editoryal değerlendirmedir.",
+        "tier": "strong",
+        "dimensions": {
+          "ownerRelevance": 9.7,
+          "dailyEncounterLikelihood": 9.5,
+          "curiosityPotential": 9.2,
+          "visualizationPotential": 9.7,
+          "scientificValue": 8.6,
+          "surprisePotential": 8.2,
+          "shareability": 9.4,
+          "savePotential": 8.6,
+          "clinicalImportance": 7,
+          "channelSimilarity": 3,
+          "repetitionRisk": 1.5
+        }
+      },
+      "hookCount": 7,
+      "selectedHook": {
+        "id": "cz-h1",
+        "archetype": "familiarBehavior",
+        "archetypeLabelTr": "Tanıdık davranış",
+        "spokenText": "Saat gece üç ve kediniz evde yarış arabası gibi koşmaya mı başladı?",
+        "frameZeroVisualTr": "Gece loş salonda duvar saati 03:00, kedi hızla kadrajdan geçer.",
+        "silentAttentionNoteTr": "Saat 03:00 + koşan kedi görüntüsü ses kapalıyken bile anında güldürür ve merak ettirir.",
+        "scores": {
+          "firstSecondClarity": 9.8,
+          "topicRelevance": 10,
+          "visualizability": 9.9,
+          "curiosity": 9.2,
+          "scientificAccuracy": 9.6,
+          "nonMisleading": 9.9,
+          "audienceFit": 9.8
+        },
+        "totalEditorialScore": 97.3,
+        "selected": true
+      },
+      "hooks": [
+        {
+          "id": "cz-h1",
+          "archetype": "familiarBehavior",
+          "archetypeLabelTr": "Tanıdık davranış",
+          "spokenText": "Saat gece üç ve kediniz evde yarış arabası gibi koşmaya mı başladı?",
+          "frameZeroVisualTr": "Gece loş salonda duvar saati 03:00, kedi hızla kadrajdan geçer.",
+          "silentAttentionNoteTr": "Saat 03:00 + koşan kedi görüntüsü ses kapalıyken bile anında güldürür ve merak ettirir.",
+          "scores": {
+            "firstSecondClarity": 9.8,
+            "topicRelevance": 10,
+            "visualizability": 9.9,
+            "curiosity": 9.2,
+            "scientificAccuracy": 9.6,
+            "nonMisleading": 9.9,
+            "audienceFit": 9.8
+          },
+          "totalEditorialScore": 97.3,
+          "selected": true
+        },
+        {
+          "id": "cz-h2",
+          "archetype": "curiosityQuestion",
+          "archetypeLabelTr": "Merak sorusu",
+          "spokenText": "Kediler neden bütün gün uyuyup gece aniden koşmaya başlar?",
+          "frameZeroVisualTr": "Gündüz uyuyan kedi → gece fırlayan kedi.",
+          "silentAttentionNoteTr": "Öncesi/sonrası güçlü.",
+          "scores": {
+            "firstSecondClarity": 9.4,
+            "topicRelevance": 9.8,
+            "visualizability": 9.4,
+            "curiosity": 8.9,
+            "scientificAccuracy": 9.6,
+            "nonMisleading": 9.9,
+            "audienceFit": 9.6
+          },
+          "totalEditorialScore": 95,
+          "selected": false
+        },
+        {
+          "id": "cz-h3",
+          "archetype": "mythVsFact",
+          "archetypeLabelTr": "Yanlış bilinen bilgi",
+          "spokenText": "Kedinizin gece koşması “delirdiği” için değil, doğal enerji döngüsüyle ilgili.",
+          "frameZeroVisualTr": "Koşan kedi + sakin biyolojik saat halkası.",
+          "silentAttentionNoteTr": "Yanlış yorumu düzeltir.",
+          "scores": {
+            "firstSecondClarity": 8.9,
+            "topicRelevance": 9.5,
+            "visualizability": 8.7,
+            "curiosity": 8.5,
+            "scientificAccuracy": 9.5,
+            "nonMisleading": 9.8,
+            "audienceFit": 9.2
+          },
+          "totalEditorialScore": 91.3,
+          "selected": false
+        },
+        {
+          "id": "cz-h4",
+          "archetype": "surprisingFact",
+          "archetypeLabelTr": "Şaşırtıcı gerçek",
+          "spokenText": "Kediler aslında tam gece hayvanı değil; alacakaranlık avcılarıdır.",
+          "frameZeroVisualTr": "Güneş doğuşu / batışı zaman çizelgesi.",
+          "silentAttentionNoteTr": "Bilimsel olarak şaşırtıcı.",
+          "scores": {
+            "firstSecondClarity": 8.6,
+            "topicRelevance": 9.1,
+            "visualizability": 8.8,
+            "curiosity": 9.1,
+            "scientificAccuracy": 9.4,
+            "nonMisleading": 9.7,
+            "audienceFit": 8.9
+          },
+          "totalEditorialScore": 90.7,
+          "selected": false
+        },
+        {
+          "id": "cz-h5",
+          "archetype": "problemSolution",
+          "archetypeLabelTr": "Problem ve çözüm",
+          "spokenText": "Kedinizin gece koşuları uykunuzu bölüyorsa önce nedenini bilmeniz gerekir.",
+          "frameZeroVisualTr": "Yatakta uyanan sahip + koridorda koşan kedi.",
+          "silentAttentionNoteTr": "Pratik çözüm beklentisi.",
+          "scores": {
+            "firstSecondClarity": 9.1,
+            "topicRelevance": 9.2,
+            "visualizability": 9.2,
+            "curiosity": 8.7,
+            "scientificAccuracy": 9.5,
+            "nonMisleading": 9.7,
+            "audienceFit": 9.3
+          },
+          "totalEditorialScore": 92.3,
+          "selected": false
+        },
+        {
+          "id": "cz-h6",
+          "archetype": "visualEvent",
+          "archetypeLabelTr": "Görsel olay",
+          "spokenText": "Bir saniye önce sakindi; şimdi koridorda fırtına gibi koşuyor.",
+          "frameZeroVisualTr": "Sakin oturan kedinin bir anda zıplayıp koşması.",
+          "silentAttentionNoteTr": "Hızlı ritim.",
+          "scores": {
+            "firstSecondClarity": 8.8,
+            "topicRelevance": 9,
+            "visualizability": 9.6,
+            "curiosity": 8.8,
+            "scientificAccuracy": 9.5,
+            "nonMisleading": 9.8,
+            "audienceFit": 9.2
+          },
+          "totalEditorialScore": 92.3,
+          "selected": false
+        },
+        {
+          "id": "cz-h7",
+          "archetype": "dailyLifeStory",
+          "archetypeLabelTr": "Günlük hayat hikâyesi",
+          "spokenText": "Işıkları kapattınız, tam uyuyacaktınız ki koridordan pati sesleri geldi.",
+          "frameZeroVisualTr": "Loş koridorda hızlı pati izleri.",
+          "silentAttentionNoteTr": "Tanıdık hikâye.",
+          "scores": {
+            "firstSecondClarity": 8.9,
+            "topicRelevance": 9.2,
+            "visualizability": 9.1,
+            "curiosity": 8.9,
+            "scientificAccuracy": 9.5,
+            "nonMisleading": 9.8,
+            "audienceFit": 9.4
+          },
+          "totalEditorialScore": 92.4,
+          "selected": false
+        }
+      ],
+      "scriptText": "Saat gece üç ve kediniz evde yarış arabası gibi koşmaya mı başladı? Bu kısa enerji patlamaları çoğu zaman normaldir. Gün boyu uyuyan kediler biriken enerjilerini birkaç dakikada atabilir. Ayrıca kediler doğaları gereği özellikle gün doğumu ve gün batımına yakın saatlerde daha aktiftir. Akşam yatmadan önce kısa ve düzenli oyun seansları, gece koşularını azaltmaya yardımcı olabilir. Yani kısa süren bu koşular genellikle sağlıklı bir avcılık ve oyun içgüdüsüdür. Ancak ileri yaşta aniden artan gece huzursuzluğu veya yoğun miyavlama varsa veteriner hekiminize danışın.",
+      "scriptDurationEstimate": {
+        "wordCount": 81,
+        "syllableCount": 217,
+        "sentenceCount": 7,
+        "estimatedSec": 35.49,
+        "targetRangeSec": [
+          35,
+          42
+        ],
+        "maxSec": 48,
+        "status": "in_target",
+        "recommendedWordDelta": 0,
+        "regenGuard": {
+          "requireUserApproval": true,
+          "maxRegenAttempts": 2,
+          "neverSpeedUpAudio": true
+        }
+      },
+      "audienceLanguageCheck": {
+        "passed": true,
+        "avgWordsPerSentence": 11.6,
+        "issues": []
+      },
+      "claims": [
+        {
+          "id": "cl-cz-1",
+          "claimTr": "Kısa süreli ani koşma nöbetleri (FRAPs / zoomies) sağlıklı kedilerde biriken enerji boşalımı olarak sık görülür.",
+          "status": "NEEDS_VERIFICATION",
+          "sourceRef": null,
+          "hedgingAppropriate": true,
+          "noteTr": "Doğrulanmış veteriner davranış kaynağı eklenmelidir."
+        },
+        {
+          "id": "cl-cz-2",
+          "claimTr": "Evcil kediler krepusküler eğilim (gün doğumu ve gün batımında artan aktivite) gösterir.",
+          "status": "NEEDS_VERIFICATION",
+          "sourceRef": null,
+          "hedgingAppropriate": true,
+          "noteTr": "Akademik terim yerine günlük Türkçe kullanıldı; kaynak doğrulaması bekleniyor."
+        },
+        {
+          "id": "cl-cz-3",
+          "claimTr": "Yaşlı kedilerde ani başlayan gece huzursuzluğu/ses çıkarma tıbbi nedenler açısından veteriner değerlendirmesi gerektirir.",
+          "status": "NEEDS_VERIFICATION",
+          "sourceRef": null,
+          "hedgingAppropriate": true,
+          "noteTr": "AAFP/ISFM yaşlı kedi rehberi doğrulaması eklenmelidir."
+        }
+      ],
+      "scientificGuard": {
+        "safeToPublish": false,
+        "allClaimsVerified": false,
+        "verifiedCount": 0,
+        "needsVerificationCount": 3,
+        "unverifiedCount": 0,
+        "checks": [
+          {
+            "id": "claims_sourced",
+            "labelTr": "Bilimsel iddialar doğrulanmış kaynakla destekleniyor mu?",
+            "status": "warn",
+            "detailTr": "0 doğrulandı, 3 doğrulama bekliyor, 0 doğrulanmamış. Kaynak doğrulaması olmadan VERIFIED veya yayına hazır işaretlenemez."
+          },
+          {
+            "id": "hedging_language",
+            "labelTr": "Kesin olmayan bilgiler uygun ifadelerle sunuluyor mu?",
+            "status": "pass",
+            "detailTr": "Abartılı kesinlik ifadesi tespit edilmedi."
+          },
+          {
+            "id": "no_anthropomorphism",
+            "labelTr": "Hayvan davranışları yanlış yorumlanıyor mu?",
+            "status": "pass",
+            "detailTr": "Yanlış antropomorfizm tespit edilmedi."
+          },
+          {
+            "id": "clinical_routing",
+            "labelTr": "Klinik belirtiler ve yönlendirme doğru mu?",
+            "status": "pass",
+            "detailTr": "Konu türüne uygun veteriner hekim yönlendirmesi mevcut."
+          },
+          {
+            "id": "no_dangerous_remedy",
+            "labelTr": "Evde tehlikeli uygulama öneriliyor mu?",
+            "status": "pass",
+            "detailTr": "Tehlikeli ev uygulaması tespit edilmedi."
+          },
+          {
+            "id": "visual_representation",
+            "labelTr": "Görseller bilimsel bilgiyi doğru temsil ediyor mu?",
+            "status": "pass",
+            "detailTr": "Sahne planı ve bilimsel motion grafikler metinle uyumlu eşleştirildi."
+          },
+          {
+            "id": "no_misleading_hook",
+            "labelTr": "Başlık ve hook bilimsel açıdan yanıltıcı mı?",
+            "status": "pass",
+            "detailTr": "Tıklama tuzağı veya yanıltıcı sağlık iddiası yok."
+          }
+        ]
+      },
+      "storyboard": [
+        {
+          "sceneId": "Z1_HOOK",
+          "index": 1,
+          "storyBeat": "familiarEvent",
+          "startSec": 0,
+          "endSec": 4,
+          "spokenText": "Saat gece üç ve kediniz evde yarış arabası gibi koşmaya mı başladı?",
+          "mainEventTr": "Loş salonda 03:00 saati ve hızla koşan kedi.",
+          "characterGoalTr": "Anında tanıdık sahne.",
+          "characterMotionTr": "runCycle + jump.",
+          "characterReactionTr": "Yüksek enerji.",
+          "cameraCompositionTr": "pan hızlı takip.",
+          "environmentTr": "Gece salonu.",
+          "scientificGraphic": null,
+          "semanticKeyword": "gece üç",
+          "soundEffect": "runStep"
+        },
+        {
+          "sceneId": "Z2_ENERGY",
+          "index": 2,
+          "storyBeat": "firstExplanation",
+          "startSec": 4,
+          "endSec": 12,
+          "spokenText": "Bu kısa enerji patlamaları çoğu zaman normaldir. Gün boyu uyuyan kediler biriken enerjilerini birkaç dakikada atabilir.",
+          "mainEventTr": "Gündüz uyku → gece enerji boşalımı karşılaştırması.",
+          "characterGoalTr": "Rahatlatmak.",
+          "characterMotionTr": "lieDown → runCycle.",
+          "characterReactionTr": "Canlılık.",
+          "cameraCompositionTr": "ruleOfThirds.",
+          "environmentTr": "Salon.",
+          "scientificGraphic": "comparison",
+          "semanticKeyword": "biriken enerjilerini",
+          "soundEffect": "scientificAccent"
+        },
+        {
+          "sceneId": "Z3_CLOCK",
+          "index": 3,
+          "storyBeat": "newScientificInfo",
+          "startSec": 12,
+          "endSec": 19.5,
+          "spokenText": "Ayrıca kediler doğaları gereği özellikle gün doğumu ve gün batımına yakın saatlerde daha aktiftir.",
+          "mainEventTr": "24 saatlik sade aktivite zaman çizelgesi.",
+          "characterGoalTr": "Biyolojik ritmi açıklamak.",
+          "characterMotionTr": "walkCycle.",
+          "characterReactionTr": "Dikkat.",
+          "cameraCompositionTr": "eyeLevel.",
+          "environmentTr": "Pencere önü.",
+          "scientificGraphic": "animatedTimeline",
+          "semanticKeyword": "gün doğumu ve gün batımına",
+          "soundEffect": "scientificAccent"
+        },
+        {
+          "sceneId": "Z4_PLAY_TIP",
+          "index": 4,
+          "storyBeat": "newScientificInfo",
+          "startSec": 19.5,
+          "endSec": 26.8,
+          "spokenText": "Akşam yatmadan önce kısa ve düzenli oyun seansları, gece koşularını azaltmaya yardımcı olabilir.",
+          "mainEventTr": "Kedi oyuncağıyla oynayan sahip ve kedi.",
+          "characterGoalTr": "Pratik refah önerisi.",
+          "characterMotionTr": "jump + play.",
+          "characterReactionTr": "Mutlu odak.",
+          "cameraCompositionTr": "eyeLevel.",
+          "environmentTr": "Salon.",
+          "scientificGraphic": null,
+          "semanticKeyword": "kısa ve düzenli oyun",
+          "soundEffect": "pawTap"
+        },
+        {
+          "sceneId": "Z5_PAYOFF",
+          "index": 5,
+          "storyBeat": "mainConclusion",
+          "startSec": 26.8,
+          "endSec": 32.2,
+          "spokenText": "Yani kısa süren bu koşular genellikle sağlıklı bir avcılık ve oyun içgüdüsüdür.",
+          "mainEventTr": "Oyun sonrası halıda dinlenen kedi.",
+          "characterGoalTr": "Net cevap.",
+          "characterMotionTr": "lieDown.",
+          "characterReactionTr": "Huzur.",
+          "cameraCompositionTr": "pullOut.",
+          "environmentTr": "Salon.",
+          "scientificGraphic": null,
+          "semanticKeyword": "oyun içgüdüsüdür",
+          "soundEffect": "scientificAccent"
+        },
+        {
+          "sceneId": "Z6_VET",
+          "index": 6,
+          "storyBeat": "clinicalWarning",
+          "startSec": 32.2,
+          "endSec": 38.6,
+          "spokenText": "Ancak ileri yaşta aniden artan gece huzursuzluğu veya yoğun miyavlama varsa veteriner hekiminize danışın.",
+          "mainEventTr": "Veteriner kliniği kısa uyarı notu.",
+          "characterGoalTr": "Klinik güvenlik.",
+          "characterMotionTr": "vetReassure.",
+          "characterReactionTr": "Sakin.",
+          "cameraCompositionTr": "eyeLevelCalm.",
+          "environmentTr": "Klinik.",
+          "scientificGraphic": "warningPulse",
+          "semanticKeyword": "veteriner hekiminize",
+          "soundEffect": "clinicAmbience"
+        }
+      ],
+      "visualBeats": [
+        {
+          "beatId": "cz-vb-1",
+          "timeSec": 0.5,
+          "sceneId": "Z1_HOOK",
+          "beatType": "characterMotion",
+          "descriptionTr": "Loş salonda 03:00 saati ve hızla koşan kedi.",
+          "supportsSpokenKeyword": "gece üç"
+        },
+        {
+          "beatId": "cz-vb-2",
+          "timeSec": 4.5,
+          "sceneId": "Z2_ENERGY",
+          "beatType": "scientificGraphicStart",
+          "descriptionTr": "Gündüz uyku → gece enerji boşalımı karşılaştırması.",
+          "supportsSpokenKeyword": "biriken enerjilerini"
+        },
+        {
+          "beatId": "cz-vb-3",
+          "timeSec": 12.5,
+          "sceneId": "Z3_CLOCK",
+          "beatType": "scientificGraphicStart",
+          "descriptionTr": "24 saatlik sade aktivite zaman çizelgesi.",
+          "supportsSpokenKeyword": "gün doğumu ve gün batımına"
+        },
+        {
+          "beatId": "cz-vb-4",
+          "timeSec": 20,
+          "sceneId": "Z4_PLAY_TIP",
+          "beatType": "characterMotion",
+          "descriptionTr": "Kedi oyuncağıyla oynayan sahip ve kedi.",
+          "supportsSpokenKeyword": "kısa ve düzenli oyun"
+        },
+        {
+          "beatId": "cz-vb-5",
+          "timeSec": 27.3,
+          "sceneId": "Z5_PAYOFF",
+          "beatType": "characterMotion",
+          "descriptionTr": "Oyun sonrası halıda dinlenen kedi.",
+          "supportsSpokenKeyword": "oyun içgüdüsüdür"
+        },
+        {
+          "beatId": "cz-vb-6",
+          "timeSec": 32.7,
+          "sceneId": "Z6_VET",
+          "beatType": "scientificGraphicStart",
+          "descriptionTr": "Veteriner kliniği kısa uyarı notu.",
+          "supportsSpokenKeyword": "veteriner hekiminize"
+        }
+      ],
+      "payoffTr": "Kısa süren bu koşular genellikle sağlıklı bir avcılık ve oyun içgüdüsüdür.",
+      "loop": {
+        "enabled": true,
+        "type": "storyCycle",
+        "bridgeDescriptionTr": "Dinlenen kediden tekrar saat 03:00 açılışına hikâye döngüsü."
+      },
+      "titles": [
+        "Kediler Gece 3’te Neden Aniden Koşmaya Başlar?",
+        "Kediniz Gece Evde Neden Fırtına Gibi Koşar?",
+        "Kedi “Zoomies” Nedir? Gece Koşularının 2 Nedeni",
+        "Gece Koşan Kediyi Sakinleştiren Basit Alışkanlık",
+        "Kediler Bütün Gün Uyuyup Gece Neden Koşar?"
+      ],
+      "selectedTitle": "Kediler Gece 3’te Neden Aniden Koşmaya Başlar?",
+      "editorialScore": {
+        "totalScore": 92.3,
+        "breakdown": {
+          "hookStrength": 18.6,
+          "audienceFit": 14.6,
+          "storyFlow": 13.9,
+          "visualStorytelling": 14.1,
+          "scientificClarity": 13,
+          "payoffSatisfaction": 9.1,
+          "shareability": 4.7,
+          "closingAndLoop": 4.3
+        },
+        "scoreDisclaimerTr": "Bu 100 puanlık skor tahmini editoryal değerlendirmedir; gerçek YouTube izleyici tutma oranı veya viral olma garantisi değildir.",
+        "isRealYouTubeRetention": false,
+        "scientificSafetyGatePassed": false,
+        "publishReady": false,
+        "publishBlockersTr": [
+          "Bilimsel kaynak doğrulaması eksik (3 doğrulama bekliyor, 0 doğrulanmamış).",
+          "Yeni 35–42 sn senaryo için kullanıcı onaylı ElevenLabs seslendirmesi henüz üretilmedi."
+        ]
+      },
+      "publishReady": false
+    }
+  ]
+}

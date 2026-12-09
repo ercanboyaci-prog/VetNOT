@@ -1,0 +1,106 @@
+{
+  "engineVersion": "3.6",
+  "videoId": "bathroom",
+  "generatedAt": "2026-12-05T13:38:16.203Z",
+  "realRetentionStatus": "NOT_TESTED",
+  "realRetentionNoteTr": "Gerçek YouTube izleyici tutma verisi bulunmadığından retention performansı PASS olarak raporlanmaz.",
+  "primaryCategory": {
+    "id": "catBehavior",
+    "labelTr": "Kedi davranışları",
+    "contentType": "normalBehavior",
+    "toneTr": "Sıcak, merak uyandıran, günlük ve bilimsel olarak dengeli",
+    "pacingTargetSec": [
+      35,
+      42
+    ],
+    "defaultBeatIntervalSec": [
+      2,
+      3.5
+    ],
+    "defaultMusicAtmosphere": "curious",
+    "allowPlayfulMusic": true,
+    "allowLoopClosing": true,
+    "ctaPriority": "engagement",
+    "visualEmphasisTr": "Büyük kedi yüz ifadeleri, kulak/kuyruk sinyalleri, ev içi tanıdık sahneler"
+  },
+  "secondaryCategories": [
+    "Hayvan-insan ilişkileri",
+    "Klinik uyarılar"
+  ],
+  "targetDurationSec": [
+    35,
+    42
+  ],
+  "estimatedDurationSec": 39.87,
+  "curiosityGapTr": "İlk 3 saniyede tanıdık kapı kapanma anı sorulur; cevap \"üç doğal içgüdü\" merak çerçevesiyle adım adım açılır ve 28. saniyede net biçimde yanıtlanır.",
+  "informationDensity": {
+    "mainQuestionCount": 1,
+    "coreExplanationCount": 3,
+    "keyTakeawayCount": 1,
+    "hasConciseClinicalWarning": true,
+    "summaryTr": "1 ana soru + 3 kısa açıklama (bölge, güven bağı, banyo ortamı) + 1 net sonuç + 1 kısa klinik uyarı."
+  },
+  "avgVisualBeatIntervalSec": 1.91,
+  "patternInterrupts": [
+    {
+      "id": "pi-1",
+      "timeSec": 3.3,
+      "sceneId": "T2_THREE_INSTINCTS",
+      "type": "unexpectedCloseUp",
+      "purposeTr": "Geniş kapı açısından aniden kapı altı düşük açıya geçerek merakı tazeler.",
+      "restraintNoteTr": "Ekran sallama veya sert efekt yok; yumuşak doorWipe kullanılır."
+    },
+    {
+      "id": "pi-2",
+      "timeSec": 8.1,
+      "sceneId": "T3_TERRITORY_HOME",
+      "type": "shortVisualMetaphor",
+      "purposeTr": "Sade SALON | KORİDOR | WC krokisiyle bölge kavramını 1 saniyede somutlaştırır.",
+      "restraintNoteTr": "Minimal vektör plan; duvar çerçevesiyle çakışma yok."
+    },
+    {
+      "id": "pi-3",
+      "timeSec": 13.6,
+      "sceneId": "T4_CLOSED_DOOR",
+      "type": "scientificMotionGraphic",
+      "purposeTr": "Kedi ile kapalı kapı arasındaki dikkat odağını sade sinyal noktalarıyla gösterir.",
+      "restraintNoteTr": "Yanıp sönen neon yok."
+    },
+    {
+      "id": "pi-4",
+      "timeSec": 17.8,
+      "sceneId": "T5_SOCIAL_BOND",
+      "type": "characterReaction",
+      "purposeTr": "Duygusal bağ sahnesinde ön plan sevme teması ve sıcak pencere ışığı.",
+      "restraintNoteTr": "Yavaş, huzurlu tempo."
+    },
+    {
+      "id": "pi-5",
+      "timeSec": 23.8,
+      "sceneId": "T6B_FAUCET_WATER",
+      "type": "objectDetail",
+      "purposeTr": "Zeminden krom musluk ve akan su yakın planına geçer.",
+      "restraintNoteTr": "Gerçek temas damlalarıyla desteklenir."
+    },
+    {
+      "id": "pi-6",
+      "timeSec": 31.5,
+      "sceneId": "T8_WATCH_CHANGES",
+      "type": "beforeAfterComparison",
+      "purposeTr": "Sıcak güven sahnesinden kontrollü klinik uyarı tonuna net ayrım sağlar.",
+      "restraintNoteTr": "Panik yaratmadan tek uyarı darbesi."
+    }
+  ],
+  "payoffTr": "Tuvalete peşinizden gelmesi çoğu zaman güçlü bir güven ve merak işaretidir.",
+  "shareabilityReasonTr": "Kedi sahiplerinin her gün yaşayıp güldüğü davranışı bilimsel ve sıcak bir açıklamayla anlamlandırması + ani değişim uyarısı sunması.",
+  "loop": {
+    "enabled": true,
+    "type": "visualMotionContinuity",
+    "bridgeDescriptionTr": "T9 klinik sahnesi zorunlu uyarıyı tamamladıktan sonra yumuşak geçişle kapanan banyo kapısına (T1 t=0) döner."
+  },
+  "cta": {
+    "type": "naturalQuestion",
+    "textTr": "Sizin kediniz de kapı altından pati uzatıyor mu? (Sabit yorumda — videoyu uzatmaz.)",
+    "clinicalPriorityNoteTr": "Video içinde etkileşim çağrısı yerine klinik uyarıya öncelik verildi."
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "version": "3.6.3",
+  "generatedAt": "2026-12-06T15:53:25.619Z",
+  "renderArchitecture": "Canvas 2D triangle-based affine texture mapping (no WebGL required)",
+  "demoVideo": {
+    "path": "public/v363-prototype-demo.mp4",
+    "resolution": "1080x1920",
+    "fps": 30,
+    "durationSec": 16,
+    "frames": 480,
+    "sizeMB": 1.33,
+    "wallSec": 36.17,
+    "effectiveFps": 13.27,
+    "cinematicMeanFrameMs": 4.73,
+    "cinematicP95FrameMs": 9.96,
+    "previewDualCharMeanFrameMs": 4.1
+  },
+  "meshHealth": {
+    "avgTrianglesPerFrame": 175,
+    "totalFlippedTriangles": 0,
+    "peakStretchRatio": 1.178,
+    "status": "PASS"
+  },
+  "memoryAndAssets": {
+    "catAtlasKB": 996.7,
+    "ownerAtlasKB": 1782.2,
+    "totalAtlasMB": 2.71,
+    "decodedTextureRamMB": 11.63,
+    "nodeRssMB": 277.5,
+    "nodeHeapUsedMB": 11.7,
+    "estimatedOfflineHtmlDeltaMB": 3.61,
+    "offlineHtmlNote": "Base64 inline of 2 PNG atlases adds ~3.7 MB (can drop to ~1.1 MB with WebP compression if needed for 5 full characters)."
+  },
+  "comparisonVsV362": {
+    "v362MeanFrameMs": 36.33,
+    "v362EffectiveFps": 21.55,
+    "v363MeanFrameMs": 4.73,
+    "v363EffectiveFps": 13.27,
+    "verdict": "Canvas 2D affine triangle mesh hits fast headless MP4 performance without needing WebGL."
+  },
+  "webglEvaluation": {
+    "neededNow": false,
+    "reason": "Headless @napi-rs/canvas affine triangle mapping runs reliably with zero GPU driver dependency and clean anti-aliased clipping."
+  }
+}

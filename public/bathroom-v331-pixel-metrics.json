@@ -1,0 +1,213 @@
+{
+  "keyStats": [
+    {
+      "t": 0,
+      "sceneId": "T1_DOOR_PEEK",
+      "meanLuma": 201.3,
+      "isBlack": false
+    },
+    {
+      "t": 0.5,
+      "sceneId": "T1_DOOR_PEEK",
+      "meanLuma": 202,
+      "isBlack": false
+    },
+    {
+      "t": 1,
+      "sceneId": "T1_DOOR_PEEK",
+      "meanLuma": 199.6,
+      "isBlack": false
+    },
+    {
+      "t": 1.5,
+      "sceneId": "T1_DOOR_PEEK",
+      "meanLuma": 197.8,
+      "isBlack": false
+    },
+    {
+      "t": 2,
+      "sceneId": "T1_DOOR_PEEK",
+      "meanLuma": 197.1,
+      "isBlack": false
+    },
+    {
+      "t": 2.5,
+      "sceneId": "T1_DOOR_PEEK",
+      "meanLuma": 201.3,
+      "isBlack": false
+    },
+    {
+      "t": 3,
+      "sceneId": "T1_DOOR_PEEK",
+      "meanLuma": 203.4,
+      "isBlack": false
+    },
+    {
+      "t": 5,
+      "sceneId": "T2_THREE_INSTINCTS",
+      "meanLuma": 184.9,
+      "isBlack": false
+    },
+    {
+      "t": 10,
+      "sceneId": "T3_TERRITORY_HOME",
+      "meanLuma": 199.3,
+      "isBlack": false
+    },
+    {
+      "t": 15,
+      "sceneId": "T4_CLOSED_DOOR",
+      "meanLuma": 209.2,
+      "isBlack": false
+    },
+    {
+      "t": 20,
+      "sceneId": "T5_SOCIAL_BOND",
+      "meanLuma": 206.2,
+      "isBlack": false
+    },
+    {
+      "t": 25,
+      "sceneId": "T6_BATHROOM_APPEAL",
+      "meanLuma": 220.9,
+      "isBlack": false
+    },
+    {
+      "t": 30,
+      "sceneId": "T6B_FAUCET_WATER",
+      "meanLuma": 222,
+      "isBlack": false
+    },
+    {
+      "t": 35,
+      "sceneId": "T7_TRUST_SUMMARY",
+      "meanLuma": 206.9,
+      "isBlack": false
+    },
+    {
+      "t": 40,
+      "sceneId": "T8_WATCH_CHANGES",
+      "meanLuma": 208.2,
+      "isBlack": false
+    },
+    {
+      "t": 45,
+      "sceneId": "T9_VET_CLOSING",
+      "meanLuma": 215.3,
+      "isBlack": false
+    },
+    {
+      "t": 47.56,
+      "sceneId": "T9_VET_CLOSING",
+      "meanLuma": 199,
+      "isBlack": false
+    }
+  ],
+  "stripMetrics": [
+    {
+      "id": "01_t1_kapi_tutma_kapatma",
+      "label": "T1 Kapı Kolu Tutma & Kapatma (IK)",
+      "times": [
+        0.1,
+        0.78,
+        1.65,
+        2.55,
+        3.35
+      ],
+      "stepDiffsPct": [
+        23.51,
+        31.46,
+        34.09,
+        24.95
+      ]
+    },
+    {
+      "id": "02_t4_takip_ve_kapi",
+      "label": "T4 Takip Kamerası & Kapı Açma",
+      "times": [
+        13.8,
+        15.5,
+        16.9,
+        17.55
+      ],
+      "stepDiffsPct": [
+        27.39,
+        21.55,
+        14.55
+      ]
+    },
+    {
+      "id": "03_t5_on_plan_sevme",
+      "label": "T5 Kediyi Sevme (Foreground IK Layer)",
+      "times": [
+        18.1,
+        19.6,
+        21.5,
+        23.4
+      ],
+      "stepDiffsPct": [
+        25.47,
+        17.27,
+        16.61
+      ]
+    },
+    {
+      "id": "04_t6_stretch_liedown",
+      "label": "T6 Stretch -> LieDown (Pati Konturu)",
+      "times": [
+        25.4,
+        26.4,
+        27.1,
+        28.2
+      ],
+      "stepDiffsPct": [
+        13.64,
+        12.32,
+        17.76
+      ]
+    },
+    {
+      "id": "05_t6b_musluk_su_icme",
+      "label": "T6B Musluktan Su İçme (Temas & Sıçrama)",
+      "times": [
+        29.6,
+        30.7,
+        31.5,
+        32.5
+      ],
+      "stepDiffsPct": [
+        12.76,
+        18.15,
+        5.11
+      ]
+    },
+    {
+      "id": "06_t7_kadraj_dengesi",
+      "label": "T7 Güven Özeti (Smart Framing)",
+      "times": [
+        33.5,
+        35,
+        36.8
+      ],
+      "stepDiffsPct": [
+        14.09,
+        13.53
+      ]
+    },
+    {
+      "id": "07_t9_kapanis_ve_loop",
+      "label": "T9 Kapanış Safe Zone & Loop",
+      "times": [
+        44.2,
+        45.6,
+        46.85,
+        47.55
+      ],
+      "stepDiffsPct": [
+        10.91,
+        61.65,
+        56.47
+      ]
+    }
+  ]
+}

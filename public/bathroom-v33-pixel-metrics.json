@@ -1,0 +1,312 @@
+{
+  "keyStats": [
+    {
+      "t": 0,
+      "sceneId": "T1_DOOR_PEEK",
+      "file": "bathroom-v33-keyframes/frame_01_0.00s_T1_DOOR_PEEK.png",
+      "meanLuma": 201.6,
+      "isBlackFrame": false
+    },
+    {
+      "t": 0.5,
+      "sceneId": "T1_DOOR_PEEK",
+      "file": "bathroom-v33-keyframes/frame_02_0.50s_T1_DOOR_PEEK.png",
+      "meanLuma": 201.8,
+      "isBlackFrame": false
+    },
+    {
+      "t": 1,
+      "sceneId": "T1_DOOR_PEEK",
+      "file": "bathroom-v33-keyframes/frame_03_1.00s_T1_DOOR_PEEK.png",
+      "meanLuma": 199.2,
+      "isBlackFrame": false
+    },
+    {
+      "t": 1.5,
+      "sceneId": "T1_DOOR_PEEK",
+      "file": "bathroom-v33-keyframes/frame_04_1.50s_T1_DOOR_PEEK.png",
+      "meanLuma": 196.7,
+      "isBlackFrame": false
+    },
+    {
+      "t": 2,
+      "sceneId": "T1_DOOR_PEEK",
+      "file": "bathroom-v33-keyframes/frame_05_2.00s_T1_DOOR_PEEK.png",
+      "meanLuma": 197.6,
+      "isBlackFrame": false
+    },
+    {
+      "t": 2.5,
+      "sceneId": "T1_DOOR_PEEK",
+      "file": "bathroom-v33-keyframes/frame_06_2.50s_T1_DOOR_PEEK.png",
+      "meanLuma": 202,
+      "isBlackFrame": false
+    },
+    {
+      "t": 3,
+      "sceneId": "T1_DOOR_PEEK",
+      "file": "bathroom-v33-keyframes/frame_07_3.00s_T1_DOOR_PEEK.png",
+      "meanLuma": 203.5,
+      "isBlackFrame": false
+    },
+    {
+      "t": 5,
+      "sceneId": "T2_THREE_INSTINCTS",
+      "file": "bathroom-v33-keyframes/frame_08_5.00s_T2_THREE_INSTINCTS.png",
+      "meanLuma": 184.9,
+      "isBlackFrame": false
+    },
+    {
+      "t": 10,
+      "sceneId": "T3_TERRITORY_HOME",
+      "file": "bathroom-v33-keyframes/frame_09_10.00s_T3_TERRITORY_HOME.png",
+      "meanLuma": 199.3,
+      "isBlackFrame": false
+    },
+    {
+      "t": 15,
+      "sceneId": "T4_CLOSED_DOOR",
+      "file": "bathroom-v33-keyframes/frame_10_15.00s_T4_CLOSED_DOOR.png",
+      "meanLuma": 208.9,
+      "isBlackFrame": false
+    },
+    {
+      "t": 20,
+      "sceneId": "T5_SOCIAL_BOND",
+      "file": "bathroom-v33-keyframes/frame_11_20.00s_T5_SOCIAL_BOND.png",
+      "meanLuma": 211,
+      "isBlackFrame": false
+    },
+    {
+      "t": 25,
+      "sceneId": "T6_BATHROOM_APPEAL",
+      "file": "bathroom-v33-keyframes/frame_12_25.00s_T6_BATHROOM_APPEAL.png",
+      "meanLuma": 224.3,
+      "isBlackFrame": false
+    },
+    {
+      "t": 30,
+      "sceneId": "T6B_FAUCET_WATER",
+      "file": "bathroom-v33-keyframes/frame_13_30.00s_T6B_FAUCET_WATER.png",
+      "meanLuma": 221.9,
+      "isBlackFrame": false
+    },
+    {
+      "t": 35,
+      "sceneId": "T7_TRUST_SUMMARY",
+      "file": "bathroom-v33-keyframes/frame_14_35.00s_T7_TRUST_SUMMARY.png",
+      "meanLuma": 211.4,
+      "isBlackFrame": false
+    },
+    {
+      "t": 40,
+      "sceneId": "T8_WATCH_CHANGES",
+      "file": "bathroom-v33-keyframes/frame_15_40.00s_T8_WATCH_CHANGES.png",
+      "meanLuma": 208.2,
+      "isBlackFrame": false
+    },
+    {
+      "t": 45,
+      "sceneId": "T9_VET_CLOSING",
+      "file": "bathroom-v33-keyframes/frame_16_45.00s_T9_VET_CLOSING.png",
+      "meanLuma": 214.8,
+      "isBlackFrame": false
+    },
+    {
+      "t": 47.56,
+      "sceneId": "T9_VET_CLOSING",
+      "file": "bathroom-v33-keyframes/frame_17_47.56s_T9_VET_CLOSING.png",
+      "meanLuma": 201.1,
+      "isBlackFrame": false
+    }
+  ],
+  "motionStats": [
+    {
+      "id": "01_kedi_yurume",
+      "label": "Kedi yürüme (T3)",
+      "times": [
+        8.2,
+        9.2,
+        10.2
+      ],
+      "diffStartToMidPct": 21.84,
+      "diffMidToEndPct": 19.7,
+      "stripFile": "bathroom-v33-motion-audit/01_kedi_yurume_strip.png",
+      "frames": [
+        "bathroom-v33-motion-audit/01_kedi_yurume/start_8.20s.png",
+        "bathroom-v33-motion-audit/01_kedi_yurume/mid_9.20s.png",
+        "bathroom-v33-motion-audit/01_kedi_yurume/end_10.20s.png"
+      ]
+    },
+    {
+      "id": "02_kedi_kosma",
+      "label": "Kedi koşma (T1)",
+      "times": [
+        0.9,
+        1.45,
+        2
+      ],
+      "diffStartToMidPct": 25.46,
+      "diffMidToEndPct": 19.87,
+      "stripFile": "bathroom-v33-motion-audit/02_kedi_kosma_strip.png",
+      "frames": [
+        "bathroom-v33-motion-audit/02_kedi_kosma/start_0.90s.png",
+        "bathroom-v33-motion-audit/02_kedi_kosma/mid_1.45s.png",
+        "bathroom-v33-motion-audit/02_kedi_kosma/end_2.00s.png"
+      ]
+    },
+    {
+      "id": "03_kapi_kapatma",
+      "label": "Kapı kapatma (T1)",
+      "times": [
+        0,
+        1,
+        2.1
+      ],
+      "diffStartToMidPct": 31.89,
+      "diffMidToEndPct": 31.43,
+      "stripFile": "bathroom-v33-motion-audit/03_kapi_kapatma_strip.png",
+      "frames": [
+        "bathroom-v33-motion-audit/03_kapi_kapatma/start_0.00s.png",
+        "bathroom-v33-motion-audit/03_kapi_kapatma/mid_1.00s.png",
+        "bathroom-v33-motion-audit/03_kapi_kapatma/end_2.10s.png"
+      ]
+    },
+    {
+      "id": "04_pati_uzatma",
+      "label": "Pati uzatma (T1/T2)",
+      "times": [
+        2.7,
+        3.3,
+        5.2
+      ],
+      "diffStartToMidPct": 20.99,
+      "diffMidToEndPct": 91.06,
+      "stripFile": "bathroom-v33-motion-audit/04_pati_uzatma_strip.png",
+      "frames": [
+        "bathroom-v33-motion-audit/04_pati_uzatma/start_2.70s.png",
+        "bathroom-v33-motion-audit/04_pati_uzatma/mid_3.30s.png",
+        "bathroom-v33-motion-audit/04_pati_uzatma/end_5.20s.png"
+      ]
+    },
+    {
+      "id": "05_bacaga_surtunme",
+      "label": "Bacağa sürtünme (T5)",
+      "times": [
+        18.5,
+        20,
+        21.5
+      ],
+      "diffStartToMidPct": 14.2,
+      "diffMidToEndPct": 10.83,
+      "stripFile": "bathroom-v33-motion-audit/05_bacaga_surtunme_strip.png",
+      "frames": [
+        "bathroom-v33-motion-audit/05_bacaga_surtunme/start_18.50s.png",
+        "bathroom-v33-motion-audit/05_bacaga_surtunme/mid_20.00s.png",
+        "bathroom-v33-motion-audit/05_bacaga_surtunme/end_21.50s.png"
+      ]
+    },
+    {
+      "id": "06_sahibin_egilmesi",
+      "label": "Sahibin eğilmesi (T5)",
+      "times": [
+        17.95,
+        18.7,
+        19.5
+      ],
+      "diffStartToMidPct": 17.44,
+      "diffMidToEndPct": 12.1,
+      "stripFile": "bathroom-v33-motion-audit/06_sahibin_egilmesi_strip.png",
+      "frames": [
+        "bathroom-v33-motion-audit/06_sahibin_egilmesi/start_17.95s.png",
+        "bathroom-v33-motion-audit/06_sahibin_egilmesi/mid_18.70s.png",
+        "bathroom-v33-motion-audit/06_sahibin_egilmesi/end_19.50s.png"
+      ]
+    },
+    {
+      "id": "07_kedinin_sevilmesi",
+      "label": "Kedinin sevilmesi (T5)",
+      "times": [
+        20.5,
+        22,
+        23.5
+      ],
+      "diffStartToMidPct": 14.38,
+      "diffMidToEndPct": 16.02,
+      "stripFile": "bathroom-v33-motion-audit/07_kedinin_sevilmesi_strip.png",
+      "frames": [
+        "bathroom-v33-motion-audit/07_kedinin_sevilmesi/start_20.50s.png",
+        "bathroom-v33-motion-audit/07_kedinin_sevilmesi/mid_22.00s.png",
+        "bathroom-v33-motion-audit/07_kedinin_sevilmesi/end_23.50s.png"
+      ]
+    },
+    {
+      "id": "08_kedinin_yere_uzanmasi",
+      "label": "Kedinin yere uzanması (T6)",
+      "times": [
+        25.4,
+        26.7,
+        28
+      ],
+      "diffStartToMidPct": 14.36,
+      "diffMidToEndPct": 14.33,
+      "stripFile": "bathroom-v33-motion-audit/08_kedinin_yere_uzanmasi_strip.png",
+      "frames": [
+        "bathroom-v33-motion-audit/08_kedinin_yere_uzanmasi/start_25.40s.png",
+        "bathroom-v33-motion-audit/08_kedinin_yere_uzanmasi/mid_26.70s.png",
+        "bathroom-v33-motion-audit/08_kedinin_yere_uzanmasi/end_28.00s.png"
+      ]
+    },
+    {
+      "id": "09_su_icme",
+      "label": "Su içme (T6B)",
+      "times": [
+        30.2,
+        31.6,
+        32.6
+      ],
+      "diffStartToMidPct": 17.06,
+      "diffMidToEndPct": 5.5,
+      "stripFile": "bathroom-v33-motion-audit/09_su_icme_strip.png",
+      "frames": [
+        "bathroom-v33-motion-audit/09_su_icme/start_30.20s.png",
+        "bathroom-v33-motion-audit/09_su_icme/mid_31.60s.png",
+        "bathroom-v33-motion-audit/09_su_icme/end_32.60s.png"
+      ]
+    },
+    {
+      "id": "10_kamera_takip",
+      "label": "Kamera takip hareketi (T4)",
+      "times": [
+        13.6,
+        15.5,
+        17.3
+      ],
+      "diffStartToMidPct": 27.14,
+      "diffMidToEndPct": 26.21,
+      "stripFile": "bathroom-v33-motion-audit/10_kamera_takip_strip.png",
+      "frames": [
+        "bathroom-v33-motion-audit/10_kamera_takip/start_13.60s.png",
+        "bathroom-v33-motion-audit/10_kamera_takip/mid_15.50s.png",
+        "bathroom-v33-motion-audit/10_kamera_takip/end_17.30s.png"
+      ]
+    },
+    {
+      "id": "11_dongusel_kapanis",
+      "label": "Döngüsel kapanış (T9→T1)",
+      "times": [
+        45.9,
+        46.85,
+        47.55
+      ],
+      "diffStartToMidPct": 60.13,
+      "diffMidToEndPct": 54.04,
+      "stripFile": "bathroom-v33-motion-audit/11_dongusel_kapanis_strip.png",
+      "frames": [
+        "bathroom-v33-motion-audit/11_dongusel_kapanis/start_45.90s.png",
+        "bathroom-v33-motion-audit/11_dongusel_kapanis/mid_46.85s.png",
+        "bathroom-v33-motion-audit/11_dongusel_kapanis/end_47.55s.png"
+      ]
+    }
+  ]
+}

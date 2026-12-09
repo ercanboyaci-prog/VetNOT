@@ -1,0 +1,27 @@
+{
+  "version": "3.6.1",
+  "generatedAt": "2026-12-06T14:39:59.821Z",
+  "outputVideo": "public/bathroom-v361-final.mp4",
+  "contactSheet": "public/bathroom-v361-contact-sheet.png",
+  "comparisonSheet": "public/bathroom-v35-v361-comparison.png",
+  "legacyVideoPreserved": true,
+  "characterSwapMap": {
+    "legacyAmberCat": "VETNOT_CAT_01",
+    "legacyOwner": "VETNOT_OWNER_FEMALE_01",
+    "legacyVet": "VETNOT_VET_FEMALE_01"
+  },
+  "voiceoverUntouched1x": true,
+  "voiceoverSource": "/assets/aistudio/ElevenLabs_2026-12-05T06_37_20_Zuhal_-_Turkish_Narrator_pvc_s50_sim75_v4_fb7681c1.mp3",
+  "durationSec": 47.6,
+  "audioDurationSec": 47.569,
+  "avDeltaSec": 0.031,
+  "loudnessLufs": -15.02,
+  "truePeakDbtp": -1.5,
+  "browserPlaybackCheck": "NOT_TESTED",
+  "status": "PASS_WITH_WARNINGS",
+  "notes": [
+    "Original 10 scenes, camera shots, subtitles, and 1.0x ElevenLabs voiceover preserved.",
+    "Legacy bathroom-v35-final.mp4 left untouched.",
+    "Word-level STT forced alignment (whisper/vosk) remains unavailable in container (NOT_TESTED)."
+  ]
+}

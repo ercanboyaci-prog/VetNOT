@@ -1,0 +1,87 @@
+{
+  "version": "3.6.1",
+  "generatedAt": "2026-12-06T14:39:59.821Z",
+  "renderEngineNote": "Canvas 2D stylized 2.5D Bézier vector + layered gradient shading (NOT real 3D mesh rendering).",
+  "staticReferencePastedInVideo": false,
+  "legacyArchivesPreserved": true,
+  "characters": [
+    {
+      "id": "VETNOT_CAT_01",
+      "displayNameTr": "Tekir Kedi",
+      "referenceAsset": "assets/character-references/cat-01.png",
+      "consistencyLocked": true,
+      "rigId": "rig_feline_quadruped_v361",
+      "supportedViews": 6,
+      "expressionCount": 12,
+      "animationCount": 26,
+      "anchorCount": 15,
+      "turnaroundSheet": "public/character-library-v361/cat-01-turnaround.png",
+      "expressionsSheet": "public/character-library-v361/cat-01-expressions.png",
+      "dualMode": null,
+      "similarityAssessment": "WARNING: High color/silhouette/accessory alignment, but procedural Canvas 2D vectors have simpler organic brush linework than hand-illustrated reference sheets."
+    },
+    {
+      "id": "VETNOT_DOG_01",
+      "displayNameTr": "Mavi-Gri Köpek",
+      "referenceAsset": "assets/character-references/dog-01.png",
+      "consistencyLocked": true,
+      "rigId": "rig_canine_dualmode_v361",
+      "supportedViews": 6,
+      "expressionCount": 12,
+      "animationCount": 25,
+      "anchorCount": 15,
+      "turnaroundSheet": "public/character-library-v361/dog-01-turnaround.png",
+      "expressionsSheet": "public/character-library-v361/dog-01-expressions.png",
+      "dualMode": [
+        "naturalQuadruped",
+        "anthropomorphicMascot"
+      ],
+      "similarityAssessment": "WARNING: High color/silhouette/accessory alignment, but procedural Canvas 2D vectors have simpler organic brush linework than hand-illustrated reference sheets."
+    },
+    {
+      "id": "VETNOT_VET_FEMALE_01",
+      "displayNameTr": "Veteriner Hekim",
+      "referenceAsset": "assets/character-references/veterinarian-female-01.png",
+      "consistencyLocked": true,
+      "rigId": "rig_human_vet_female_v361",
+      "supportedViews": 6,
+      "expressionCount": 11,
+      "animationCount": 26,
+      "anchorCount": 13,
+      "turnaroundSheet": "public/character-library-v361/veterinarian-female-01-turnaround.png",
+      "expressionsSheet": "public/character-library-v361/veterinarian-female-01-expressions.png",
+      "dualMode": null,
+      "similarityAssessment": "WARNING: High color/silhouette/accessory alignment, but procedural Canvas 2D vectors have simpler organic brush linework than hand-illustrated reference sheets."
+    },
+    {
+      "id": "VETNOT_OWNER_FEMALE_01",
+      "displayNameTr": "Kadın Hayvan Sahibi",
+      "referenceAsset": "assets/character-references/pet-owners-01.png",
+      "consistencyLocked": true,
+      "rigId": "rig_human_owner_female_v361",
+      "supportedViews": 6,
+      "expressionCount": 11,
+      "animationCount": 23,
+      "anchorCount": 13,
+      "turnaroundSheet": "public/character-library-v361/owner-female-01-turnaround.png",
+      "expressionsSheet": "public/character-library-v361/owner-female-01-expressions.png",
+      "dualMode": null,
+      "similarityAssessment": "WARNING: High color/silhouette/accessory alignment, but procedural Canvas 2D vectors have simpler organic brush linework than hand-illustrated reference sheets."
+    },
+    {
+      "id": "VETNOT_OWNER_MALE_01",
+      "displayNameTr": "Erkek Hayvan Sahibi",
+      "referenceAsset": "assets/character-references/pet-owners-01.png",
+      "consistencyLocked": true,
+      "rigId": "rig_human_owner_male_v361",
+      "supportedViews": 6,
+      "expressionCount": 11,
+      "animationCount": 23,
+      "anchorCount": 13,
+      "turnaroundSheet": "public/character-library-v361/owner-male-01-turnaround.png",
+      "expressionsSheet": "public/character-library-v361/owner-male-01-expressions.png",
+      "dualMode": null,
+      "similarityAssessment": "WARNING: High color/silhouette/accessory alignment, but procedural Canvas 2D vectors have simpler organic brush linework than hand-illustrated reference sheets."
+    }
+  ]
+}

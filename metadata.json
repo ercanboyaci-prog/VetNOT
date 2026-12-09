@@ -1,0 +1,6 @@
+{
+  "name": "Vet Not — Kedi Sağlığı Animasyon Stüdyosu",
+  "description": "Vet Not YouTube kanalı için sese senkron 2D mürekkep-kağıt kedi sağlığı animasyonları, ses tasarımı ve MP4/HTML üretim aracı.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,117 @@
+{
+  "version": "V3.6.3.1",
+  "generatedAt": "2026-12-06T16:24:24.484Z",
+  "scope": [
+    "VETNOT_CAT_01",
+    "VETNOT_OWNER_FEMALE_01"
+  ],
+  "felineFourBeatLocomotion": {
+    "sequence": "RH (0.00) -> RF (0.25) -> LH (0.50) -> LF (0.75)",
+    "dutyFactor": 0.64,
+    "minPawsGrounded": 2,
+    "maxPawsGrounded": 3,
+    "status": "PASS"
+  },
+  "humanSixPhaseLocomotion": {
+    "phases": [
+      "heelStrike",
+      "footFlat",
+      "midStance",
+      "heelOff",
+      "toeOff",
+      "swing"
+    ],
+    "dutyFactor": 0.58,
+    "minFeetGrounded": 1,
+    "doubleSupportRatio": 0.183,
+    "neverBothAirborne": true,
+    "status": "PASS"
+  },
+  "catIndependentFacialRig": {
+    "expressionsTested": 8,
+    "lockedBaseHeadSizePx": {
+      "w": 97.79,
+      "h": 76
+    },
+    "headSizeDriftPx": 0,
+    "status": "PASS"
+  },
+  "ownerHandLibrary": {
+    "totalPoses": 8,
+    "poses": [
+      "relaxed",
+      "openPalm",
+      "pointing",
+      "doorHandleGrip",
+      "petting",
+      "holdingBowl",
+      "holdingAnimal",
+      "holdingObject"
+    ],
+    "status": "PASS"
+  },
+  "poseTransitions": [
+    {
+      "transition": "sitToStand",
+      "easing": "smootherstep01 (C2 continuous)",
+      "maxScaleDrift": 0,
+      "maxGroundOffsetPx": 0,
+      "status": "PASS"
+    },
+    {
+      "transition": "walkToStop",
+      "easing": "smootherstep01 (C2 continuous)",
+      "maxScaleDrift": 0,
+      "maxGroundOffsetPx": 0,
+      "status": "PASS"
+    },
+    {
+      "transition": "standToBend",
+      "easing": "smootherstep01 (C2 continuous)",
+      "maxScaleDrift": 0,
+      "maxGroundOffsetPx": 0,
+      "status": "PASS"
+    },
+    {
+      "transition": "bendToPet",
+      "easing": "smootherstep01 (C2 continuous)",
+      "maxScaleDrift": 0,
+      "maxGroundOffsetPx": 0,
+      "status": "PASS"
+    },
+    {
+      "transition": "standToReachDoor",
+      "easing": "smootherstep01 (C2 continuous)",
+      "maxScaleDrift": 0,
+      "maxGroundOffsetPx": 0,
+      "status": "PASS"
+    },
+    {
+      "transition": "catWalkToSit",
+      "easing": "smootherstep01 (C2 continuous)",
+      "maxScaleDrift": 0,
+      "maxGroundOffsetPx": 0,
+      "status": "PASS"
+    },
+    {
+      "transition": "catStretchToIdle",
+      "easing": "smootherstep01 (C2 continuous)",
+      "maxScaleDrift": 0,
+      "maxGroundOffsetPx": 0,
+      "status": "PASS"
+    },
+    {
+      "transition": "catIdleToDrink",
+      "easing": "smootherstep01 (C2 continuous)",
+      "maxScaleDrift": 0,
+      "maxGroundOffsetPx": 0,
+      "status": "PASS"
+    }
+  ],
+  "meshIntegrity": {
+    "sampledFrames": 24,
+    "flippedTriangles": 0,
+    "peakStretchRatio": 1.226,
+    "status": "PASS"
+  }
+}

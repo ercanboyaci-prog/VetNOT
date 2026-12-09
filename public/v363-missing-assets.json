@@ -1,0 +1,131 @@
+{
+  "version": "3.6.3",
+  "generatedAt": "2026-12-06T15:49:48.945Z",
+  "prototypeCharacters": [
+    "VETNOT_CAT_01",
+    "VETNOT_OWNER_FEMALE_01"
+  ],
+  "deferredCharacters": [
+    "VETNOT_DOG_01",
+    "VETNOT_VET_FEMALE_01",
+    "VETNOT_OWNER_MALE_01"
+  ],
+  "summary": {
+    "totalChecked": 19,
+    "ready": 8,
+    "notReady": 5,
+    "deferred": 6
+  },
+  "missingAssets": [
+    {
+      "characterId": "VETNOT_OWNER_FEMALE_01",
+      "assetKey": "owner_rear_three_quarter",
+      "category": "viewAngle",
+      "status": "NOT_READY",
+      "reason": "Orijinal pet-owners-01.png yalnızca ön/3-4 açı içerir; arka 3/4 açı yatay sıkıştırma ile taklit edilmedi.",
+      "referenceImage": "assets/character-references/pet-owners-01.png",
+      "recommendedAspectRatio": "3:4",
+      "generationPrompt": "Rear three-quarter standing view of ONLY the female pet owner from pet-owners-01.png, showing back of messy brown bun and wavy lower hair tuft, cream-and-petrol striped sweater, brown belt, cuffed blue jeans back pockets, white sneakers, thick #0B2F3A outline on pure #FFFFFF white background, no text."
+    },
+    {
+      "characterId": "VETNOT_OWNER_FEMALE_01",
+      "assetKey": "owner_back_view",
+      "category": "viewAngle",
+      "status": "NOT_READY",
+      "reason": "Orijinal referansta arka görünüm yok; ayrı sprite üretimi gerekiyor.",
+      "referenceImage": "assets/character-references/pet-owners-01.png",
+      "recommendedAspectRatio": "3:4",
+      "generationPrompt": "Straight back view of ONLY the female pet owner from pet-owners-01.png, full back hair bun & wavy tuft, striped sweater, cuffed blue jeans, white sneakers, #0B2F3A outline on pure #FFFFFF white background, no text."
+    },
+    {
+      "characterId": "VETNOT_OWNER_FEMALE_01",
+      "assetKey": "owner_side_expressions",
+      "category": "expression",
+      "status": "NOT_READY",
+      "reason": "6 ifade başı şu an 3/4 ön açıdadır; yan profilde yalnızca mutlu ifade + prosedürel göz kırpma mevcuttur.",
+      "referenceImage": "assets/character-references/pet-owners-01.png",
+      "recommendedAspectRatio": "4:3",
+      "generationPrompt": "3x2 grid of 6 side-profile heads facing right of the female pet owner from pet-owners-01.png (happy, curious, surprised, worried, relaxed closed-eyes, serious) on pure #FFFFFF white, no text."
+    },
+    {
+      "characterId": "VETNOT_OWNER_FEMALE_01",
+      "assetKey": "owner_dedicated_hand_set",
+      "category": "bodyPart",
+      "status": "NOT_READY",
+      "reason": "Şu an 2 kol+el spriteı (düz açık el ve okşama eli) mevcuttur; kapı kolu kavrama, işaret etme ve taşıma için ayrı el sprite seti üretilebilir.",
+      "referenceImage": "assets/character-references/pet-owners-01.png",
+      "recommendedAspectRatio": "4:3",
+      "generationPrompt": "Isolated 2D cartoon hand pose sprite sheet matching the female pet owner skin tone and #0B2F3A ink outline: openPalm, pointing, doorHandleGrip, gripping, petting, relaxed, on pure #FFFFFF white background."
+    },
+    {
+      "characterId": "VETNOT_CAT_01",
+      "assetKey": "cat_detached_ears_and_eyes",
+      "category": "bodyPart",
+      "status": "NOT_READY",
+      "reason": "Kedi başları yüksek sadakatli ifade sprite’ları olarak hazır; ayrı kulak düzleştirme (Feline Grimace) ve bağımsız göz bebeği katmanları için ek başsız/kulaksız katman ayrımı önerilir.",
+      "referenceImage": "assets/character-references/cat-01.png",
+      "recommendedAspectRatio": "4:3",
+      "generationPrompt": "Isolated cat facial rig layers matching cat-01.png: earless tabby head base, left ear, right ear, open eye sclera, yellow-green iris, closed eyelid, open happy mouth, pink nose, on pure #FFFFFF white."
+    },
+    {
+      "characterId": "VETNOT_DOG_01",
+      "assetKey": "dog_quadruped_turnaround_and_parts",
+      "category": "fullCharacterPrototype",
+      "status": "DEFERRED_PROTOTYPE_SCOPE",
+      "reason": "§13 ve §16 uyarınca ilk aşama yalnızca VETNOT_CAT_01 ve VETNOT_OWNER_FEMALE_01 prototipi ile sınırlandırıldı; kullanıcı onayı sonrası üretilecek.",
+      "referenceImage": "assets/character-references/dog-01.png",
+      "recommendedAspectRatio": "4:3",
+      "generationPrompt": "2D cutout animation sprite parts of the grey-blue dog from dog-01.png in natural quadruped mode (long floppy ears with coral inner cups, cream muzzle, legless torso, digitigrade front/hind legs, fluffy tail) on pure #FFFFFF white."
+    },
+    {
+      "characterId": "VETNOT_DOG_01",
+      "assetKey": "dog_mascot_parts",
+      "category": "fullCharacterPrototype",
+      "status": "DEFERRED_PROTOTYPE_SCOPE",
+      "reason": "§13/§16 prototip kapsamı dışında (onay sonrası üretilecek).",
+      "referenceImage": "assets/character-references/dog-01.png",
+      "recommendedAspectRatio": "4:3",
+      "generationPrompt": "Isolated cutout puppet parts of the mascot dog from dog-01.png (green sweater with lightbulb emblem, orange-green checkered shorts, brown satchel, floppy ears, heads, arms, legs) on pure #FFFFFF white."
+    },
+    {
+      "characterId": "VETNOT_VET_FEMALE_01",
+      "assetKey": "vet_turnaround_and_parts",
+      "category": "fullCharacterPrototype",
+      "status": "DEFERRED_PROTOTYPE_SCOPE",
+      "reason": "§13/§16 prototip kapsamı dışında (onay sonrası üretilecek).",
+      "referenceImage": "assets/character-references/veterinarian-female-01.png",
+      "recommendedAspectRatio": "4:3",
+      "generationPrompt": "2D cutout animation sprite sheet of the female veterinarian from veterinarian-female-01.png (3/4 & side heads, white lab coat torso with teal scrubs & stethoscope, paw-emblem sleeves, teal pants legs, white sneakers) on pure #FFFFFF white."
+    },
+    {
+      "characterId": "VETNOT_VET_FEMALE_01",
+      "assetKey": "vet_clipboard_and_stethoscope_hands",
+      "category": "fullCharacterPrototype",
+      "status": "DEFERRED_PROTOTYPE_SCOPE",
+      "reason": "§13/§16 prototip kapsamı dışında (onay sonrası üretilecek).",
+      "referenceImage": "assets/character-references/veterinarian-female-01.png",
+      "recommendedAspectRatio": "4:3",
+      "generationPrompt": "Isolated hands & props matching veterinarian-female-01.png: holding blue clipboard, holding stethoscope diaphragm, pointing, open palm, gentle petting, on pure #FFFFFF white."
+    },
+    {
+      "characterId": "VETNOT_OWNER_MALE_01",
+      "assetKey": "male_owner_turnaround_side_back",
+      "category": "fullCharacterPrototype",
+      "status": "DEFERRED_PROTOTYPE_SCOPE",
+      "reason": "§13/§16 prototip kapsamı dışında; ayrıca orijinal pet-owners-01.png yalnızca ön açı içerdiğinden yan/arka turnaround üretilmesi gerekir.",
+      "referenceImage": "assets/character-references/pet-owners-01.png",
+      "recommendedAspectRatio": "16:9",
+      "generationPrompt": "3-view turnaround (front, 3/4, true side profile) of ONLY the male pet owner on the right side of pet-owners-01.png (tousled brown hair, light beard stubble, open dark petrol zip hoodie, white tee, smartwatch, beige cargo pants, white sneakers) on pure #FFFFFF white."
+    },
+    {
+      "characterId": "VETNOT_OWNER_MALE_01",
+      "assetKey": "male_owner_parts_and_expressions",
+      "category": "fullCharacterPrototype",
+      "status": "DEFERRED_PROTOTYPE_SCOPE",
+      "reason": "§13/§16 prototip kapsamı dışında (onay sonrası üretilecek).",
+      "referenceImage": "assets/character-references/pet-owners-01.png",
+      "recommendedAspectRatio": "4:3",
+      "generationPrompt": "2D cutout sprite sheet + 6 facial expression heads of ONLY the male pet owner from pet-owners-01.png on pure #FFFFFF white, no text."
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "version": "3.6.1",
+  "generatedAt": "2026-12-06T14:39:59.821Z",
+  "runtime": "Node.js v22.23.5 + @napi-rs/canvas + ffmpeg libx264 veryfast crf=20",
+  "heapUsedMb": 12.8,
+  "rssMb": 374.5,
+  "characterDemo": {
+    "file": "public/vetnot-v361-character-demo.mp4",
+    "bytes": 1618964,
+    "frames": 600,
+    "meanFrameMs": 32.61,
+    "maxFrameMs": 82.08,
+    "totalSec": 28.19,
+    "effectiveFps": 21.29,
+    "ownerCatHandDistPx": null,
+    "vetCatHandDistPx": null
+  },
+  "bathroomV361": {
+    "file": "public/bathroom-v361-final.mp4",
+    "bytes": 12699205,
+    "durationSec": 47.6,
+    "audioDurationSec": 47.569,
+    "avDeltaSec": 0.031,
+    "frames": 1428,
+    "meanFrameMs": 50.96,
+    "maxFrameMs": 180.79,
+    "totalSec": 92.33,
+    "effectiveFps": 15.47,
+    "loudness": {
+      "measuredI": -15.02,
+      "measuredTp": -1.5,
+      "measuredLra": 2.1
+    }
+  }
+}

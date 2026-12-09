@@ -1,0 +1,223 @@
+{
+  "engineVersion": "3.6",
+  "videoId": "bathroom",
+  "generatedAt": "2026-12-05T13:38:16.203Z",
+  "totalBeats": 20,
+  "avgIntervalSec": 1.91,
+  "targetIntervalSec": [
+    2,
+    4
+  ],
+  "beats": [
+    {
+      "beatId": "vb-01",
+      "timeSec": 0,
+      "sceneId": "T1_DOOR_PEEK",
+      "beatType": "objectMotion",
+      "descriptionTr": "İlk karede kapanmaya başlayan banyo kapısı (logo introsu yok)",
+      "supportsSpokenKeyword": "Kapıyı"
+    },
+    {
+      "beatId": "vb-02",
+      "timeSec": 0.5,
+      "sceneId": "T1_DOOR_PEEK",
+      "beatType": "physicalContact",
+      "descriptionTr": "Sahibin eli kapı kolunu IK ile kavrar",
+      "supportsSpokenKeyword": "kapattığınız"
+    },
+    {
+      "beatId": "vb-03",
+      "timeSec": 1.5,
+      "sceneId": "T1_DOOR_PEEK",
+      "beatType": "characterMotion",
+      "descriptionTr": "Kedi kulaklarını dikip kapıya doğru koşar",
+      "supportsSpokenKeyword": "kediniz"
+    },
+    {
+      "beatId": "vb-04",
+      "timeSec": 2.4,
+      "sceneId": "T1_DOOR_PEEK",
+      "beatType": "expressionChange",
+      "descriptionTr": "Soru ikonu belirir, kedi kapıya pati uzatır",
+      "supportsSpokenKeyword": "kapısında mı"
+    },
+    {
+      "beatId": "vb-05",
+      "timeSec": 3.3,
+      "sceneId": "T2_THREE_INSTINCTS",
+      "beatType": "sceneTransition",
+      "descriptionTr": "doorWipe ile kapı altı düşük açıya geçiş",
+      "supportsSpokenKeyword": "Bunun"
+    },
+    {
+      "beatId": "vb-06",
+      "timeSec": 4.9,
+      "sceneId": "T2_THREE_INSTINCTS",
+      "beatType": "physicalContact",
+      "descriptionTr": "Kapı altından uzanan pati fayansa dokunup halka çıkarır",
+      "supportsSpokenKeyword": "üç doğal"
+    },
+    {
+      "beatId": "vb-07",
+      "timeSec": 6.7,
+      "sceneId": "T3_TERRITORY_HOME",
+      "beatType": "cameraDirection",
+      "descriptionTr": "Salonda yumuşak yatay pan başlangıcı",
+      "supportsSpokenKeyword": "İlki"
+    },
+    {
+      "beatId": "vb-08",
+      "timeSec": 8.1,
+      "sceneId": "T3_TERRITORY_HOME",
+      "beatType": "scientificGraphicStart",
+      "descriptionTr": "Ev bölge haritası (SALON | KORİDOR | WC) aydınlanır",
+      "supportsSpokenKeyword": "bölge hissidir"
+    },
+    {
+      "beatId": "vb-09",
+      "timeSec": 9.8,
+      "sceneId": "T3_TERRITORY_HOME",
+      "beatType": "scientificGraphicStart",
+      "descriptionTr": "Koku partikülleri ve koklama davranışı",
+      "supportsSpokenKeyword": "güvenli alanları"
+    },
+    {
+      "beatId": "vb-10",
+      "timeSec": 11.2,
+      "sceneId": "T4_CLOSED_DOOR",
+      "beatType": "cameraDirection",
+      "descriptionTr": "Koridorda karakter takip kamerası",
+      "supportsSpokenKeyword": "Kapalı"
+    },
+    {
+      "beatId": "vb-11",
+      "timeSec": 13.6,
+      "sceneId": "T4_CLOSED_DOOR",
+      "beatType": "scientificGraphicStart",
+      "descriptionTr": "Kedi→kapı dikkat (neuralSignal) bağlantısı + kapı kapanışı",
+      "supportsSpokenKeyword": "kontrol edemedikleri"
+    },
+    {
+      "beatId": "vb-12",
+      "timeSec": 15.8,
+      "sceneId": "T5_SOCIAL_BOND",
+      "beatType": "cameraZoom",
+      "descriptionTr": "Güneş ışıklı pencere önünde yumuşak yakınlaşma",
+      "supportsSpokenKeyword": "güven bağıdır"
+    },
+    {
+      "beatId": "vb-13",
+      "timeSec": 17.8,
+      "sceneId": "T5_SOCIAL_BOND",
+      "beatType": "physicalContact",
+      "descriptionTr": "Sahip ön planda kedinin başını sever, mırlama dalgaları çıkar",
+      "supportsSpokenKeyword": "güvende hissederler"
+    },
+    {
+      "beatId": "vb-14",
+      "timeSec": 20.8,
+      "sceneId": "T6_BATHROOM_APPEAL",
+      "beatType": "scientificGraphicStart",
+      "descriptionTr": "Serin fayans termal haritası ve termometre ikonu",
+      "supportsSpokenKeyword": "banyo ortamıdır"
+    },
+    {
+      "beatId": "vb-15",
+      "timeSec": 22.3,
+      "sceneId": "T6_BATHROOM_APPEAL",
+      "beatType": "characterMotion",
+      "descriptionTr": "Kedi gerinip fayansa uzanır",
+      "supportsSpokenKeyword": "Serin fayanslar"
+    },
+    {
+      "beatId": "vb-16",
+      "timeSec": 24,
+      "sceneId": "T6B_FAUCET_WATER",
+      "beatType": "soundEffect",
+      "descriptionTr": "Akan su akışı ve yakın plan lavabo detayı",
+      "supportsSpokenKeyword": "akan su sesi"
+    },
+    {
+      "beatId": "vb-17",
+      "timeSec": 26,
+      "sceneId": "T6B_FAUCET_WATER",
+      "beatType": "physicalContact",
+      "descriptionTr": "Kedinin dil ucu su akışıyla temas eder, damla sıçrar",
+      "supportsSpokenKeyword": "cazip gelir"
+    },
+    {
+      "beatId": "vb-18",
+      "timeSec": 28.4,
+      "sceneId": "T7_TRUST_SUMMARY",
+      "beatType": "expressionChange",
+      "descriptionTr": "Mint hale içinde yavaş göz kırpan sakin kedi (ana cevap)",
+      "supportsSpokenKeyword": "güven ve merak"
+    },
+    {
+      "beatId": "vb-19",
+      "timeSec": 32.5,
+      "sceneId": "T8_WATCH_CHANGES",
+      "beatType": "subtitleEmphasis",
+      "descriptionTr": "Kırmızı uyarı kapsülü + Feline Grimace rahatsızlık + miyav dalgası",
+      "supportsSpokenKeyword": "aşırı yapışkanlık"
+    },
+    {
+      "beatId": "vb-20",
+      "timeSec": 36.2,
+      "sceneId": "T9_VET_CLOSING",
+      "beatType": "sceneTransition",
+      "descriptionTr": "Canlı EKG’li veteriner kliniği + muayene masasında kedi → T1 loop",
+      "supportsSpokenKeyword": "veteriner hekiminize"
+    }
+  ],
+  "patternInterrupts": [
+    {
+      "id": "pi-1",
+      "timeSec": 3.3,
+      "sceneId": "T2_THREE_INSTINCTS",
+      "type": "unexpectedCloseUp",
+      "purposeTr": "Geniş kapı açısından aniden kapı altı düşük açıya geçerek merakı tazeler.",
+      "restraintNoteTr": "Ekran sallama veya sert efekt yok; yumuşak doorWipe kullanılır."
+    },
+    {
+      "id": "pi-2",
+      "timeSec": 8.1,
+      "sceneId": "T3_TERRITORY_HOME",
+      "type": "shortVisualMetaphor",
+      "purposeTr": "Sade SALON | KORİDOR | WC krokisiyle bölge kavramını 1 saniyede somutlaştırır.",
+      "restraintNoteTr": "Minimal vektör plan; duvar çerçevesiyle çakışma yok."
+    },
+    {
+      "id": "pi-3",
+      "timeSec": 13.6,
+      "sceneId": "T4_CLOSED_DOOR",
+      "type": "scientificMotionGraphic",
+      "purposeTr": "Kedi ile kapalı kapı arasındaki dikkat odağını sade sinyal noktalarıyla gösterir.",
+      "restraintNoteTr": "Yanıp sönen neon yok."
+    },
+    {
+      "id": "pi-4",
+      "timeSec": 17.8,
+      "sceneId": "T5_SOCIAL_BOND",
+      "type": "characterReaction",
+      "purposeTr": "Duygusal bağ sahnesinde ön plan sevme teması ve sıcak pencere ışığı.",
+      "restraintNoteTr": "Yavaş, huzurlu tempo."
+    },
+    {
+      "id": "pi-5",
+      "timeSec": 23.8,
+      "sceneId": "T6B_FAUCET_WATER",
+      "type": "objectDetail",
+      "purposeTr": "Zeminden krom musluk ve akan su yakın planına geçer.",
+      "restraintNoteTr": "Gerçek temas damlalarıyla desteklenir."
+    },
+    {
+      "id": "pi-6",
+      "timeSec": 31.5,
+      "sceneId": "T8_WATCH_CHANGES",
+      "type": "beforeAfterComparison",
+      "purposeTr": "Sıcak güven sahnesinden kontrollü klinik uyarı tonuna net ayrım sağlar.",
+      "restraintNoteTr": "Panik yaratmadan tek uyarı darbesi."
+    }
+  ]
+}

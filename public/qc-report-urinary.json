@@ -1,0 +1,127 @@
+{
+  "engineVersion": "3.0.0",
+  "projectId": "urinary",
+  "slug": "vet-not-kumda-sessiz-tehlike",
+  "title": "Kumda Sessiz Tehlike",
+  "generatedAt": "2026-12-05T07:39:17.961Z",
+  "contentType": "emergency",
+  "hookType": "clinicalWarning",
+  "loopable": false,
+  "durationSec": 50.756,
+  "frameCount": 1523,
+  "fps": 30,
+  "summary": {
+    "total": 15,
+    "passed": 14,
+    "warnings": 1,
+    "failed": 0,
+    "readyForRender": true
+  },
+  "checks": [
+    {
+      "id": "hook_present",
+      "label": "Hook mevcut mu?",
+      "status": "pass",
+      "detail": "Klinik Uyarı (clinicalWarning) 0.00–3.95 sn aralığında tanımlı.",
+      "metric": "clinicalWarning"
+    },
+    {
+      "id": "first_frame_event",
+      "label": "İlk karede ana olay görünüyor mu?",
+      "status": "pass",
+      "detail": "Kedi kum kabında sonuçsuz ıkınır; ıslak topak yoktur, sahip şaşırır. (İlk hareket: 0.08 sn, logo introsu yok.)",
+      "metric": "0.08s"
+    },
+    {
+      "id": "character_anatomy",
+      "label": "Karakter anatomisi eksiksiz mi?",
+      "status": "pass",
+      "detail": "Tüm kedi (15) ve insan (10) animasyonları bacak, arka but, beyaz pati ve ayakkabı bütünlüğünü korur.",
+      "metric": "15+10"
+    },
+    {
+      "id": "safe_area_texts",
+      "label": "Metinler güvenli alan içerisinde mi?",
+      "status": "pass",
+      "detail": "Merkezi Shorts güvenli alanı: x[56..1024], y[130..1620].",
+      "metric": "968x1490"
+    },
+    {
+      "id": "subtitle_overflow",
+      "label": "Altyazı taşması var mı?",
+      "status": "pass",
+      "detail": "Taşma yok; tahmini otomatik font alt sınırı 70 px (2 satır pencereli).",
+      "metric": "70px"
+    },
+    {
+      "id": "subtitle_audio_sync",
+      "label": "Altyazı ve ses zamanlaması uyumlu mu?",
+      "status": "pass",
+      "detail": "10/10 sahne ffmpeg silencedetect ile ölçümlü; kelime içi geçişte Türkçe hece ağırlıklı fallback aktif.",
+      "metric": "silencedetect+syllable"
+    },
+    {
+      "id": "ground_contact",
+      "label": "Karakterler zeminle temas ediyor mu?",
+      "status": "pass",
+      "detail": "MotionEngine v3.0 karakterleri doğrudan zemin temas noktasına (groundY, offset 0) ve zemin gölgesine sabitlenir.",
+      "metric": "offsetY=0"
+    },
+    {
+      "id": "no_blank_transitions",
+      "label": "Sahne geçişlerinde boş kare var mı?",
+      "status": "pass",
+      "detail": "Tüm sahneler kesintisiz bağlı (maksimum fark: 0.000 sn).",
+      "metric": "0.000s"
+    },
+    {
+      "id": "brand_colors",
+      "label": "Marka renkleri korunuyor mu?",
+      "status": "pass",
+      "detail": "8 ana marka rengi ve 2 yardımcı renk (#159A8C, #67B7B0) brandPalette.ts üzerinde doğrulandı.",
+      "metric": "8/8"
+    },
+    {
+      "id": "voiceover_cutoff",
+      "label": "Seslendirme kesiliyor mu?",
+      "status": "pass",
+      "detail": "Son sahne (50.76 sn) orijinal ses süresiyle (50.76 sn) tam eşleşiyor; hız 1.0x.",
+      "metric": "50.76s"
+    },
+    {
+      "id": "duration_target",
+      "label": "Toplam süre hedef aralığında mı?",
+      "status": "warn",
+      "detail": "Toplam süre 50.76 sn (48 sn üst sınırını 2.76 sn aşıyor). Orijinal ElevenLabs ses hızı kural gereği değiştirilmedi.",
+      "metric": "50.76s"
+    },
+    {
+      "id": "scientific_sources",
+      "label": "Bilimsel iddialar doğrulanmış mı?",
+      "status": "pass",
+      "detail": "4 hakemli / kurumsal veterinerlik kaynağı bağlı.",
+      "metric": 4
+    },
+    {
+      "id": "clinical_warning",
+      "label": "Klinik uyarılar konuya uygun mu?",
+      "status": "pass",
+      "detail": "Tür: emergency · Şablon: \"ACİL VETERİNER DEĞERLENDİRMESİ\". Acil klinik uyarı videolarında mesajın net kalması için döngü geçişi kapalıdır.",
+      "metric": "emergency"
+    },
+    {
+      "id": "offline_html",
+      "label": "Offline HTML çalışıyor mu?",
+      "status": "pass",
+      "detail": "vet-not-kumda-sessiz-tehlike.html üretildi ve gömülü betik vm.Script ile doğrulandı.",
+      "metric": "verified"
+    },
+    {
+      "id": "syntax_valid",
+      "label": "JavaScript ve TypeScript sözdizimi geçerli mi?",
+      "status": "pass",
+      "detail": "Modül derlemesi ve gömülü JavaScript sözdizimi geçerli.",
+      "metric": "valid"
+    }
+  ]
+}

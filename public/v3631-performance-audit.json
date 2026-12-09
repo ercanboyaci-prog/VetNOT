@@ -1,0 +1,46 @@
+{
+  "version": "V3.6.3.1",
+  "resolution": "1080x1920",
+  "fps": 30,
+  "samplesPerMode": 40,
+  "sameSceneTwoCharComparison": {
+    "v363_cinematic": {
+      "meanMs": 11.17,
+      "p95Ms": 12.98,
+      "maxMs": 13.26
+    },
+    "v3631_cinematic": {
+      "meanMs": 10.44,
+      "p95Ms": 11.82,
+      "maxMs": 11.92
+    },
+    "v3631_preview": {
+      "meanMs": 4.8,
+      "p95Ms": 5.92,
+      "maxMs": 6.07
+    },
+    "frameBudgetAt30FpsMs": 33.33,
+    "webglRequired": false
+  },
+  "atlasSizesKB": {
+    "v363_cat": 996.7,
+    "v363_owner": 1782.2,
+    "v3631_cat": 719.5,
+    "v3631_owner": 1648.6
+  },
+  "demoMp4": {
+    "file": "public/v3631-character-demo.mp4",
+    "durationSec": 30,
+    "frames": 900,
+    "sizeMB": 2.88,
+    "encodeWallSec": 139.91,
+    "effectiveFps": 6.43,
+    "meanFrameMs": 5.36,
+    "p95FrameMs": 9.14,
+    "maxFrameMs": 44.57
+  },
+  "memoryMB": {
+    "rss": 434.2,
+    "heapUsed": 15.3
+  }
+}

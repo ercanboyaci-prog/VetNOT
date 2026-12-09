@@ -1,0 +1,164 @@
+{
+  "engineVersion": "3.6",
+  "videoId": "bathroom",
+  "generatedAt": "2026-12-05T13:38:16.202Z",
+  "totalCandidates": 8,
+  "selectedHookId": "bh-h1",
+  "selectionRationaleTr": "Evcil hayvan sahiplerinin neredeyse tamamının anında yaşadığı tanıdık anı 9 kelimede verir, ilk karede doğrudan canlandırılabilir, sıfır tıklama tuzağı taşır ve kapanış loop’uyla kusursuz birleşir.",
+  "scoreDisclaimerTr": "Hook puanları tahmini editoryal değerlendirmedir; gerçek YouTube izleyici verisi değildir.",
+  "hooks": [
+    {
+      "id": "bh-h1",
+      "archetype": "familiarBehavior",
+      "archetypeLabelTr": "Tanıdık davranış",
+      "spokenText": "Kapıyı kapattığınız an kediniz yine tuvalet kapısında mı?",
+      "frameZeroVisualTr": "İlk karede kediye yakın odak; sahip banyo kapısını kapatmaya başlar, kedi kulaklarını dikip hemen kapıya yönelir.",
+      "silentAttentionNoteTr": "Ses kapalıyken bile kapanan kapı + koşan kedi + altın soru vurgusu ilk 0.5 sn’de anlaşılır.",
+      "scores": {
+        "firstSecondClarity": 9.8,
+        "topicRelevance": 10,
+        "visualizability": 9.8,
+        "curiosity": 9,
+        "scientificAccuracy": 10,
+        "nonMisleading": 10,
+        "audienceFit": 9.8
+      },
+      "selectionReasonTr": "Evcil hayvan sahiplerinin neredeyse tamamının anında yaşadığı tanıdık anı 9 kelimede verir, ilk karede doğrudan canlandırılabilir, sıfır tıklama tuzağı taşır ve kapanış loop’uyla kusursuz birleşir.",
+      "totalEditorialScore": 97.6,
+      "selected": true
+    },
+    {
+      "id": "bh-h2",
+      "archetype": "visualEvent",
+      "archetypeLabelTr": "Görsel olay",
+      "spokenText": "Kapı altından uzanan bu minik pati aslında size ne anlatıyor?",
+      "frameZeroVisualTr": "Kapalı mavi banyo kapısının altından parlayan gözler ve sallanan beyaz pati yakın çekimi.",
+      "silentAttentionNoteTr": "Düşük açı pati hareketi yüksek merak oluşturur (2. sahnede pattern interrupt olarak korundu).",
+      "scores": {
+        "firstSecondClarity": 9.2,
+        "topicRelevance": 9.4,
+        "visualizability": 10,
+        "curiosity": 9.3,
+        "scientificAccuracy": 9.5,
+        "nonMisleading": 9.6,
+        "audienceFit": 9.4
+      },
+      "totalEditorialScore": 94.8,
+      "selected": false
+    },
+    {
+      "id": "bh-h3",
+      "archetype": "mythVsFact",
+      "archetypeLabelTr": "Yanlış bilinen bilgi",
+      "spokenText": "Kediniz tuvalete sizi rahatsız etmek için değil, üç içgüdüyle gelir.",
+      "frameZeroVisualTr": "Kapı önünde bekleyen kedi + sade yanlış/doğru görsel ipucu.",
+      "silentAttentionNoteTr": "Yanlış antropomorfizmi baştan düzeltir ancak merak boşluğunu biraz erken daraltır.",
+      "scores": {
+        "firstSecondClarity": 8.8,
+        "topicRelevance": 9.5,
+        "visualizability": 8.3,
+        "curiosity": 8.4,
+        "scientificAccuracy": 9.6,
+        "nonMisleading": 9.8,
+        "audienceFit": 9.1
+      },
+      "totalEditorialScore": 90.5,
+      "selected": false
+    },
+    {
+      "id": "bh-h4",
+      "archetype": "curiosityQuestion",
+      "archetypeLabelTr": "Merak sorusu",
+      "spokenText": "Kediler evde yalnız banyoya girmenize neden pek izin vermez?",
+      "frameZeroVisualTr": "Banyo kapısı aralığından başını uzatan meraklı kedi.",
+      "silentAttentionNoteTr": "Doğal günlük soru ancak ilk hareket fiili (\"kapattığınız an\") kadar somut değil.",
+      "scores": {
+        "firstSecondClarity": 9,
+        "topicRelevance": 9.5,
+        "visualizability": 8.8,
+        "curiosity": 8.9,
+        "scientificAccuracy": 9.4,
+        "nonMisleading": 9.7,
+        "audienceFit": 9.3
+      },
+      "totalEditorialScore": 92.1,
+      "selected": false
+    },
+    {
+      "id": "bh-h5",
+      "archetype": "surprisingFact",
+      "archetypeLabelTr": "Şaşırtıcı gerçek",
+      "spokenText": "Kedinizin gözünde kapalı banyo kapısı, evin eksik bir parçasıdır.",
+      "frameZeroVisualTr": "Ev krokisi açılırken WC odasının kilitli/kapalı görünmesi ve kedinin kapıya bakması.",
+      "silentAttentionNoteTr": "Güçlü metafor; ancak ilk 3 saniye yerine 3. sahnede bölge haritasıyla daha etkileyici.",
+      "scores": {
+        "firstSecondClarity": 8.5,
+        "topicRelevance": 9,
+        "visualizability": 9,
+        "curiosity": 9.1,
+        "scientificAccuracy": 9,
+        "nonMisleading": 9.3,
+        "audienceFit": 8.8
+      },
+      "totalEditorialScore": 89.5,
+      "selected": false
+    },
+    {
+      "id": "bh-h6",
+      "archetype": "unexpectedComparison",
+      "archetypeLabelTr": "Beklenmedik karşılaştırma",
+      "spokenText": "Banyo sizin için mola alanı; kediniz içinse küçük bir devriye noktası.",
+      "frameZeroVisualTr": "Bölünmüş kadrajda rahatlayan insan ve kapıyı denetleyen kedi.",
+      "silentAttentionNoteTr": "Sevimli karşılaştırma fakat 2 fikir içerdiği için ilk saniyede okuma yükü biraz yüksek.",
+      "scores": {
+        "firstSecondClarity": 8,
+        "topicRelevance": 8.8,
+        "visualizability": 8.7,
+        "curiosity": 8.5,
+        "scientificAccuracy": 8.8,
+        "nonMisleading": 9.4,
+        "audienceFit": 8.7
+      },
+      "totalEditorialScore": 86.7,
+      "selected": false
+    },
+    {
+      "id": "bh-h7",
+      "archetype": "scientificMystery",
+      "archetypeLabelTr": "Bilimsel gizem",
+      "spokenText": "Evde tek bir kapıyı kapattığınızda kediniz neden hemen oraya koşar?",
+      "frameZeroVisualTr": "Koridorda kapanan kapıya hızla koşan kedi.",
+      "silentAttentionNoteTr": "Merak uyandırır ama \"tuvalet\" kelimesi geçmediği için günlük bağ biraz genelleşir.",
+      "scores": {
+        "firstSecondClarity": 8.9,
+        "topicRelevance": 8.6,
+        "visualizability": 9.1,
+        "curiosity": 9,
+        "scientificAccuracy": 9.5,
+        "nonMisleading": 9.7,
+        "audienceFit": 8.9
+      },
+      "totalEditorialScore": 90.9,
+      "selected": false
+    },
+    {
+      "id": "bh-h8",
+      "archetype": "dailyLifeStory",
+      "archetypeLabelTr": "Günlük hayat hikâyesi",
+      "spokenText": "Gece sessizce banyoya girdiniz; üç saniye sonra kapı tıkırdadı.",
+      "frameZeroVisualTr": "Yumuşak ışıklı koridorda kapıya hafifçe patileyen kedi.",
+      "silentAttentionNoteTr": "Hikâyesel tonu güçlü ancak gündüz banyo ortamı paletiyle açılıştan hafif sapar.",
+      "scores": {
+        "firstSecondClarity": 8.4,
+        "topicRelevance": 8.9,
+        "visualizability": 9,
+        "curiosity": 8.8,
+        "scientificAccuracy": 9.5,
+        "nonMisleading": 9.8,
+        "audienceFit": 9
+      },
+      "totalEditorialScore": 90.4,
+      "selected": false
+    }
+  ]
+}

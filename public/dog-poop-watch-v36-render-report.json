@@ -1,0 +1,125 @@
+{
+  "engineVersion": "3.6",
+  "videoId": "dogPoopWatch",
+  "title": "Köpeğiniz Tuvaletini Yaparken Neden Size Bakıyor?",
+  "resolution": "1080x1920",
+  "fps": 30,
+  "audioDurationSec": 37.8775,
+  "narrationSpeed": "1.0x (untouched)",
+  "alignmentLevel": "estimated_sentence_alignment (ffmpeg silencedetect -34dB + Turkish syllable weights)",
+  "blackFrameCount": 0,
+  "keyframes": [
+    {
+      "t": 0.2,
+      "sceneId": "DP1_HOOK",
+      "meanLuma": 183.56,
+      "isBlack": false
+    },
+    {
+      "t": 1.6,
+      "sceneId": "DP1_HOOK",
+      "meanLuma": 183.47,
+      "isBlack": false
+    },
+    {
+      "t": 3.2,
+      "sceneId": "DP1_HOOK",
+      "meanLuma": 184.06,
+      "isBlack": false
+    },
+    {
+      "t": 4.4,
+      "sceneId": "DP2_CURIOSITY",
+      "meanLuma": 217.9,
+      "isBlack": false
+    },
+    {
+      "t": 6.4,
+      "sceneId": "DP2_CURIOSITY",
+      "meanLuma": 206.17,
+      "isBlack": false
+    },
+    {
+      "t": 8.2,
+      "sceneId": "DP3_VULNERABILITY",
+      "meanLuma": 180.92,
+      "isBlack": false
+    },
+    {
+      "t": 11.4,
+      "sceneId": "DP3_VULNERABILITY",
+      "meanLuma": 182.38,
+      "isBlack": false
+    },
+    {
+      "t": 13.6,
+      "sceneId": "DP4_GUARD_CHECK",
+      "meanLuma": 184.04,
+      "isBlack": false
+    },
+    {
+      "t": 15.6,
+      "sceneId": "DP4_GUARD_CHECK",
+      "meanLuma": 188.53,
+      "isBlack": false
+    },
+    {
+      "t": 17.2,
+      "sceneId": "DP5_SOCIAL_REF",
+      "meanLuma": 178.97,
+      "isBlack": false
+    },
+    {
+      "t": 20.6,
+      "sceneId": "DP5_SOCIAL_REF",
+      "meanLuma": 178.01,
+      "isBlack": false
+    },
+    {
+      "t": 23.2,
+      "sceneId": "DP6_HABIT_REWARD",
+      "meanLuma": 181.42,
+      "isBlack": false
+    },
+    {
+      "t": 27.2,
+      "sceneId": "DP6_HABIT_REWARD",
+      "meanLuma": 178.78,
+      "isBlack": false
+    },
+    {
+      "t": 30.8,
+      "sceneId": "DP7_PAYOFF",
+      "meanLuma": 182.55,
+      "isBlack": false
+    },
+    {
+      "t": 33.4,
+      "sceneId": "DP8_CLINICAL_NOTE",
+      "meanLuma": 216.81,
+      "isBlack": false
+    },
+    {
+      "t": 36.8,
+      "sceneId": "DP8_CLINICAL_NOTE",
+      "meanLuma": 211.81,
+      "isBlack": false
+    }
+  ],
+  "mp4": {
+    "path": "public/vet-not-kopeginiz-tuvaletini-yaparken-neden-size-bakiyor.mp4",
+    "totalFrames": 1137,
+    "totalSec": 106.75,
+    "effectiveFps": 10.65,
+    "sizeBytes": 9942237,
+    "sizeMb": 9.48,
+    "videoDurationSec": 37.9,
+    "audioDurationSec": 37.877,
+    "avDeltaSec": 0.023,
+    "loudness": {
+      "integratedLufs": -15,
+      "truePeakDbtp": -1.5,
+      "loudnessRangeLu": 1.7
+    }
+  }
+}

@@ -1,0 +1,165 @@
+{
+  "engineVersion": "3.6",
+  "videoId": "bathroom",
+  "generatedAt": "2026-12-05T13:38:16.204Z",
+  "topicEvaluation": {
+    "editorialTopicScore": 86,
+    "scoreType": "estimated_editorial_evaluation",
+    "isRealTrendData": false,
+    "disclaimerTr": "Bu puan gerçek YouTube arama/trend verisi veya viral olma olasılığı değildir; tahmini editoryal değerlendirmedir.",
+    "tier": "strong",
+    "dimensions": {
+      "ownerRelevance": 9.8,
+      "dailyEncounterLikelihood": 9.6,
+      "curiosityPotential": 9.2,
+      "visualizationPotential": 9.5,
+      "scientificValue": 8.6,
+      "surprisePotential": 8,
+      "shareability": 9.1,
+      "savePotential": 7.8,
+      "clinicalImportance": 6.5,
+      "channelSimilarity": 2,
+      "repetitionRisk": 1.5
+    }
+  },
+  "scriptDurationEstimate": {
+    "wordCount": 89,
+    "syllableCount": 228,
+    "sentenceCount": 11,
+    "estimatedSec": 39.87,
+    "targetRangeSec": [
+      35,
+      42
+    ],
+    "maxSec": 48,
+    "status": "in_target",
+    "recommendedWordDelta": 0,
+    "regenGuard": {
+      "requireUserApproval": true,
+      "maxRegenAttempts": 2,
+      "neverSpeedUpAudio": true
+    }
+  },
+  "audienceLanguageCheck": {
+    "passed": true,
+    "avgWordsPerSentence": 8.1,
+    "issues": []
+  },
+  "scientificClaims": [
+    {
+      "id": "cl-bh-1",
+      "claimTr": "Kediler yaşadıkları evi güvenli çekirdek bölge olarak algılar; kapalı kapılar kontrol/keşif merakını tetikleyebilir.",
+      "status": "VERIFIED_PROJECT_SOURCE",
+      "sourceRef": "Cornell University Feline Health Center; AAFP / ISFM Feline Environmental Needs Guidelines",
+      "hedgingAppropriate": true,
+      "noteTr": "Mevcut proje kaynak listesinde kayıtlı ve olasılık dili (\"çoğu zaman\") ile sunuluyor."
+    },
+    {
+      "id": "cl-bh-2",
+      "claimTr": "Evcil kediler bakım verenleriyle güvenli sosyal bağ kurabilir ve yakınlık davranışı gösterebilir.",
+      "status": "VERIFIED_PROJECT_SOURCE",
+      "sourceRef": "Vitale, Behnke & Udell (2019), Current Biology",
+      "hedgingAppropriate": true,
+      "noteTr": "Mevcut proje kaynak listesinde kayıtlı."
+    },
+    {
+      "id": "cl-bh-3",
+      "claimTr": "Serin yüzeyler ve akan su sesi banyo ortamını bazı kediler için çekici hale getirebilir.",
+      "status": "VERIFIED_PROJECT_SOURCE",
+      "sourceRef": "AAFP / ISFM Feline Environmental Needs Guidelines; Cornell University Feline Health Center",
+      "hedgingAppropriate": true,
+      "noteTr": "Genelleme abartılmadan (\"cazip gelir\") ifade edildi."
+    },
+    {
+      "id": "cl-bh-4",
+      "claimTr": "Aniden başlayan aşırı yapışkanlık, huzursuzluk veya sık miyavlama stres ya da sağlık sorununa işaret edebilir; veteriner değerlendirmesi önerilir.",
+      "status": "VERIFIED_PROJECT_SOURCE",
+      "sourceRef": "International Cat Care; AAFP / ISFM Guidelines",
+      "hedgingAppropriate": true,
+      "noteTr": "Klinik uyarı açık ve abartısız."
+    }
+  ],
+  "scientificGuard": {
+    "safeToPublish": true,
+    "allClaimsVerified": true,
+    "verifiedCount": 4,
+    "needsVerificationCount": 0,
+    "unverifiedCount": 0,
+    "checks": [
+      {
+        "id": "claims_sourced",
+        "labelTr": "Bilimsel iddialar doğrulanmış kaynakla destekleniyor mu?",
+        "status": "pass",
+        "detailTr": "4/4 iddia proje kaynaklarıyla eşleştirildi."
+      },
+      {
+        "id": "hedging_language",
+        "labelTr": "Kesin olmayan bilgiler uygun ifadelerle sunuluyor mu?",
+        "status": "pass",
+        "detailTr": "Abartılı kesinlik ifadesi tespit edilmedi."
+      },
+      {
+        "id": "no_anthropomorphism",
+        "labelTr": "Hayvan davranışları yanlış yorumlanıyor mu?",
+        "status": "pass",
+        "detailTr": "Yanlış antropomorfizm tespit edilmedi."
+      },
+      {
+        "id": "clinical_routing",
+        "labelTr": "Klinik belirtiler ve yönlendirme doğru mu?",
+        "status": "pass",
+        "detailTr": "Konu türüne uygun veteriner hekim yönlendirmesi mevcut."
+      },
+      {
+        "id": "no_dangerous_remedy",
+        "labelTr": "Evde tehlikeli uygulama öneriliyor mu?",
+        "status": "pass",
+        "detailTr": "Tehlikeli ev uygulaması tespit edilmedi."
+      },
+      {
+        "id": "visual_representation",
+        "labelTr": "Görseller bilimsel bilgiyi doğru temsil ediyor mu?",
+        "status": "pass",
+        "detailTr": "Sahne planı ve bilimsel motion grafikler metinle uyumlu eşleştirildi."
+      },
+      {
+        "id": "no_misleading_hook",
+        "labelTr": "Başlık ve hook bilimsel açıdan yanıltıcı mı?",
+        "status": "pass",
+        "detailTr": "Tıklama tuzağı veya yanıltıcı sağlık iddiası yok."
+      }
+    ]
+  },
+  "editorialScore": {
+    "totalScore": 94,
+    "breakdown": {
+      "hookStrength": 18.5,
+      "audienceFit": 14.5,
+      "storyFlow": 14,
+      "visualStorytelling": 14.2,
+      "scientificClarity": 14.4,
+      "payoffSatisfaction": 9.2,
+      "shareability": 4.5,
+      "closingAndLoop": 4.7
+    },
+    "scoreDisclaimerTr": "Bu 100 puanlık skor tahmini editoryal değerlendirmedir; gerçek YouTube izleyici tutma oranı veya viral olma garantisi değildir.",
+    "isRealYouTubeRetention": false,
+    "scientificSafetyGatePassed": true,
+    "publishReady": false,
+    "publishBlockersTr": [
+      "Yeni 35–42 sn senaryo için kullanıcı onaylı ElevenLabs seslendirmesi henüz üretilmedi."
+    ]
+  },
+  "voiceoverStatus": "awaiting_user_approval_for_new_tts",
+  "finalV36Mp4Generated": false,
+  "finalV36Mp4NoteTr": "Yeni 35–42 sn senaryo için kullanıcı onaylı ElevenLabs seslendirmesi bulunmadığından bathroom-v36-final.mp4 üretilmedi; eski 47.57 sn ses zorla eşleştirilmedi. Referans video public/bathroom-v35-final.mp4 korunmaktadır.",
+  "analyticsImporterSelfTest": {
+    "passed": true,
+    "noteTr": "CSV ayrıştırıcı, düşük örneklem uyarısı ve farklı ölçüm penceresi uyarısı bellek-içi testle doğrulandı (gerçek kanal verisi kaydedilmedi)."
+  },
+  "preservedV35Limitations": [
+    "Gerçek ElevenLabs kelime-seviyesi alignment (provider_alignment / forced_alignment) henüz yok; mevcut 47.57 sn MP3 Seviye 4 estimated_sentence_alignment kullanıyor.",
+    "Ortamda Chromium/Chrome/Playwright kurulu olmadığı için gerçek tarayıcı otomasyonu NOT_TESTED.",
+    "Gerçek YouTube Analytics verisi bağlı/yüklü olmadığı için gerçek retention performansı NOT_TESTED."
+  ]
+}

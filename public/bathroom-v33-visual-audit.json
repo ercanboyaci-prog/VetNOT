@@ -1,0 +1,196 @@
+{
+  "videoId": "bathroom",
+  "title": "Kediler neden tuvalete peşimizden gelir?",
+  "engineVersion": "3.3.0",
+  "auditType": "VISUAL_ACCEPTANCE_TEST",
+  "auditedAt": "2026-12-05T00:16:00-08:00",
+  "resolution": "1080x1920",
+  "fps": 30,
+  "durationSec": 47.568938,
+  "sceneCount": 10,
+  "renderEnvironment": {
+    "headlessBrowserAutomation": {
+      "status": "NOT_TESTED",
+      "reason": "Konteyner ortamında Chromium, Google Chrome veya Playwright ikilisi kurulu değil."
+    },
+    "realPixelRasterizer": {
+      "status": "PASS",
+      "engine": "@napi-rs/canvas (Skia Canvas 2D — Chrome ile aynı 2D rasterizer)",
+      "localSystemFontsRegistered": [
+        "/usr/share/fonts/truetype/noto/NotoSans-Bold.ttf",
+        "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
+      ],
+      "browserFallbackAdded": "Studio arayüzüne canvas.toBlob tabanlı 1080x1920 PNG Kare dışa aktarma butonu eklendi."
+    }
+  },
+  "artifacts": {
+    "contactSheet": "public/bathroom-v33-contact-sheet.png",
+    "keyframesDir": "public/bathroom-v33-keyframes",
+    "motionAuditDir": "public/bathroom-v33-motion-audit",
+    "pixelMetrics": "public/bathroom-v33-pixel-metrics.json",
+    "visualAuditJson": "public/bathroom-v33-visual-audit.json",
+    "finalMp4": {
+      "path": "public/bathroom-v33-final.mp4",
+      "videoCodec": "h264",
+      "audioCodec": "aac",
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "durationSec": 47.6,
+      "sizeBytes": 10302623,
+      "status": "PASS"
+    }
+  },
+  "keyframeTimestampsSec": [
+    0.0, 0.5, 1.0, 1.5, 2.0, 2.5, 3.0, 5.0, 10.0, 15.0, 20.0, 25.0, 30.0, 35.0, 40.0, 45.0, 47.56
+  ],
+  "overallSummary": {
+    "blackOrBlankFrames": 0,
+    "passCount": 16,
+    "warningCount": 9,
+    "failCount": 0,
+    "notTestedCount": 1,
+    "verdict": "PASS_WITH_WARNINGS",
+    "note": "Gerçek Skia 1080x1920 PNG kareleri ve 11 hareket şeridi görsel olarak incelendi. Siyah/boş kare, kopuk eklem veya eksik pati yok; ancak gerçek piksel incelemesinde 6 görsel iyileştirme uyarısı, 1 süre uyarısı, 1 kelime hizalama uyarısı ve headless tarayıcı eksikliği tespit edildi."
+  },
+  "motionAudit": [
+    {
+      "id": "01_kedi_yurume",
+      "label": "Kedi yürüme (T3_TERRITORY_HOME)",
+      "timesSec": [8.2, 9.2, 10.2],
+      "diffStartToMidPct": 21.84,
+      "diffMidToEndPct": 19.7,
+      "stripFile": "public/bathroom-v33-motion-audit/01_kedi_yurume_strip.png",
+      "status": "PASS",
+      "visualNote": "Kedi sağa doğru ilerliyor, 2-bone bacaklar ve 3 segmentli gecikmeli kuyruk net hareket ediyor; 8.20s karesinde objectWipe geçişi temiz görünüyor."
+    },
+    {
+      "id": "02_kedi_kosma",
+      "label": "Kedi koşma (T1_DOOR_PEEK)",
+      "timesSec": [0.9, 1.45, 2.0],
+      "diffStartToMidPct": 25.46,
+      "diffMidToEndPct": 19.87,
+      "stripFile": "public/bathroom-v33-motion-audit/02_kedi_kosma_strip.png",
+      "status": "PASS",
+      "visualNote": "Kedi soldan sağa (sahibe ve kapanan kapıya doğru) doğru yönde koşuyor, ters yürüme (moonwalk) yok; 2.00s sonunda dururken kulağı sahibin koluyla hafif örtüşüyor."
+    },
+    {
+      "id": "03_kapi_kapatma",
+      "label": "Kapı kapatma (T1_DOOR_PEEK)",
+      "timesSec": [0.0, 1.0, 2.1],
+      "diffStartToMidPct": 31.89,
+      "diffMidToEndPct": 31.43,
+      "stripFile": "public/bathroom-v33-motion-audit/03_kapi_kapatma_strip.png",
+      "status": "WARNING",
+      "visualNote": "Mavi banyo kapısı açık konumdan kapalı konuma akıcı şekilde kapanıyor; ancak sahip (facing=-1) kolunu kapı kolunun bulunduğu sağ tarafa değil sola doğru uzattığı için eli fiziksel olarak kapı koluna temas etmiyor."
+    },
+    {
+      "id": "04_pati_uzatma",
+      "label": "Pati uzatma (T1_DOOR_PEEK / T2_THREE_INSTINCTS)",
+      "timesSec": [2.7, 3.3, 5.2],
+      "diffStartToMidPct": 20.99,
+      "diffMidToEndPct": 91.06,
+      "stripFile": "public/bathroom-v33-motion-audit/04_pati_uzatma_strip.png",
+      "status": "PASS",
+      "visualNote": "T1'de kedi oturup sağ patisini kaldırıyor (? ikonuyla); T2'de kapı altından uzanan büyük pembe yastıkçıklı pati ve kapı aralığındaki parlak gözler çok net ve ifadeli."
+    },
+    {
+      "id": "05_bacaga_surtunme",
+      "label": "Bacağa sürtünme (T5_SOCIAL_BOND)",
+      "timesSec": [18.5, 20.0, 21.5],
+      "diffStartToMidPct": 14.2,
+      "diffMidToEndPct": 10.83,
+      "stripFile": "public/bathroom-v33-motion-audit/05_bacaga_surtunme_strip.png",
+      "status": "PASS",
+      "visualNote": "Kedi sahibin bacağı önünde yatay salınım yaparak sürtünüyor, kuyruk dik/kavisli, yavaş göz kırpma (happiness) ifadesi ve yükselen kalpler net."
+    },
+    {
+      "id": "06_sahibin_egilmesi",
+      "label": "Sahibin eğilmesi (T5_SOCIAL_BOND)",
+      "timesSec": [17.95, 18.7, 19.5],
+      "diffStartToMidPct": 17.44,
+      "diffMidToEndPct": 12.1,
+      "stripFile": "public/bathroom-v33-motion-audit/06_sahibin_egilmesi_strip.png",
+      "status": "PASS",
+      "visualNote": "Sahip başını ve gövdesini hafifçe kediye doğru eğiyor, ayaklar zeminde sabit, gülümseyen ifade korunuyor."
+    },
+    {
+      "id": "07_kedinin_sevilmesi",
+      "label": "Kedinin sevilmesi (T5_SOCIAL_BOND)",
+      "timesSec": [20.5, 22.0, 23.5],
+      "diffStartToMidPct": 14.38,
+      "diffMidToEndPct": 16.02,
+      "stripFile": "public/bathroom-v33-motion-audit/07_kedinin_sevilmesi_strip.png",
+      "status": "WARNING",
+      "visualNote": "Sevme kol hareketi mevcut; ancak sahip katmanı kedi katmanından önce çizildiği için sahibin eli kedinin başının üstünde değil kısmen arkasında kalıyor."
+    },
+    {
+      "id": "08_kedinin_yere_uzanmasi",
+      "label": "Kedinin yere uzanması (T6_BATHROOM_APPEAL)",
+      "timesSec": [25.4, 26.7, 28.0],
+      "diffStartToMidPct": 14.36,
+      "diffMidToEndPct": 14.33,
+      "stripFile": "public/bathroom-v33-motion-audit/08_kedinin_yere_uzanmasi_strip.png",
+      "status": "WARNING",
+      "visualNote": "Gerinme (25.40s) -> yere uzanma (26.70s) -> gözler kapalı rahatlama (28.00s) geçişi net; ancak lieDown pozunda öndeki kıvrık patide koyu #0B2F3A dış kontur eksik görünüyor."
+    },
+    {
+      "id": "09_su_icme",
+      "label": "Su içme (T6B_FAUCET_WATER)",
+      "timesSec": [30.2, 31.6, 32.6],
+      "diffStartToMidPct": 17.06,
+      "diffMidToEndPct": 5.5,
+      "stripFile": "public/bathroom-v33-motion-audit/09_su_icme_strip.png",
+      "status": "WARNING",
+      "visualNote": "Krom musluk, akan su ve damlalar çok net; kedi 31.60–32.60s'de eğilip pembe dilini çıkarıyor ancak konumu (x=735) su akışına (x=392) göre biraz sağda kalıyor."
+    },
+    {
+      "id": "10_kamera_takip",
+      "label": "Kamera takip hareketi (T4_CLOSED_DOOR)",
+      "timesSec": [13.6, 15.5, 17.3],
+      "diffStartToMidPct": 27.14,
+      "diffMidToEndPct": 26.21,
+      "stripFile": "public/bathroom-v33-motion-audit/10_kamera_takip_strip.png",
+      "status": "PASS",
+      "visualNote": "Arka plan, orta plan ve ön plan yaprakları farklı hızlarda kayıyor; sahip ve kedi birlikte açılan banyo kapısına doğru yürüyor."
+    },
+    {
+      "id": "11_dongusel_kapanis",
+      "label": "Döngüsel kapanış (T9_VET_CLOSING -> T1_DOOR_PEEK)",
+      "timesSec": [45.9, 46.85, 47.55],
+      "diffStartToMidPct": 60.13,
+      "diffMidToEndPct": 54.04,
+      "stripFile": "public/bathroom-v33-motion-audit/11_dongusel_kapanis_strip.png",
+      "status": "PASS",
+      "visualNote": "Siyah kare olmadan son 1.35s'de T1 açılış kapı sahnesine yumuşak geçiş yapılıyor; 47.55s karesi 0.00s açılış karesiyle hizalı ve klinik uyarı kutusu korunuyor."
+    }
+  ],
+  "anatomyChecks": {
+    "detachedJoints": { "status": "PASS", "note": "İncelenen 17 ana kare ve 33 hareket karesinde kopuk eklem gözlenmedi." },
+    "missingPaws": { "status": "PASS", "note": "Tüm duruşlarda ön ve arka patiler eksiksiz çiziliyor." },
+    "extraLegs": { "status": "PASS", "note": "Fazladan bacak artefaktı yok." },
+    "bodyPartOverlap": { "status": "WARNING", "note": "T5'te sahibin seven eli kedi başının arkasında kalıyor; T1 (2.00s) ve T4 (17.30s) duruşlarında kedi kulağı/patisi sahibin koluyla hafif örtüşüyor." },
+    "slidingPaws": { "status": "PASS", "note": "Yürüme/koşma döngülerinde +Math.cos yer teması ve zemin gölgeleri tutarlı." },
+    "floatingCharacters": { "status": "PASS", "note": "Kedi, sahip ve veteriner tüm sahnelerde groundY temas gölgesi üzerinde duruyor." },
+    "objectClipping": { "status": "PASS", "note": "Duvar, kapı pervazı veya lavabo içine kesilen/batan gövde yok." },
+    "tailAttachment": { "status": "PASS", "note": "3 segmentli kuyruk tüm sahnelerde (oturma, yürüme, koşma, uzanma) gövdeye doğru bağlanıyor." },
+    "facialExpressions": { "status": "PASS", "note": "surprise, alert, curiosity, happiness (yavaş göz kırpma), relaxed, discomfort ve worry ifadeleri net ve biyolojik olarak tutarlı." }
+  },
+  "compositionChecks": {
+    "characterScale": { "status": "PASS", "note": "Karakterler mobil 9:16 ekranda rahatça okunabilecek boyutta." },
+    "visualFocus": { "status": "PASS", "note": "Her sahnede tek ve belirgin bir görsel odak var; ağır bilgi kartı kalabalığı kaldırılmış." },
+    "excessNegativeSpace": { "status": "WARNING", "note": "T5, T6 ve T7 sahnelerinde üst duvar alanı (y=320–720) T1–T4'e kıyasla biraz daha boş." },
+    "subtitleOverlap": { "status": "WARNING", "note": "T1–T8'de altyazı karakterleri kapatmıyor; yalnızca T9'da (45.00–47.56s) zorunlu uyarı kutusu üstüne çıkan altyazı veterinerin ayakkabı ve kedinin alt pati hizasına hafif taşıyor." },
+    "cameraCropping": { "status": "PASS", "note": "Kamera zoom/pan/follow sırasında önemli yüz ve eylemler kadraj içinde kalıyor." },
+    "brandColors": { "status": "PASS", "note": "Resmi brandPalette.ts renkleri tüm 10 sahnede korunuyor." },
+    "contourConsistency": { "status": "WARNING", "note": "Genel kontur kalınlığı tutarlı; yalnızca T6 lieDown ön kıvrık patisinde koyu dış çizgi eksik." },
+    "backgroundStorySupport": { "status": "PASS", "note": "Koridor, banyo içi, salon, fayans zemin, krom musluk ve klinik arka planları anlatımı destekliyor." },
+    "mobileReadability": { "status": "PASS", "note": "Üst başlıklar, Türkçe karakterler (ş,ğ,ı,İ,ö,ü,ç), altın sarısı aktif kelime kapsülü ve filigran net okunuyor." }
+  },
+  "audioAndSubtitleChecks": {
+    "originalAudioUntouched": { "status": "PASS", "note": "ElevenLabs MP3 hızı 1.0x olarak korundu, değiştirilmedi." },
+    "wordLevelAlignment": { "status": "WARNING", "note": "Gerçek ElevenLabs wordTimestamps JSON verisi yok; tahmini Türkçe hece zamanlaması (estimated_word_fallback) kullanılıyor." },
+    "targetDuration": { "status": "WARNING", "note": "47.57 sn (48 sn üst sınırı içinde, normal davranış için ideal 35–42 sn aralığının üzerinde; ses hızı değiştirilmedi)." },
+    "subtitleOverflowAndVisibility": { "status": "PASS", "note": "İncelenen 17 ana karede taşma, eksik Türkçe karakter veya uzun fade kaynaklı görünürlük kaybı yok." }
+  }
+}

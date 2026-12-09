@@ -1,0 +1,124 @@
+{
+  "engineVersion": "3.6",
+  "videoId": "catNightWatch",
+  "title": "Kediniz Gece Sizi İzliyorsa Bunun Bir Sebebi Var!",
+  "resolution": "1080x1920",
+  "fps": 30,
+  "audioDurationSec": 43.232625,
+  "narrationSpeed": "1.0x (untouched)",
+  "blackFrameCount": 0,
+  "keyframes": [
+    {
+      "t": 0.2,
+      "sceneId": "CN1_HOOK",
+      "meanLuma": 80.45,
+      "isBlack": false
+    },
+    {
+      "t": 1.8,
+      "sceneId": "CN1_HOOK",
+      "meanLuma": 83.59,
+      "isBlack": false
+    },
+    {
+      "t": 3.2,
+      "sceneId": "CN1_HOOK",
+      "meanLuma": 83.4,
+      "isBlack": false
+    },
+    {
+      "t": 4.4,
+      "sceneId": "CN2_CURIOSITY",
+      "meanLuma": 217.24,
+      "isBlack": false
+    },
+    {
+      "t": 6.4,
+      "sceneId": "CN2_CURIOSITY",
+      "meanLuma": 207.02,
+      "isBlack": false
+    },
+    {
+      "t": 8.2,
+      "sceneId": "CN3_CREPUSCULAR",
+      "meanLuma": 213.58,
+      "isBlack": false
+    },
+    {
+      "t": 11.2,
+      "sceneId": "CN3_CREPUSCULAR",
+      "meanLuma": 210.96,
+      "isBlack": false
+    },
+    {
+      "t": 13.8,
+      "sceneId": "CN3_CREPUSCULAR",
+      "meanLuma": 209.91,
+      "isBlack": false
+    },
+    {
+      "t": 15.8,
+      "sceneId": "CN4_NIGHT_VISION",
+      "meanLuma": 123.23,
+      "isBlack": false
+    },
+    {
+      "t": 17.6,
+      "sceneId": "CN4_NIGHT_VISION",
+      "meanLuma": 126.39,
+      "isBlack": false
+    },
+    {
+      "t": 19.4,
+      "sceneId": "CN5_BOND_SECURITY",
+      "meanLuma": 80.72,
+      "isBlack": false
+    },
+    {
+      "t": 23.4,
+      "sceneId": "CN5_BOND_SECURITY",
+      "meanLuma": 81.11,
+      "isBlack": false
+    },
+    {
+      "t": 26.8,
+      "sceneId": "CN6_ROUTINE",
+      "meanLuma": 151.64,
+      "isBlack": false
+    },
+    {
+      "t": 30.2,
+      "sceneId": "CN6_ROUTINE",
+      "meanLuma": 154.96,
+      "isBlack": false
+    },
+    {
+      "t": 34,
+      "sceneId": "CN7_PAYOFF",
+      "meanLuma": 206.89,
+      "isBlack": false
+    },
+    {
+      "t": 39.6,
+      "sceneId": "CN8_CLINICAL_NOTE",
+      "meanLuma": 211.22,
+      "isBlack": false
+    }
+  ],
+  "mp4": {
+    "path": "public/vet-not-kediniz-gece-sizi-izliyorsa.mp4",
+    "totalFrames": 1297,
+    "totalSec": 120.67,
+    "effectiveFps": 10.75,
+    "sizeBytes": 10714688,
+    "sizeMb": 10.22,
+    "videoDurationSec": 43.2333,
+    "audioDurationSec": 43.232,
+    "avDeltaSec": 0.0013,
+    "loudness": {
+      "integratedLufs": -15,
+      "truePeakDbtp": -1.5,
+      "loudnessRangeLu": 2.5
+    }
+  }
+}

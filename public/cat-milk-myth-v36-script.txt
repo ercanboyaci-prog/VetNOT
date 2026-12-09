@@ -1,0 +1,45 @@
+VET NOT V3.6 — TASLAK SESLENDİRME METNİ (VIDEO 7 · VIDEO 3 FORMATI)
+Konu: Kediler Süt İçer Diye Biliyorsanız Yanılıyorsunuz!
+Video ID: catMilkMyth
+Kategori: catNutrition (mythVsFact)
+Durum: not_recorded_draft | Yayına Hazır: HAYIR (ElevenLabs ses dosyası bekleniyor)
+Tahmini Süre: ~29–32 sn (68 kelime — doğal, akıcı Shorts temposu)
+
+--- TAM SESLENDİRME METNİ (ELEVENLABS'E KOPYALA) ---
+Çoğumuz kedilere süt vermenin faydalı olduğunu sanırız ama bu yanlış bir bilgi. Kediler büyüdükçe sütteki laktozu sindirmekte zorlanır. Bu yüzden inek sütü onlarda gaz, karın ağrısı ve ishale yol açabilir. Yavru kediler için de inek sütü uygun değildir; onlar için özel yavru kedi süt tozu gerekir. Kediniz için en sağlıklı içecek her zaman taze ve temiz sudur. Şiddetli ishal ya da kusma görürseniz veteriner hekime başvurun.
+
+--- 6 SAHNELİ PLAN (VIDEO 3 STANDARDI · MİT vs GERÇEK ESTETİĞİ) ---
+[0.0-4.8s] CM1_MYTH_HOOK: Çoğumuz kedilere süt vermenin faydalı olduğunu sanırız ama bu yanlış bir bilgi.
+  Görsel: Sıcak mutfak arka planı; süt kasesine merakla bakan sevimli kedi, üstte "BİLİNEN YANLIŞ: KEDİLER SÜT İÇER Mİ?" ve kırmızı ✗ damgası.
+[4.8-9.8s] CM2_LACTASE_DROP: Kediler büyüdükçe sütteki laktozu sindirmekte zorlanır.
+  Görsel: Bilimsel düşüş grafiği — "Yavru Dönem: Yüksek Laktaz" → "Yetişkin: Düşük Laktaz" eğrisi ve laktoz molekülü şeması.
+[9.8-15.4s] CM3_SYMPTOMS: Bu yüzden inek sütü onlarda gaz, karın ağrısı ve ishale yol açabilir.
+  Görsel: Aile dostu, temiz 3 belirti kartı ("Gaz & Şişkinlik", "Karın Ağrısı", "İshal / Sindirim Bozukluğu") + hafif rahatsız kedi ifadesi.
+[15.4-20.5s] CM4_KITTEN_WARNING: Yavru kediler için de inek sütü uygun değildir; onlar için özel yavru kedi süt tozu gerekir.
+  Görsel: İnek sütü (✗) vs yavru kedi süt tozu / anne sütü (✓) karşılaştırma kartı ve küçük yavru kedi vurgusu.
+[20.5-25.2s] CM5_FRESH_WATER: Kediniz için en sağlıklı içecek her zaman taze ve temiz sudur.
+  Görsel: Parlayan temiz su kabından keyifle su içen kedi ('drinkWater') + "✓ TAZE & TEMİZ SU" yeşil onay kartı.
+[25.2-30.2s] CM6_CLINICAL_NOTE: Şiddetli ishal ya da kusma görürseniz veteriner hekime başvurun.
+  Görsel: Vet Not kliniği, kırmızı haçlı uyarı kartı ("NE ZAMAN VETERİNER?" — şiddetli ishal, kusma, halsizlik), veteriner hekim + sakin kedi + yasal uyarı bandı.
+
+--- YOUTUBE SHORTS METADATA ---
+Önerilen Başlık: Kediler Süt İçer Diye Biliyorsanız Yanılıyorsunuz!
+Alternatif Başlıklar:
+  2. Kedilere Neden İnek Sütü Verilmemeli? (Bilimsel Gerçek)
+  3. Kedilere Süt Vermek Neden Zararlı? (Bilimsel Gerçek)
+  4. Yavru Kediye Süt Verilir mi? ⚠️
+Hashtagler: #VetNot #KediBakımı #Kediler #KediBeslenmesi #EvcilHayvan #VeterinerBilgi #Shorts
+Sabit Yorum: Siz de kedilerin süt içmesi gerektiğini düşünenlerden miydiniz? 🐱🥛
+Kapak Karesi: 1.5 sn | 0. Kare Metni: Kediler Süt İçer mi? ❌
+
+Açıklama:
+Çoğumuz kedilere süt vermenin faydalı olduğunu sanırız ama çoğu yetişkin kedi laktozu sindirmekte zorlanır! 🐱❌🥛
+
+- Yavruluktan sonra süt şekeri olan **laktozu** parçalayan **laktaz enzimi** azalır.
+- İnek sütü kedilerde **gaz, karın ağrısı ve ishale** yol açabilir.
+- **Yavru kediler** için de inek sütü uygun değildir; özel yavru kedi süt tozu tercih edilmelidir.
+- En sağlıklı içecek her zaman **taze ve temiz sudur**.
+
+Şiddetli ishal veya kusma görürseniz veteriner hekiminize danışın.
+
+Not: Genel bilgilendirme amaçlıdır; tanı ve tedavi yerine geçmez.

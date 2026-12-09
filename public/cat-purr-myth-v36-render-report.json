@@ -1,0 +1,106 @@
+{
+  "engineVersion": "3.6",
+  "videoId": "catPurrMyth",
+  "title": "Kedi Mırlaması Her Zaman Mutluluk mu? Çoğu Kişi Yanılıyor",
+  "resolution": "1080x1920",
+  "fps": 30,
+  "subtitleStyle": {
+    "appearance": "outlined",
+    "anim": "karaoke",
+    "outlineWidth": 18
+  },
+  "audioDurationSec": 35.47425,
+  "narrationSpeed": "1.0x (untouched)",
+  "alignmentLevel": "estimated_sentence_alignment (ffmpeg silencedetect -34dB + Turkish syllable weights)",
+  "blackFrameCount": 0,
+  "keyframes": [
+    {
+      "t": 0.5,
+      "sceneId": "CPM1_HOOK",
+      "meanLuma": 202.97,
+      "isBlack": false
+    },
+    {
+      "t": 2.8,
+      "sceneId": "CPM1_HOOK",
+      "meanLuma": 205.1,
+      "isBlack": false
+    },
+    {
+      "t": 5.5,
+      "sceneId": "CPM2_MYTH_BREAK",
+      "meanLuma": 220.46,
+      "isBlack": false
+    },
+    {
+      "t": 9.2,
+      "sceneId": "CPM3_HAPPY_PURR",
+      "meanLuma": 217.75,
+      "isBlack": false
+    },
+    {
+      "t": 13.4,
+      "sceneId": "CPM4_STRESS_PAIN",
+      "meanLuma": 214.14,
+      "isBlack": false
+    },
+    {
+      "t": 16.3,
+      "sceneId": "CPM4_STRESS_PAIN",
+      "meanLuma": 212.34,
+      "isBlack": false
+    },
+    {
+      "t": 19.6,
+      "sceneId": "CPM5_FREQUENCY_SCIENCE",
+      "meanLuma": 201.28,
+      "isBlack": false
+    },
+    {
+      "t": 24.4,
+      "sceneId": "CPM5_FREQUENCY_SCIENCE",
+      "meanLuma": 217.24,
+      "isBlack": false
+    },
+    {
+      "t": 28.4,
+      "sceneId": "CPM6_CLINICAL_WARNING",
+      "meanLuma": 194.6,
+      "isBlack": false
+    },
+    {
+      "t": 30.8,
+      "sceneId": "CPM6_CLINICAL_WARNING",
+      "meanLuma": 195.53,
+      "isBlack": false
+    },
+    {
+      "t": 33.2,
+      "sceneId": "CPM7_CLINICAL_NOTE",
+      "meanLuma": 220.53,
+      "isBlack": false
+    },
+    {
+      "t": 34.8,
+      "sceneId": "CPM7_CLINICAL_NOTE",
+      "meanLuma": 223.01,
+      "isBlack": false
+    }
+  ],
+  "mp4": {
+    "path": "public/vet-not-kedi-mirlamasi-her-zaman-mutluluk-mu.mp4",
+    "totalFrames": 1065,
+    "totalSec": 100.32,
+    "effectiveFps": 10.62,
+    "sizeBytes": 9571130,
+    "sizeMb": 9.13,
+    "videoDurationSec": 35.5,
+    "audioDurationSec": 35.474,
+    "avDeltaSec": 0.026,
+    "loudness": {
+      "integratedLufs": -15,
+      "truePeakDbtp": -1.5,
+      "loudnessRangeLu": 2.3
+    }
+  }
+}

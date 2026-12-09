@@ -1,0 +1,42 @@
+{
+  "version": "V3.6.3.1",
+  "generatedAt": "2026-12-06T16:24:26.331Z",
+  "stopGateActive": true,
+  "items": [
+    {
+      "asset": "VETNOT_OWNER_FEMALE_01 — rearThreeQuarter & back views",
+      "status": "NOT_READY",
+      "reason": "Not yet generated in turnaround sheet; renderer explicitly returns viewStatus: NOT_READY rather than fabricating low-quality geometry."
+    },
+    {
+      "asset": "VETNOT_OWNER_FEMALE_01 — side-profile expression variants",
+      "status": "NOT_READY",
+      "reason": "Side profile currently uses single seamless head + live blink overlay; 6-expression side variants deferred pending approval."
+    },
+    {
+      "asset": "VETNOT_CAT_01 — rearThreeQuarter & back seamless rigged views",
+      "status": "NOT_READY",
+      "reason": "Deferred pending approval of primary front / 3/4 / side seamless rigs."
+    },
+    {
+      "asset": "VETNOT_DOG_01, VETNOT_VET_FEMALE_01, VETNOT_OWNER_MALE_01",
+      "status": "DEFERRED_PROTOTYPE_SCOPE",
+      "reason": "Strictly held at §19 Stop Gate awaiting user visual approval of VETNOT_CAT_01 & VETNOT_OWNER_FEMALE_01."
+    },
+    {
+      "asset": "Bathroom video re-render & V3.7 roadmap",
+      "status": "DEFERRED_PROTOTYPE_SCOPE",
+      "reason": "Not executed per §19 Stop Gate."
+    },
+    {
+      "asset": "Headless Chromium / Playwright browser E2E playback check",
+      "status": "NOT_TESTED",
+      "reason": "Chromium/Playwright not installed in sandbox environment; headless verification ran via @napi-rs/canvas + ffmpeg."
+    },
+    {
+      "asset": "Forced word-level audio alignment (whisper / vosk) & ElevenLabs live TTS",
+      "status": "NOT_TESTED",
+      "reason": "Demo is silent by §16 spec; whisper/vosk not installed and ELEVENLABS_API_KEY unset."
+    }
+  ]
+}

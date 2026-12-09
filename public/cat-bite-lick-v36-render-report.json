@@ -1,0 +1,106 @@
+{
+  "engineVersion": "3.6",
+  "videoId": "catBiteLick",
+  "title": "Kediniz Sizi Isırıp Hemen Yalıyor mu? İşte Gerçek Nedeni",
+  "resolution": "1080x1920",
+  "fps": 30,
+  "subtitleStyle": {
+    "appearance": "outlined",
+    "anim": "karaoke",
+    "outlineWidth": 18
+  },
+  "audioDurationSec": 34.351,
+  "narrationSpeed": "1.0x (untouched)",
+  "alignmentLevel": "estimated_sentence_alignment (ffmpeg silencedetect -34dB + Turkish syllable weights)",
+  "blackFrameCount": 0,
+  "keyframes": [
+    {
+      "t": 0.5,
+      "sceneId": "CBL1_HOOK",
+      "meanLuma": 203.6,
+      "isBlack": false
+    },
+    {
+      "t": 2.2,
+      "sceneId": "CBL1_HOOK",
+      "meanLuma": 203.29,
+      "isBlack": false
+    },
+    {
+      "t": 4.6,
+      "sceneId": "CBL2_NOT_APOLOGY",
+      "meanLuma": 220.22,
+      "isBlack": false
+    },
+    {
+      "t": 7.2,
+      "sceneId": "CBL3_ALLOGROOMING",
+      "meanLuma": 216.3,
+      "isBlack": false
+    },
+    {
+      "t": 11.4,
+      "sceneId": "CBL3_ALLOGROOMING",
+      "meanLuma": 216.27,
+      "isBlack": false
+    },
+    {
+      "t": 15.6,
+      "sceneId": "CBL4_OVERSTIMULATION",
+      "meanLuma": 216.48,
+      "isBlack": false
+    },
+    {
+      "t": 18.8,
+      "sceneId": "CBL4_OVERSTIMULATION",
+      "meanLuma": 214.77,
+      "isBlack": false
+    },
+    {
+      "t": 21.8,
+      "sceneId": "CBL4_OVERSTIMULATION",
+      "meanLuma": 216.29,
+      "isBlack": false
+    },
+    {
+      "t": 24.4,
+      "sceneId": "CBL5_WARNING_SIGNS",
+      "meanLuma": 213.88,
+      "isBlack": false
+    },
+    {
+      "t": 27.3,
+      "sceneId": "CBL5_WARNING_SIGNS",
+      "meanLuma": 211.8,
+      "isBlack": false
+    },
+    {
+      "t": 29.5,
+      "sceneId": "CBL6_CLINICAL_NOTE",
+      "meanLuma": 221.57,
+      "isBlack": false
+    },
+    {
+      "t": 32.8,
+      "sceneId": "CBL6_CLINICAL_NOTE",
+      "meanLuma": 222.48,
+      "isBlack": false
+    }
+  ],
+  "mp4": {
+    "path": "public/vet-not-kediniz-sizi-isirip-hemen-yaliyor-mu.mp4",
+    "totalFrames": 1031,
+    "totalSec": 102.73,
+    "effectiveFps": 10.04,
+    "sizeBytes": 9373140,
+    "sizeMb": 8.94,
+    "videoDurationSec": 34.3667,
+    "audioDurationSec": 34.351,
+    "avDeltaSec": 0.0157,
+    "loudness": {
+      "integratedLufs": -15,
+      "truePeakDbtp": -1.4,
+      "loudnessRangeLu": 1.3
+    }
+  }
+}

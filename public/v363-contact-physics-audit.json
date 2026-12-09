@@ -1,0 +1,133 @@
+{
+  "version": "3.6.3",
+  "generatedAt": "2026-12-06T15:52:49.186Z",
+  "coordinateSpace": "1080x1920",
+  "policy": "Arm length is NEVER stretched. Contact solved via root step + knee squat (pelvisDropY) + spine lean (torsoLeanRad) + scapula shift + analytic elbow bend.",
+  "acceptanceThresholdsPx": {
+    "closeUp": 5,
+    "wideShot": 10
+  },
+  "tests": [
+    {
+      "name": "owner_pet_cat_head_wide",
+      "shotType": "wide",
+      "tolerancePx": 10,
+      "v362ErrorPx": 110.05,
+      "v362Status": "FAIL",
+      "v363": {
+        "solvedRootDx": 252.99,
+        "pelvisDropY": 32.8,
+        "torsoLeanRad": 0.72,
+        "shoulderShiftX": 4.4,
+        "shoulderShiftY": 1.73,
+        "achievedHandWorld": {
+          "x": 698.7,
+          "y": 1266.29
+        },
+        "targetWorld": {
+          "x": 698.7,
+          "y": 1266.29
+        },
+        "errorPx": 0,
+        "withinCloseUpTolerance": true,
+        "withinWideTolerance": true,
+        "iterations": 3,
+        "note": "Exact contact achieved via root step + knee bend + spine lean + IK (zero arm stretch)."
+      },
+      "status": "PASS"
+    },
+    {
+      "name": "owner_pet_cat_head_closeup",
+      "shotType": "closeUp",
+      "tolerancePx": 5,
+      "v362ErrorPx": 110.05,
+      "v362Status": "FAIL",
+      "v363": {
+        "solvedRootDx": 268.03,
+        "pelvisDropY": 28.48,
+        "torsoLeanRad": 0.72,
+        "shoulderShiftX": 4.27,
+        "shoulderShiftY": 1.7,
+        "achievedHandWorld": {
+          "x": 712.9,
+          "y": 1303.12
+        },
+        "targetWorld": {
+          "x": 712.9,
+          "y": 1303.12
+        },
+        "errorPx": 0,
+        "withinCloseUpTolerance": true,
+        "withinWideTolerance": true,
+        "iterations": 3,
+        "note": "Exact contact achieved via root step + knee bend + spine lean + IK (zero arm stretch)."
+      },
+      "status": "PASS"
+    },
+    {
+      "name": "owner_door_handle_grip",
+      "shotType": "wide",
+      "tolerancePx": 10,
+      "v362ErrorPx": 103.76,
+      "v362Status": "FAIL",
+      "v363": {
+        "solvedRootDx": 254.93,
+        "pelvisDropY": 10.47,
+        "torsoLeanRad": 0.72,
+        "shoulderShiftX": 5.77,
+        "shoulderShiftY": 1.52,
+        "achievedHandWorld": {
+          "x": 785,
+          "y": 1225
+        },
+        "targetWorld": {
+          "x": 785,
+          "y": 1225
+        },
+        "errorPx": 0,
+        "withinCloseUpTolerance": true,
+        "withinWideTolerance": true,
+        "iterations": 3,
+        "note": "Exact contact achieved via root step + knee bend + spine lean + IK (zero arm stretch)."
+      },
+      "status": "PASS"
+    },
+    {
+      "name": "owner_pet_cat_back",
+      "shotType": "closeUp",
+      "tolerancePx": 5,
+      "v362ErrorPx": null,
+      "v362Status": "NOT_MEASURED",
+      "v363": {
+        "solvedRootDx": 233.3,
+        "pelvisDropY": 58,
+        "torsoLeanRad": 0.72,
+        "shoulderShiftX": 3.55,
+        "shoulderShiftY": 2.25,
+        "achievedHandWorld": {
+          "x": 669,
+          "y": 1323.75
+        },
+        "targetWorld": {
+          "x": 669,
+          "y": 1323.75
+        },
+        "errorPx": 0,
+        "withinCloseUpTolerance": true,
+        "withinWideTolerance": true,
+        "iterations": 3,
+        "note": "Exact contact achieved via root step + knee bend + spine lean + IK (zero arm stretch)."
+      },
+      "status": "PASS"
+    },
+    {
+      "name": "vet_stethoscope_chest",
+      "shotType": "wide",
+      "tolerancePx": 10,
+      "v362ErrorPx": 145.44,
+      "v362Status": "FAIL",
+      "v363": null,
+      "status": "DEFERRED_PROTOTYPE_SCOPE (VETNOT_VET_FEMALE_01 onay sonrası eklenecek)"
+    }
+  ]
+}

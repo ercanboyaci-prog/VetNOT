@@ -1,0 +1,35 @@
+VET NOT V3.6 — TASLAK SESLENDİRME METNİ
+Konu: Köpekler hastalıkları hissedebilir mi?
+Video ID: dog_disease_sensing
+Durum: not_recorded_draft | Yayına Hazır: HAYIR
+Seçili Hook (dd-h1 — 97.4/100): Kendinizi hasta hissettiğinizde köpeğiniz yanınızdan hiç ayrılmıyor mu?
+Tahmini Süre: 37.88 sn (80 kelime, 221 hece, durum: in_target)
+
+--- TAM SESLENDİRME METNİ ---
+Kendinizi hasta hissettiğinizde köpeğiniz yanınızdan hiç ayrılmıyor mu? Bu altıncı his değil; iki güçlü nedeni var. İlki koku. Köpek burnunda üç yüz milyona kadar koku alıcısı bulunabilir. Bazı durumlar nefes, ter ve idrardaki uçucu koku moleküllerini değiştirir. Eğitimli köpeklerin düşük kan şekeri ve bazı hastalık kokularını ayırt edebildiği araştırılıyor. İkincisi gözlem. Köpeğiniz ses tonu, duruş ve rutindeki değişimleri hemen fark eder. Yani bazı değişimleri koku ve davranış ipuçlarıyla algılayabilirler. Ancak köpekler tanı testi değildir; şüphede doktora veya veteriner hekime başvurun.
+
+--- SAHNE BAZLI METİN ---
+[0.0-4.1s] DD1_HOOK: Kendinizi hasta hissettiğinizde köpeğiniz yanınızdan hiç ayrılmıyor mu?
+[4.1-7.4s] DD2_CURIOSITY: Bu altıncı his değil; iki güçlü nedeni var.
+[7.4-13.4s] DD3_OLFACTION: İlki koku. Köpek burnunda üç yüz milyona kadar koku alıcısı bulunabilir.
+[13.4-19.2s] DD4_VOCS: Bazı durumlar nefes, ter ve idrardaki uçucu koku moleküllerini değiştirir.
+[19.2-25.0s] DD5_STUDIES: Eğitimli köpeklerin düşük kan şekeri ve bazı hastalık kokularını ayırt edebildiği araştırılıyor.
+[25.0-30.2s] DD6_BEHAVIOR_CUES: İkincisi gözlem. Köpeğiniz ses tonu, duruş ve rutindeki değişimleri hemen fark eder.
+[30.2-34.4s] DD7_PAYOFF: Yani bazı değişimleri koku ve davranış ipuçlarıyla algılayabilirler.
+[34.4-39.8s] DD8_CLINICAL_NOTE: Ancak köpekler tanı testi değildir; şüphede doktora veya veteriner hekime başvurun.
+
+--- YOUTUBE SHORTS METADATA ---
+Önerilen Başlık: Köpekler Hastalıkları Gerçekten Hissedebilir mi?
+Alternatif Başlıklar:
+  2. Hasta Olduğunuzda Köpeğiniz Bunu Nasıl Anlar?
+  3. Altıncı His Değil! Köpekler Hastalıkları Nasıl Fark Eder?
+  4. Köpek Burnunun Sırrı: Koku Değişimlerini Fark Edebilirler mi?
+  5. Köpeğiniz Hasta Olduğunuzu Anlıyor mu? (Bilimsel Gerçek)
+Hashtagler: #VetNot #KöpekDavranışları #KöpekDuyuları #EvcilHayvan #VeterinerBilgi #Shorts
+Sabit Yorum: Siz kendinizi iyi hissetmediğinizde köpeğinizin davranışı nasıl değişiyor?
+Kapak Karesi: 1.8 sn | 0. Kare Metni: Hasta olduğunuzu nasıl anlar?
+
+Açıklama:
+Kendinizi hasta hissettiğinizde köpeğinizin yanınızdan ayrılmaması bir "altıncı his" değil; güçlü koku duyusu (uçucu koku moleküllerindeki değişimler) ve ses tonu/duruş/rutin gözlemiyle ilgili olabilir. Eğitimli köpekler üzerinde diyabet ve bazı hastalık kokularına yönelik çalışmalar bulunsa da köpekler tıbbi tanı testi değildir. Sağlık endişenizde doktora, köpeğinizdeki ani davranış değişimlerinde veteriner hekiminize başvurun.
+
+Not: Genel bilgilendirme amaçlıdır; tanı ve tedavi yerine geçmez.

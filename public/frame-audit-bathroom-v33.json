@@ -1,0 +1,160 @@
+{
+  "videoId": "bathroom",
+  "engineVersion": "3.3.0",
+  "durationSec": 47.568938,
+  "sceneCount": 10,
+  "pixelScreenshotInspection": "NOT_TESTED",
+  "pixelScreenshotNote": "No headless Chromium, Chrome, or Playwright binary is installed in this container.",
+  "checks": {
+    "exceptionsThrown": 0,
+    "blankFrames": 0,
+    "unbalancedCanvasStacks": 0,
+    "watermarkOutsideCameraTransform": true,
+    "allMotionBurstsDynamic": true
+  },
+  "keyFrames": [
+    {
+      "t": 0,
+      "sceneId": "T1_DOOR_PEEK",
+      "drawCalls": 190,
+      "geoOpCount": 613,
+      "hash": "8ba450ed8e72dce6",
+      "unbalancedStack": 0,
+      "watermarkCount": 1
+    },
+    {
+      "t": 1,
+      "sceneId": "T1_DOOR_PEEK",
+      "drawCalls": 194,
+      "geoOpCount": 618,
+      "hash": "b9939233a85f7244",
+      "unbalancedStack": 0,
+      "watermarkCount": 1
+    },
+    {
+      "t": 2,
+      "sceneId": "T1_DOOR_PEEK",
+      "drawCalls": 195,
+      "geoOpCount": 617,
+      "hash": "457aa2a031702bd4",
+      "unbalancedStack": 0,
+      "watermarkCount": 1
+    },
+    {
+      "t": 3,
+      "sceneId": "T1_DOOR_PEEK",
+      "drawCalls": 189,
+      "geoOpCount": 622,
+      "hash": "96d7e1122261ec0e",
+      "unbalancedStack": 0,
+      "watermarkCount": 1
+    },
+    {
+      "t": 5,
+      "sceneId": "T2_THREE_INSTINCTS",
+      "drawCalls": 92,
+      "geoOpCount": 302,
+      "hash": "d94fa634ed26a682",
+      "unbalancedStack": 0,
+      "watermarkCount": 1
+    },
+    {
+      "t": 10,
+      "sceneId": "T3_TERRITORY_HOME",
+      "drawCalls": 174,
+      "geoOpCount": 632,
+      "hash": "2ff0e94d1e23e0f1",
+      "unbalancedStack": 0,
+      "watermarkCount": 1
+    },
+    {
+      "t": 15,
+      "sceneId": "T4_CLOSED_DOOR",
+      "drawCalls": 200,
+      "geoOpCount": 658,
+      "hash": "2de9f70a5fb27f89",
+      "unbalancedStack": 0,
+      "watermarkCount": 1
+    },
+    {
+      "t": 20,
+      "sceneId": "T5_SOCIAL_BOND",
+      "drawCalls": 165,
+      "geoOpCount": 487,
+      "hash": "0da4e527f8d39418",
+      "unbalancedStack": 0,
+      "watermarkCount": 1
+    },
+    {
+      "t": 25,
+      "sceneId": "T6_BATHROOM_APPEAL",
+      "drawCalls": 125,
+      "geoOpCount": 457,
+      "hash": "5f53e279fbc203db",
+      "unbalancedStack": 0,
+      "watermarkCount": 1
+    },
+    {
+      "t": 30,
+      "sceneId": "T6B_FAUCET_WATER",
+      "drawCalls": 125,
+      "geoOpCount": 418,
+      "hash": "562faaf688c6c652",
+      "unbalancedStack": 0,
+      "watermarkCount": 1
+    },
+    {
+      "t": 47.56,
+      "sceneId": "T9_VET_CLOSING",
+      "drawCalls": 192,
+      "geoOpCount": 615,
+      "hash": "3f886283ad1214c5",
+      "unbalancedStack": 0,
+      "watermarkCount": 1
+    }
+  ],
+  "motionBursts": [
+    {
+      "label": "T1_hook_motion",
+      "frameCount": 6,
+      "uniqueHashes": 6,
+      "allMoving": true,
+      "minDrawCalls": 190
+    },
+    {
+      "label": "T2_under_door_paw",
+      "frameCount": 6,
+      "uniqueHashes": 6,
+      "allMoving": true,
+      "minDrawCalls": 92
+    },
+    {
+      "label": "T4_follow_walk",
+      "frameCount": 6,
+      "uniqueHashes": 6,
+      "allMoving": true,
+      "minDrawCalls": 198
+    },
+    {
+      "label": "T5_leg_rub_pet",
+      "frameCount": 6,
+      "uniqueHashes": 6,
+      "allMoving": true,
+      "minDrawCalls": 165
+    },
+    {
+      "label": "T6B_faucet_drops",
+      "frameCount": 6,
+      "uniqueHashes": 6,
+      "allMoving": true,
+      "minDrawCalls": 125
+    },
+    {
+      "label": "T9_loop_bridge",
+      "frameCount": 6,
+      "uniqueHashes": 6,
+      "allMoving": true,
+      "minDrawCalls": 192
+    }
+  ]
+}

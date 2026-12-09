@@ -1,0 +1,1202 @@
+{
+  "engineVersion": "3.5",
+  "videoId": "bathroom",
+  "audioFileName": "Zuhal_Tuvalet_Takibi.mp3",
+  "audioDurationSec": 47.568938,
+  "voiceModel": "eleven_pvc_v4 (Zuhal - Turkish Narrator, s50_sim75)",
+  "alignmentStatus": "estimated_sentence_alignment",
+  "verifiedWordLevel": false,
+  "fallbackReason": "Orijinal ElevenLabs alignment JSON mevcut değil, ELEVENLABS_API_KEY ortamda tanımlı değil (ayrıca kullanıcı onayı olmadan ücretli çağrı yasak) ve yerel ASR (whisper/vosk) kurulu değil. Gerçek FFmpeg silencedetect alt-cümle konuşma aralıkları + Türkçe hece ağırlığı (Seviye 4: estimated_sentence_alignment) kullanıldı.",
+  "attemptedLevels": [
+    {
+      "level": "provider_alignment",
+      "available": false,
+      "reason": "ELEVENLABS_API_KEY tanımlı değil ve mevcut MP3 yanında provider alignment JSON dosyası bulunmuyor."
+    },
+    {
+      "level": "forced_alignment",
+      "available": false,
+      "reason": "ELEVENLABS_API_KEY tanımlı değil; ElevenLabs /v1/forced-alignment çağrısı yapılamadı."
+    },
+    {
+      "level": "local_word_alignment",
+      "available": false,
+      "reason": "Ortamda whisper, faster-whisper veya vosk kurulu değil."
+    },
+    {
+      "level": "estimated_sentence_alignment",
+      "available": true,
+      "reason": "FFmpeg silencedetect (-32dB, d=0.14s) ile 17 sessizlik aralığı ölçüldü; alt-cümle konuşma blokları hizalanıp kelime içi zamanlar Türkçe hece ağırlığıyla tahmin edildi."
+    },
+    {
+      "level": "estimated_word_fallback",
+      "available": true,
+      "reason": "Yedek seviye (Seviye 4 başarıyla kullanıldığı için devreye girmedi)."
+    }
+  ],
+  "originalText": "Kapıyı kapattığınız an kediniz tuvalete peşinizden mi geliyor? Endişelenmeyin. Bu davranışın arkasında üç doğal içgüdü vardır. İlki, bölge hissidir. Kediler evi tamamen kendi güvenli alanları sayar. Kapalı bir kapı ise göremedikleri ve kontrol edemedikleri bir oda demektir. İkincisi ise güven bağıdır. Yanınızda durarak, gözleriyle size bakarak size olan güvenlerini gösterirler. Üçüncüsü, banyo ortamıdır. Serin fayanslar, akan su sesleri ve sizin sakin duruşunuz onlara çok cazip gelir. Kısacası bu alışkanlık çoğu zaman güven ve merak işaretidir. Ancak kedinizde aniden aşırı yapışkanlık, huzursuzluk veya sık miyavlama başlarsa, stres ya da sağlık sorunlarına karşı veteriner hekiminize danışmayı unutmayın.",
+  "normalizedText": "Kapıyı kapattığınız an kediniz tuvalete peşinizden mi geliyor? Endişelenmeyin. Bu davranışın arkasında üç doğal içgüdü vardır. İlki, bölge hissidir. Kediler evi tamamen kendi güvenli alanları sayar. Kapalı bir kapı ise göremedikleri ve kontrol edemedikleri bir oda demektir. İkincisi ise güven bağıdır. Yanınızda durarak, gözleriyle size bakarak size olan güvenlerini gösterirler. Üçüncüsü, banyo ortamıdır. Serin fayanslar, akan su sesleri ve sizin sakin duruşunuz onlara çok cazip gelir. Kısacası bu alışkanlık çoğu zaman güven ve merak işaretidir. Ancak kedinizde aniden aşırı yapışkanlık, huzursuzluk veya sık miyavlama başlarsa, stres ya da sağlık sorunlarına karşı veteriner hekiminize danışmayı unutmayın.",
+  "characterAlignment": null,
+  "words": [
+    {
+      "word": "Kapıyı",
+      "start": 0,
+      "end": 0.4051,
+      "sceneId": "T1_DOOR_PEEK",
+      "cueId": "t-cue-1",
+      "isEstimated": true,
+      "syllables": 3
+    },
+    {
+      "word": "kapattığınız",
+      "start": 0.4051,
+      "end": 1.0802,
+      "sceneId": "T1_DOOR_PEEK",
+      "cueId": "t-cue-1",
+      "isEstimated": true,
+      "syllables": 5
+    },
+    {
+      "word": "an",
+      "start": 1.0802,
+      "end": 1.2152,
+      "sceneId": "T1_DOOR_PEEK",
+      "cueId": "t-cue-1",
+      "isEstimated": true,
+      "syllables": 1
+    },
+    {
+      "word": "kediniz",
+      "start": 1.2152,
+      "end": 1.6203,
+      "sceneId": "T1_DOOR_PEEK",
+      "cueId": "t-cue-1",
+      "isEstimated": true,
+      "syllables": 3
+    },
+    {
+      "word": "tuvalete",
+      "start": 1.6203,
+      "end": 2.1604,
+      "sceneId": "T1_DOOR_PEEK",
+      "cueId": "t-cue-1",
+      "isEstimated": true,
+      "syllables": 4
+    },
+    {
+      "word": "peşinizden",
+      "start": 2.1604,
+      "end": 2.7004,
+      "sceneId": "T1_DOOR_PEEK",
+      "cueId": "t-cue-1",
+      "isEstimated": true,
+      "syllables": 4
+    },
+    {
+      "word": "mi",
+      "start": 2.7004,
+      "end": 2.8355,
+      "sceneId": "T1_DOOR_PEEK",
+      "cueId": "t-cue-1",
+      "isEstimated": true,
+      "syllables": 1
+    },
+    {
+      "word": "geliyor?",
+      "start": 2.8355,
+      "end": 3.3148,
+      "sceneId": "T1_DOOR_PEEK",
+      "cueId": "t-cue-1",
+      "isEstimated": true,
+      "syllables": 3
+    },
+    {
+      "word": "Endişelenmeyin.",
+      "start": 3.7762,
+      "end": 4.6353,
+      "sceneId": "T2_THREE_INSTINCTS",
+      "cueId": "t-cue-2",
+      "isEstimated": true,
+      "syllables": 6
+    },
+    {
+      "word": "Bu",
+      "start": 5.0172,
+      "end": 5.1673,
+      "sceneId": "T2_THREE_INSTINCTS",
+      "cueId": "t-cue-2",
+      "isEstimated": true,
+      "syllables": 1
+    },
+    {
+      "word": "davranışın",
+      "start": 5.1673,
+      "end": 5.7675,
+      "sceneId": "T2_THREE_INSTINCTS",
+      "cueId": "t-cue-2",
+      "isEstimated": true,
+      "syllables": 4
+    },
+    {
+      "word": "arkasında",
+      "start": 5.7675,
+      "end": 6.3678,
+      "sceneId": "T2_THREE_INSTINCTS",
+      "cueId": "t-cue-2",
+      "isEstimated": true,
+      "syllables": 4
+    },
+    {
+      "word": "üç",
+      "start": 6.3678,
+      "end": 6.5179,
+      "sceneId": "T2_THREE_INSTINCTS",
+      "cueId": "t-cue-2",
+      "isEstimated": true,
+      "syllables": 1
+    },
+    {
+      "word": "doğal",
+      "start": 6.5179,
+      "end": 6.818,
+      "sceneId": "T2_THREE_INSTINCTS",
+      "cueId": "t-cue-2",
+      "isEstimated": true,
+      "syllables": 2
+    },
+    {
+      "word": "içgüdü",
+      "start": 6.818,
+      "end": 7.2682,
+      "sceneId": "T2_THREE_INSTINCTS",
+      "cueId": "t-cue-2",
+      "isEstimated": true,
+      "syllables": 3
+    },
+    {
+      "word": "vardır.",
+      "start": 7.2682,
+      "end": 7.6509,
+      "sceneId": "T2_THREE_INSTINCTS",
+      "cueId": "t-cue-2",
+      "isEstimated": true,
+      "syllables": 2
+    },
+    {
+      "word": "İlki,",
+      "start": 8.1117,
+      "end": 8.5493,
+      "sceneId": "T3_TERRITORY_HOME",
+      "cueId": "t-cue-3",
+      "isEstimated": true,
+      "syllables": 2
+    },
+    {
+      "word": "bölge",
+      "start": 8.7053,
+      "end": 9.0329,
+      "sceneId": "T3_TERRITORY_HOME",
+      "cueId": "t-cue-3",
+      "isEstimated": true,
+      "syllables": 2
+    },
+    {
+      "word": "hissidir.",
+      "start": 9.0329,
+      "end": 9.6145,
+      "sceneId": "T3_TERRITORY_HOME",
+      "cueId": "t-cue-3",
+      "isEstimated": true,
+      "syllables": 3
+    },
+    {
+      "word": "Kediler",
+      "start": 10.1557,
+      "end": 10.6005,
+      "sceneId": "T3_TERRITORY_HOME",
+      "cueId": "t-cue-3",
+      "isEstimated": true,
+      "syllables": 3
+    },
+    {
+      "word": "evi",
+      "start": 10.6005,
+      "end": 10.897,
+      "sceneId": "T3_TERRITORY_HOME",
+      "cueId": "t-cue-3",
+      "isEstimated": true,
+      "syllables": 2
+    },
+    {
+      "word": "tamamen",
+      "start": 10.897,
+      "end": 11.3418,
+      "sceneId": "T3_TERRITORY_HOME",
+      "cueId": "t-cue-3",
+      "isEstimated": true,
+      "syllables": 3
+    },
+    {
+      "word": "kendi",
+      "start": 11.3418,
+      "end": 11.6383,
+      "sceneId": "T3_TERRITORY_HOME",
+      "cueId": "t-cue-3",
+      "isEstimated": true,
+      "syllables": 2
+    },
+    {
+      "word": "güvenli",
+      "start": 11.6383,
+      "end": 12.0831,
+      "sceneId": "T3_TERRITORY_HOME",
+      "cueId": "t-cue-3",
+      "isEstimated": true,
+      "syllables": 3
+    },
+    {
+      "word": "alanları",
+      "start": 12.0831,
+      "end": 12.6761,
+      "sceneId": "T3_TERRITORY_HOME",
+      "cueId": "t-cue-3",
+      "isEstimated": true,
+      "syllables": 4
+    },
+    {
+      "word": "sayar.",
+      "start": 12.6761,
+      "end": 13.0542,
+      "sceneId": "T3_TERRITORY_HOME",
+      "cueId": "t-cue-3",
+      "isEstimated": true,
+      "syllables": 2
+    },
+    {
+      "word": "Kapalı",
+      "start": 13.4904,
+      "end": 13.9105,
+      "sceneId": "T4_CLOSED_DOOR",
+      "cueId": "t-cue-4",
+      "isEstimated": true,
+      "syllables": 3
+    },
+    {
+      "word": "bir",
+      "start": 13.9105,
+      "end": 14.0505,
+      "sceneId": "T4_CLOSED_DOOR",
+      "cueId": "t-cue-4",
+      "isEstimated": true,
+      "syllables": 1
+    },
+    {
+      "word": "kapı",
+      "start": 14.0505,
+      "end": 14.3305,
+      "sceneId": "T4_CLOSED_DOOR",
+      "cueId": "t-cue-4",
+      "isEstimated": true,
+      "syllables": 2
+    },
+    {
+      "word": "ise",
+      "start": 14.3305,
+      "end": 14.6106,
+      "sceneId": "T4_CLOSED_DOOR",
+      "cueId": "t-cue-4",
+      "isEstimated": true,
+      "syllables": 2
+    },
+    {
+      "word": "göremedikleri",
+      "start": 14.6106,
+      "end": 15.4507,
+      "sceneId": "T4_CLOSED_DOOR",
+      "cueId": "t-cue-4",
+      "isEstimated": true,
+      "syllables": 6
+    },
+    {
+      "word": "ve",
+      "start": 15.4507,
+      "end": 15.5907,
+      "sceneId": "T4_CLOSED_DOOR",
+      "cueId": "t-cue-4",
+      "isEstimated": true,
+      "syllables": 1
+    },
+    {
+      "word": "kontrol",
+      "start": 15.5907,
+      "end": 15.8707,
+      "sceneId": "T4_CLOSED_DOOR",
+      "cueId": "t-cue-4",
+      "isEstimated": true,
+      "syllables": 2
+    },
+    {
+      "word": "edemedikleri",
+      "start": 15.8707,
+      "end": 16.7109,
+      "sceneId": "T4_CLOSED_DOOR",
+      "cueId": "t-cue-4",
+      "isEstimated": true,
+      "syllables": 6
+    },
+    {
+      "word": "bir",
+      "start": 16.7109,
+      "end": 16.8509,
+      "sceneId": "T4_CLOSED_DOOR",
+      "cueId": "t-cue-4",
+      "isEstimated": true,
+      "syllables": 1
+    },
+    {
+      "word": "oda",
+      "start": 16.8509,
+      "end": 17.1309,
+      "sceneId": "T4_CLOSED_DOOR",
+      "cueId": "t-cue-4",
+      "isEstimated": true,
+      "syllables": 2
+    },
+    {
+      "word": "demektir.",
+      "start": 17.1309,
+      "end": 17.628,
+      "sceneId": "T4_CLOSED_DOOR",
+      "cueId": "t-cue-4",
+      "isEstimated": true,
+      "syllables": 3
+    },
+    {
+      "word": "İkincisi",
+      "start": 18.1333,
+      "end": 18.7347,
+      "sceneId": "T5_SOCIAL_BOND",
+      "cueId": "t-cue-5",
+      "isEstimated": true,
+      "syllables": 4
+    },
+    {
+      "word": "ise",
+      "start": 18.7347,
+      "end": 19.0353,
+      "sceneId": "T5_SOCIAL_BOND",
+      "cueId": "t-cue-5",
+      "isEstimated": true,
+      "syllables": 2
+    },
+    {
+      "word": "güven",
+      "start": 19.0353,
+      "end": 19.336,
+      "sceneId": "T5_SOCIAL_BOND",
+      "cueId": "t-cue-5",
+      "isEstimated": true,
+      "syllables": 2
+    },
+    {
+      "word": "bağıdır.",
+      "start": 19.336,
+      "end": 19.8697,
+      "sceneId": "T5_SOCIAL_BOND",
+      "cueId": "t-cue-5",
+      "isEstimated": true,
+      "syllables": 3
+    },
+    {
+      "word": "Yanınızda",
+      "start": 20.2997,
+      "end": 20.85,
+      "sceneId": "T5_SOCIAL_BOND",
+      "cueId": "t-cue-5",
+      "isEstimated": true,
+      "syllables": 4
+    },
+    {
+      "word": "durarak,",
+      "start": 20.85,
+      "end": 21.3109,
+      "sceneId": "T5_SOCIAL_BOND",
+      "cueId": "t-cue-5",
+      "isEstimated": true,
+      "syllables": 3
+    },
+    {
+      "word": "gözleriyle",
+      "start": 21.4739,
+      "end": 22.0573,
+      "sceneId": "T5_SOCIAL_BOND",
+      "cueId": "t-cue-5",
+      "isEstimated": true,
+      "syllables": 4
+    },
+    {
+      "word": "size",
+      "start": 22.0573,
+      "end": 22.349,
+      "sceneId": "T5_SOCIAL_BOND",
+      "cueId": "t-cue-5",
+      "isEstimated": true,
+      "syllables": 2
+    },
+    {
+      "word": "bakarak",
+      "start": 22.349,
+      "end": 22.7866,
+      "sceneId": "T5_SOCIAL_BOND",
+      "cueId": "t-cue-5",
+      "isEstimated": true,
+      "syllables": 3
+    },
+    {
+      "word": "size",
+      "start": 22.7866,
+      "end": 23.0783,
+      "sceneId": "T5_SOCIAL_BOND",
+      "cueId": "t-cue-5",
+      "isEstimated": true,
+      "syllables": 2
+    },
+    {
+      "word": "olan",
+      "start": 23.0783,
+      "end": 23.37,
+      "sceneId": "T5_SOCIAL_BOND",
+      "cueId": "t-cue-5",
+      "isEstimated": true,
+      "syllables": 2
+    },
+    {
+      "word": "güvenlerini",
+      "start": 23.37,
+      "end": 24.0993,
+      "sceneId": "T5_SOCIAL_BOND",
+      "cueId": "t-cue-5",
+      "isEstimated": true,
+      "syllables": 5
+    },
+    {
+      "word": "gösterirler.",
+      "start": 24.0993,
+      "end": 24.7629,
+      "sceneId": "T5_SOCIAL_BOND",
+      "cueId": "t-cue-5",
+      "isEstimated": true,
+      "syllables": 4
+    },
+    {
+      "word": "Üçüncüsü,",
+      "start": 25.2301,
+      "end": 25.9792,
+      "sceneId": "T6_BATHROOM_APPEAL",
+      "cueId": "t-cue-6",
+      "isEstimated": true,
+      "syllables": 4
+    },
+    {
+      "word": "banyo",
+      "start": 25.9792,
+      "end": 26.3276,
+      "sceneId": "T6_BATHROOM_APPEAL",
+      "cueId": "t-cue-6",
+      "isEstimated": true,
+      "syllables": 2
+    },
+    {
+      "word": "ortamıdır.",
+      "start": 26.3276,
+      "end": 27.5377,
+      "sceneId": "T6_BATHROOM_APPEAL",
+      "cueId": "t-cue-6",
+      "isEstimated": true,
+      "syllables": 4
+    },
+    {
+      "word": "Serin",
+      "start": 27.5377,
+      "end": 27.8861,
+      "sceneId": "T6_BATHROOM_APPEAL",
+      "cueId": "t-cue-6",
+      "isEstimated": true,
+      "syllables": 2
+    },
+    {
+      "word": "fayanslar,",
+      "start": 27.8861,
+      "end": 28.461,
+      "sceneId": "T6_BATHROOM_APPEAL",
+      "cueId": "t-cue-6",
+      "isEstimated": true,
+      "syllables": 3
+    },
+    {
+      "word": "akan",
+      "start": 28.6149,
+      "end": 28.9646,
+      "sceneId": "T6B_FAUCET_WATER",
+      "cueId": "t-cue-7",
+      "isEstimated": true,
+      "syllables": 2
+    },
+    {
+      "word": "su",
+      "start": 28.9646,
+      "end": 29.1395,
+      "sceneId": "T6B_FAUCET_WATER",
+      "cueId": "t-cue-7",
+      "isEstimated": true,
+      "syllables": 1
+    },
+    {
+      "word": "sesleri",
+      "start": 29.1395,
+      "end": 29.664,
+      "sceneId": "T6B_FAUCET_WATER",
+      "cueId": "t-cue-7",
+      "isEstimated": true,
+      "syllables": 3
+    },
+    {
+      "word": "ve",
+      "start": 29.664,
+      "end": 29.8389,
+      "sceneId": "T6B_FAUCET_WATER",
+      "cueId": "t-cue-7",
+      "isEstimated": true,
+      "syllables": 1
+    },
+    {
+      "word": "sizin",
+      "start": 29.8389,
+      "end": 30.1886,
+      "sceneId": "T6B_FAUCET_WATER",
+      "cueId": "t-cue-7",
+      "isEstimated": true,
+      "syllables": 2
+    },
+    {
+      "word": "sakin",
+      "start": 30.1886,
+      "end": 30.5383,
+      "sceneId": "T6B_FAUCET_WATER",
+      "cueId": "t-cue-7",
+      "isEstimated": true,
+      "syllables": 2
+    },
+    {
+      "word": "duruşunuz",
+      "start": 30.5383,
+      "end": 31.2378,
+      "sceneId": "T6B_FAUCET_WATER",
+      "cueId": "t-cue-7",
+      "isEstimated": true,
+      "syllables": 4
+    },
+    {
+      "word": "onlara",
+      "start": 31.2378,
+      "end": 31.7623,
+      "sceneId": "T6B_FAUCET_WATER",
+      "cueId": "t-cue-7",
+      "isEstimated": true,
+      "syllables": 3
+    },
+    {
+      "word": "çok",
+      "start": 31.7623,
+      "end": 31.9372,
+      "sceneId": "T6B_FAUCET_WATER",
+      "cueId": "t-cue-7",
+      "isEstimated": true,
+      "syllables": 1
+    },
+    {
+      "word": "cazip",
+      "start": 31.9372,
+      "end": 32.2869,
+      "sceneId": "T6B_FAUCET_WATER",
+      "cueId": "t-cue-7",
+      "isEstimated": true,
+      "syllables": 2
+    },
+    {
+      "word": "gelir.",
+      "start": 32.2869,
+      "end": 32.7328,
+      "sceneId": "T6B_FAUCET_WATER",
+      "cueId": "t-cue-7",
+      "isEstimated": true,
+      "syllables": 2
+    },
+    {
+      "word": "Kısacası",
+      "start": 33.1842,
+      "end": 33.8327,
+      "sceneId": "T7_TRUST_SUMMARY",
+      "cueId": "t-cue-8",
+      "isEstimated": true,
+      "syllables": 4
+    },
+    {
+      "word": "bu",
+      "start": 33.8327,
+      "end": 33.9948,
+      "sceneId": "T7_TRUST_SUMMARY",
+      "cueId": "t-cue-8",
+      "isEstimated": true,
+      "syllables": 1
+    },
+    {
+      "word": "alışkanlık",
+      "start": 33.9948,
+      "end": 34.6433,
+      "sceneId": "T7_TRUST_SUMMARY",
+      "cueId": "t-cue-8",
+      "isEstimated": true,
+      "syllables": 4
+    },
+    {
+      "word": "çoğu",
+      "start": 34.6433,
+      "end": 34.9676,
+      "sceneId": "T7_TRUST_SUMMARY",
+      "cueId": "t-cue-8",
+      "isEstimated": true,
+      "syllables": 2
+    },
+    {
+      "word": "zaman",
+      "start": 34.9676,
+      "end": 35.2918,
+      "sceneId": "T7_TRUST_SUMMARY",
+      "cueId": "t-cue-8",
+      "isEstimated": true,
+      "syllables": 2
+    },
+    {
+      "word": "güven",
+      "start": 35.2918,
+      "end": 35.616,
+      "sceneId": "T7_TRUST_SUMMARY",
+      "cueId": "t-cue-8",
+      "isEstimated": true,
+      "syllables": 2
+    },
+    {
+      "word": "ve",
+      "start": 35.616,
+      "end": 35.7782,
+      "sceneId": "T7_TRUST_SUMMARY",
+      "cueId": "t-cue-8",
+      "isEstimated": true,
+      "syllables": 1
+    },
+    {
+      "word": "merak",
+      "start": 35.7782,
+      "end": 36.1024,
+      "sceneId": "T7_TRUST_SUMMARY",
+      "cueId": "t-cue-8",
+      "isEstimated": true,
+      "syllables": 2
+    },
+    {
+      "word": "işaretidir.",
+      "start": 36.1024,
+      "end": 37.0022,
+      "sceneId": "T7_TRUST_SUMMARY",
+      "cueId": "t-cue-8",
+      "isEstimated": true,
+      "syllables": 5
+    },
+    {
+      "word": "Ancak",
+      "start": 37.4012,
+      "end": 37.7369,
+      "sceneId": "T8_WATCH_CHANGES",
+      "cueId": "t-cue-9",
+      "isEstimated": true,
+      "syllables": 2
+    },
+    {
+      "word": "kedinizde",
+      "start": 37.7369,
+      "end": 38.4084,
+      "sceneId": "T8_WATCH_CHANGES",
+      "cueId": "t-cue-9",
+      "isEstimated": true,
+      "syllables": 4
+    },
+    {
+      "word": "aniden",
+      "start": 38.4084,
+      "end": 38.912,
+      "sceneId": "T8_WATCH_CHANGES",
+      "cueId": "t-cue-9",
+      "isEstimated": true,
+      "syllables": 3
+    },
+    {
+      "word": "aşırı",
+      "start": 38.912,
+      "end": 39.4157,
+      "sceneId": "T8_WATCH_CHANGES",
+      "cueId": "t-cue-9",
+      "isEstimated": true,
+      "syllables": 3
+    },
+    {
+      "word": "yapışkanlık,",
+      "start": 39.4157,
+      "end": 40.1459,
+      "sceneId": "T8_WATCH_CHANGES",
+      "cueId": "t-cue-9",
+      "isEstimated": true,
+      "syllables": 4
+    },
+    {
+      "word": "huzursuzluk",
+      "start": 40.3674,
+      "end": 41.0856,
+      "sceneId": "T8_WATCH_CHANGES",
+      "cueId": "t-cue-9",
+      "isEstimated": true,
+      "syllables": 4
+    },
+    {
+      "word": "veya",
+      "start": 41.0856,
+      "end": 41.4447,
+      "sceneId": "T8_WATCH_CHANGES",
+      "cueId": "t-cue-9",
+      "isEstimated": true,
+      "syllables": 2
+    },
+    {
+      "word": "sık",
+      "start": 41.4447,
+      "end": 41.6242,
+      "sceneId": "T8_WATCH_CHANGES",
+      "cueId": "t-cue-9",
+      "isEstimated": true,
+      "syllables": 1
+    },
+    {
+      "word": "miyavlama",
+      "start": 41.6242,
+      "end": 42.3424,
+      "sceneId": "T8_WATCH_CHANGES",
+      "cueId": "t-cue-9",
+      "isEstimated": true,
+      "syllables": 4
+    },
+    {
+      "word": "başlarsa,",
+      "start": 42.3424,
+      "end": 42.9439,
+      "sceneId": "T8_WATCH_CHANGES",
+      "cueId": "t-cue-9",
+      "isEstimated": true,
+      "syllables": 3
+    },
+    {
+      "word": "stres",
+      "start": 43.2019,
+      "end": 43.3408,
+      "sceneId": "T9_VET_CLOSING",
+      "cueId": "t-cue-10",
+      "isEstimated": true,
+      "syllables": 1
+    },
+    {
+      "word": "ya",
+      "start": 43.3408,
+      "end": 43.4796,
+      "sceneId": "T9_VET_CLOSING",
+      "cueId": "t-cue-10",
+      "isEstimated": true,
+      "syllables": 1
+    },
+    {
+      "word": "da",
+      "start": 43.4796,
+      "end": 43.6185,
+      "sceneId": "T9_VET_CLOSING",
+      "cueId": "t-cue-10",
+      "isEstimated": true,
+      "syllables": 1
+    },
+    {
+      "word": "sağlık",
+      "start": 43.6185,
+      "end": 43.8962,
+      "sceneId": "T9_VET_CLOSING",
+      "cueId": "t-cue-10",
+      "isEstimated": true,
+      "syllables": 2
+    },
+    {
+      "word": "sorunlarına",
+      "start": 43.8962,
+      "end": 44.5905,
+      "sceneId": "T9_VET_CLOSING",
+      "cueId": "t-cue-10",
+      "isEstimated": true,
+      "syllables": 5
+    },
+    {
+      "word": "karşı",
+      "start": 44.5905,
+      "end": 44.8683,
+      "sceneId": "T9_VET_CLOSING",
+      "cueId": "t-cue-10",
+      "isEstimated": true,
+      "syllables": 2
+    },
+    {
+      "word": "veteriner",
+      "start": 44.8683,
+      "end": 45.4237,
+      "sceneId": "T9_VET_CLOSING",
+      "cueId": "t-cue-10",
+      "isEstimated": true,
+      "syllables": 4
+    },
+    {
+      "word": "hekiminize",
+      "start": 45.4237,
+      "end": 46.118,
+      "sceneId": "T9_VET_CLOSING",
+      "cueId": "t-cue-10",
+      "isEstimated": true,
+      "syllables": 5
+    },
+    {
+      "word": "danışmayı",
+      "start": 46.118,
+      "end": 46.6735,
+      "sceneId": "T9_VET_CLOSING",
+      "cueId": "t-cue-10",
+      "isEstimated": true,
+      "syllables": 4
+    },
+    {
+      "word": "unutmayın.",
+      "start": 46.6735,
+      "end": 47.3053,
+      "sceneId": "T9_VET_CLOSING",
+      "cueId": "t-cue-10",
+      "isEstimated": true,
+      "syllables": 4
+    }
+  ],
+  "sentences": [
+    {
+      "text": "Kapıyı kapattığınız an kediniz tuvalete peşinizden mi geliyor?",
+      "start": 0,
+      "end": 3.3148,
+      "sceneId": "T1_DOOR_PEEK",
+      "cueId": "t-cue-1",
+      "isEstimated": true
+    },
+    {
+      "text": "Endişelenmeyin.",
+      "start": 3.7762,
+      "end": 4.6353,
+      "sceneId": "T2_THREE_INSTINCTS",
+      "cueId": "t-cue-2",
+      "isEstimated": true
+    },
+    {
+      "text": "Bu davranışın arkasında üç doğal içgüdü vardır.",
+      "start": 5.0172,
+      "end": 7.6509,
+      "sceneId": "T2_THREE_INSTINCTS",
+      "cueId": "t-cue-2",
+      "isEstimated": true
+    },
+    {
+      "text": "İlki,",
+      "start": 8.1117,
+      "end": 8.5493,
+      "sceneId": "T3_TERRITORY_HOME",
+      "cueId": "t-cue-3",
+      "isEstimated": true
+    },
+    {
+      "text": "bölge hissidir.",
+      "start": 8.7053,
+      "end": 9.6145,
+      "sceneId": "T3_TERRITORY_HOME",
+      "cueId": "t-cue-3",
+      "isEstimated": true
+    },
+    {
+      "text": "Kediler evi tamamen kendi güvenli alanları sayar.",
+      "start": 10.1557,
+      "end": 13.0542,
+      "sceneId": "T3_TERRITORY_HOME",
+      "cueId": "t-cue-3",
+      "isEstimated": true
+    },
+    {
+      "text": "Kapalı bir kapı ise göremedikleri ve kontrol edemedikleri bir oda demektir.",
+      "start": 13.4904,
+      "end": 17.628,
+      "sceneId": "T4_CLOSED_DOOR",
+      "cueId": "t-cue-4",
+      "isEstimated": true
+    },
+    {
+      "text": "İkincisi ise güven bağıdır.",
+      "start": 18.1333,
+      "end": 19.8697,
+      "sceneId": "T5_SOCIAL_BOND",
+      "cueId": "t-cue-5",
+      "isEstimated": true
+    },
+    {
+      "text": "Yanınızda durarak,",
+      "start": 20.2997,
+      "end": 21.3109,
+      "sceneId": "T5_SOCIAL_BOND",
+      "cueId": "t-cue-5",
+      "isEstimated": true
+    },
+    {
+      "text": "gözleriyle size bakarak size olan güvenlerini gösterirler.",
+      "start": 21.4739,
+      "end": 24.7629,
+      "sceneId": "T5_SOCIAL_BOND",
+      "cueId": "t-cue-5",
+      "isEstimated": true
+    },
+    {
+      "text": "Üçüncüsü, banyo ortamıdır. Serin fayanslar,",
+      "start": 25.2301,
+      "end": 28.461,
+      "sceneId": "T6_BATHROOM_APPEAL",
+      "cueId": "t-cue-6",
+      "isEstimated": true
+    },
+    {
+      "text": "akan su sesleri ve sizin sakin duruşunuz onlara çok cazip gelir.",
+      "start": 28.6149,
+      "end": 32.7328,
+      "sceneId": "T6B_FAUCET_WATER",
+      "cueId": "t-cue-7",
+      "isEstimated": true
+    },
+    {
+      "text": "Kısacası bu alışkanlık çoğu zaman güven ve merak işaretidir.",
+      "start": 33.1842,
+      "end": 37.0022,
+      "sceneId": "T7_TRUST_SUMMARY",
+      "cueId": "t-cue-8",
+      "isEstimated": true
+    },
+    {
+      "text": "Ancak kedinizde aniden aşırı yapışkanlık,",
+      "start": 37.4012,
+      "end": 40.1459,
+      "sceneId": "T8_WATCH_CHANGES",
+      "cueId": "t-cue-9",
+      "isEstimated": true
+    },
+    {
+      "text": "huzursuzluk veya sık miyavlama başlarsa,",
+      "start": 40.3674,
+      "end": 42.9439,
+      "sceneId": "T8_WATCH_CHANGES",
+      "cueId": "t-cue-9",
+      "isEstimated": true
+    },
+    {
+      "text": "stres ya da sağlık sorunlarına karşı veteriner hekiminize danışmayı unutmayın.",
+      "start": 43.2019,
+      "end": 47.3053,
+      "sceneId": "T9_VET_CLOSING",
+      "cueId": "t-cue-10",
+      "isEstimated": true
+    }
+  ],
+  "measuredSilenceIntervals": [
+    {
+      "start": 3.3148,
+      "end": 3.7762,
+      "duration": 0.4614
+    },
+    {
+      "start": 4.6353,
+      "end": 5.0172,
+      "duration": 0.3819
+    },
+    {
+      "start": 7.6509,
+      "end": 8.1117,
+      "duration": 0.4609
+    },
+    {
+      "start": 8.5493,
+      "end": 8.7053,
+      "duration": 0.156
+    },
+    {
+      "start": 9.6145,
+      "end": 10.1557,
+      "duration": 0.5412
+    },
+    {
+      "start": 13.0542,
+      "end": 13.4904,
+      "duration": 0.4363
+    },
+    {
+      "start": 17.628,
+      "end": 18.1333,
+      "duration": 0.5053
+    },
+    {
+      "start": 19.8697,
+      "end": 20.2997,
+      "duration": 0.43
+    },
+    {
+      "start": 21.3109,
+      "end": 21.4739,
+      "duration": 0.1629
+    },
+    {
+      "start": 24.7629,
+      "end": 25.2301,
+      "duration": 0.4672
+    },
+    {
+      "start": 26.9478,
+      "end": 27.374,
+      "duration": 0.4262
+    },
+    {
+      "start": 28.461,
+      "end": 28.6149,
+      "duration": 0.1538
+    },
+    {
+      "start": 32.7328,
+      "end": 33.1842,
+      "duration": 0.4514
+    },
+    {
+      "start": 37.0022,
+      "end": 37.4012,
+      "duration": 0.399
+    },
+    {
+      "start": 40.1459,
+      "end": 40.3674,
+      "duration": 0.2215
+    },
+    {
+      "start": 42.9439,
+      "end": 43.2019,
+      "duration": 0.2579
+    },
+    {
+      "start": 47.3053,
+      "end": 47.569,
+      "duration": 0.2637
+    }
+  ],
+  "measuredSpeechIntervals": [
+    {
+      "start": 0,
+      "end": 3.3148,
+      "duration": 3.3148
+    },
+    {
+      "start": 3.7762,
+      "end": 4.6353,
+      "duration": 0.8591
+    },
+    {
+      "start": 5.0172,
+      "end": 7.6509,
+      "duration": 2.6337
+    },
+    {
+      "start": 8.1117,
+      "end": 8.5493,
+      "duration": 0.4376
+    },
+    {
+      "start": 8.7053,
+      "end": 9.6145,
+      "duration": 0.9092
+    },
+    {
+      "start": 10.1557,
+      "end": 13.0542,
+      "duration": 2.8985
+    },
+    {
+      "start": 13.4904,
+      "end": 17.628,
+      "duration": 4.1376
+    },
+    {
+      "start": 18.1333,
+      "end": 19.8697,
+      "duration": 1.7364
+    },
+    {
+      "start": 20.2997,
+      "end": 21.3109,
+      "duration": 1.0112
+    },
+    {
+      "start": 21.4739,
+      "end": 24.7629,
+      "duration": 3.289
+    },
+    {
+      "start": 25.2301,
+      "end": 26.9478,
+      "duration": 1.7177
+    },
+    {
+      "start": 27.374,
+      "end": 28.461,
+      "duration": 1.087
+    },
+    {
+      "start": 28.6149,
+      "end": 32.7328,
+      "duration": 4.1179
+    },
+    {
+      "start": 33.1842,
+      "end": 37.0022,
+      "duration": 3.818
+    },
+    {
+      "start": 37.4012,
+      "end": 40.1459,
+      "duration": 2.7447
+    },
+    {
+      "start": 40.3674,
+      "end": 42.9439,
+      "duration": 2.5765
+    },
+    {
+      "start": 43.2019,
+      "end": 47.3053,
+      "duration": 4.1034
+    }
+  ],
+  "generatedAt": "2026-12-05T13:21:00.339Z"
+}

@@ -1,0 +1,258 @@
+{
+  "version": "3.6.2",
+  "generatedAt": "2026-12-06T15:14:43.951Z",
+  "awaitingUserVisualApproval": true,
+  "bathroomVideoReRendered": false,
+  "renderEngine": "Canvas 2D stylized 2.5D cubic Bézier / Catmull-Rom envelopes + layered gradients (NOT real 3D mesh)",
+  "proportionValidation": [
+    {
+      "id": "VETNOT_CAT_01",
+      "status": "PASS",
+      "metrics": {
+        "ribcageDepthPx": 42.5,
+        "lumbarWaistPx": 31.5,
+        "lumbarTuckRatio": 0.74,
+        "hindLimbTaperRatio": 2.67,
+        "foreLimbTaperRatio": 2.14,
+        "digitigradeStance": true,
+        "dualModeSupported": false
+      },
+      "checks": [
+        {
+          "name": "S-Curve Spine & Lumbar Tuck (anti-cylinder)",
+          "status": "PASS",
+          "detail": "Lumbar waist 31.5px vs ribcage 42.5px (ratio 0.74)."
+        },
+        {
+          "name": "Digitigrade 3-Joint Hindlimb Anatomy",
+          "status": "PASS",
+          "detail": "Hip -> forward stifle -> backward tarsus/hock -> paw (taper 2.67x)."
+        },
+        {
+          "name": "Digitigrade Forelimb & Plump 3-Toe Paws",
+          "status": "PASS",
+          "detail": "Scapula/shoulder -> backward elbow -> carpus -> plump paw (taper 2.14x)."
+        },
+        {
+          "name": "Tabby Cheek Tufts & Cupped Ears",
+          "status": "PASS",
+          "detail": "Wide cheek tufts, curved tabby M-stripes, turquoise collar + gold paw medallion."
+        }
+      ]
+    },
+    {
+      "id": "VETNOT_DOG_01",
+      "status": "PASS",
+      "metrics": {
+        "ribcageDepthPx": 49.5,
+        "lumbarWaistPx": 33.5,
+        "lumbarTuckRatio": 0.68,
+        "hindLimbTaperRatio": 2.65,
+        "foreLimbTaperRatio": 2.11,
+        "digitigradeStance": true,
+        "dualModeSupported": true
+      },
+      "checks": [
+        {
+          "name": "S-Curve Spine & Lumbar Tuck (anti-cylinder)",
+          "status": "PASS",
+          "detail": "Lumbar waist 33.5px vs ribcage 49.5px (ratio 0.68)."
+        },
+        {
+          "name": "Digitigrade 3-Joint Hindlimb Anatomy",
+          "status": "PASS",
+          "detail": "Hip -> forward stifle -> backward tarsus/hock -> paw (taper 2.65x)."
+        },
+        {
+          "name": "Digitigrade Forelimb & Plump 3-Toe Paws",
+          "status": "PASS",
+          "detail": "Scapula/shoulder -> backward elbow -> carpus -> plump paw (taper 2.11x)."
+        },
+        {
+          "name": "Long Floppy Teardrop Ears & Sculpted Snout",
+          "status": "PASS",
+          "detail": "54px draped floppy teardrop ears with coral inner cups + forward cream muzzle + dual modes (naturalQuadruped default)."
+        }
+      ]
+    },
+    {
+      "id": "VETNOT_VET_FEMALE_01",
+      "status": "PASS",
+      "metrics": {
+        "totalHeightPx": 330.5,
+        "headHeightPx": 73,
+        "headsTall": 4.53,
+        "frontChestWidthPx": 48,
+        "sideChestDepthPx": 42,
+        "sideDepthRatio": 0.88,
+        "waistToChest": 0.77,
+        "waistToHip": 0.67,
+        "armLengthPx": 89,
+        "legLengthPx": 138,
+        "legToHeight": 0.42,
+        "legTaperRatio": 1.82,
+        "armTaperRatio": 1.73
+      },
+      "checks": [
+        {
+          "name": "Reference Head-Height Ratio",
+          "status": "PASS",
+          "detail": "4.53 head heights (prioritized to approved Vet Not stylized cartoon reference sheets ~4.5-4.9 heads)."
+        },
+        {
+          "name": "True Side Profile Depth (anti-stick)",
+          "status": "PASS",
+          "detail": "Side chest depth 42px vs front 48px (ratio 0.88, v3.6.1 was ~0.38)."
+        },
+        {
+          "name": "Organic Torso Waist Taper (anti-box)",
+          "status": "PASS",
+          "detail": "waist/chest = 0.77, waist/hip = 0.67."
+        },
+        {
+          "name": "Organic Limb Taper (anti-tube)",
+          "status": "PASS",
+          "detail": "Leg belly/ankle = 1.82x, arm shoulder/wrist = 1.73x."
+        },
+        {
+          "name": "Integrated Neck Length",
+          "status": "PASS",
+          "detail": "Neck 20px (0.27 head heights) with trapezius collar & chin cast shadow."
+        },
+        {
+          "name": "9-Pose Stylized Hand Anatomy",
+          "status": "PASS",
+          "detail": "relaxed, openPalm, pointing, gripping, doorHandleGrip, petting, holdingClipboard, holdingStethoscope, supportingAnimal."
+        }
+      ]
+    },
+    {
+      "id": "VETNOT_OWNER_FEMALE_01",
+      "status": "PASS",
+      "metrics": {
+        "totalHeightPx": 330.5,
+        "headHeightPx": 73,
+        "headsTall": 4.53,
+        "frontChestWidthPx": 48,
+        "sideChestDepthPx": 42,
+        "sideDepthRatio": 0.88,
+        "waistToChest": 0.77,
+        "waistToHip": 0.67,
+        "armLengthPx": 89,
+        "legLengthPx": 138,
+        "legToHeight": 0.42,
+        "legTaperRatio": 1.82,
+        "armTaperRatio": 1.73
+      },
+      "checks": [
+        {
+          "name": "Reference Head-Height Ratio",
+          "status": "PASS",
+          "detail": "4.53 head heights (prioritized to approved Vet Not stylized cartoon reference sheets ~4.5-4.9 heads)."
+        },
+        {
+          "name": "True Side Profile Depth (anti-stick)",
+          "status": "PASS",
+          "detail": "Side chest depth 42px vs front 48px (ratio 0.88, v3.6.1 was ~0.38)."
+        },
+        {
+          "name": "Organic Torso Waist Taper (anti-box)",
+          "status": "PASS",
+          "detail": "waist/chest = 0.77, waist/hip = 0.67."
+        },
+        {
+          "name": "Organic Limb Taper (anti-tube)",
+          "status": "PASS",
+          "detail": "Leg belly/ankle = 1.82x, arm shoulder/wrist = 1.73x."
+        },
+        {
+          "name": "Integrated Neck Length",
+          "status": "PASS",
+          "detail": "Neck 20px (0.27 head heights) with trapezius collar & chin cast shadow."
+        },
+        {
+          "name": "9-Pose Stylized Hand Anatomy",
+          "status": "PASS",
+          "detail": "relaxed, openPalm, pointing, gripping, doorHandleGrip, petting, holdingClipboard, holdingStethoscope, supportingAnimal."
+        }
+      ]
+    },
+    {
+      "id": "VETNOT_OWNER_MALE_01",
+      "status": "PASS",
+      "metrics": {
+        "totalHeightPx": 339,
+        "headHeightPx": 74,
+        "headsTall": 4.58,
+        "frontChestWidthPx": 62,
+        "sideChestDepthPx": 47,
+        "sideDepthRatio": 0.76,
+        "waistToChest": 0.84,
+        "waistToHip": 0.93,
+        "armLengthPx": 96,
+        "legLengthPx": 142,
+        "legToHeight": 0.42,
+        "legTaperRatio": 1.53,
+        "armTaperRatio": 1.71
+      },
+      "checks": [
+        {
+          "name": "Reference Head-Height Ratio",
+          "status": "PASS",
+          "detail": "4.58 head heights (prioritized to approved Vet Not stylized cartoon reference sheets ~4.5-4.9 heads)."
+        },
+        {
+          "name": "True Side Profile Depth (anti-stick)",
+          "status": "PASS",
+          "detail": "Side chest depth 47px vs front 62px (ratio 0.76, v3.6.1 was ~0.38)."
+        },
+        {
+          "name": "Organic Torso Waist Taper (anti-box)",
+          "status": "PASS",
+          "detail": "waist/chest = 0.84, waist/hip = 0.93."
+        },
+        {
+          "name": "Organic Limb Taper (anti-tube)",
+          "status": "PASS",
+          "detail": "Leg belly/ankle = 1.53x, arm shoulder/wrist = 1.71x."
+        },
+        {
+          "name": "Integrated Neck Length",
+          "status": "PASS",
+          "detail": "Neck 20px (0.27 head heights) with trapezius collar & chin cast shadow."
+        },
+        {
+          "name": "9-Pose Stylized Hand Anatomy",
+          "status": "PASS",
+          "detail": "relaxed, openPalm, pointing, gripping, doorHandleGrip, petting, holdingClipboard, holdingStethoscope, supportingAnimal."
+        }
+      ]
+    }
+  ],
+  "section22TechnicalLimitationEvaluation": {
+    "honestAssessment": "V3.6.2 eliminates stick limbs, rectangular torsos, circle hands, collapsed side profiles, cylindrical animal bodies, and wrong dog ears. However, procedural Canvas 2D vector drawing still cannot fully match hand-painted variable-ink brush illustration, painterly fur strokes, or complex multi-angle cloth folds of the 4 reference sheets.",
+    "alternativesForUserConsideration": [
+      {
+        "option": "Layered High-Resolution Character Sprite Rigs (Puppet / Cutout)",
+        "pros": "Closest 1:1 visual fidelity to the exact hand-illustrated reference sheets; runs fast inside existing Canvas 2D renderer.",
+        "cons": "Requires clean separated PNG body parts per angle; limited continuous 3D rotation."
+      },
+      {
+        "option": "2D Mesh Deformation (Spine / Live2D-style triangle warp)",
+        "pros": "Smooth organic bending and facial deformation on hand-illustrated textures.",
+        "cons": "Requires WebGL triangle rasterizer or external rigging runtime + weighted mesh assets."
+      },
+      {
+        "option": "WebGL 2.5D Character Engine (PixiJS / custom shaders)",
+        "pros": "Real-time GPU lighting, rim shaders, anti-aliased tapered strokes, and sprite mesh warping.",
+        "cons": "More complex headless Node MP4 export pipeline compared to @napi-rs/canvas."
+      },
+      {
+        "option": "Three.js Real 3D Character Engine (Toon-shaded GLTF)",
+        "pros": "True 360-degree camera angles and consistent anatomy from every view.",
+        "cons": "Requires rigged/textured 3D character models (GLB) matching the 4 reference sheets; major pipeline shift."
+      }
+    ],
+    "architectureChangedWithoutApproval": false
+  }
+}

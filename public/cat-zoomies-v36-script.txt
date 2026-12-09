@@ -1,0 +1,48 @@
+VET NOT V3.6 — TASLAK SESLENDİRME METNİ (VIDEO 6 · VIDEO 3 FORMATI)
+Konu: Kediniz Gece 03:00'te Neden Koşuyor? Asıl Sebep Şaşırtacak
+Video ID: catZoomies
+Kategori: catBehavior
+Durum: not_recorded_draft | Yayına Hazır: HAYIR (ElevenLabs ses dosyası bekleniyor)
+Tahmini Süre: ~39–41 sn (84 kelime, hedef aralık: 35–42 sn)
+
+--- TAM SESLENDİRME METNİ (ELEVENLABS'E KOPYALA) ---
+Kediniz gece saat üçte evde bir anda yarışa mı çıkıyor? Delirmiyor; buna ani enerji patlaması denir ve arkasında üç doğal neden var. İlki biriken av enerjisi. Gün boyu uyuyan kediler, kısa ve yoğun koşularla bu içgüdüyü boşaltır. İkincisi biyolojik saatleri. Doğaları gereği gece sonu ve şafakta en aktiftirler. Üçüncüsü ise stres atma ya da tuvalet sonrası rahatlama tepkisi. Yatmadan önce kısa bir oyun ve ardından mama vermek bu koşuları azaltır. Ancak aşırı huzursuzluk, panik ya da sürekli gece miyavlaması varsa veteriner hekime danışın.
+
+--- 8 SAHNELİ PLAN (VIDEO 3 STANDARDI · AİLE DOSTU ESTETİK) ---
+[0.0-4.0s] CZ1_HOOK: Kediniz gece saat üçte evde bir anda yarışa mı çıkıyor?
+  Görsel: Saat 03:00 gösteren ışıklı dijital saat, ay ışıklı koridor/salon, hareket çizgileriyle hızla koşan sevimli kedi ve şaşkın uyanan sahip.
+[4.0-8.2s] CZ2_CURIOSITY: Delirmiyor; buna ani enerji patlaması denir ve arkasında üç doğal neden var.
+  Görsel: "FRAP / ZOOMIES · 3 DOĞAL NEDEN" başlığı + 3 numaralı kart (1. Biriken Av Enerjisi, 2. Biyolojik Saat, 3. Stres Atma & Rahatlama) ve meraklı kedi.
+[8.2-14.2s] CZ3_HUNT_ENERGY: İlki biriken av enerjisi. Gün boyu uyuyan kediler, kısa ve yoğun koşularla bu içgüdüyü boşaltır.
+  Görsel: Şarj olan kedi enerji bataryası grafiği (%16 saat uyku → %100 dolu batarya → hızlı sprint deşarjı) ve oyun/av pozunda kedi.
+[14.2-19.5s] CZ4_BIO_CLOCK: İkincisi biyolojik saatleri. Doğaları gereği gece sonu ve şafakta en aktiftirler.
+  Görsel: 24 saatlik krepüsküler aktivite halkası — 03:00–06:00 arası yükselen altın aktivite zirvesi + pencereden ay/şafak geçişi.
+[19.5-25.2s] CZ5_STRESS_RELIEF: Üçüncüsü ise stres atma ya da tuvalet sonrası rahatlama tepkisi.
+  Görsel: İki yan yana temiz ikon kartı — "Vagus Siniri / Tuvalet Sonrası Rahatlama" (aile dostu, nötr kum kabı ikonu) ve "Gerilim & Stres Boşaltma" barı.
+[25.2-31.2s] CZ6_SOLUTION: Yatmadan önce kısa bir oyun ve ardından mama vermek bu koşuları azaltır.
+  Görsel: "AVLA → YE → UYU" 3 adımlı akşam rutini şeması (15 dk olta oyunu → akşam maması → derin gece uykusu) ve sakinleşen kedi.
+[31.2-34.5s] CZ7_PAYOFF: (Geçiş / özet vurgusu veya CZ6 kapanışına bağlı mutlu uyuyan kedi vurgusu)
+  Görsel: "✓ NORMAL DAVRANIŞ" ve "✓ DOĞAL İÇGÜDÜ" özet kartı, huzurla uyuyan kedi ve dinlenen sahip.
+[34.5-40.5s] CZ8_CLINICAL_NOTE: Ancak aşırı huzursuzluk, panik ya da sürekli gece miyavlaması varsa veteriner hekime danışın.
+  Görsel: Vet Not kliniği, kırmızı haçlı uyarı kartı ("NE ZAMAN VETERİNER?" — aşırı huzursuzluk, panik/çarpma, sürekli gece miyavlaması), veteriner hekim ve sakin kedi + yasal uyarı bandı.
+
+--- YOUTUBE SHORTS METADATA ---
+Önerilen Başlık: Kediniz Gece 03:00'te Neden Koşuyor? Asıl Sebep Şaşırtacak
+Alternatif Başlıklar:
+  2. Gece 3'te Evde Yarışan Kediler! (Zoomies Nedir?)
+  3. Kediniz Gece Neden Aniden Delirmiş Gibi Koşuyor? (3 Neden)
+  4. Kedilerin Gece 03:00 Koşularını Azaltmanın Bilimsel Yolu
+Hashtagler: #VetNot #KediDavranışları #Kediler #Zoomies #EvcilHayvan #VeterinerBilgi #Shorts
+Sabit Yorum: Sizin kediniz gece en çok saat kaçta yarışa başlıyor? 🐱💨
+Kapak Karesi: 1.5 sn | 0. Kare Metni: Saat 03:00 · Neden koşuyor?
+
+Açıklama:
+Kedinizin gece saat üçte evde bir anda yarışa çıkması garip görünse de buna bilimsel olarak "ani enerji patlaması" (FRAP / zoomies) denir ve arkasında üç doğal neden vardır:
+
+1. Biriken av enerjisi: Gün boyu uyuyan kediler, kısa ve yoğun koşularla av içgüdüsünü boşaltır.
+2. Biyolojik saat: Kediler doğaları gereği gece sonu ve şafakta en aktiftir.
+3. Stres atma ve rahatlama: Gerilimi boşaltma ya da tuvalet sonrası rahatlama tepkisi görülebilir.
+
+İpucu: Yatmadan önce 10–15 dakikalık aktif bir oyun ve ardından mama vermek bu koşuları belirgin şekilde azaltır. Ancak aşırı huzursuzluk, panik ya da sürekli gece miyavlaması varsa veteriner hekiminize danışın.
+
+Not: Genel bilgilendirme amaçlıdır; tanı ve tedavi yerine geçmez.

@@ -1,0 +1,164 @@
+{
+  "version": "V3.6.3.1",
+  "method": "REAL rendered RGBA pixel-surface boundary Euclidean distance at 1080x1920 (alpha > 120 for interaction pairs, alpha > 180 for ground solidity excluding translucent shadows)",
+  "generatedAt": "2026-12-06T16:24:25.098Z",
+  "interactions": {
+    "ownerHandToCatHead": {
+      "holdDistPx": 0,
+      "holdOverlapPixels": 769,
+      "status": "PASS",
+      "timeline": [
+        {
+          "tSec": 0,
+          "phase": "onset",
+          "contactBlend": 0,
+          "pixelsA": 2813,
+          "pixelsB": 44921,
+          "overlapPixels": 0,
+          "minEuclideanDistPx": 127.48
+        },
+        {
+          "tSec": 0.5,
+          "phase": "onset",
+          "contactBlend": 0.15,
+          "pixelsA": 9296,
+          "pixelsB": 46491,
+          "overlapPixels": 0,
+          "minEuclideanDistPx": 70.18
+        },
+        {
+          "tSec": 1,
+          "phase": "onset",
+          "contactBlend": 0.46,
+          "pixelsA": 27009,
+          "pixelsB": 46377,
+          "overlapPixels": 0,
+          "minEuclideanDistPx": 4
+        },
+        {
+          "tSec": 2,
+          "phase": "hold",
+          "contactBlend": 1,
+          "pixelsA": 34740,
+          "pixelsB": 43811,
+          "overlapPixels": 769,
+          "minEuclideanDistPx": 0
+        },
+        {
+          "tSec": 3,
+          "phase": "hold",
+          "contactBlend": 1,
+          "pixelsA": 34870,
+          "pixelsB": 46606,
+          "overlapPixels": 871,
+          "minEuclideanDistPx": 0
+        },
+        {
+          "tSec": 4,
+          "phase": "release",
+          "contactBlend": 0.86,
+          "pixelsA": 33207,
+          "pixelsB": 43921,
+          "overlapPixels": 1964,
+          "minEuclideanDistPx": 0
+        },
+        {
+          "tSec": 4.5,
+          "phase": "release",
+          "contactBlend": 0.25,
+          "pixelsA": 11988,
+          "pixelsB": 44367,
+          "overlapPixels": 0,
+          "minEuclideanDistPx": 51.16
+        }
+      ]
+    },
+    "ownerHandToDoorHandle": {
+      "holdDistPx": 3,
+      "holdOverlapPixels": 0,
+      "status": "PASS",
+      "timeline": [
+        {
+          "tSec": 0,
+          "phase": "onset",
+          "reachBlend": 0,
+          "doorOpen": 0,
+          "pixelsA": 235,
+          "pixelsB": 1462,
+          "overlapPixels": 0,
+          "minEuclideanDistPx": 179.8
+        },
+        {
+          "tSec": 0.6,
+          "phase": "onset",
+          "reachBlend": 0.5,
+          "doorOpen": 0,
+          "pixelsA": 8993,
+          "pixelsB": 1462,
+          "overlapPixels": 0,
+          "minEuclideanDistPx": 40
+        },
+        {
+          "tSec": 1.5,
+          "phase": "hold",
+          "reachBlend": 1,
+          "doorOpen": 0.19,
+          "pixelsA": 22927,
+          "pixelsB": 1457,
+          "overlapPixels": 0,
+          "minEuclideanDistPx": 6
+        },
+        {
+          "tSec": 2.5,
+          "phase": "hold",
+          "reachBlend": 1,
+          "doorOpen": 0.81,
+          "pixelsA": 35355,
+          "pixelsB": 1457,
+          "overlapPixels": 0,
+          "minEuclideanDistPx": 3
+        },
+        {
+          "tSec": 4.2,
+          "phase": "release",
+          "reachBlend": 0.57,
+          "doorOpen": 0.85,
+          "pixelsA": 17569,
+          "pixelsB": 1459,
+          "overlapPixels": 0,
+          "minEuclideanDistPx": 47
+        }
+      ]
+    },
+    "catMouthToWaterBowl": {
+      "pixelsA": 28997,
+      "pixelsB": 6271,
+      "overlapPixels": 5778,
+      "minEuclideanDistPx": 0,
+      "status": "PASS"
+    }
+  },
+  "groundContacts": {
+    "groundY": 1520,
+    "catSeated34": {
+      "lowestSolidY": 1525,
+      "gapToGroundPx": 5,
+      "status": "PASS"
+    },
+    "catSideWalk": {
+      "lowestSolidY": 1515,
+      "gapToGroundPx": 5,
+      "status": "PASS"
+    },
+    "ownerStand34": {
+      "lowestSolidY": 1520,
+      "gapToGroundPx": 0,
+      "status": "PASS"
+    },
+    "ownerSideWalk": {
+      "lowestSolidY": 1526,
+      "gapToGroundPx": 6,
+      "status": "PASS"
+    }
+  }
+}

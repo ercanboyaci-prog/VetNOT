@@ -1,0 +1,124 @@
+{
+  "engineVersion": "3.6",
+  "videoId": "dogDisease",
+  "title": "Köpekler Hastalıkları Hissedebilir mi?",
+  "resolution": "1080x1920",
+  "fps": 30,
+  "audioDurationSec": 39.079125,
+  "narrationSpeed": "1.0x (untouched)",
+  "blackFrameCount": 0,
+  "keyframes": [
+    {
+      "t": 0,
+      "sceneId": "DD1_HOOK",
+      "meanLuma": 209.25,
+      "isBlack": false
+    },
+    {
+      "t": 1.2,
+      "sceneId": "DD1_HOOK",
+      "meanLuma": 208.39,
+      "isBlack": false
+    },
+    {
+      "t": 2.8,
+      "sceneId": "DD1_HOOK",
+      "meanLuma": 205.54,
+      "isBlack": false
+    },
+    {
+      "t": 4.9,
+      "sceneId": "DD2_CURIOSITY",
+      "meanLuma": 218.52,
+      "isBlack": false
+    },
+    {
+      "t": 6.6,
+      "sceneId": "DD2_CURIOSITY",
+      "meanLuma": 212.71,
+      "isBlack": false
+    },
+    {
+      "t": 8.4,
+      "sceneId": "DD3_OLFACTION",
+      "meanLuma": 215.61,
+      "isBlack": false
+    },
+    {
+      "t": 11.4,
+      "sceneId": "DD3_OLFACTION",
+      "meanLuma": 215.82,
+      "isBlack": false
+    },
+    {
+      "t": 14,
+      "sceneId": "DD4_VOCS",
+      "meanLuma": 216.68,
+      "isBlack": false
+    },
+    {
+      "t": 16.5,
+      "sceneId": "DD4_VOCS",
+      "meanLuma": 213.49,
+      "isBlack": false
+    },
+    {
+      "t": 19.8,
+      "sceneId": "DD5_STUDIES",
+      "meanLuma": 216.81,
+      "isBlack": false
+    },
+    {
+      "t": 22.8,
+      "sceneId": "DD5_STUDIES",
+      "meanLuma": 213.58,
+      "isBlack": false
+    },
+    {
+      "t": 25.5,
+      "sceneId": "DD6_BEHAVIOR_CUES",
+      "meanLuma": 211.51,
+      "isBlack": false
+    },
+    {
+      "t": 28.8,
+      "sceneId": "DD6_BEHAVIOR_CUES",
+      "meanLuma": 210.11,
+      "isBlack": false
+    },
+    {
+      "t": 32.5,
+      "sceneId": "DD7_PAYOFF",
+      "meanLuma": 206.25,
+      "isBlack": false
+    },
+    {
+      "t": 36.4,
+      "sceneId": "DD8_CLINICAL_NOTE",
+      "meanLuma": 213.11,
+      "isBlack": false
+    },
+    {
+      "t": 38.8,
+      "sceneId": "DD8_CLINICAL_NOTE",
+      "meanLuma": 216.73,
+      "isBlack": false
+    }
+  ],
+  "mp4": {
+    "path": "public/vet-not-kopekler-hastaliklari-hissedebilir-mi.mp4",
+    "totalFrames": 1173,
+    "totalSec": 91.02,
+    "effectiveFps": 12.89,
+    "sizeBytes": 7036937,
+    "sizeMb": 6.71,
+    "videoDurationSec": 39.1,
+    "audioDurationSec": 39.079,
+    "avDeltaSec": 0.021,
+    "loudness": {
+      "integratedLufs": -15,
+      "truePeakDbtp": -1.5,
+      "loudnessRangeLu": 2.4
+    }
+  }
+}

@@ -1,0 +1,138 @@
+{
+  "engineVersion": "3.5",
+  "videoId": "bathroom",
+  "generatedAt": "2026-12-05T13:22:33.581Z",
+  "originalNarrationPreserved": true,
+  "narrationPlaybackRate": 1,
+  "originalNarration": {
+    "fileName": "Zuhal_Tuvalet_Takibi.mp3",
+    "codec": "mp3",
+    "sampleRateHz": 44100,
+    "channels": 1,
+    "sizeBytes": 778040,
+    "bitRateBps": 130848,
+    "durationSec": 47.568938,
+    "loudness": {
+      "integratedLufs": -17.5,
+      "thresholdLufs": -27.7,
+      "loudnessRangeLu": 2.1,
+      "truePeakDbtp": -0.9
+    },
+    "clippingDetected": false
+  },
+  "narrationQualityControl": {
+    "fileReadable": true,
+    "durationValid": true,
+    "leadingSilenceSec": 0,
+    "trailingSilenceSec": 0.2637,
+    "unexpectedLongPausesCount": 0,
+    "longPauses": [],
+    "clippingAboveZeroDbfs": false,
+    "rawTruePeakAboveMinusOneDbtp": true,
+    "transcriptCompletenessVerification": {
+      "status": "NOT_TESTED",
+      "reason": "Yerel ASR (whisper/vosk) kurulu olmadığı için MP3 içindeki tüm kelimelerin eksiksiz okunduğu otomatik ses tanıma ile doğrulanamadı."
+    },
+    "languageVerification": {
+      "status": "NOT_TESTED",
+      "expectedLanguage": "tr-TR",
+      "reason": "Otomatik dil algılama için yerel ASR mevcut değil; referans ElevenLabs Zuhal Türkçe sesi kullanılmıştır."
+    }
+  },
+  "mixSystem": {
+    "supportedFoleyCategories": 15,
+    "supportedMusicAtmospheres": 8,
+    "channels": [
+      "narration",
+      "backgroundMusic",
+      "foley",
+      "environment",
+      "transitions"
+    ],
+    "foleyEventsRendered": 29,
+    "duckingEnabled": true,
+    "duckingDb": -5.5,
+    "approxMusicRmsVsNarrationLufsDb": -32.87,
+    "accompanimentChannelStats": [
+      {
+        "channel": "backgroundMusic",
+        "peakLinear": 0.02509,
+        "peakDbfs": -32.01,
+        "rmsDbfs": -50.37,
+        "muted": false
+      },
+      {
+        "channel": "foley",
+        "peakLinear": 0.04982,
+        "peakDbfs": -26.05,
+        "rmsDbfs": -53.89,
+        "muted": false
+      },
+      {
+        "channel": "environment",
+        "peakLinear": 0.01661,
+        "peakDbfs": -35.59,
+        "rmsDbfs": -54.92,
+        "muted": false
+      },
+      {
+        "channel": "transitions",
+        "peakLinear": 0.00713,
+        "peakDbfs": -42.94,
+        "rmsDbfs": -69.44,
+        "muted": false
+      }
+    ],
+    "masteredMixTargets": {
+      "sampleRate": 48000,
+      "targetIntegratedLufsRange": [
+        -16,
+        -14
+      ],
+      "maxTruePeakDbtp": -1,
+      "musicOffsetBelowSpeechDb": -18,
+      "preserveNarrationSpeed": true,
+      "narrationPlaybackRate": 1
+    },
+    "masteredWavDurationSec": 47.569,
+    "masteredWavLoudness": {
+      "integratedLufs": -15,
+      "thresholdLufs": -25.3,
+      "loudnessRangeLu": 2,
+      "truePeakDbtp": -1.5
+    },
+    "masteredClippingDetected": false,
+    "masteredTruePeakCompliant": true,
+    "masteredLufsWithinTarget": true
+  },
+  "finalMp4AudioVideoSync": {
+    "videoDurationSec": 47.6,
+    "audioDurationSec": 47.569,
+    "avDurationDeltaSec": 0.031,
+    "finalMp4Loudness": {
+      "integratedLufs": -15,
+      "thresholdLufs": -25.3,
+      "loudnessRangeLu": 2,
+      "truePeakDbtp": -1.5
+    },
+    "sizeBytes": 13050480
+  },
+  "shortScriptAlternative": {
+    "wordCount": 89,
+    "syllableCount": 228,
+    "sentenceCount": 11,
+    "estimatedSec": 39.87,
+    "targetRangeSec": [
+      35,
+      42
+    ],
+    "maxSec": 48,
+    "status": "in_target",
+    "recommendedWordDelta": 0,
+    "regenGuard": {
+      "requireUserApproval": true,
+      "maxRegenAttempts": 2,
+      "neverSpeedUpAudio": true
+    }
+  }
+}

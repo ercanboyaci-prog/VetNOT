@@ -1,0 +1,112 @@
+{
+  "videoId": "bathroom",
+  "title": "Kediler neden tuvalete peşimizden gelir?",
+  "engineVersion": "3.3.1",
+  "auditType": "VISUAL_REGRESSION_AND_ACCEPTANCE_TEST",
+  "comparedAgainst": "3.3.0",
+  "resolution": "1080x1920",
+  "fps": 30,
+  "durationSec": 47.568938,
+  "sceneCount": 10,
+  "renderEnvironment": {
+    "headlessBrowserAutomation": {
+      "status": "NOT_TESTED",
+      "reason": "Konteyner ortamında Chromium, Google Chrome veya Playwright ikilisi kurulu değil."
+    },
+    "skiaRealPixelRasterizer": {
+      "status": "PASS",
+      "engine": "@napi-rs/canvas (Skia Canvas 2D)",
+      "note": "Gerçek 1080x1920 PNG kareler ve yan yana v3.3 -> v3.3.1 karşılaştırma tablosu üretildi ve görsel olarak incelendi. Skia testi gerçek tarayıcı testiyle eşdeğer sayılmaz."
+    }
+  },
+  "reusableSystemsAdded": [
+    "Interaction Anchor System (src/engine/interactionPhysics.ts)",
+    "Contact Constraint & 5-Stage Interaction Phase System (approach -> reach -> contact -> hold -> release)",
+    "Exact Law-of-Cosines 2-Bone World-Space Arm IK (solveTwoBoneIK, chooseHumanArmForWorldTarget, worldToHumanTorsoLocal)",
+    "Dynamic Layer System (DynamicLayerQueue + drawHumanForegroundArmIK)",
+    "Outline Consistency System (applyBrandStroke, getConsistentOutlineWidth + drawTwoSegmentLimb save/restore guard)",
+    "Dynamic Safe Zone System (computeDynamicSafeZones)"
+  ],
+  "regressionFixesVerified": [
+    {
+      "id": "T1_DOOR_HANDLE_IK",
+      "scene": "T1_DOOR_PEEK",
+      "v33Status": "WARNING",
+      "v331Status": "PASS",
+      "summary": "Sahip sağ (far) kolu chooseHumanArmForWorldTarget + 2-bone IK ile doğrudan doorHandle dünya koordinatını tutuyor; kapı yalnızca el temasından sonra (p=0.22) kapanmaya başlıyor, kapanırken el kolu takip ediyor ve p=0.84'te doğal olarak bırakıyor. Kedi duruş mesafesi (x=460) ile kol örtüşmesi giderildi."
+    },
+    {
+      "id": "T4_SPACING_AND_DOOR_IK",
+      "scene": "T4_CLOSED_DOOR",
+      "v33Status": "WARNING",
+      "v331Status": "PASS",
+      "summary": "Sahip ve kedi arası yürüyüş mesafesi dengelendi (kedi x=160->430, sahip x=475->738); pati/kol örtüşmesi kalktı ve sahip kapıya ulaştığında near arm IK ile kapı koluna yöneliyor."
+    },
+    {
+      "id": "T5_FOREGROUND_PETTING_LAYER",
+      "scene": "T5_SOCIAL_BOND",
+      "v33Status": "WARNING",
+      "v331Status": "PASS",
+      "summary": "DynamicLayerQueue + drawHumanForegroundArmIK ile sahibin seven eli foregroundInteractionLimbs katmanında kedinin başının üstünde (catHead anchor) çiziliyor; kedi sallandıkça temas güncelleniyor ve gözlere gömülmüyor."
+    },
+    {
+      "id": "T6_LIEDOWN_PAW_OUTLINE",
+      "scene": "T6_BATHROOM_APPEAL",
+      "v33Status": "WARNING",
+      "v331Status": "PASS",
+      "summary": "drawTwoSegmentLimb içine ctx.save()/ctx.restore() eklendi ve lieDown ön patisine applyBrandStroke(ctx, 'paw') uygulandı; her iki ön beyaz pati artık net #0B2F3A dış kontura sahip."
+    },
+    {
+      "id": "T6B_WATER_STREAM_CONTACT",
+      "scene": "T6B_FAUCET_WATER",
+      "v33Status": "WARNING",
+      "v331Status": "PASS",
+      "summary": "faucetOutlet ve waterStreamAtY dünya anchor'ları tanımlandı; kedi su içerken x=642->522 konumuna yaklaşarak pembe diliyle gerçek su akışına temas ediyor ve temas noktasında mikro su sıçramaları oluşuyor."
+    },
+    {
+      "id": "T5_T6_T7_SMART_FRAMING",
+      "scene": "T5 / T6 / T7",
+      "v33Status": "WARNING",
+      "v331Status": "PASS",
+      "summary": "Daha yakın kamera kadrajı, büyütülmüş karakter ölçeği ve sade çevresel detaylarla (T5 güneş ışığı + çerçeve, T6 yarım duvar seramik + büyük ayna/havluluk, T7 kemerli pencere + çerçeve) üst duvar boşluğu dengelendi."
+    },
+    {
+      "id": "T9_CLOSING_SAFE_ZONE",
+      "scene": "T9_VET_CLOSING",
+      "v33Status": "WARNING",
+      "v331Status": "PASS",
+      "summary": "computeDynamicSafeZones(true) ile veteriner ve kedi groundY=1212px'e alındı; yükseltilmiş kapanış altyazısı ve zorunlu klinik uyarı ile ayaklar arasında ~84px net boşluk sağlandı, siyah karesiz loop korundu."
+    }
+  ],
+  "remainingWarnings": [
+    {
+      "id": "subtitle_audio_sync",
+      "status": "WARNING",
+      "note": "ElevenLabs kelime-bazlı wordTimestamps JSON verisi bulunmadığından tahmini Türkçe hece hizalaması (estimated_word_fallback) kullanılıyor."
+    },
+    {
+      "id": "duration_target",
+      "status": "WARNING",
+      "note": "Orijinal ElevenLabs ses dosyası hızlandırılmadığı için süre 47.57 sn (48 sn üst sınırı içinde, normal davranış ideal 35–42 sn aralığının üzerinde)."
+    }
+  ],
+  "notTested": [
+    {
+      "id": "headless_browser_chromium_playwright",
+      "status": "NOT_TESTED",
+      "reason": "Konteyner ortamında Chromium/Chrome/Playwright ikilisi yok."
+    }
+  ],
+  "artifacts": {
+    "finalMp4": "public/bathroom-v331-final.mp4",
+    "contactSheet": "public/bathroom-v331-contact-sheet.png",
+    "comparisonSheet": "public/bathroom-v33-v331-comparison.png",
+    "motionAuditDir": "public/bathroom-v331-motion-audit",
+    "keyframesDir": "public/bathroom-v331-keyframes",
+    "v33ReferencePreserved": "public/bathroom-v33-keyframes",
+    "qcReport": "public/qc-report-bathroom.json",
+    "offlineHtml": "public/vet-not-tuvalete-pesinden-neden-gelir.html"
+  },
+  "overallVerdict": "PASS_WITH_NON_VISUAL_WARNINGS",
+  "blackOrBlankFrames": 0
+}

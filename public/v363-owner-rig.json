@@ -1,0 +1,5038 @@
+{
+  "characterId": "VETNOT_OWNER_FEMALE_01",
+  "displayName": "Kadın Evcil Hayvan Sahibi (VETNOT_OWNER_FEMALE_01)",
+  "version": "3.6.3",
+  "generatedAt": "2026-12-06T15:49:48.945Z",
+  "renderArchitecture": "hybrid_sprite_rig_2d_mesh_deformation",
+  "atlasPath": "/v363-owner-sprite-atlas.png",
+  "atlasWidth": 1568,
+  "atlasHeight": 1232,
+  "atlasBytes": 1825006,
+  "consistencyLock": {
+    "locked": true,
+    "version": "3.6.3",
+    "primaryReference": "assets/character-references/pet-owners-01.png",
+    "referenceShaNote": "Locked to approved Vet Not female pet owner reference + matched V3.6.3 turnaround, cutout parts & 6 expression heads.",
+    "lockedTraits": {
+      "faceGeometry": "Warm oval cartoon face with soft apple cheeks, tapered chin, subtle upturned nose.",
+      "eyeColor": "Warm chestnut brown (#633519) with large bright catchlights and curved feminine lashes.",
+      "hairOrFurPattern": "Rich brown (#784422) high messy swirled bun + loose wavy back hair tuft + parted wavy face-framing bangs.",
+      "bodyProportions": "~4.5 stylized animated-film head heights, natural hip/waist taper, full anatomical side depth.",
+      "outfit": "Cream sweater with dark petrol teal horizontal stripes (#155D75), brown leather belt + gold buckle, cuffed blue jeans (#5F87B8), white sneakers with petrol stripe.",
+      "accessories": "Small gold hoop earrings (#FBBF24).",
+      "inkOutlineHex": "#0B2F3A",
+      "basePalette": [
+        "#784422",
+        "#FAD3B3",
+        "#FBF4E4",
+        "#155D75",
+        "#5F87B8",
+        "#7A4824",
+        "#FBBF24",
+        "#0B2F3A"
+      ]
+    }
+  },
+  "views": [
+    {
+      "view": "front",
+      "status": "READY",
+      "mode": "deformable_turnaround",
+      "note": "Dedicated straight front sprite from V3.6.3 turnaround with breathing/sway mesh."
+    },
+    {
+      "view": "frontThreeQuarter",
+      "status": "READY",
+      "mode": "modular_rig",
+      "note": "Separated head (6 expression sprites), torso, arms (mesh-deformed elbow), and legs."
+    },
+    {
+      "view": "side",
+      "status": "READY",
+      "mode": "modular_rig",
+      "note": "Dedicated TRUE side profile head, full-depth torso, 2 independent mesh-deformed legs (hip/knee bend), 2 independent arms (straight & petting)."
+    },
+    {
+      "view": "rearThreeQuarter",
+      "status": "NOT_READY",
+      "mode": "none",
+      "note": "Rear 3/4 view not present in original pet-owners-01.png; NOT faked via horizontal flip/squish. Prompt documented in v363-missing-assets.json."
+    },
+    {
+      "view": "back",
+      "status": "NOT_READY",
+      "mode": "none",
+      "note": "Back view not present in original pet-owners-01.png; NOT faked. Prompt documented in v363-missing-assets.json."
+    }
+  ],
+  "supportedExpressions": [
+    "happy",
+    "curious",
+    "surprised",
+    "worried",
+    "relaxed",
+    "serious",
+    "neutral"
+  ],
+  "supportedAnimations": [
+    "idle",
+    "explain",
+    "walk",
+    "bendDown",
+    "petCat",
+    "openDoor",
+    "closeDoor",
+    "point"
+  ],
+  "bones": [
+    {
+      "id": "root",
+      "parentId": null,
+      "localX": 0,
+      "localY": 0,
+      "length": 0,
+      "restRot": 0,
+      "rotLimits": [
+        -0.2,
+        0.2
+      ],
+      "scaleLimits": [
+        0.85,
+        1.15
+      ]
+    },
+    {
+      "id": "pelvis",
+      "parentId": "root",
+      "localX": 0,
+      "localY": -158,
+      "length": 28,
+      "restRot": 0,
+      "rotLimits": [
+        -0.35,
+        0.55
+      ],
+      "scaleLimits": [
+        0.95,
+        1.05
+      ]
+    },
+    {
+      "id": "waist",
+      "parentId": "pelvis",
+      "localX": 0,
+      "localY": -24,
+      "length": 34,
+      "restRot": 0,
+      "rotLimits": [
+        -0.45,
+        0.65
+      ],
+      "scaleLimits": [
+        0.95,
+        1.05
+      ]
+    },
+    {
+      "id": "chest",
+      "parentId": "waist",
+      "localX": 0,
+      "localY": -34,
+      "length": 42,
+      "restRot": 0,
+      "rotLimits": [
+        -0.35,
+        0.45
+      ],
+      "scaleLimits": [
+        0.95,
+        1.06
+      ]
+    },
+    {
+      "id": "neck",
+      "parentId": "chest",
+      "localX": 2,
+      "localY": -36,
+      "length": 14,
+      "restRot": 0,
+      "rotLimits": [
+        -0.4,
+        0.45
+      ],
+      "scaleLimits": [
+        0.95,
+        1.05
+      ]
+    },
+    {
+      "id": "head",
+      "parentId": "neck",
+      "localX": 0,
+      "localY": -10,
+      "length": 78,
+      "restRot": 0,
+      "rotLimits": [
+        -0.55,
+        0.65
+      ],
+      "scaleLimits": [
+        0.96,
+        1.04
+      ]
+    },
+    {
+      "id": "shoulder_far",
+      "parentId": "chest",
+      "localX": -6,
+      "localY": -24,
+      "length": 50,
+      "restRot": 0,
+      "rotLimits": [
+        -1.4,
+        1.4
+      ],
+      "scaleLimits": [
+        0.95,
+        1.05
+      ]
+    },
+    {
+      "id": "forearm_far",
+      "parentId": "shoulder_far",
+      "localX": 0,
+      "localY": 50,
+      "length": 48,
+      "restRot": 0,
+      "rotLimits": [
+        -1.6,
+        1.6
+      ],
+      "scaleLimits": [
+        0.95,
+        1.05
+      ]
+    },
+    {
+      "id": "shoulder_near",
+      "parentId": "chest",
+      "localX": 4,
+      "localY": -24,
+      "length": 50,
+      "restRot": 0,
+      "rotLimits": [
+        -1.6,
+        1.6
+      ],
+      "scaleLimits": [
+        0.95,
+        1.05
+      ]
+    },
+    {
+      "id": "forearm_near",
+      "parentId": "shoulder_near",
+      "localX": 0,
+      "localY": 50,
+      "length": 48,
+      "restRot": 0,
+      "rotLimits": [
+        -1.7,
+        1.7
+      ],
+      "scaleLimits": [
+        0.95,
+        1.05
+      ]
+    },
+    {
+      "id": "thigh_far",
+      "parentId": "pelvis",
+      "localX": -4,
+      "localY": 4,
+      "length": 78,
+      "restRot": 0,
+      "rotLimits": [
+        -1.1,
+        1.1
+      ],
+      "scaleLimits": [
+        0.95,
+        1.05
+      ]
+    },
+    {
+      "id": "shin_far",
+      "parentId": "thigh_far",
+      "localX": 0,
+      "localY": 78,
+      "length": 76,
+      "restRot": 0,
+      "rotLimits": [
+        -1.3,
+        0.15
+      ],
+      "scaleLimits": [
+        0.95,
+        1.05
+      ]
+    },
+    {
+      "id": "thigh_near",
+      "parentId": "pelvis",
+      "localX": 4,
+      "localY": 4,
+      "length": 78,
+      "restRot": 0,
+      "rotLimits": [
+        -1.1,
+        1.1
+      ],
+      "scaleLimits": [
+        0.95,
+        1.05
+      ]
+    },
+    {
+      "id": "shin_near",
+      "parentId": "thigh_near",
+      "localX": 0,
+      "localY": 78,
+      "length": 76,
+      "restRot": 0,
+      "rotLimits": [
+        -1.3,
+        0.15
+      ],
+      "scaleLimits": [
+        0.95,
+        1.05
+      ]
+    }
+  ],
+  "regions": {
+    "owner_turn_front": {
+      "assetId": "owner_turn_front",
+      "sourceFile": "v363_owner_turnaround",
+      "x": 12,
+      "y": 12,
+      "w": 232,
+      "h": 528,
+      "pivotX": 0.5,
+      "pivotY": 0.985,
+      "canonicalH": 342,
+      "category": "fullTurnaround",
+      "view": "front"
+    },
+    "owner_turn_34": {
+      "assetId": "owner_turn_34",
+      "sourceFile": "v363_owner_turnaround",
+      "x": 256,
+      "y": 12,
+      "w": 243,
+      "h": 528,
+      "pivotX": 0.48,
+      "pivotY": 0.985,
+      "canonicalH": 342,
+      "category": "fullTurnaround",
+      "view": "frontThreeQuarter"
+    },
+    "owner_turn_side": {
+      "assetId": "owner_turn_side",
+      "sourceFile": "v363_owner_turnaround",
+      "x": 511,
+      "y": 12,
+      "w": 160,
+      "h": 528,
+      "pivotX": 0.54,
+      "pivotY": 0.985,
+      "canonicalH": 342,
+      "category": "fullTurnaround",
+      "view": "side"
+    },
+    "owner_legs_34": {
+      "assetId": "owner_legs_34",
+      "sourceFile": "v363_owner_parts",
+      "x": 683,
+      "y": 12,
+      "w": 253,
+      "h": 408,
+      "pivotX": 0.5,
+      "pivotY": 0.06,
+      "canonicalH": 162,
+      "category": "leg",
+      "view": "frontThreeQuarter"
+    },
+    "owner_leg_side": {
+      "assetId": "owner_leg_side",
+      "sourceFile": "v363_owner_parts",
+      "x": 948,
+      "y": 12,
+      "w": 139,
+      "h": 408,
+      "pivotX": 0.44,
+      "pivotY": 0.08,
+      "canonicalH": 162,
+      "category": "leg",
+      "view": "side"
+    },
+    "owner_torso_side": {
+      "assetId": "owner_torso_side",
+      "sourceFile": "v363_owner_parts",
+      "x": 1099,
+      "y": 12,
+      "w": 179,
+      "h": 361,
+      "pivotX": 0.46,
+      "pivotY": 0.76,
+      "canonicalH": 122,
+      "category": "torso",
+      "view": "side"
+    },
+    "owner_torso_34": {
+      "assetId": "owner_torso_34",
+      "sourceFile": "v363_owner_parts",
+      "x": 1290,
+      "y": 12,
+      "w": 262,
+      "h": 333,
+      "pivotX": 0.52,
+      "pivotY": 0.78,
+      "canonicalH": 118,
+      "category": "torso",
+      "view": "frontThreeQuarter"
+    },
+    "owner_arm_straight": {
+      "assetId": "owner_arm_straight",
+      "sourceFile": "v363_owner_parts",
+      "x": 12,
+      "y": 552,
+      "w": 88,
+      "h": 328,
+      "pivotX": 0.52,
+      "pivotY": 0.09,
+      "canonicalH": 114,
+      "category": "arm",
+      "view": "any"
+    },
+    "owner_expr_happy": {
+      "assetId": "owner_expr_happy",
+      "sourceFile": "v363_owner_expressions",
+      "x": 112,
+      "y": 552,
+      "w": 306,
+      "h": 328,
+      "pivotX": 0.58,
+      "pivotY": 0.88,
+      "canonicalH": 112,
+      "category": "expression",
+      "view": "frontThreeQuarter",
+      "expressionKey": "happy"
+    },
+    "owner_expr_curious": {
+      "assetId": "owner_expr_curious",
+      "sourceFile": "v363_owner_expressions",
+      "x": 430,
+      "y": 552,
+      "w": 306,
+      "h": 328,
+      "pivotX": 0.58,
+      "pivotY": 0.88,
+      "canonicalH": 112,
+      "category": "expression",
+      "view": "frontThreeQuarter",
+      "expressionKey": "curious"
+    },
+    "owner_expr_surprised": {
+      "assetId": "owner_expr_surprised",
+      "sourceFile": "v363_owner_expressions",
+      "x": 748,
+      "y": 552,
+      "w": 306,
+      "h": 328,
+      "pivotX": 0.58,
+      "pivotY": 0.88,
+      "canonicalH": 112,
+      "category": "expression",
+      "view": "frontThreeQuarter",
+      "expressionKey": "surprised"
+    },
+    "owner_expr_worried": {
+      "assetId": "owner_expr_worried",
+      "sourceFile": "v363_owner_expressions",
+      "x": 1066,
+      "y": 552,
+      "w": 307,
+      "h": 328,
+      "pivotX": 0.58,
+      "pivotY": 0.88,
+      "canonicalH": 112,
+      "category": "expression",
+      "view": "frontThreeQuarter",
+      "expressionKey": "worried"
+    },
+    "owner_expr_relaxed": {
+      "assetId": "owner_expr_relaxed",
+      "sourceFile": "v363_owner_expressions",
+      "x": 12,
+      "y": 892,
+      "w": 306,
+      "h": 328,
+      "pivotX": 0.58,
+      "pivotY": 0.88,
+      "canonicalH": 112,
+      "category": "expression",
+      "view": "frontThreeQuarter",
+      "expressionKey": "relaxed"
+    },
+    "owner_expr_serious": {
+      "assetId": "owner_expr_serious",
+      "sourceFile": "v363_owner_expressions",
+      "x": 330,
+      "y": 892,
+      "w": 306,
+      "h": 328,
+      "pivotX": 0.58,
+      "pivotY": 0.88,
+      "canonicalH": 112,
+      "category": "expression",
+      "view": "frontThreeQuarter",
+      "expressionKey": "serious"
+    },
+    "owner_head_34": {
+      "assetId": "owner_head_34",
+      "sourceFile": "v363_owner_parts",
+      "x": 648,
+      "y": 892,
+      "w": 314,
+      "h": 318,
+      "pivotX": 0.56,
+      "pivotY": 0.88,
+      "canonicalH": 112,
+      "category": "head",
+      "view": "frontThreeQuarter",
+      "expressionKey": "happy"
+    },
+    "owner_head_side": {
+      "assetId": "owner_head_side",
+      "sourceFile": "v363_owner_parts",
+      "x": 974,
+      "y": 892,
+      "w": 283,
+      "h": 310,
+      "pivotX": 0.58,
+      "pivotY": 0.88,
+      "canonicalH": 112,
+      "category": "head",
+      "view": "side",
+      "expressionKey": "happy"
+    },
+    "owner_arm_petting": {
+      "assetId": "owner_arm_petting",
+      "sourceFile": "v363_owner_parts",
+      "x": 1269,
+      "y": 892,
+      "w": 215,
+      "h": 269,
+      "pivotX": 0.46,
+      "pivotY": 0.14,
+      "canonicalH": 98,
+      "category": "arm",
+      "view": "any"
+    }
+  },
+  "parts": [
+    {
+      "assetId": "owner_arm_far",
+      "regionId": "owner_arm_straight",
+      "parentBone": "shoulder_far",
+      "pivot": {
+        "x": 0.52,
+        "y": 0.09
+      },
+      "localPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "rotationLimits": [
+        -0.75,
+        0.75
+      ],
+      "scaleLimits": [
+        0.9,
+        1.12
+      ],
+      "zIndex": 10,
+      "meshGrid": {
+        "cols": 2,
+        "rows": 6,
+        "deformable": true
+      },
+      "meshVertices": [
+        {
+          "u": 0,
+          "v": 0,
+          "restX": -15.9,
+          "restY": -10.26,
+          "weights": [
+            {
+              "boneId": "shoulder_far",
+              "weight": 1
+            },
+            {
+              "boneId": "forearm_far",
+              "weight": 0
+            }
+          ]
+        },
+        {
+          "u": 0.5,
+          "v": 0,
+          "restX": -0.61,
+          "restY": -10.26,
+          "weights": [
+            {
+              "boneId": "shoulder_far",
+              "weight": 1
+            },
+            {
+              "boneId": "forearm_far",
+              "weight": 0
+            }
+          ]
+        },
+        {
+          "u": 1,
+          "v": 0,
+          "restX": 14.68,
+          "restY": -10.26,
+          "weights": [
+            {
+              "boneId": "shoulder_far",
+              "weight": 1
+            },
+            {
+              "boneId": "forearm_far",
+              "weight": 0
+            }
+          ]
+        },
+        {
+          "u": 0,
+          "v": 0.1667,
+          "restX": -15.9,
+          "restY": 8.74,
+          "weights": [
+            {
+              "boneId": "shoulder_far",
+              "weight": 0.833
+            },
+            {
+              "boneId": "forearm_far",
+              "weight": 0.167
+            }
+          ]
+        },
+        {
+          "u": 0.5,
+          "v": 0.1667,
+          "restX": -0.61,
+          "restY": 8.74,
+          "weights": [
+            {
+              "boneId": "shoulder_far",
+              "weight": 0.833
+            },
+            {
+              "boneId": "forearm_far",
+              "weight": 0.167
+            }
+          ]
+        },
+        {
+          "u": 1,
+          "v": 0.1667,
+          "restX": 14.68,
+          "restY": 8.74,
+          "weights": [
+            {
+              "boneId": "shoulder_far",
+              "weight": 0.833
+            },
+            {
+              "boneId": "forearm_far",
+              "weight": 0.167
+            }
+          ]
+        },
+        {
+          "u": 0,
+          "v": 0.3333,
+          "restX": -15.9,
+          "restY": 27.74,
+          "weights": [
+            {
+              "boneId": "shoulder_far",
+              "weight": 0.667
+            },
+            {
+              "boneId": "forearm_far",
+              "weight": 0.333
+            }
+          ]
+        },
+        {
+          "u": 0.5,
+          "v": 0.3333,
+          "restX": -0.61,
+          "restY": 27.74,
+          "weights": [
+            {
+              "boneId": "shoulder_far",
+              "weight": 0.667
+            },
+            {
+              "boneId": "forearm_far",
+              "weight": 0.333
+            }
+          ]
+        },
+        {
+          "u": 1,
+          "v": 0.3333,
+          "restX": 14.68,
+          "restY": 27.74,
+          "weights": [
+            {
+              "boneId": "shoulder_far",
+              "weight": 0.667
+            },
+            {
+              "boneId": "forearm_far",
+              "weight": 0.333
+            }
+          ]
+        },
+        {
+          "u": 0,
+          "v": 0.5,
+          "restX": -15.9,
+          "restY": 46.74,
+          "weights": [
+            {
+              "boneId": "shoulder_far",
+              "weight": 0.5
+            },
+            {
+              "boneId": "forearm_far",
+              "weight": 0.5
+            }
+          ]
+        },
+        {
+          "u": 0.5,
+          "v": 0.5,
+          "restX": -0.61,
+          "restY": 46.74,
+          "weights": [
+            {
+              "boneId": "shoulder_far",
+              "weight": 0.5
+            },
+            {
+              "boneId": "forearm_far",
+              "weight": 0.5
+            }
+          ]
+        },
+        {
+          "u": 1,
+          "v": 0.5,
+          "restX": 14.68,
+          "restY": 46.74,
+          "weights": [
+            {
+              "boneId": "shoulder_far",
+              "weight": 0.5
+            },
+            {
+              "boneId": "forearm_far",
+              "weight": 0.5
+            }
+          ]
+        },
+        {
+          "u": 0,
+          "v": 0.6667,
+          "restX": -15.9,
+          "restY": 65.74,
+          "weights": [
+            {
+              "boneId": "shoulder_far",
+              "weight": 0.333
+            },
+            {
+              "boneId": "forearm_far",
+              "weight": 0.667
+            }
+          ]
+        },
+        {
+          "u": 0.5,
+          "v": 0.6667,
+          "restX": -0.61,
+          "restY": 65.74,
+          "weights": [
+            {
+              "boneId": "shoulder_far",
+              "weight": 0.333
+            },
+            {
+              "boneId": "forearm_far",
+              "weight": 0.667
+            }
+          ]
+        },
+        {
+          "u": 1,
+          "v": 0.6667,
+          "restX": 14.68,
+          "restY": 65.74,
+          "weights": [
+            {
+              "boneId": "shoulder_far",
+              "weight": 0.333
+            },
+            {
+              "boneId": "forearm_far",
+              "weight": 0.667
+            }
+          ]
+        },
+        {
+          "u": 0,
+          "v": 0.8333,
+          "restX": -15.9,
+          "restY": 84.74,
+          "weights": [
+            {
+              "boneId": "shoulder_far",
+              "weight": 0.167
+            },
+            {
+              "boneId": "forearm_far",
+              "weight": 0.833
+            }
+          ]
+        },
+        {
+          "u": 0.5,
+          "v": 0.8333,
+          "restX": -0.61,
+          "restY": 84.74,
+          "weights": [
+            {
+              "boneId": "shoulder_far",
+              "weight": 0.167
+            },
+            {
+              "boneId": "forearm_far",
+              "weight": 0.833
+            }
+          ]
+        },
+        {
+          "u": 1,
+          "v": 0.8333,
+          "restX": 14.68,
+          "restY": 84.74,
+          "weights": [
+            {
+              "boneId": "shoulder_far",
+              "weight": 0.167
+            },
+            {
+              "boneId": "forearm_far",
+              "weight": 0.833
+            }
+          ]
+        },
+        {
+          "u": 0,
+          "v": 1,
+          "restX": -15.9,
+          "restY": 103.74,
+          "weights": [
+            {
+              "boneId": "shoulder_far",
+              "weight": 0
+            },
+            {
+              "boneId": "forearm_far",
+              "weight": 1
+            }
+          ]
+        },
+        {
+          "u": 0.5,
+          "v": 1,
+          "restX": -0.61,
+          "restY": 103.74,
+          "weights": [
+            {
+              "boneId": "shoulder_far",
+              "weight": 0
+            },
+            {
+              "boneId": "forearm_far",
+              "weight": 1
+            }
+          ]
+        },
+        {
+          "u": 1,
+          "v": 1,
+          "restX": 14.68,
+          "restY": 103.74,
+          "weights": [
+            {
+              "boneId": "shoulder_far",
+              "weight": 0
+            },
+            {
+              "boneId": "forearm_far",
+              "weight": 1
+            }
+          ]
+        }
+      ],
+      "boneWeights": [
+        {
+          "boneId": "shoulder_far",
+          "weight": 0.6
+        },
+        {
+          "boneId": "forearm_far",
+          "weight": 0.4
+        }
+      ],
+      "occlusionMask": {
+        "mode": "behindTorso",
+        "overlapPx": 8
+      },
+      "interactionAnchors": []
+    },
+    {
+      "assetId": "owner_leg_far",
+      "regionId": "owner_leg_side",
+      "parentBone": "thigh_far",
+      "pivot": {
+        "x": 0.44,
+        "y": 0.08
+      },
+      "localPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "rotationLimits": [
+        -0.75,
+        0.75
+      ],
+      "scaleLimits": [
+        0.9,
+        1.12
+      ],
+      "zIndex": 16,
+      "meshGrid": {
+        "cols": 3,
+        "rows": 7,
+        "deformable": true
+      },
+      "meshVertices": [
+        {
+          "u": 0,
+          "v": 0,
+          "restX": -24.28,
+          "restY": -12.96,
+          "weights": [
+            {
+              "boneId": "thigh_far",
+              "weight": 1
+            },
+            {
+              "boneId": "shin_far",
+              "weight": 0
+            }
+          ]
+        },
+        {
+          "u": 0.3333,
+          "v": 0,
+          "restX": -5.89,
+          "restY": -12.96,
+          "weights": [
+            {
+              "boneId": "thigh_far",
+              "weight": 1
+            },
+            {
+              "boneId": "shin_far",
+              "weight": 0
+            }
+          ]
+        },
+        {
+          "u": 0.6667,
+          "v": 0,
+          "restX": 12.51,
+          "restY": -12.96,
+          "weights": [
+            {
+              "boneId": "thigh_far",
+              "weight": 1
+            },
+            {
+              "boneId": "shin_far",
+              "weight": 0
+            }
+          ]
+        },
+        {
+          "u": 1,
+          "v": 0,
+          "restX": 30.91,
+          "restY": -12.96,
+          "weights": [
+            {
+              "boneId": "thigh_far",
+              "weight": 1
+            },
+            {
+              "boneId": "shin_far",
+              "weight": 0
+            }
+          ]
+        },
+        {
+          "u": 0,
+          "v": 0.1429,
+          "restX": -24.28,
+          "restY": 10.18,
+          "weights": [
+            {
+              "boneId": "thigh_far",
+              "weight": 0.857
+            },
+            {
+              "boneId": "shin_far",
+              "weight": 0.143
+            }
+          ]
+        },
+        {
+          "u": 0.3333,
+          "v": 0.1429,
+          "restX": -5.89,
+          "restY": 10.18,
+          "weights": [
+            {
+              "boneId": "thigh_far",
+              "weight": 0.857
+            },
+            {
+              "boneId": "shin_far",
+              "weight": 0.143
+            }
+          ]
+        },
+        {
+          "u": 0.6667,
+          "v": 0.1429,
+          "restX": 12.51,
+          "restY": 10.18,
+          "weights": [
+            {
+              "boneId": "thigh_far",
+              "weight": 0.857
+            },
+            {
+              "boneId": "shin_far",
+              "weight": 0.143
+            }
+          ]
+        },
+        {
+          "u": 1,
+          "v": 0.1429,
+          "restX": 30.91,
+          "restY": 10.18,
+          "weights": [
+            {
+              "boneId": "thigh_far",
+              "weight": 0.857
+            },
+            {
+              "boneId": "shin_far",
+              "weight": 0.143
+            }
+          ]
+        },
+        {
+          "u": 0,
+          "v": 0.2857,
+          "restX": -24.28,
+          "restY": 33.33,
+          "weights": [
+            {
+              "boneId": "thigh_far",
+              "weight": 0.714
+            },
+            {
+              "boneId": "shin_far",
+              "weight": 0.286
+            }
+          ]
+        },
+        {
+          "u": 0.3333,
+          "v": 0.2857,
+          "restX": -5.89,
+          "restY": 33.33,
+          "weights": [
+            {
+              "boneId": "thigh_far",
+              "weight": 0.714
+            },
+            {
+              "boneId": "shin_far",
+              "weight": 0.286
+            }
+          ]
+        },
+        {
+          "u": 0.6667,
+          "v": 0.2857,
+          "restX": 12.51,
+          "restY": 33.33,
+          "weights": [
+            {
+              "boneId": "thigh_far",
+              "weight": 0.714
+            },
+            {
+              "boneId": "shin_far",
+              "weight": 0.286
+            }
+          ]
+        },
+        {
+          "u": 1,
+          "v": 0.2857,
+          "restX": 30.91,
+          "restY": 33.33,
+          "weights": [
+            {
+              "boneId": "thigh_far",
+              "weight": 0.714
+            },
+            {
+              "boneId": "shin_far",
+              "weight": 0.286
+            }
+          ]
+        },
+        {
+          "u": 0,
+          "v": 0.4286,
+          "restX": -24.28,
+          "restY": 56.47,
+          "weights": [
+            {
+              "boneId": "thigh_far",
+              "weight": 0.571
+            },
+            {
+              "boneId": "shin_far",
+              "weight": 0.429
+            }
+          ]
+        },
+        {
+          "u": 0.3333,
+          "v": 0.4286,
+          "restX": -5.89,
+          "restY": 56.47,
+          "weights": [
+            {
+              "boneId": "thigh_far",
+              "weight": 0.571
+            },
+            {
+              "boneId": "shin_far",
+              "weight": 0.429
+            }
+          ]
+        },
+        {
+          "u": 0.6667,
+          "v": 0.4286,
+          "restX": 12.51,
+          "restY": 56.47,
+          "weights": [
+            {
+              "boneId": "thigh_far",
+              "weight": 0.571
+            },
+            {
+              "boneId": "shin_far",
+              "weight": 0.429
+            }
+          ]
+        },
+        {
+          "u": 1,
+          "v": 0.4286,
+          "restX": 30.91,
+          "restY": 56.47,
+          "weights": [
+            {
+              "boneId": "thigh_far",
+              "weight": 0.571
+            },
+            {
+              "boneId": "shin_far",
+              "weight": 0.429
+            }
+          ]
+        },
+        {
+          "u": 0,
+          "v": 0.5714,
+          "restX": -24.28,
+          "restY": 79.61,
+          "weights": [
+            {
+              "boneId": "thigh_far",
+              "weight": 0.429
+            },
+            {
+              "boneId": "shin_far",
+              "weight": 0.571
+            }
+          ]
+        },
+        {
+          "u": 0.3333,
+          "v": 0.5714,
+          "restX": -5.89,
+          "restY": 79.61,
+          "weights": [
+            {
+              "boneId": "thigh_far",
+              "weight": 0.429
+            },
+            {
+              "boneId": "shin_far",
+              "weight": 0.571
+            }
+          ]
+        },
+        {
+          "u": 0.6667,
+          "v": 0.5714,
+          "restX": 12.51,
+          "restY": 79.61,
+          "weights": [
+            {
+              "boneId": "thigh_far",
+              "weight": 0.429
+            },
+            {
+              "boneId": "shin_far",
+              "weight": 0.571
+            }
+          ]
+        },
+        {
+          "u": 1,
+          "v": 0.5714,
+          "restX": 30.91,
+          "restY": 79.61,
+          "weights": [
+            {
+              "boneId": "thigh_far",
+              "weight": 0.429
+            },
+            {
+              "boneId": "shin_far",
+              "weight": 0.571
+            }
+          ]
+        },
+        {
+          "u": 0,
+          "v": 0.7143,
+          "restX": -24.28,
+          "restY": 102.75,
+          "weights": [
+            {
+              "boneId": "thigh_far",
+              "weight": 0.286
+            },
+            {
+              "boneId": "shin_far",
+              "weight": 0.714
+            }
+          ]
+        },
+        {
+          "u": 0.3333,
+          "v": 0.7143,
+          "restX": -5.89,
+          "restY": 102.75,
+          "weights": [
+            {
+              "boneId": "thigh_far",
+              "weight": 0.286
+            },
+            {
+              "boneId": "shin_far",
+              "weight": 0.714
+            }
+          ]
+        },
+        {
+          "u": 0.6667,
+          "v": 0.7143,
+          "restX": 12.51,
+          "restY": 102.75,
+          "weights": [
+            {
+              "boneId": "thigh_far",
+              "weight": 0.286
+            },
+            {
+              "boneId": "shin_far",
+              "weight": 0.714
+            }
+          ]
+        },
+        {
+          "u": 1,
+          "v": 0.7143,
+          "restX": 30.91,
+          "restY": 102.75,
+          "weights": [
+            {
+              "boneId": "thigh_far",
+              "weight": 0.286
+            },
+            {
+              "boneId": "shin_far",
+              "weight": 0.714
+            }
+          ]
+        },
+        {
+          "u": 0,
+          "v": 0.8571,
+          "restX": -24.28,
+          "restY": 125.9,
+          "weights": [
+            {
+              "boneId": "thigh_far",
+              "weight": 0.143
+            },
+            {
+              "boneId": "shin_far",
+              "weight": 0.857
+            }
+          ]
+        },
+        {
+          "u": 0.3333,
+          "v": 0.8571,
+          "restX": -5.89,
+          "restY": 125.9,
+          "weights": [
+            {
+              "boneId": "thigh_far",
+              "weight": 0.143
+            },
+            {
+              "boneId": "shin_far",
+              "weight": 0.857
+            }
+          ]
+        },
+        {
+          "u": 0.6667,
+          "v": 0.8571,
+          "restX": 12.51,
+          "restY": 125.9,
+          "weights": [
+            {
+              "boneId": "thigh_far",
+              "weight": 0.143
+            },
+            {
+              "boneId": "shin_far",
+              "weight": 0.857
+            }
+          ]
+        },
+        {
+          "u": 1,
+          "v": 0.8571,
+          "restX": 30.91,
+          "restY": 125.9,
+          "weights": [
+            {
+              "boneId": "thigh_far",
+              "weight": 0.143
+            },
+            {
+              "boneId": "shin_far",
+              "weight": 0.857
+            }
+          ]
+        },
+        {
+          "u": 0,
+          "v": 1,
+          "restX": -24.28,
+          "restY": 149.04,
+          "weights": [
+            {
+              "boneId": "thigh_far",
+              "weight": 0
+            },
+            {
+              "boneId": "shin_far",
+              "weight": 1
+            }
+          ]
+        },
+        {
+          "u": 0.3333,
+          "v": 1,
+          "restX": -5.89,
+          "restY": 149.04,
+          "weights": [
+            {
+              "boneId": "thigh_far",
+              "weight": 0
+            },
+            {
+              "boneId": "shin_far",
+              "weight": 1
+            }
+          ]
+        },
+        {
+          "u": 0.6667,
+          "v": 1,
+          "restX": 12.51,
+          "restY": 149.04,
+          "weights": [
+            {
+              "boneId": "thigh_far",
+              "weight": 0
+            },
+            {
+              "boneId": "shin_far",
+              "weight": 1
+            }
+          ]
+        },
+        {
+          "u": 1,
+          "v": 1,
+          "restX": 30.91,
+          "restY": 149.04,
+          "weights": [
+            {
+              "boneId": "thigh_far",
+              "weight": 0
+            },
+            {
+              "boneId": "shin_far",
+              "weight": 1
+            }
+          ]
+        }
+      ],
+      "boneWeights": [
+        {
+          "boneId": "thigh_far",
+          "weight": 0.6
+        },
+        {
+          "boneId": "shin_far",
+          "weight": 0.4
+        }
+      ],
+      "occlusionMask": {
+        "mode": "behindTorso",
+        "overlapPx": 8
+      },
+      "interactionAnchors": []
+    },
+    {
+      "assetId": "owner_leg_near",
+      "regionId": "owner_leg_side",
+      "parentBone": "thigh_near",
+      "pivot": {
+        "x": 0.44,
+        "y": 0.08
+      },
+      "localPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "rotationLimits": [
+        -0.75,
+        0.75
+      ],
+      "scaleLimits": [
+        0.9,
+        1.12
+      ],
+      "zIndex": 24,
+      "meshGrid": {
+        "cols": 3,
+        "rows": 7,
+        "deformable": true
+      },
+      "meshVertices": [
+        {
+          "u": 0,
+          "v": 0,
+          "restX": -24.28,
+          "restY": -12.96,
+          "weights": [
+            {
+              "boneId": "thigh_near",
+              "weight": 1
+            },
+            {
+              "boneId": "shin_near",
+              "weight": 0
+            }
+          ]
+        },
+        {
+          "u": 0.3333,
+          "v": 0,
+          "restX": -5.89,
+          "restY": -12.96,
+          "weights": [
+            {
+              "boneId": "thigh_near",
+              "weight": 1
+            },
+            {
+              "boneId": "shin_near",
+              "weight": 0
+            }
+          ]
+        },
+        {
+          "u": 0.6667,
+          "v": 0,
+          "restX": 12.51,
+          "restY": -12.96,
+          "weights": [
+            {
+              "boneId": "thigh_near",
+              "weight": 1
+            },
+            {
+              "boneId": "shin_near",
+              "weight": 0
+            }
+          ]
+        },
+        {
+          "u": 1,
+          "v": 0,
+          "restX": 30.91,
+          "restY": -12.96,
+          "weights": [
+            {
+              "boneId": "thigh_near",
+              "weight": 1
+            },
+            {
+              "boneId": "shin_near",
+              "weight": 0
+            }
+          ]
+        },
+        {
+          "u": 0,
+          "v": 0.1429,
+          "restX": -24.28,
+          "restY": 10.18,
+          "weights": [
+            {
+              "boneId": "thigh_near",
+              "weight": 0.857
+            },
+            {
+              "boneId": "shin_near",
+              "weight": 0.143
+            }
+          ]
+        },
+        {
+          "u": 0.3333,
+          "v": 0.1429,
+          "restX": -5.89,
+          "restY": 10.18,
+          "weights": [
+            {
+              "boneId": "thigh_near",
+              "weight": 0.857
+            },
+            {
+              "boneId": "shin_near",
+              "weight": 0.143
+            }
+          ]
+        },
+        {
+          "u": 0.6667,
+          "v": 0.1429,
+          "restX": 12.51,
+          "restY": 10.18,
+          "weights": [
+            {
+              "boneId": "thigh_near",
+              "weight": 0.857
+            },
+            {
+              "boneId": "shin_near",
+              "weight": 0.143
+            }
+          ]
+        },
+        {
+          "u": 1,
+          "v": 0.1429,
+          "restX": 30.91,
+          "restY": 10.18,
+          "weights": [
+            {
+              "boneId": "thigh_near",
+              "weight": 0.857
+            },
+            {
+              "boneId": "shin_near",
+              "weight": 0.143
+            }
+          ]
+        },
+        {
+          "u": 0,
+          "v": 0.2857,
+          "restX": -24.28,
+          "restY": 33.33,
+          "weights": [
+            {
+              "boneId": "thigh_near",
+              "weight": 0.714
+            },
+            {
+              "boneId": "shin_near",
+              "weight": 0.286
+            }
+          ]
+        },
+        {
+          "u": 0.3333,
+          "v": 0.2857,
+          "restX": -5.89,
+          "restY": 33.33,
+          "weights": [
+            {
+              "boneId": "thigh_near",
+              "weight": 0.714
+            },
+            {
+              "boneId": "shin_near",
+              "weight": 0.286
+            }
+          ]
+        },
+        {
+          "u": 0.6667,
+          "v": 0.2857,
+          "restX": 12.51,
+          "restY": 33.33,
+          "weights": [
+            {
+              "boneId": "thigh_near",
+              "weight": 0.714
+            },
+            {
+              "boneId": "shin_near",
+              "weight": 0.286
+            }
+          ]
+        },
+        {
+          "u": 1,
+          "v": 0.2857,
+          "restX": 30.91,
+          "restY": 33.33,
+          "weights": [
+            {
+              "boneId": "thigh_near",
+              "weight": 0.714
+            },
+            {
+              "boneId": "shin_near",
+              "weight": 0.286
+            }
+          ]
+        },
+        {
+          "u": 0,
+          "v": 0.4286,
+          "restX": -24.28,
+          "restY": 56.47,
+          "weights": [
+            {
+              "boneId": "thigh_near",
+              "weight": 0.571
+            },
+            {
+              "boneId": "shin_near",
+              "weight": 0.429
+            }
+          ]
+        },
+        {
+          "u": 0.3333,
+          "v": 0.4286,
+          "restX": -5.89,
+          "restY": 56.47,
+          "weights": [
+            {
+              "boneId": "thigh_near",
+              "weight": 0.571
+            },
+            {
+              "boneId": "shin_near",
+              "weight": 0.429
+            }
+          ]
+        },
+        {
+          "u": 0.6667,
+          "v": 0.4286,
+          "restX": 12.51,
+          "restY": 56.47,
+          "weights": [
+            {
+              "boneId": "thigh_near",
+              "weight": 0.571
+            },
+            {
+              "boneId": "shin_near",
+              "weight": 0.429
+            }
+          ]
+        },
+        {
+          "u": 1,
+          "v": 0.4286,
+          "restX": 30.91,
+          "restY": 56.47,
+          "weights": [
+            {
+              "boneId": "thigh_near",
+              "weight": 0.571
+            },
+            {
+              "boneId": "shin_near",
+              "weight": 0.429
+            }
+          ]
+        },
+        {
+          "u": 0,
+          "v": 0.5714,
+          "restX": -24.28,
+          "restY": 79.61,
+          "weights": [
+            {
+              "boneId": "thigh_near",
+              "weight": 0.429
+            },
+            {
+              "boneId": "shin_near",
+              "weight": 0.571
+            }
+          ]
+        },
+        {
+          "u": 0.3333,
+          "v": 0.5714,
+          "restX": -5.89,
+          "restY": 79.61,
+          "weights": [
+            {
+              "boneId": "thigh_near",
+              "weight": 0.429
+            },
+            {
+              "boneId": "shin_near",
+              "weight": 0.571
+            }
+          ]
+        },
+        {
+          "u": 0.6667,
+          "v": 0.5714,
+          "restX": 12.51,
+          "restY": 79.61,
+          "weights": [
+            {
+              "boneId": "thigh_near",
+              "weight": 0.429
+            },
+            {
+              "boneId": "shin_near",
+              "weight": 0.571
+            }
+          ]
+        },
+        {
+          "u": 1,
+          "v": 0.5714,
+          "restX": 30.91,
+          "restY": 79.61,
+          "weights": [
+            {
+              "boneId": "thigh_near",
+              "weight": 0.429
+            },
+            {
+              "boneId": "shin_near",
+              "weight": 0.571
+            }
+          ]
+        },
+        {
+          "u": 0,
+          "v": 0.7143,
+          "restX": -24.28,
+          "restY": 102.75,
+          "weights": [
+            {
+              "boneId": "thigh_near",
+              "weight": 0.286
+            },
+            {
+              "boneId": "shin_near",
+              "weight": 0.714
+            }
+          ]
+        },
+        {
+          "u": 0.3333,
+          "v": 0.7143,
+          "restX": -5.89,
+          "restY": 102.75,
+          "weights": [
+            {
+              "boneId": "thigh_near",
+              "weight": 0.286
+            },
+            {
+              "boneId": "shin_near",
+              "weight": 0.714
+            }
+          ]
+        },
+        {
+          "u": 0.6667,
+          "v": 0.7143,
+          "restX": 12.51,
+          "restY": 102.75,
+          "weights": [
+            {
+              "boneId": "thigh_near",
+              "weight": 0.286
+            },
+            {
+              "boneId": "shin_near",
+              "weight": 0.714
+            }
+          ]
+        },
+        {
+          "u": 1,
+          "v": 0.7143,
+          "restX": 30.91,
+          "restY": 102.75,
+          "weights": [
+            {
+              "boneId": "thigh_near",
+              "weight": 0.286
+            },
+            {
+              "boneId": "shin_near",
+              "weight": 0.714
+            }
+          ]
+        },
+        {
+          "u": 0,
+          "v": 0.8571,
+          "restX": -24.28,
+          "restY": 125.9,
+          "weights": [
+            {
+              "boneId": "thigh_near",
+              "weight": 0.143
+            },
+            {
+              "boneId": "shin_near",
+              "weight": 0.857
+            }
+          ]
+        },
+        {
+          "u": 0.3333,
+          "v": 0.8571,
+          "restX": -5.89,
+          "restY": 125.9,
+          "weights": [
+            {
+              "boneId": "thigh_near",
+              "weight": 0.143
+            },
+            {
+              "boneId": "shin_near",
+              "weight": 0.857
+            }
+          ]
+        },
+        {
+          "u": 0.6667,
+          "v": 0.8571,
+          "restX": 12.51,
+          "restY": 125.9,
+          "weights": [
+            {
+              "boneId": "thigh_near",
+              "weight": 0.143
+            },
+            {
+              "boneId": "shin_near",
+              "weight": 0.857
+            }
+          ]
+        },
+        {
+          "u": 1,
+          "v": 0.8571,
+          "restX": 30.91,
+          "restY": 125.9,
+          "weights": [
+            {
+              "boneId": "thigh_near",
+              "weight": 0.143
+            },
+            {
+              "boneId": "shin_near",
+              "weight": 0.857
+            }
+          ]
+        },
+        {
+          "u": 0,
+          "v": 1,
+          "restX": -24.28,
+          "restY": 149.04,
+          "weights": [
+            {
+              "boneId": "thigh_near",
+              "weight": 0
+            },
+            {
+              "boneId": "shin_near",
+              "weight": 1
+            }
+          ]
+        },
+        {
+          "u": 0.3333,
+          "v": 1,
+          "restX": -5.89,
+          "restY": 149.04,
+          "weights": [
+            {
+              "boneId": "thigh_near",
+              "weight": 0
+            },
+            {
+              "boneId": "shin_near",
+              "weight": 1
+            }
+          ]
+        },
+        {
+          "u": 0.6667,
+          "v": 1,
+          "restX": 12.51,
+          "restY": 149.04,
+          "weights": [
+            {
+              "boneId": "thigh_near",
+              "weight": 0
+            },
+            {
+              "boneId": "shin_near",
+              "weight": 1
+            }
+          ]
+        },
+        {
+          "u": 1,
+          "v": 1,
+          "restX": 30.91,
+          "restY": 149.04,
+          "weights": [
+            {
+              "boneId": "thigh_near",
+              "weight": 0
+            },
+            {
+              "boneId": "shin_near",
+              "weight": 1
+            }
+          ]
+        }
+      ],
+      "boneWeights": [
+        {
+          "boneId": "thigh_near",
+          "weight": 0.6
+        },
+        {
+          "boneId": "shin_near",
+          "weight": 0.4
+        }
+      ],
+      "occlusionMask": {
+        "mode": "socketBlend",
+        "overlapPx": 8
+      },
+      "interactionAnchors": []
+    },
+    {
+      "assetId": "owner_torso_side",
+      "regionId": "owner_torso_side",
+      "parentBone": "pelvis",
+      "pivot": {
+        "x": 0.46,
+        "y": 0.76
+      },
+      "localPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "rotationLimits": [
+        -0.75,
+        0.75
+      ],
+      "scaleLimits": [
+        0.9,
+        1.12
+      ],
+      "zIndex": 35,
+      "meshGrid": {
+        "cols": 4,
+        "rows": 6,
+        "deformable": true
+      },
+      "meshVertices": [
+        {
+          "u": 0,
+          "v": 0,
+          "restX": -27.83,
+          "restY": -92.72,
+          "weights": [
+            {
+              "boneId": "pelvis",
+              "weight": 1
+            },
+            {
+              "boneId": "chest",
+              "weight": 0
+            }
+          ]
+        },
+        {
+          "u": 0.25,
+          "v": 0,
+          "restX": -12.7,
+          "restY": -92.72,
+          "weights": [
+            {
+              "boneId": "pelvis",
+              "weight": 1
+            },
+            {
+              "boneId": "chest",
+              "weight": 0
+            }
+          ]
+        },
+        {
+          "u": 0.5,
+          "v": 0,
+          "restX": 2.42,
+          "restY": -92.72,
+          "weights": [
+            {
+              "boneId": "pelvis",
+              "weight": 1
+            },
+            {
+              "boneId": "chest",
+              "weight": 0
+            }
+          ]
+        },
+        {
+          "u": 0.75,
+          "v": 0,
+          "restX": 17.54,
+          "restY": -92.72,
+          "weights": [
+            {
+              "boneId": "pelvis",
+              "weight": 1
+            },
+            {
+              "boneId": "chest",
+              "weight": 0
+            }
+          ]
+        },
+        {
+          "u": 1,
+          "v": 0,
+          "restX": 32.67,
+          "restY": -92.72,
+          "weights": [
+            {
+              "boneId": "pelvis",
+              "weight": 1
+            },
+            {
+              "boneId": "chest",
+              "weight": 0
+            }
+          ]
+        },
+        {
+          "u": 0,
+          "v": 0.1667,
+          "restX": -27.83,
+          "restY": -72.39,
+          "weights": [
+            {
+              "boneId": "pelvis",
+              "weight": 0.833
+            },
+            {
+              "boneId": "chest",
+              "weight": 0.167
+            }
+          ]
+        },
+        {
+          "u": 0.25,
+          "v": 0.1667,
+          "restX": -12.7,
+          "restY": -72.39,
+          "weights": [
+            {
+              "boneId": "pelvis",
+              "weight": 0.833
+            },
+            {
+              "boneId": "chest",
+              "weight": 0.167
+            }
+          ]
+        },
+        {
+          "u": 0.5,
+          "v": 0.1667,
+          "restX": 2.42,
+          "restY": -72.39,
+          "weights": [
+            {
+              "boneId": "pelvis",
+              "weight": 0.833
+            },
+            {
+              "boneId": "chest",
+              "weight": 0.167
+            }
+          ]
+        },
+        {
+          "u": 0.75,
+          "v": 0.1667,
+          "restX": 17.54,
+          "restY": -72.39,
+          "weights": [
+            {
+              "boneId": "pelvis",
+              "weight": 0.833
+            },
+            {
+              "boneId": "chest",
+              "weight": 0.167
+            }
+          ]
+        },
+        {
+          "u": 1,
+          "v": 0.1667,
+          "restX": 32.67,
+          "restY": -72.39,
+          "weights": [
+            {
+              "boneId": "pelvis",
+              "weight": 0.833
+            },
+            {
+              "boneId": "chest",
+              "weight": 0.167
+            }
+          ]
+        },
+        {
+          "u": 0,
+          "v": 0.3333,
+          "restX": -27.83,
+          "restY": -52.05,
+          "weights": [
+            {
+              "boneId": "pelvis",
+              "weight": 0.667
+            },
+            {
+              "boneId": "chest",
+              "weight": 0.333
+            }
+          ]
+        },
+        {
+          "u": 0.25,
+          "v": 0.3333,
+          "restX": -12.7,
+          "restY": -52.05,
+          "weights": [
+            {
+              "boneId": "pelvis",
+              "weight": 0.667
+            },
+            {
+              "boneId": "chest",
+              "weight": 0.333
+            }
+          ]
+        },
+        {
+          "u": 0.5,
+          "v": 0.3333,
+          "restX": 2.42,
+          "restY": -52.05,
+          "weights": [
+            {
+              "boneId": "pelvis",
+              "weight": 0.667
+            },
+            {
+              "boneId": "chest",
+              "weight": 0.333
+            }
+          ]
+        },
+        {
+          "u": 0.75,
+          "v": 0.3333,
+          "restX": 17.54,
+          "restY": -52.05,
+          "weights": [
+            {
+              "boneId": "pelvis",
+              "weight": 0.667
+            },
+            {
+              "boneId": "chest",
+              "weight": 0.333
+            }
+          ]
+        },
+        {
+          "u": 1,
+          "v": 0.3333,
+          "restX": 32.67,
+          "restY": -52.05,
+          "weights": [
+            {
+              "boneId": "pelvis",
+              "weight": 0.667
+            },
+            {
+              "boneId": "chest",
+              "weight": 0.333
+            }
+          ]
+        },
+        {
+          "u": 0,
+          "v": 0.5,
+          "restX": -27.83,
+          "restY": -31.72,
+          "weights": [
+            {
+              "boneId": "pelvis",
+              "weight": 0.5
+            },
+            {
+              "boneId": "chest",
+              "weight": 0.5
+            }
+          ]
+        },
+        {
+          "u": 0.25,
+          "v": 0.5,
+          "restX": -12.7,
+          "restY": -31.72,
+          "weights": [
+            {
+              "boneId": "pelvis",
+              "weight": 0.5
+            },
+            {
+              "boneId": "chest",
+              "weight": 0.5
+            }
+          ]
+        },
+        {
+          "u": 0.5,
+          "v": 0.5,
+          "restX": 2.42,
+          "restY": -31.72,
+          "weights": [
+            {
+              "boneId": "pelvis",
+              "weight": 0.5
+            },
+            {
+              "boneId": "chest",
+              "weight": 0.5
+            }
+          ]
+        },
+        {
+          "u": 0.75,
+          "v": 0.5,
+          "restX": 17.54,
+          "restY": -31.72,
+          "weights": [
+            {
+              "boneId": "pelvis",
+              "weight": 0.5
+            },
+            {
+              "boneId": "chest",
+              "weight": 0.5
+            }
+          ]
+        },
+        {
+          "u": 1,
+          "v": 0.5,
+          "restX": 32.67,
+          "restY": -31.72,
+          "weights": [
+            {
+              "boneId": "pelvis",
+              "weight": 0.5
+            },
+            {
+              "boneId": "chest",
+              "weight": 0.5
+            }
+          ]
+        },
+        {
+          "u": 0,
+          "v": 0.6667,
+          "restX": -27.83,
+          "restY": -11.39,
+          "weights": [
+            {
+              "boneId": "pelvis",
+              "weight": 0.333
+            },
+            {
+              "boneId": "chest",
+              "weight": 0.667
+            }
+          ]
+        },
+        {
+          "u": 0.25,
+          "v": 0.6667,
+          "restX": -12.7,
+          "restY": -11.39,
+          "weights": [
+            {
+              "boneId": "pelvis",
+              "weight": 0.333
+            },
+            {
+              "boneId": "chest",
+              "weight": 0.667
+            }
+          ]
+        },
+        {
+          "u": 0.5,
+          "v": 0.6667,
+          "restX": 2.42,
+          "restY": -11.39,
+          "weights": [
+            {
+              "boneId": "pelvis",
+              "weight": 0.333
+            },
+            {
+              "boneId": "chest",
+              "weight": 0.667
+            }
+          ]
+        },
+        {
+          "u": 0.75,
+          "v": 0.6667,
+          "restX": 17.54,
+          "restY": -11.39,
+          "weights": [
+            {
+              "boneId": "pelvis",
+              "weight": 0.333
+            },
+            {
+              "boneId": "chest",
+              "weight": 0.667
+            }
+          ]
+        },
+        {
+          "u": 1,
+          "v": 0.6667,
+          "restX": 32.67,
+          "restY": -11.39,
+          "weights": [
+            {
+              "boneId": "pelvis",
+              "weight": 0.333
+            },
+            {
+              "boneId": "chest",
+              "weight": 0.667
+            }
+          ]
+        },
+        {
+          "u": 0,
+          "v": 0.8333,
+          "restX": -27.83,
+          "restY": 8.95,
+          "weights": [
+            {
+              "boneId": "pelvis",
+              "weight": 0.167
+            },
+            {
+              "boneId": "chest",
+              "weight": 0.833
+            }
+          ]
+        },
+        {
+          "u": 0.25,
+          "v": 0.8333,
+          "restX": -12.7,
+          "restY": 8.95,
+          "weights": [
+            {
+              "boneId": "pelvis",
+              "weight": 0.167
+            },
+            {
+              "boneId": "chest",
+              "weight": 0.833
+            }
+          ]
+        },
+        {
+          "u": 0.5,
+          "v": 0.8333,
+          "restX": 2.42,
+          "restY": 8.95,
+          "weights": [
+            {
+              "boneId": "pelvis",
+              "weight": 0.167
+            },
+            {
+              "boneId": "chest",
+              "weight": 0.833
+            }
+          ]
+        },
+        {
+          "u": 0.75,
+          "v": 0.8333,
+          "restX": 17.54,
+          "restY": 8.95,
+          "weights": [
+            {
+              "boneId": "pelvis",
+              "weight": 0.167
+            },
+            {
+              "boneId": "chest",
+              "weight": 0.833
+            }
+          ]
+        },
+        {
+          "u": 1,
+          "v": 0.8333,
+          "restX": 32.67,
+          "restY": 8.95,
+          "weights": [
+            {
+              "boneId": "pelvis",
+              "weight": 0.167
+            },
+            {
+              "boneId": "chest",
+              "weight": 0.833
+            }
+          ]
+        },
+        {
+          "u": 0,
+          "v": 1,
+          "restX": -27.83,
+          "restY": 29.28,
+          "weights": [
+            {
+              "boneId": "pelvis",
+              "weight": 0
+            },
+            {
+              "boneId": "chest",
+              "weight": 1
+            }
+          ]
+        },
+        {
+          "u": 0.25,
+          "v": 1,
+          "restX": -12.7,
+          "restY": 29.28,
+          "weights": [
+            {
+              "boneId": "pelvis",
+              "weight": 0
+            },
+            {
+              "boneId": "chest",
+              "weight": 1
+            }
+          ]
+        },
+        {
+          "u": 0.5,
+          "v": 1,
+          "restX": 2.42,
+          "restY": 29.28,
+          "weights": [
+            {
+              "boneId": "pelvis",
+              "weight": 0
+            },
+            {
+              "boneId": "chest",
+              "weight": 1
+            }
+          ]
+        },
+        {
+          "u": 0.75,
+          "v": 1,
+          "restX": 17.54,
+          "restY": 29.28,
+          "weights": [
+            {
+              "boneId": "pelvis",
+              "weight": 0
+            },
+            {
+              "boneId": "chest",
+              "weight": 1
+            }
+          ]
+        },
+        {
+          "u": 1,
+          "v": 1,
+          "restX": 32.67,
+          "restY": 29.28,
+          "weights": [
+            {
+              "boneId": "pelvis",
+              "weight": 0
+            },
+            {
+              "boneId": "chest",
+              "weight": 1
+            }
+          ]
+        }
+      ],
+      "boneWeights": [
+        {
+          "boneId": "pelvis",
+          "weight": 0.6
+        },
+        {
+          "boneId": "chest",
+          "weight": 0.4
+        }
+      ],
+      "occlusionMask": {
+        "mode": "socketBlend",
+        "overlapPx": 8
+      },
+      "interactionAnchors": []
+    },
+    {
+      "assetId": "owner_torso_34",
+      "regionId": "owner_torso_34",
+      "parentBone": "pelvis",
+      "pivot": {
+        "x": 0.52,
+        "y": 0.78
+      },
+      "localPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "rotationLimits": [
+        -0.75,
+        0.75
+      ],
+      "scaleLimits": [
+        0.9,
+        1.12
+      ],
+      "zIndex": 35,
+      "meshGrid": {
+        "cols": 4,
+        "rows": 6,
+        "deformable": true
+      },
+      "meshVertices": [
+        {
+          "u": 0,
+          "v": 0,
+          "restX": -48.28,
+          "restY": -92.04,
+          "weights": [
+            {
+              "boneId": "pelvis",
+              "weight": 1
+            },
+            {
+              "boneId": "chest",
+              "weight": 0
+            }
+          ]
+        },
+        {
+          "u": 0.25,
+          "v": 0,
+          "restX": -25.07,
+          "restY": -92.04,
+          "weights": [
+            {
+              "boneId": "pelvis",
+              "weight": 1
+            },
+            {
+              "boneId": "chest",
+              "weight": 0
+            }
+          ]
+        },
+        {
+          "u": 0.5,
+          "v": 0,
+          "restX": -1.86,
+          "restY": -92.04,
+          "weights": [
+            {
+              "boneId": "pelvis",
+              "weight": 1
+            },
+            {
+              "boneId": "chest",
+              "weight": 0
+            }
+          ]
+        },
+        {
+          "u": 0.75,
+          "v": 0,
+          "restX": 21.35,
+          "restY": -92.04,
+          "weights": [
+            {
+              "boneId": "pelvis",
+              "weight": 1
+            },
+            {
+              "boneId": "chest",
+              "weight": 0
+            }
+          ]
+        },
+        {
+          "u": 1,
+          "v": 0,
+          "restX": 44.56,
+          "restY": -92.04,
+          "weights": [
+            {
+              "boneId": "pelvis",
+              "weight": 1
+            },
+            {
+              "boneId": "chest",
+              "weight": 0
+            }
+          ]
+        },
+        {
+          "u": 0,
+          "v": 0.1667,
+          "restX": -48.28,
+          "restY": -72.37,
+          "weights": [
+            {
+              "boneId": "pelvis",
+              "weight": 0.833
+            },
+            {
+              "boneId": "chest",
+              "weight": 0.167
+            }
+          ]
+        },
+        {
+          "u": 0.25,
+          "v": 0.1667,
+          "restX": -25.07,
+          "restY": -72.37,
+          "weights": [
+            {
+              "boneId": "pelvis",
+              "weight": 0.833
+            },
+            {
+              "boneId": "chest",
+              "weight": 0.167
+            }
+          ]
+        },
+        {
+          "u": 0.5,
+          "v": 0.1667,
+          "restX": -1.86,
+          "restY": -72.37,
+          "weights": [
+            {
+              "boneId": "pelvis",
+              "weight": 0.833
+            },
+            {
+              "boneId": "chest",
+              "weight": 0.167
+            }
+          ]
+        },
+        {
+          "u": 0.75,
+          "v": 0.1667,
+          "restX": 21.35,
+          "restY": -72.37,
+          "weights": [
+            {
+              "boneId": "pelvis",
+              "weight": 0.833
+            },
+            {
+              "boneId": "chest",
+              "weight": 0.167
+            }
+          ]
+        },
+        {
+          "u": 1,
+          "v": 0.1667,
+          "restX": 44.56,
+          "restY": -72.37,
+          "weights": [
+            {
+              "boneId": "pelvis",
+              "weight": 0.833
+            },
+            {
+              "boneId": "chest",
+              "weight": 0.167
+            }
+          ]
+        },
+        {
+          "u": 0,
+          "v": 0.3333,
+          "restX": -48.28,
+          "restY": -52.71,
+          "weights": [
+            {
+              "boneId": "pelvis",
+              "weight": 0.667
+            },
+            {
+              "boneId": "chest",
+              "weight": 0.333
+            }
+          ]
+        },
+        {
+          "u": 0.25,
+          "v": 0.3333,
+          "restX": -25.07,
+          "restY": -52.71,
+          "weights": [
+            {
+              "boneId": "pelvis",
+              "weight": 0.667
+            },
+            {
+              "boneId": "chest",
+              "weight": 0.333
+            }
+          ]
+        },
+        {
+          "u": 0.5,
+          "v": 0.3333,
+          "restX": -1.86,
+          "restY": -52.71,
+          "weights": [
+            {
+              "boneId": "pelvis",
+              "weight": 0.667
+            },
+            {
+              "boneId": "chest",
+              "weight": 0.333
+            }
+          ]
+        },
+        {
+          "u": 0.75,
+          "v": 0.3333,
+          "restX": 21.35,
+          "restY": -52.71,
+          "weights": [
+            {
+              "boneId": "pelvis",
+              "weight": 0.667
+            },
+            {
+              "boneId": "chest",
+              "weight": 0.333
+            }
+          ]
+        },
+        {
+          "u": 1,
+          "v": 0.3333,
+          "restX": 44.56,
+          "restY": -52.71,
+          "weights": [
+            {
+              "boneId": "pelvis",
+              "weight": 0.667
+            },
+            {
+              "boneId": "chest",
+              "weight": 0.333
+            }
+          ]
+        },
+        {
+          "u": 0,
+          "v": 0.5,
+          "restX": -48.28,
+          "restY": -33.04,
+          "weights": [
+            {
+              "boneId": "pelvis",
+              "weight": 0.5
+            },
+            {
+              "boneId": "chest",
+              "weight": 0.5
+            }
+          ]
+        },
+        {
+          "u": 0.25,
+          "v": 0.5,
+          "restX": -25.07,
+          "restY": -33.04,
+          "weights": [
+            {
+              "boneId": "pelvis",
+              "weight": 0.5
+            },
+            {
+              "boneId": "chest",
+              "weight": 0.5
+            }
+          ]
+        },
+        {
+          "u": 0.5,
+          "v": 0.5,
+          "restX": -1.86,
+          "restY": -33.04,
+          "weights": [
+            {
+              "boneId": "pelvis",
+              "weight": 0.5
+            },
+            {
+              "boneId": "chest",
+              "weight": 0.5
+            }
+          ]
+        },
+        {
+          "u": 0.75,
+          "v": 0.5,
+          "restX": 21.35,
+          "restY": -33.04,
+          "weights": [
+            {
+              "boneId": "pelvis",
+              "weight": 0.5
+            },
+            {
+              "boneId": "chest",
+              "weight": 0.5
+            }
+          ]
+        },
+        {
+          "u": 1,
+          "v": 0.5,
+          "restX": 44.56,
+          "restY": -33.04,
+          "weights": [
+            {
+              "boneId": "pelvis",
+              "weight": 0.5
+            },
+            {
+              "boneId": "chest",
+              "weight": 0.5
+            }
+          ]
+        },
+        {
+          "u": 0,
+          "v": 0.6667,
+          "restX": -48.28,
+          "restY": -13.37,
+          "weights": [
+            {
+              "boneId": "pelvis",
+              "weight": 0.333
+            },
+            {
+              "boneId": "chest",
+              "weight": 0.667
+            }
+          ]
+        },
+        {
+          "u": 0.25,
+          "v": 0.6667,
+          "restX": -25.07,
+          "restY": -13.37,
+          "weights": [
+            {
+              "boneId": "pelvis",
+              "weight": 0.333
+            },
+            {
+              "boneId": "chest",
+              "weight": 0.667
+            }
+          ]
+        },
+        {
+          "u": 0.5,
+          "v": 0.6667,
+          "restX": -1.86,
+          "restY": -13.37,
+          "weights": [
+            {
+              "boneId": "pelvis",
+              "weight": 0.333
+            },
+            {
+              "boneId": "chest",
+              "weight": 0.667
+            }
+          ]
+        },
+        {
+          "u": 0.75,
+          "v": 0.6667,
+          "restX": 21.35,
+          "restY": -13.37,
+          "weights": [
+            {
+              "boneId": "pelvis",
+              "weight": 0.333
+            },
+            {
+              "boneId": "chest",
+              "weight": 0.667
+            }
+          ]
+        },
+        {
+          "u": 1,
+          "v": 0.6667,
+          "restX": 44.56,
+          "restY": -13.37,
+          "weights": [
+            {
+              "boneId": "pelvis",
+              "weight": 0.333
+            },
+            {
+              "boneId": "chest",
+              "weight": 0.667
+            }
+          ]
+        },
+        {
+          "u": 0,
+          "v": 0.8333,
+          "restX": -48.28,
+          "restY": 6.29,
+          "weights": [
+            {
+              "boneId": "pelvis",
+              "weight": 0.167
+            },
+            {
+              "boneId": "chest",
+              "weight": 0.833
+            }
+          ]
+        },
+        {
+          "u": 0.25,
+          "v": 0.8333,
+          "restX": -25.07,
+          "restY": 6.29,
+          "weights": [
+            {
+              "boneId": "pelvis",
+              "weight": 0.167
+            },
+            {
+              "boneId": "chest",
+              "weight": 0.833
+            }
+          ]
+        },
+        {
+          "u": 0.5,
+          "v": 0.8333,
+          "restX": -1.86,
+          "restY": 6.29,
+          "weights": [
+            {
+              "boneId": "pelvis",
+              "weight": 0.167
+            },
+            {
+              "boneId": "chest",
+              "weight": 0.833
+            }
+          ]
+        },
+        {
+          "u": 0.75,
+          "v": 0.8333,
+          "restX": 21.35,
+          "restY": 6.29,
+          "weights": [
+            {
+              "boneId": "pelvis",
+              "weight": 0.167
+            },
+            {
+              "boneId": "chest",
+              "weight": 0.833
+            }
+          ]
+        },
+        {
+          "u": 1,
+          "v": 0.8333,
+          "restX": 44.56,
+          "restY": 6.29,
+          "weights": [
+            {
+              "boneId": "pelvis",
+              "weight": 0.167
+            },
+            {
+              "boneId": "chest",
+              "weight": 0.833
+            }
+          ]
+        },
+        {
+          "u": 0,
+          "v": 1,
+          "restX": -48.28,
+          "restY": 25.96,
+          "weights": [
+            {
+              "boneId": "pelvis",
+              "weight": 0
+            },
+            {
+              "boneId": "chest",
+              "weight": 1
+            }
+          ]
+        },
+        {
+          "u": 0.25,
+          "v": 1,
+          "restX": -25.07,
+          "restY": 25.96,
+          "weights": [
+            {
+              "boneId": "pelvis",
+              "weight": 0
+            },
+            {
+              "boneId": "chest",
+              "weight": 1
+            }
+          ]
+        },
+        {
+          "u": 0.5,
+          "v": 1,
+          "restX": -1.86,
+          "restY": 25.96,
+          "weights": [
+            {
+              "boneId": "pelvis",
+              "weight": 0
+            },
+            {
+              "boneId": "chest",
+              "weight": 1
+            }
+          ]
+        },
+        {
+          "u": 0.75,
+          "v": 1,
+          "restX": 21.35,
+          "restY": 25.96,
+          "weights": [
+            {
+              "boneId": "pelvis",
+              "weight": 0
+            },
+            {
+              "boneId": "chest",
+              "weight": 1
+            }
+          ]
+        },
+        {
+          "u": 1,
+          "v": 1,
+          "restX": 44.56,
+          "restY": 25.96,
+          "weights": [
+            {
+              "boneId": "pelvis",
+              "weight": 0
+            },
+            {
+              "boneId": "chest",
+              "weight": 1
+            }
+          ]
+        }
+      ],
+      "boneWeights": [
+        {
+          "boneId": "pelvis",
+          "weight": 0.6
+        },
+        {
+          "boneId": "chest",
+          "weight": 0.4
+        }
+      ],
+      "occlusionMask": {
+        "mode": "socketBlend",
+        "overlapPx": 8
+      },
+      "interactionAnchors": []
+    },
+    {
+      "assetId": "owner_head_side",
+      "regionId": "owner_head_side",
+      "parentBone": "head",
+      "pivot": {
+        "x": 0.58,
+        "y": 0.88
+      },
+      "localPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "rotationLimits": [
+        -0.75,
+        0.75
+      ],
+      "scaleLimits": [
+        0.9,
+        1.12
+      ],
+      "zIndex": 50,
+      "meshGrid": {
+        "cols": 4,
+        "rows": 4,
+        "deformable": true
+      },
+      "meshVertices": [
+        {
+          "u": 0,
+          "v": 0,
+          "restX": -59.3,
+          "restY": -98.56,
+          "weights": [
+            {
+              "boneId": "head",
+              "weight": 1
+            },
+            {
+              "boneId": "neck",
+              "weight": 0
+            }
+          ]
+        },
+        {
+          "u": 0.25,
+          "v": 0,
+          "restX": -33.74,
+          "restY": -98.56,
+          "weights": [
+            {
+              "boneId": "head",
+              "weight": 1
+            },
+            {
+              "boneId": "neck",
+              "weight": 0
+            }
+          ]
+        },
+        {
+          "u": 0.5,
+          "v": 0,
+          "restX": -8.18,
+          "restY": -98.56,
+          "weights": [
+            {
+              "boneId": "head",
+              "weight": 1
+            },
+            {
+              "boneId": "neck",
+              "weight": 0
+            }
+          ]
+        },
+        {
+          "u": 0.75,
+          "v": 0,
+          "restX": 17.38,
+          "restY": -98.56,
+          "weights": [
+            {
+              "boneId": "head",
+              "weight": 1
+            },
+            {
+              "boneId": "neck",
+              "weight": 0
+            }
+          ]
+        },
+        {
+          "u": 1,
+          "v": 0,
+          "restX": 42.94,
+          "restY": -98.56,
+          "weights": [
+            {
+              "boneId": "head",
+              "weight": 1
+            },
+            {
+              "boneId": "neck",
+              "weight": 0
+            }
+          ]
+        },
+        {
+          "u": 0,
+          "v": 0.25,
+          "restX": -59.3,
+          "restY": -70.56,
+          "weights": [
+            {
+              "boneId": "head",
+              "weight": 0.75
+            },
+            {
+              "boneId": "neck",
+              "weight": 0.25
+            }
+          ]
+        },
+        {
+          "u": 0.25,
+          "v": 0.25,
+          "restX": -33.74,
+          "restY": -70.56,
+          "weights": [
+            {
+              "boneId": "head",
+              "weight": 0.75
+            },
+            {
+              "boneId": "neck",
+              "weight": 0.25
+            }
+          ]
+        },
+        {
+          "u": 0.5,
+          "v": 0.25,
+          "restX": -8.18,
+          "restY": -70.56,
+          "weights": [
+            {
+              "boneId": "head",
+              "weight": 0.75
+            },
+            {
+              "boneId": "neck",
+              "weight": 0.25
+            }
+          ]
+        },
+        {
+          "u": 0.75,
+          "v": 0.25,
+          "restX": 17.38,
+          "restY": -70.56,
+          "weights": [
+            {
+              "boneId": "head",
+              "weight": 0.75
+            },
+            {
+              "boneId": "neck",
+              "weight": 0.25
+            }
+          ]
+        },
+        {
+          "u": 1,
+          "v": 0.25,
+          "restX": 42.94,
+          "restY": -70.56,
+          "weights": [
+            {
+              "boneId": "head",
+              "weight": 0.75
+            },
+            {
+              "boneId": "neck",
+              "weight": 0.25
+            }
+          ]
+        },
+        {
+          "u": 0,
+          "v": 0.5,
+          "restX": -59.3,
+          "restY": -42.56,
+          "weights": [
+            {
+              "boneId": "head",
+              "weight": 0.5
+            },
+            {
+              "boneId": "neck",
+              "weight": 0.5
+            }
+          ]
+        },
+        {
+          "u": 0.25,
+          "v": 0.5,
+          "restX": -33.74,
+          "restY": -42.56,
+          "weights": [
+            {
+              "boneId": "head",
+              "weight": 0.5
+            },
+            {
+              "boneId": "neck",
+              "weight": 0.5
+            }
+          ]
+        },
+        {
+          "u": 0.5,
+          "v": 0.5,
+          "restX": -8.18,
+          "restY": -42.56,
+          "weights": [
+            {
+              "boneId": "head",
+              "weight": 0.5
+            },
+            {
+              "boneId": "neck",
+              "weight": 0.5
+            }
+          ]
+        },
+        {
+          "u": 0.75,
+          "v": 0.5,
+          "restX": 17.38,
+          "restY": -42.56,
+          "weights": [
+            {
+              "boneId": "head",
+              "weight": 0.5
+            },
+            {
+              "boneId": "neck",
+              "weight": 0.5
+            }
+          ]
+        },
+        {
+          "u": 1,
+          "v": 0.5,
+          "restX": 42.94,
+          "restY": -42.56,
+          "weights": [
+            {
+              "boneId": "head",
+              "weight": 0.5
+            },
+            {
+              "boneId": "neck",
+              "weight": 0.5
+            }
+          ]
+        },
+        {
+          "u": 0,
+          "v": 0.75,
+          "restX": -59.3,
+          "restY": -14.56,
+          "weights": [
+            {
+              "boneId": "head",
+              "weight": 0.25
+            },
+            {
+              "boneId": "neck",
+              "weight": 0.75
+            }
+          ]
+        },
+        {
+          "u": 0.25,
+          "v": 0.75,
+          "restX": -33.74,
+          "restY": -14.56,
+          "weights": [
+            {
+              "boneId": "head",
+              "weight": 0.25
+            },
+            {
+              "boneId": "neck",
+              "weight": 0.75
+            }
+          ]
+        },
+        {
+          "u": 0.5,
+          "v": 0.75,
+          "restX": -8.18,
+          "restY": -14.56,
+          "weights": [
+            {
+              "boneId": "head",
+              "weight": 0.25
+            },
+            {
+              "boneId": "neck",
+              "weight": 0.75
+            }
+          ]
+        },
+        {
+          "u": 0.75,
+          "v": 0.75,
+          "restX": 17.38,
+          "restY": -14.56,
+          "weights": [
+            {
+              "boneId": "head",
+              "weight": 0.25
+            },
+            {
+              "boneId": "neck",
+              "weight": 0.75
+            }
+          ]
+        },
+        {
+          "u": 1,
+          "v": 0.75,
+          "restX": 42.94,
+          "restY": -14.56,
+          "weights": [
+            {
+              "boneId": "head",
+              "weight": 0.25
+            },
+            {
+              "boneId": "neck",
+              "weight": 0.75
+            }
+          ]
+        },
+        {
+          "u": 0,
+          "v": 1,
+          "restX": -59.3,
+          "restY": 13.44,
+          "weights": [
+            {
+              "boneId": "head",
+              "weight": 0
+            },
+            {
+              "boneId": "neck",
+              "weight": 1
+            }
+          ]
+        },
+        {
+          "u": 0.25,
+          "v": 1,
+          "restX": -33.74,
+          "restY": 13.44,
+          "weights": [
+            {
+              "boneId": "head",
+              "weight": 0
+            },
+            {
+              "boneId": "neck",
+              "weight": 1
+            }
+          ]
+        },
+        {
+          "u": 0.5,
+          "v": 1,
+          "restX": -8.18,
+          "restY": 13.44,
+          "weights": [
+            {
+              "boneId": "head",
+              "weight": 0
+            },
+            {
+              "boneId": "neck",
+              "weight": 1
+            }
+          ]
+        },
+        {
+          "u": 0.75,
+          "v": 1,
+          "restX": 17.38,
+          "restY": 13.44,
+          "weights": [
+            {
+              "boneId": "head",
+              "weight": 0
+            },
+            {
+              "boneId": "neck",
+              "weight": 1
+            }
+          ]
+        },
+        {
+          "u": 1,
+          "v": 1,
+          "restX": 42.94,
+          "restY": 13.44,
+          "weights": [
+            {
+              "boneId": "head",
+              "weight": 0
+            },
+            {
+              "boneId": "neck",
+              "weight": 1
+            }
+          ]
+        }
+      ],
+      "boneWeights": [
+        {
+          "boneId": "head",
+          "weight": 0.6
+        },
+        {
+          "boneId": "neck",
+          "weight": 0.4
+        }
+      ],
+      "occlusionMask": {
+        "mode": "collarOverlap",
+        "overlapPx": 8
+      },
+      "interactionAnchors": []
+    },
+    {
+      "assetId": "owner_head_34",
+      "regionId": "owner_head_34",
+      "parentBone": "head",
+      "pivot": {
+        "x": 0.56,
+        "y": 0.88
+      },
+      "localPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "rotationLimits": [
+        -0.75,
+        0.75
+      ],
+      "scaleLimits": [
+        0.9,
+        1.12
+      ],
+      "zIndex": 50,
+      "meshGrid": {
+        "cols": 4,
+        "rows": 4,
+        "deformable": true
+      },
+      "meshVertices": [
+        {
+          "u": 0,
+          "v": 0,
+          "restX": -61.93,
+          "restY": -98.56,
+          "weights": [
+            {
+              "boneId": "head",
+              "weight": 1
+            },
+            {
+              "boneId": "neck",
+              "weight": 0
+            }
+          ]
+        },
+        {
+          "u": 0.25,
+          "v": 0,
+          "restX": -34.28,
+          "restY": -98.56,
+          "weights": [
+            {
+              "boneId": "head",
+              "weight": 1
+            },
+            {
+              "boneId": "neck",
+              "weight": 0
+            }
+          ]
+        },
+        {
+          "u": 0.5,
+          "v": 0,
+          "restX": -6.64,
+          "restY": -98.56,
+          "weights": [
+            {
+              "boneId": "head",
+              "weight": 1
+            },
+            {
+              "boneId": "neck",
+              "weight": 0
+            }
+          ]
+        },
+        {
+          "u": 0.75,
+          "v": 0,
+          "restX": 21.01,
+          "restY": -98.56,
+          "weights": [
+            {
+              "boneId": "head",
+              "weight": 1
+            },
+            {
+              "boneId": "neck",
+              "weight": 0
+            }
+          ]
+        },
+        {
+          "u": 1,
+          "v": 0,
+          "restX": 48.66,
+          "restY": -98.56,
+          "weights": [
+            {
+              "boneId": "head",
+              "weight": 1
+            },
+            {
+              "boneId": "neck",
+              "weight": 0
+            }
+          ]
+        },
+        {
+          "u": 0,
+          "v": 0.25,
+          "restX": -61.93,
+          "restY": -70.56,
+          "weights": [
+            {
+              "boneId": "head",
+              "weight": 0.75
+            },
+            {
+              "boneId": "neck",
+              "weight": 0.25
+            }
+          ]
+        },
+        {
+          "u": 0.25,
+          "v": 0.25,
+          "restX": -34.28,
+          "restY": -70.56,
+          "weights": [
+            {
+              "boneId": "head",
+              "weight": 0.75
+            },
+            {
+              "boneId": "neck",
+              "weight": 0.25
+            }
+          ]
+        },
+        {
+          "u": 0.5,
+          "v": 0.25,
+          "restX": -6.64,
+          "restY": -70.56,
+          "weights": [
+            {
+              "boneId": "head",
+              "weight": 0.75
+            },
+            {
+              "boneId": "neck",
+              "weight": 0.25
+            }
+          ]
+        },
+        {
+          "u": 0.75,
+          "v": 0.25,
+          "restX": 21.01,
+          "restY": -70.56,
+          "weights": [
+            {
+              "boneId": "head",
+              "weight": 0.75
+            },
+            {
+              "boneId": "neck",
+              "weight": 0.25
+            }
+          ]
+        },
+        {
+          "u": 1,
+          "v": 0.25,
+          "restX": 48.66,
+          "restY": -70.56,
+          "weights": [
+            {
+              "boneId": "head",
+              "weight": 0.75
+            },
+            {
+              "boneId": "neck",
+              "weight": 0.25
+            }
+          ]
+        },
+        {
+          "u": 0,
+          "v": 0.5,
+          "restX": -61.93,
+          "restY": -42.56,
+          "weights": [
+            {
+              "boneId": "head",
+              "weight": 0.5
+            },
+            {
+              "boneId": "neck",
+              "weight": 0.5
+            }
+          ]
+        },
+        {
+          "u": 0.25,
+          "v": 0.5,
+          "restX": -34.28,
+          "restY": -42.56,
+          "weights": [
+            {
+              "boneId": "head",
+              "weight": 0.5
+            },
+            {
+              "boneId": "neck",
+              "weight": 0.5
+            }
+          ]
+        },
+        {
+          "u": 0.5,
+          "v": 0.5,
+          "restX": -6.64,
+          "restY": -42.56,
+          "weights": [
+            {
+              "boneId": "head",
+              "weight": 0.5
+            },
+            {
+              "boneId": "neck",
+              "weight": 0.5
+            }
+          ]
+        },
+        {
+          "u": 0.75,
+          "v": 0.5,
+          "restX": 21.01,
+          "restY": -42.56,
+          "weights": [
+            {
+              "boneId": "head",
+              "weight": 0.5
+            },
+            {
+              "boneId": "neck",
+              "weight": 0.5
+            }
+          ]
+        },
+        {
+          "u": 1,
+          "v": 0.5,
+          "restX": 48.66,
+          "restY": -42.56,
+          "weights": [
+            {
+              "boneId": "head",
+              "weight": 0.5
+            },
+            {
+              "boneId": "neck",
+              "weight": 0.5
+            }
+          ]
+        },
+        {
+          "u": 0,
+          "v": 0.75,
+          "restX": -61.93,
+          "restY": -14.56,
+          "weights": [
+            {
+              "boneId": "head",
+              "weight": 0.25
+            },
+            {
+              "boneId": "neck",
+              "weight": 0.75
+            }
+          ]
+        },
+        {
+          "u": 0.25,
+          "v": 0.75,
+          "restX": -34.28,
+          "restY": -14.56,
+          "weights": [
+            {
+              "boneId": "head",
+              "weight": 0.25
+            },
+            {
+              "boneId": "neck",
+              "weight": 0.75
+            }
+          ]
+        },
+        {
+          "u": 0.5,
+          "v": 0.75,
+          "restX": -6.64,
+          "restY": -14.56,
+          "weights": [
+            {
+              "boneId": "head",
+              "weight": 0.25
+            },
+            {
+              "boneId": "neck",
+              "weight": 0.75
+            }
+          ]
+        },
+        {
+          "u": 0.75,
+          "v": 0.75,
+          "restX": 21.01,
+          "restY": -14.56,
+          "weights": [
+            {
+              "boneId": "head",
+              "weight": 0.25
+            },
+            {
+              "boneId": "neck",
+              "weight": 0.75
+            }
+          ]
+        },
+        {
+          "u": 1,
+          "v": 0.75,
+          "restX": 48.66,
+          "restY": -14.56,
+          "weights": [
+            {
+              "boneId": "head",
+              "weight": 0.25
+            },
+            {
+              "boneId": "neck",
+              "weight": 0.75
+            }
+          ]
+        },
+        {
+          "u": 0,
+          "v": 1,
+          "restX": -61.93,
+          "restY": 13.44,
+          "weights": [
+            {
+              "boneId": "head",
+              "weight": 0
+            },
+            {
+              "boneId": "neck",
+              "weight": 1
+            }
+          ]
+        },
+        {
+          "u": 0.25,
+          "v": 1,
+          "restX": -34.28,
+          "restY": 13.44,
+          "weights": [
+            {
+              "boneId": "head",
+              "weight": 0
+            },
+            {
+              "boneId": "neck",
+              "weight": 1
+            }
+          ]
+        },
+        {
+          "u": 0.5,
+          "v": 1,
+          "restX": -6.64,
+          "restY": 13.44,
+          "weights": [
+            {
+              "boneId": "head",
+              "weight": 0
+            },
+            {
+              "boneId": "neck",
+              "weight": 1
+            }
+          ]
+        },
+        {
+          "u": 0.75,
+          "v": 1,
+          "restX": 21.01,
+          "restY": 13.44,
+          "weights": [
+            {
+              "boneId": "head",
+              "weight": 0
+            },
+            {
+              "boneId": "neck",
+              "weight": 1
+            }
+          ]
+        },
+        {
+          "u": 1,
+          "v": 1,
+          "restX": 48.66,
+          "restY": 13.44,
+          "weights": [
+            {
+              "boneId": "head",
+              "weight": 0
+            },
+            {
+              "boneId": "neck",
+              "weight": 1
+            }
+          ]
+        }
+      ],
+      "boneWeights": [
+        {
+          "boneId": "head",
+          "weight": 0.6
+        },
+        {
+          "boneId": "neck",
+          "weight": 0.4
+        }
+      ],
+      "occlusionMask": {
+        "mode": "collarOverlap",
+        "overlapPx": 8
+      },
+      "interactionAnchors": []
+    },
+    {
+      "assetId": "owner_arm_near",
+      "regionId": "owner_arm_straight",
+      "parentBone": "shoulder_near",
+      "pivot": {
+        "x": 0.52,
+        "y": 0.09
+      },
+      "localPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "rotationLimits": [
+        -0.75,
+        0.75
+      ],
+      "scaleLimits": [
+        0.9,
+        1.12
+      ],
+      "zIndex": 65,
+      "meshGrid": {
+        "cols": 2,
+        "rows": 6,
+        "deformable": true
+      },
+      "meshVertices": [
+        {
+          "u": 0,
+          "v": 0,
+          "restX": -15.9,
+          "restY": -10.26,
+          "weights": [
+            {
+              "boneId": "shoulder_near",
+              "weight": 1
+            },
+            {
+              "boneId": "forearm_near",
+              "weight": 0
+            }
+          ]
+        },
+        {
+          "u": 0.5,
+          "v": 0,
+          "restX": -0.61,
+          "restY": -10.26,
+          "weights": [
+            {
+              "boneId": "shoulder_near",
+              "weight": 1
+            },
+            {
+              "boneId": "forearm_near",
+              "weight": 0
+            }
+          ]
+        },
+        {
+          "u": 1,
+          "v": 0,
+          "restX": 14.68,
+          "restY": -10.26,
+          "weights": [
+            {
+              "boneId": "shoulder_near",
+              "weight": 1
+            },
+            {
+              "boneId": "forearm_near",
+              "weight": 0
+            }
+          ]
+        },
+        {
+          "u": 0,
+          "v": 0.1667,
+          "restX": -15.9,
+          "restY": 8.74,
+          "weights": [
+            {
+              "boneId": "shoulder_near",
+              "weight": 0.833
+            },
+            {
+              "boneId": "forearm_near",
+              "weight": 0.167
+            }
+          ]
+        },
+        {
+          "u": 0.5,
+          "v": 0.1667,
+          "restX": -0.61,
+          "restY": 8.74,
+          "weights": [
+            {
+              "boneId": "shoulder_near",
+              "weight": 0.833
+            },
+            {
+              "boneId": "forearm_near",
+              "weight": 0.167
+            }
+          ]
+        },
+        {
+          "u": 1,
+          "v": 0.1667,
+          "restX": 14.68,
+          "restY": 8.74,
+          "weights": [
+            {
+              "boneId": "shoulder_near",
+              "weight": 0.833
+            },
+            {
+              "boneId": "forearm_near",
+              "weight": 0.167
+            }
+          ]
+        },
+        {
+          "u": 0,
+          "v": 0.3333,
+          "restX": -15.9,
+          "restY": 27.74,
+          "weights": [
+            {
+              "boneId": "shoulder_near",
+              "weight": 0.667
+            },
+            {
+              "boneId": "forearm_near",
+              "weight": 0.333
+            }
+          ]
+        },
+        {
+          "u": 0.5,
+          "v": 0.3333,
+          "restX": -0.61,
+          "restY": 27.74,
+          "weights": [
+            {
+              "boneId": "shoulder_near",
+              "weight": 0.667
+            },
+            {
+              "boneId": "forearm_near",
+              "weight": 0.333
+            }
+          ]
+        },
+        {
+          "u": 1,
+          "v": 0.3333,
+          "restX": 14.68,
+          "restY": 27.74,
+          "weights": [
+            {
+              "boneId": "shoulder_near",
+              "weight": 0.667
+            },
+            {
+              "boneId": "forearm_near",
+              "weight": 0.333
+            }
+          ]
+        },
+        {
+          "u": 0,
+          "v": 0.5,
+          "restX": -15.9,
+          "restY": 46.74,
+          "weights": [
+            {
+              "boneId": "shoulder_near",
+              "weight": 0.5
+            },
+            {
+              "boneId": "forearm_near",
+              "weight": 0.5
+            }
+          ]
+        },
+        {
+          "u": 0.5,
+          "v": 0.5,
+          "restX": -0.61,
+          "restY": 46.74,
+          "weights": [
+            {
+              "boneId": "shoulder_near",
+              "weight": 0.5
+            },
+            {
+              "boneId": "forearm_near",
+              "weight": 0.5
+            }
+          ]
+        },
+        {
+          "u": 1,
+          "v": 0.5,
+          "restX": 14.68,
+          "restY": 46.74,
+          "weights": [
+            {
+              "boneId": "shoulder_near",
+              "weight": 0.5
+            },
+            {
+              "boneId": "forearm_near",
+              "weight": 0.5
+            }
+          ]
+        },
+        {
+          "u": 0,
+          "v": 0.6667,
+          "restX": -15.9,
+          "restY": 65.74,
+          "weights": [
+            {
+              "boneId": "shoulder_near",
+              "weight": 0.333
+            },
+            {
+              "boneId": "forearm_near",
+              "weight": 0.667
+            }
+          ]
+        },
+        {
+          "u": 0.5,
+          "v": 0.6667,
+          "restX": -0.61,
+          "restY": 65.74,
+          "weights": [
+            {
+              "boneId": "shoulder_near",
+              "weight": 0.333
+            },
+            {
+              "boneId": "forearm_near",
+              "weight": 0.667
+            }
+          ]
+        },
+        {
+          "u": 1,
+          "v": 0.6667,
+          "restX": 14.68,
+          "restY": 65.74,
+          "weights": [
+            {
+              "boneId": "shoulder_near",
+              "weight": 0.333
+            },
+            {
+              "boneId": "forearm_near",
+              "weight": 0.667
+            }
+          ]
+        },
+        {
+          "u": 0,
+          "v": 0.8333,
+          "restX": -15.9,
+          "restY": 84.74,
+          "weights": [
+            {
+              "boneId": "shoulder_near",
+              "weight": 0.167
+            },
+            {
+              "boneId": "forearm_near",
+              "weight": 0.833
+            }
+          ]
+        },
+        {
+          "u": 0.5,
+          "v": 0.8333,
+          "restX": -0.61,
+          "restY": 84.74,
+          "weights": [
+            {
+              "boneId": "shoulder_near",
+              "weight": 0.167
+            },
+            {
+              "boneId": "forearm_near",
+              "weight": 0.833
+            }
+          ]
+        },
+        {
+          "u": 1,
+          "v": 0.8333,
+          "restX": 14.68,
+          "restY": 84.74,
+          "weights": [
+            {
+              "boneId": "shoulder_near",
+              "weight": 0.167
+            },
+            {
+              "boneId": "forearm_near",
+              "weight": 0.833
+            }
+          ]
+        },
+        {
+          "u": 0,
+          "v": 1,
+          "restX": -15.9,
+          "restY": 103.74,
+          "weights": [
+            {
+              "boneId": "shoulder_near",
+              "weight": 0
+            },
+            {
+              "boneId": "forearm_near",
+              "weight": 1
+            }
+          ]
+        },
+        {
+          "u": 0.5,
+          "v": 1,
+          "restX": -0.61,
+          "restY": 103.74,
+          "weights": [
+            {
+              "boneId": "shoulder_near",
+              "weight": 0
+            },
+            {
+              "boneId": "forearm_near",
+              "weight": 1
+            }
+          ]
+        },
+        {
+          "u": 1,
+          "v": 1,
+          "restX": 14.68,
+          "restY": 103.74,
+          "weights": [
+            {
+              "boneId": "shoulder_near",
+              "weight": 0
+            },
+            {
+              "boneId": "forearm_near",
+              "weight": 1
+            }
+          ]
+        }
+      ],
+      "boneWeights": [
+        {
+          "boneId": "shoulder_near",
+          "weight": 0.6
+        },
+        {
+          "boneId": "forearm_near",
+          "weight": 0.4
+        }
+      ],
+      "occlusionMask": {
+        "mode": "inFrontOfTorso",
+        "overlapPx": 8
+      },
+      "interactionAnchors": []
+    },
+    {
+      "assetId": "owner_arm_pet",
+      "regionId": "owner_arm_petting",
+      "parentBone": "shoulder_near",
+      "pivot": {
+        "x": 0.46,
+        "y": 0.14
+      },
+      "localPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "rotationLimits": [
+        -0.75,
+        0.75
+      ],
+      "scaleLimits": [
+        0.9,
+        1.12
+      ],
+      "zIndex": 65,
+      "meshGrid": {
+        "cols": 3,
+        "rows": 6,
+        "deformable": true
+      },
+      "meshVertices": [
+        {
+          "u": 0,
+          "v": 0,
+          "restX": -36.03,
+          "restY": -13.72,
+          "weights": [
+            {
+              "boneId": "shoulder_near",
+              "weight": 1
+            },
+            {
+              "boneId": "forearm_near",
+              "weight": 0
+            }
+          ]
+        },
+        {
+          "u": 0.3333,
+          "v": 0,
+          "restX": -9.92,
+          "restY": -13.72,
+          "weights": [
+            {
+              "boneId": "shoulder_near",
+              "weight": 1
+            },
+            {
+              "boneId": "forearm_near",
+              "weight": 0
+            }
+          ]
+        },
+        {
+          "u": 0.6667,
+          "v": 0,
+          "restX": 16.19,
+          "restY": -13.72,
+          "weights": [
+            {
+              "boneId": "shoulder_near",
+              "weight": 1
+            },
+            {
+              "boneId": "forearm_near",
+              "weight": 0
+            }
+          ]
+        },
+        {
+          "u": 1,
+          "v": 0,
+          "restX": 42.3,
+          "restY": -13.72,
+          "weights": [
+            {
+              "boneId": "shoulder_near",
+              "weight": 1
+            },
+            {
+              "boneId": "forearm_near",
+              "weight": 0
+            }
+          ]
+        },
+        {
+          "u": 0,
+          "v": 0.1667,
+          "restX": -36.03,
+          "restY": 2.61,
+          "weights": [
+            {
+              "boneId": "shoulder_near",
+              "weight": 0.833
+            },
+            {
+              "boneId": "forearm_near",
+              "weight": 0.167
+            }
+          ]
+        },
+        {
+          "u": 0.3333,
+          "v": 0.1667,
+          "restX": -9.92,
+          "restY": 2.61,
+          "weights": [
+            {
+              "boneId": "shoulder_near",
+              "weight": 0.833
+            },
+            {
+              "boneId": "forearm_near",
+              "weight": 0.167
+            }
+          ]
+        },
+        {
+          "u": 0.6667,
+          "v": 0.1667,
+          "restX": 16.19,
+          "restY": 2.61,
+          "weights": [
+            {
+              "boneId": "shoulder_near",
+              "weight": 0.833
+            },
+            {
+              "boneId": "forearm_near",
+              "weight": 0.167
+            }
+          ]
+        },
+        {
+          "u": 1,
+          "v": 0.1667,
+          "restX": 42.3,
+          "restY": 2.61,
+          "weights": [
+            {
+              "boneId": "shoulder_near",
+              "weight": 0.833
+            },
+            {
+              "boneId": "forearm_near",
+              "weight": 0.167
+            }
+          ]
+        },
+        {
+          "u": 0,
+          "v": 0.3333,
+          "restX": -36.03,
+          "restY": 18.95,
+          "weights": [
+            {
+              "boneId": "shoulder_near",
+              "weight": 0.667
+            },
+            {
+              "boneId": "forearm_near",
+              "weight": 0.333
+            }
+          ]
+        },
+        {
+          "u": 0.3333,
+          "v": 0.3333,
+          "restX": -9.92,
+          "restY": 18.95,
+          "weights": [
+            {
+              "boneId": "shoulder_near",
+              "weight": 0.667
+            },
+            {
+              "boneId": "forearm_near",
+              "weight": 0.333
+            }
+          ]
+        },
+        {
+          "u": 0.6667,
+          "v": 0.3333,
+          "restX": 16.19,
+          "restY": 18.95,
+          "weights": [
+            {
+              "boneId": "shoulder_near",
+              "weight": 0.667
+            },
+            {
+              "boneId": "forearm_near",
+              "weight": 0.333
+            }
+          ]
+        },
+        {
+          "u": 1,
+          "v": 0.3333,
+          "restX": 42.3,
+          "restY": 18.95,
+          "weights": [
+            {
+              "boneId": "shoulder_near",
+              "weight": 0.667
+            },
+            {
+              "boneId": "forearm_near",
+              "weight": 0.333
+            }
+          ]
+        },
+        {
+          "u": 0,
+          "v": 0.5,
+          "restX": -36.03,
+          "restY": 35.28,
+          "weights": [
+            {
+              "boneId": "shoulder_near",
+              "weight": 0.5
+            },
+            {
+              "boneId": "forearm_near",
+              "weight": 0.5
+            }
+          ]
+        },
+        {
+          "u": 0.3333,
+          "v": 0.5,
+          "restX": -9.92,
+          "restY": 35.28,
+          "weights": [
+            {
+              "boneId": "shoulder_near",
+              "weight": 0.5
+            },
+            {
+              "boneId": "forearm_near",
+              "weight": 0.5
+            }
+          ]
+        },
+        {
+          "u": 0.6667,
+          "v": 0.5,
+          "restX": 16.19,
+          "restY": 35.28,
+          "weights": [
+            {
+              "boneId": "shoulder_near",
+              "weight": 0.5
+            },
+            {
+              "boneId": "forearm_near",
+              "weight": 0.5
+            }
+          ]
+        },
+        {
+          "u": 1,
+          "v": 0.5,
+          "restX": 42.3,
+          "restY": 35.28,
+          "weights": [
+            {
+              "boneId": "shoulder_near",
+              "weight": 0.5
+            },
+            {
+              "boneId": "forearm_near",
+              "weight": 0.5
+            }
+          ]
+        },
+        {
+          "u": 0,
+          "v": 0.6667,
+          "restX": -36.03,
+          "restY": 51.61,
+          "weights": [
+            {
+              "boneId": "shoulder_near",
+              "weight": 0.333
+            },
+            {
+              "boneId": "forearm_near",
+              "weight": 0.667
+            }
+          ]
+        },
+        {
+          "u": 0.3333,
+          "v": 0.6667,
+          "restX": -9.92,
+          "restY": 51.61,
+          "weights": [
+            {
+              "boneId": "shoulder_near",
+              "weight": 0.333
+            },
+            {
+              "boneId": "forearm_near",
+              "weight": 0.667
+            }
+          ]
+        },
+        {
+          "u": 0.6667,
+          "v": 0.6667,
+          "restX": 16.19,
+          "restY": 51.61,
+          "weights": [
+            {
+              "boneId": "shoulder_near",
+              "weight": 0.333
+            },
+            {
+              "boneId": "forearm_near",
+              "weight": 0.667
+            }
+          ]
+        },
+        {
+          "u": 1,
+          "v": 0.6667,
+          "restX": 42.3,
+          "restY": 51.61,
+          "weights": [
+            {
+              "boneId": "shoulder_near",
+              "weight": 0.333
+            },
+            {
+              "boneId": "forearm_near",
+              "weight": 0.667
+            }
+          ]
+        },
+        {
+          "u": 0,
+          "v": 0.8333,
+          "restX": -36.03,
+          "restY": 67.95,
+          "weights": [
+            {
+              "boneId": "shoulder_near",
+              "weight": 0.167
+            },
+            {
+              "boneId": "forearm_near",
+              "weight": 0.833
+            }
+          ]
+        },
+        {
+          "u": 0.3333,
+          "v": 0.8333,
+          "restX": -9.92,
+          "restY": 67.95,
+          "weights": [
+            {
+              "boneId": "shoulder_near",
+              "weight": 0.167
+            },
+            {
+              "boneId": "forearm_near",
+              "weight": 0.833
+            }
+          ]
+        },
+        {
+          "u": 0.6667,
+          "v": 0.8333,
+          "restX": 16.19,
+          "restY": 67.95,
+          "weights": [
+            {
+              "boneId": "shoulder_near",
+              "weight": 0.167
+            },
+            {
+              "boneId": "forearm_near",
+              "weight": 0.833
+            }
+          ]
+        },
+        {
+          "u": 1,
+          "v": 0.8333,
+          "restX": 42.3,
+          "restY": 67.95,
+          "weights": [
+            {
+              "boneId": "shoulder_near",
+              "weight": 0.167
+            },
+            {
+              "boneId": "forearm_near",
+              "weight": 0.833
+            }
+          ]
+        },
+        {
+          "u": 0,
+          "v": 1,
+          "restX": -36.03,
+          "restY": 84.28,
+          "weights": [
+            {
+              "boneId": "shoulder_near",
+              "weight": 0
+            },
+            {
+              "boneId": "forearm_near",
+              "weight": 1
+            }
+          ]
+        },
+        {
+          "u": 0.3333,
+          "v": 1,
+          "restX": -9.92,
+          "restY": 84.28,
+          "weights": [
+            {
+              "boneId": "shoulder_near",
+              "weight": 0
+            },
+            {
+              "boneId": "forearm_near",
+              "weight": 1
+            }
+          ]
+        },
+        {
+          "u": 0.6667,
+          "v": 1,
+          "restX": 16.19,
+          "restY": 84.28,
+          "weights": [
+            {
+              "boneId": "shoulder_near",
+              "weight": 0
+            },
+            {
+              "boneId": "forearm_near",
+              "weight": 1
+            }
+          ]
+        },
+        {
+          "u": 1,
+          "v": 1,
+          "restX": 42.3,
+          "restY": 84.28,
+          "weights": [
+            {
+              "boneId": "shoulder_near",
+              "weight": 0
+            },
+            {
+              "boneId": "forearm_near",
+              "weight": 1
+            }
+          ]
+        }
+      ],
+      "boneWeights": [
+        {
+          "boneId": "shoulder_near",
+          "weight": 0.6
+        },
+        {
+          "boneId": "forearm_near",
+          "weight": 0.4
+        }
+      ],
+      "occlusionMask": {
+        "mode": "inFrontOfTorso",
+        "overlapPx": 8
+      },
+      "interactionAnchors": []
+    }
+  ],
+  "interactionAnchors": [
+    {
+      "name": "ownerHandRight",
+      "boneId": "forearm_near",
+      "localOffsetX": 0,
+      "localOffsetY": 46
+    },
+    {
+      "name": "ownerHandLeft",
+      "boneId": "forearm_far",
+      "localOffsetX": 0,
+      "localOffsetY": 46
+    },
+    {
+      "name": "ownerHead",
+      "boneId": "head",
+      "localOffsetX": 0,
+      "localOffsetY": -38
+    },
+    {
+      "name": "ownerShoulderNear",
+      "boneId": "shoulder_near",
+      "localOffsetX": 0,
+      "localOffsetY": 0
+    },
+    {
+      "name": "floorContact",
+      "boneId": "root",
+      "localOffsetX": 0,
+      "localOffsetY": 0
+    }
+  ]
+}

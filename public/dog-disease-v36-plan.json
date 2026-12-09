@@ -1,0 +1,658 @@
+{
+  "id": "dog_disease_sensing",
+  "topicTr": "Köpekler hastalıkları hissedebilir mi?",
+  "primaryCategory": "senses",
+  "secondaryCategories": [
+    "dogBehavior",
+    "surprisingTraits",
+    "humanAnimalBond"
+  ],
+  "targetDurationSec": [
+    35,
+    42
+  ],
+  "voiceoverStatus": "not_recorded_draft",
+  "existingReferenceAudioNoteTr": "Yeni konu planı — ücretli ElevenLabs seslendirmesi, birincil DOI doğrulaması ve 2D köpek karakter rigi henüz üretilmedi.",
+  "topicEvaluation": {
+    "editorialTopicScore": 92,
+    "scoreType": "estimated_editorial_evaluation",
+    "isRealTrendData": false,
+    "disclaimerTr": "Bu puan gerçek YouTube arama/trend verisi veya viral olma olasılığı değildir; tahmini editoryal değerlendirmedir.",
+    "tier": "strong",
+    "dimensions": {
+      "ownerRelevance": 9.6,
+      "dailyEncounterLikelihood": 8.8,
+      "curiosityPotential": 9.7,
+      "visualizationPotential": 9.4,
+      "scientificValue": 9.5,
+      "surprisePotential": 9.3,
+      "shareability": 9.5,
+      "savePotential": 8.7,
+      "clinicalImportance": 8.2,
+      "channelSimilarity": 1.2,
+      "repetitionRisk": 0.5
+    }
+  },
+  "hooks": [
+    {
+      "id": "dd-h1",
+      "archetype": "familiarBehavior",
+      "archetypeLabelTr": "Tanıdık davranış",
+      "spokenText": "Kendinizi hasta hissettiğinizde köpeğiniz yanınızdan hiç ayrılmıyor mu?",
+      "frameZeroVisualTr": "Battaniye altında yorgun oturan sahip; köpek yumuşakça yaklaşıp başını sahibinin dizine koyar ve havayı koklar.",
+      "silentAttentionNoteTr": "Tanıdık empati anı + yükselen hafif koku partikülleri ses kapalıyken bile ilk 0.5 sn’de anlaşılır.",
+      "scores": {
+        "firstSecondClarity": 9.7,
+        "topicRelevance": 9.9,
+        "visualizability": 9.8,
+        "curiosity": 9.2,
+        "scientificAccuracy": 9.8,
+        "nonMisleading": 10,
+        "audienceFit": 9.9
+      },
+      "selectionReasonTr": "Evcil hayvan sahiplerinin günlük hayatında sıkça yaşadığı sıcak anla başlar, abartılı tıbbi iddia veya \"altıncı his\" tıklama tuzağı içermez ve koku/davranış açıklamasına doğal köprü kurar.",
+      "totalEditorialScore": 97.4,
+      "selected": true
+    },
+    {
+      "id": "dd-h2",
+      "archetype": "mythVsFact",
+      "archetypeLabelTr": "Yanlış bilinen bilgi",
+      "spokenText": "Köpekler hastalıkları altıncı hisle değil, olağanüstü koku duyularıyla fark edebilir.",
+      "frameZeroVisualTr": "Bölünmüş kadraj: soru işareti/gizem ikonu yerine köpek burnu ve koku molekülleri.",
+      "silentAttentionNoteTr": "Bilimsel çerçeveyi ilk saniyede kurar; ancak merak boşluğunu biraz erken kapatır.",
+      "scores": {
+        "firstSecondClarity": 9.2,
+        "topicRelevance": 9.8,
+        "visualizability": 9.1,
+        "curiosity": 8.6,
+        "scientificAccuracy": 9.8,
+        "nonMisleading": 9.9,
+        "audienceFit": 9.4
+      },
+      "totalEditorialScore": 93.8,
+      "selected": false
+    },
+    {
+      "id": "dd-h3",
+      "archetype": "surprisingFact",
+      "archetypeLabelTr": "Şaşırtıcı gerçek",
+      "spokenText": "Köpeklerin burnunda insana kıyasla onlarca kat fazla koku alıcısı bulunur.",
+      "frameZeroVisualTr": "İnsan (~5 milyon) vs köpek (~300 milyon) sade görsel karşılaştırma çubuğu.",
+      "silentAttentionNoteTr": "Güçlü bilimsel karşılaştırma (3. sahnede pattern interrupt olarak korundu).",
+      "scores": {
+        "firstSecondClarity": 9,
+        "topicRelevance": 9,
+        "visualizability": 9.5,
+        "curiosity": 8.9,
+        "scientificAccuracy": 9.4,
+        "nonMisleading": 9.8,
+        "audienceFit": 9.1
+      },
+      "totalEditorialScore": 92.3,
+      "selected": false
+    },
+    {
+      "id": "dd-h4",
+      "archetype": "curiosityQuestion",
+      "archetypeLabelTr": "Merak sorusu",
+      "spokenText": "Köpekler gerçekten hastalıkları bizden önce fark edebilir mi?",
+      "frameZeroVisualTr": "Sahibini dikkatle koklayan meraklı köpek yakın çekimi.",
+      "silentAttentionNoteTr": "Doğrudan başlık sorusu; yüksek anlaşılırlık ama biraz klasik.",
+      "scores": {
+        "firstSecondClarity": 9.6,
+        "topicRelevance": 10,
+        "visualizability": 9,
+        "curiosity": 9.1,
+        "scientificAccuracy": 9.6,
+        "nonMisleading": 9.7,
+        "audienceFit": 9.6
+      },
+      "totalEditorialScore": 95,
+      "selected": false
+    },
+    {
+      "id": "dd-h5",
+      "archetype": "scientificMystery",
+      "archetypeLabelTr": "Bilimsel gizem",
+      "spokenText": "Hastalandığımızda vücudumuzun kokusu gerçekten değişiyor olabilir mi?",
+      "frameZeroVisualTr": "Nefes ve deriden çıkan minik uçucu koku molekülleri + yaklaşan köpek burnu.",
+      "silentAttentionNoteTr": "Meraklı bilimsel gizem.",
+      "scores": {
+        "firstSecondClarity": 8.9,
+        "topicRelevance": 9.3,
+        "visualizability": 9.3,
+        "curiosity": 9.4,
+        "scientificAccuracy": 9.5,
+        "nonMisleading": 9.8,
+        "audienceFit": 9
+      },
+      "totalEditorialScore": 93.1,
+      "selected": false
+    },
+    {
+      "id": "dd-h6",
+      "archetype": "unexpectedComparison",
+      "archetypeLabelTr": "Beklenmedik karşılaştırma",
+      "spokenText": "Sizin hiç fark etmediğiniz bir koku değişimi, köpeğiniz için çok belirgin olabilir.",
+      "frameZeroVisualTr": "İnsan bakışında boş hava vs köpek bakışında renkli koku izi.",
+      "silentAttentionNoteTr": "Yüksek görsel kontrast.",
+      "scores": {
+        "firstSecondClarity": 8.7,
+        "topicRelevance": 9.1,
+        "visualizability": 9.4,
+        "curiosity": 8.8,
+        "scientificAccuracy": 9.5,
+        "nonMisleading": 9.8,
+        "audienceFit": 8.9
+      },
+      "totalEditorialScore": 91.6,
+      "selected": false
+    },
+    {
+      "id": "dd-h7",
+      "archetype": "visualEvent",
+      "archetypeLabelTr": "Görsel olay",
+      "spokenText": "Köpeğiniz durduk yere aynı bölgeyi uzun uzun kokluyorsa nedeni ne olabilir?",
+      "frameZeroVisualTr": "Köpek sahibinin kolunu/nefesini dikkatle koklayıp başını kaldırır.",
+      "silentAttentionNoteTr": "Somut gözlem; hafif kaygı yaratmamak için dengeli ton gerekir.",
+      "scores": {
+        "firstSecondClarity": 9,
+        "topicRelevance": 9.2,
+        "visualizability": 9.5,
+        "curiosity": 9.1,
+        "scientificAccuracy": 9.2,
+        "nonMisleading": 9.2,
+        "audienceFit": 9.1
+      },
+      "totalEditorialScore": 91.9,
+      "selected": false
+    },
+    {
+      "id": "dd-h8",
+      "archetype": "clinicalWarning",
+      "archetypeLabelTr": "Klinik uyarı",
+      "spokenText": "Köpekler bazı değişimleri fark edebilir; ama asla tıbbi testin yerini tutmaz.",
+      "frameZeroVisualTr": "Köpek + stetoskop/klinik ikonu ayrımı.",
+      "silentAttentionNoteTr": "Çok güvenli ama açılışta merak yerine sonuç verdiği için kapanışta daha etkili.",
+      "scores": {
+        "firstSecondClarity": 9.1,
+        "topicRelevance": 9.3,
+        "visualizability": 8.4,
+        "curiosity": 7.8,
+        "scientificAccuracy": 10,
+        "nonMisleading": 10,
+        "audienceFit": 8.8
+      },
+      "totalEditorialScore": 90.4,
+      "selected": false
+    }
+  ],
+  "selectedHookId": "dd-h1",
+  "hookSelectionRationaleTr": "Evcil hayvan sahiplerinin günlük hayatında sıkça yaşadığı sıcak anla başlar, abartılı tıbbi iddia veya \"altıncı his\" tıklama tuzağı içermez ve koku/davranış açıklamasına doğal köprü kurar.",
+  "curiosityGapTr": "Tanıdık empati anıyla açılır; \"altıncı his değil, iki biyolojik neden\" çerçevesiyle koku molekülleri (VOC) ve davranış gözlemine bağlanır, \"tanı testi değildir\" sınırıyla tamamlanır.",
+  "informationDensity": {
+    "mainQuestionCount": 1,
+    "coreExplanationCount": 2,
+    "keyTakeawayCount": 1,
+    "hasConciseClinicalWarning": true,
+    "summaryTr": "1 ana soru + 2 neden (koku/VOC + davranış gözlemi) + 1 dengeli sonuç + 1 net tıbbi/veteriner uyarısı."
+  },
+  "scriptText": "Kendinizi hasta hissettiğinizde köpeğiniz yanınızdan hiç ayrılmıyor mu? Bu altıncı his değil; iki güçlü nedeni var. İlki koku. Köpek burnunda üç yüz milyona kadar koku alıcısı bulunabilir. Bazı durumlar nefes, ter ve idrardaki uçucu koku moleküllerini değiştirir. Eğitimli köpeklerin düşük kan şekeri ve bazı hastalık kokularını ayırt edebildiği araştırılıyor. İkincisi gözlem. Köpeğiniz ses tonu, duruş ve rutindeki değişimleri hemen fark eder. Yani bazı değişimleri koku ve davranış ipuçlarıyla algılayabilirler. Ancak köpekler tanı testi değildir; şüphede doktora veya veteriner hekime başvurun.",
+  "scriptDurationEstimate": {
+    "wordCount": 80,
+    "syllableCount": 221,
+    "sentenceCount": 10,
+    "estimatedSec": 37.88,
+    "targetRangeSec": [
+      35,
+      42
+    ],
+    "maxSec": 48,
+    "status": "in_target",
+    "recommendedWordDelta": 0,
+    "regenGuard": {
+      "requireUserApproval": true,
+      "maxRegenAttempts": 2,
+      "neverSpeedUpAudio": true
+    }
+  },
+  "storyboard": [
+    {
+      "sceneId": "DD1_HOOK",
+      "index": 1,
+      "storyBeat": "familiarEvent",
+      "startSec": 0,
+      "endSec": 4.1,
+      "spokenText": "Kendinizi hasta hissettiğinizde köpeğiniz yanınızdan hiç ayrılmıyor mu?",
+      "mainEventTr": "Yorgun oturan sahibin yanına sokulup havayı koklayan köpek.",
+      "characterGoalTr": "Sahibindeki değişimi kontrol etmek ve yakın kalmak.",
+      "characterMotionTr": "walkCycle → başı dize koyma (köpek rigi gerekli).",
+      "characterReactionTr": "Yumuşak merak ve dikkatli kulak yönelimi.",
+      "cameraCompositionTr": "focusZoom (1.06→1.18), ilk karede net sahne.",
+      "environmentTr": "Sıcak güneş ışıklı ev salonu, kanepe.",
+      "scientificGraphic": "scentParticles",
+      "semanticKeyword": "hasta hissettiğinizde",
+      "soundEffect": "walkStep + softTransition"
+    },
+    {
+      "sceneId": "DD2_CURIOSITY",
+      "index": 2,
+      "storyBeat": "curiosityQuestion",
+      "startSec": 4.1,
+      "endSec": 7.4,
+      "spokenText": "Bu altıncı his değil; iki güçlü nedeni var.",
+      "mainEventTr": "Gizem soru ikonu yerini burun ve göz/kulak ikonlarına bırakır.",
+      "characterGoalTr": "Merak boşluğu açmak.",
+      "characterMotionTr": "headTilt.",
+      "characterReactionTr": "Meraklı bakış.",
+      "cameraCompositionTr": "centerFocus.",
+      "environmentTr": "Sade krem arka plan geçişi.",
+      "scientificGraphic": null,
+      "semanticKeyword": "iki güçlü nedeni",
+      "soundEffect": "scientificAccent"
+    },
+    {
+      "sceneId": "DD3_OLFACTION",
+      "index": 3,
+      "storyBeat": "firstExplanation",
+      "startSec": 7.4,
+      "endSec": 13.4,
+      "spokenText": "İlki koku. Köpek burnunda üç yüz milyona kadar koku alıcısı bulunabilir.",
+      "mainEventTr": "İnsan (~5M) ve köpek (~300M) koku alıcısı karşılaştırması.",
+      "characterGoalTr": "Duyusal farkı 2 saniyede somutlaştırmak.",
+      "characterMotionTr": "Burun yakın çekimi + koku çekme.",
+      "characterReactionTr": "Odaklanmış burun hareketi.",
+      "cameraCompositionTr": "objectDetail + comparison.",
+      "environmentTr": "Minimal bilimsel sahne.",
+      "scientificGraphic": "comparison + magnifier",
+      "semanticKeyword": "üç yüz milyona kadar",
+      "soundEffect": "scientificAccent"
+    },
+    {
+      "sceneId": "DD4_VOCS",
+      "index": 4,
+      "storyBeat": "newScientificInfo",
+      "startSec": 13.4,
+      "endSec": 19.2,
+      "spokenText": "Bazı durumlar nefes, ter ve idrardaki uçucu koku moleküllerini değiştirir.",
+      "mainEventTr": "Nefes/ter üzerinden yayılan sadeleştirilmiş VOC koku parçacıkları ve koku sinyali.",
+      "characterGoalTr": "Uçucu organik bileşikleri (VOC) günlük dille göstermek.",
+      "characterMotionTr": "sniff.",
+      "characterReactionTr": "Kulaklar hafif öne eğilir.",
+      "cameraCompositionTr": "scientificFocusZoom.",
+      "environmentTr": "Yumuşak aydınlatmalı salon.",
+      "scientificGraphic": "scentParticles + neuralSignal",
+      "semanticKeyword": "uçucu koku moleküllerini",
+      "soundEffect": "scientificAccent"
+    },
+    {
+      "sceneId": "DD5_STUDIES",
+      "index": 5,
+      "storyBeat": "newScientificInfo",
+      "startSec": 19.2,
+      "endSec": 25,
+      "spokenText": "Eğitimli köpeklerin düşük kan şekeri ve bazı hastalık kokularını ayırt edebildiği araştırılıyor.",
+      "mainEventTr": "Diyabet uyarı köpeği ve kontrollü araştırma numunesi sade ikonografisi.",
+      "characterGoalTr": "Eğitimli köpek ile ev köpeği ayrımını net tutmak.",
+      "characterMotionTr": "alert oturma ve patiyle nazik uyarma.",
+      "characterReactionTr": "Dikkatli ve sakin.",
+      "cameraCompositionTr": "ruleOfThirds.",
+      "environmentTr": "Temiz ev / araştırma odası arka planı.",
+      "scientificGraphic": "scientificArrow",
+      "semanticKeyword": "düşük kan şekeri",
+      "soundEffect": "pawTap"
+    },
+    {
+      "sceneId": "DD6_BEHAVIOR_CUES",
+      "index": 6,
+      "storyBeat": "characterBehavior",
+      "startSec": 25,
+      "endSec": 30.2,
+      "spokenText": "İkincisi gözlem. Köpeğiniz ses tonu, duruş ve rutindeki değişimleri hemen fark eder.",
+      "mainEventTr": "Sahibin yavaş yürüyüşü/ses dalgasını izleyen köpek.",
+      "characterGoalTr": "Evdeki köpeğin gerçekçi günlük tepkisini açıklamak.",
+      "characterMotionTr": "headTilt + göz takibi.",
+      "characterReactionTr": "Sıcak bağlılık.",
+      "cameraCompositionTr": "eyeLevel.",
+      "environmentTr": "Ev koridoru / salon.",
+      "scientificGraphic": "soundWave",
+      "semanticKeyword": "ses tonu",
+      "soundEffect": "softTransition"
+    },
+    {
+      "sceneId": "DD7_PAYOFF",
+      "index": 7,
+      "storyBeat": "mainConclusion",
+      "startSec": 30.2,
+      "endSec": 34.4,
+      "spokenText": "Yani bazı değişimleri koku ve davranış ipuçlarıyla algılayabilirler.",
+      "mainEventTr": "Sahip ve köpek yan yana sıcak mint hale içinde.",
+      "characterGoalTr": "Başlangıç sorusuna net, abartısız cevap vermek.",
+      "characterMotionTr": "Yumuşak kuyruk sallama + sevme.",
+      "characterReactionTr": "Huzur.",
+      "cameraCompositionTr": "pullOut denge kadrajı.",
+      "environmentTr": "Güneşli salon.",
+      "scientificGraphic": null,
+      "semanticKeyword": "koku ve davranış ipuçlarıyla",
+      "soundEffect": "scientificAccent"
+    },
+    {
+      "sceneId": "DD8_CLINICAL_NOTE",
+      "index": 8,
+      "storyBeat": "clinicalWarning",
+      "startSec": 34.4,
+      "endSec": 39.8,
+      "spokenText": "Ancak köpekler tanı testi değildir; şüphede doktora veya veteriner hekime başvurun.",
+      "mainEventTr": "Klinik/stetoskop ikonu + sakin veteriner sahnesi → DD1 salon karesine yumuşak loop.",
+      "characterGoalTr": "Güvenli tıbbi ve veteriner sınırını çizmek.",
+      "characterMotionTr": "vetReassure.",
+      "characterReactionTr": "Güven veren sakinlik.",
+      "cameraCompositionTr": "eyeLevelCalm.",
+      "environmentTr": "Klinik notu.",
+      "scientificGraphic": "warningPulse",
+      "semanticKeyword": "tanı testi değildir",
+      "soundEffect": "clinicAmbience + softTransition"
+    }
+  ],
+  "visualBeats": [
+    {
+      "beatId": "dd-vb-01",
+      "timeSec": 0,
+      "sceneId": "DD1_HOOK",
+      "beatType": "characterMotion",
+      "descriptionTr": "Köpek battaniyedeki yorgun sahibin yanına sokulur",
+      "supportsSpokenKeyword": "hasta"
+    },
+    {
+      "beatId": "dd-vb-02",
+      "timeSec": 1.8,
+      "sceneId": "DD1_HOOK",
+      "beatType": "physicalContact",
+      "descriptionTr": "Köpek başını nazikçe dize koyar, hafif koku izi yükselir",
+      "supportsSpokenKeyword": "ayrılmıyor mu"
+    },
+    {
+      "beatId": "dd-vb-03",
+      "timeSec": 4.1,
+      "sceneId": "DD2_CURIOSITY",
+      "beatType": "sceneTransition",
+      "descriptionTr": "Altıncı his soru ikonu yerine 2 biyolojik ipucu açılır",
+      "supportsSpokenKeyword": "altıncı his değil"
+    },
+    {
+      "beatId": "dd-vb-04",
+      "timeSec": 7.4,
+      "sceneId": "DD3_OLFACTION",
+      "beatType": "cameraZoom",
+      "descriptionTr": "Köpek burnuna yakın plan büyüteç geçişi",
+      "supportsSpokenKeyword": "koku duyusu"
+    },
+    {
+      "beatId": "dd-vb-05",
+      "timeSec": 10.2,
+      "sceneId": "DD3_OLFACTION",
+      "beatType": "visualComparison",
+      "descriptionTr": "İnsan (~5M) vs köpek (~300M) alıcı çubuk grafiği",
+      "supportsSpokenKeyword": "üç yüz milyon"
+    },
+    {
+      "beatId": "dd-vb-06",
+      "timeSec": 13.8,
+      "sceneId": "DD4_VOCS",
+      "beatType": "scientificGraphicStart",
+      "descriptionTr": "Nefes ve deriden yükselen uçucu koku molekülleri (VOC)",
+      "supportsSpokenKeyword": "metabolizmayı"
+    },
+    {
+      "beatId": "dd-vb-07",
+      "timeSec": 17.2,
+      "sceneId": "DD4_VOCS",
+      "beatType": "scientificGraphicStart",
+      "descriptionTr": "Burundan beyne giden sade neuralSignal akışı",
+      "supportsSpokenKeyword": "uçucu koku molekülleri"
+    },
+    {
+      "beatId": "dd-vb-08",
+      "timeSec": 20.4,
+      "sceneId": "DD5_STUDIES",
+      "beatType": "sceneTransition",
+      "descriptionTr": "Eğitimli uyarı köpeği sahnesine geçiş",
+      "supportsSpokenKeyword": "Eğitimli köpeklerin"
+    },
+    {
+      "beatId": "dd-vb-09",
+      "timeSec": 23,
+      "sceneId": "DD5_STUDIES",
+      "beatType": "physicalContact",
+      "descriptionTr": "Köpek patiyle nazikçe uyarı verir",
+      "supportsSpokenKeyword": "düşük kan şekeri"
+    },
+    {
+      "beatId": "dd-vb-10",
+      "timeSec": 26.2,
+      "sceneId": "DD6_BEHAVIOR_CUES",
+      "beatType": "scientificGraphicStart",
+      "descriptionTr": "Ses tonu dalgaları ve duruş gözlemi",
+      "supportsSpokenKeyword": "ses tonunuzdaki"
+    },
+    {
+      "beatId": "dd-vb-11",
+      "timeSec": 28.5,
+      "sceneId": "DD6_BEHAVIOR_CUES",
+      "beatType": "expressionChange",
+      "descriptionTr": "Köpek başını yana eğip dikkatle izler",
+      "supportsSpokenKeyword": "fark eder"
+    },
+    {
+      "beatId": "dd-vb-12",
+      "timeSec": 30.8,
+      "sceneId": "DD7_PAYOFF",
+      "beatType": "expressionChange",
+      "descriptionTr": "Sıcak mint hale içinde ana cevap karesi",
+      "supportsSpokenKeyword": "algılayabilir"
+    },
+    {
+      "beatId": "dd-vb-13",
+      "timeSec": 35,
+      "sceneId": "DD8_CLINICAL_NOTE",
+      "beatType": "subtitleEmphasis",
+      "descriptionTr": "Kırmızı/sakin vurgu: \"tanı testi değildir\"",
+      "supportsSpokenKeyword": "tanı testi değildir"
+    },
+    {
+      "beatId": "dd-vb-14",
+      "timeSec": 37.8,
+      "sceneId": "DD8_CLINICAL_NOTE",
+      "beatType": "sceneTransition",
+      "descriptionTr": "Klinik notu + zorunlu uyarı → DD1 yumuşak dönüş",
+      "supportsSpokenKeyword": "veteriner hekiminize"
+    }
+  ],
+  "patternInterrupts": [
+    {
+      "id": "dd-pi-1",
+      "timeSec": 7.4,
+      "sceneId": "DD3_OLFACTION",
+      "type": "beforeAfterComparison",
+      "purposeTr": "İnsan ve köpek koku alıcısı farkını anında görselleştirir.",
+      "restraintNoteTr": "Tek sade çubuk karşılaştırma."
+    },
+    {
+      "id": "dd-pi-2",
+      "timeSec": 13.8,
+      "sceneId": "DD4_VOCS",
+      "type": "scientificMotionGraphic",
+      "purposeTr": "Uçucu koku moleküllerini görünür hale getirir.",
+      "restraintNoteTr": "Pastel marka renkleri, neon yok."
+    },
+    {
+      "id": "dd-pi-3",
+      "timeSec": 20.4,
+      "sceneId": "DD5_STUDIES",
+      "type": "objectDetail",
+      "purposeTr": "Ev köpeğinden eğitimli uyarı köpeği bağlamına geçer.",
+      "restraintNoteTr": "Abartılı laboratuvar klişesi yok."
+    },
+    {
+      "id": "dd-pi-4",
+      "timeSec": 26.2,
+      "sceneId": "DD6_BEHAVIOR_CUES",
+      "type": "characterReaction",
+      "purposeTr": "Koku dışında ses tonu ve beden dili gözlemini vurgular.",
+      "restraintNoteTr": "Sakin tempo."
+    },
+    {
+      "id": "dd-pi-5",
+      "timeSec": 35,
+      "sceneId": "DD8_CLINICAL_NOTE",
+      "type": "unexpectedCloseUp",
+      "purposeTr": "Güvenli tıbbi/veteriner uyarısını netleştirir.",
+      "restraintNoteTr": "Panik yaratmadan tek uyarı vurgusu."
+    }
+  ],
+  "payoffTr": "Köpekler altıncı hisle değil; güçlü koku duyusu ve ses/duruş/rutin gözlemiyle bazı biyolojik değişimleri algılayabilir.",
+  "shareabilityReasonTr": "Çok merak edilen bir efsaneyi (\"altıncı his\") sıcak, şaşırtıcı ve tıbben sorumlu bir açıklamayla netleştirir.",
+  "loop": {
+    "enabled": true,
+    "type": "semanticLink",
+    "bridgeDescriptionTr": "DD8 sakin klinik notu yumuşak geçişle DD1’deki sahibinin yanına sokulan köpek karesine bağlanır."
+  },
+  "cta": {
+    "type": "experienceSharing",
+    "textTr": "Sabit yorum: Kendinizi iyi hissetmediğinizde köpeğiniz nasıl tepki veriyor?",
+    "clinicalPriorityNoteTr": "Video içinde doktor & veteriner yönlendirmesi etkileşim çağrısından önceliklidir."
+  },
+  "metadata": {
+    "titles": [
+      "Köpekler Hastalıkları Gerçekten Hissedebilir mi?",
+      "Hasta Olduğunuzda Köpeğiniz Bunu Nasıl Anlar?",
+      "Altıncı His Değil! Köpekler Hastalıkları Nasıl Fark Eder?",
+      "Köpek Burnunun Sırrı: Koku Değişimlerini Fark Edebilirler mi?",
+      "Köpeğiniz Hasta Olduğunuzu Anlıyor mu? (Bilimsel Gerçek)"
+    ],
+    "selectedTitle": "Köpekler Hastalıkları Gerçekten Hissedebilir mi?",
+    "alternativeOpenings": [
+      "Kendinizi hasta hissettiğinizde köpeğiniz yanınızdan hiç ayrılmıyor mu?",
+      "Köpekler hastalıkları altıncı hisle değil, olağanüstü koku duyularıyla fark edebilir.",
+      "Köpeklerin burnunda insana kıyasla onlarca kat fazla koku alıcısı bulunur."
+    ],
+    "shortDescription": "Kendinizi hasta hissettiğinizde köpeğinizin yanınızdan ayrılmaması bir \"altıncı his\" değil; güçlü koku duyusu (uçucu koku moleküllerindeki değişimler) ve ses tonu/duruş/rutin gözlemiyle ilgili olabilir. Eğitimli köpekler üzerinde diyabet ve bazı hastalık kokularına yönelik çalışmalar bulunsa da köpekler tıbbi tanı testi değildir. Sağlık endişenizde doktora, köpeğinizdeki ani davranış değişimlerinde veteriner hekiminize başvurun.\n\nNot: Genel bilgilendirme amaçlıdır; tanı ve tedavi yerine geçmez.",
+    "hashtags": [
+      "#VetNot",
+      "#KöpekDavranışları",
+      "#KöpekDuyuları",
+      "#EvcilHayvan",
+      "#VeterinerBilgi",
+      "#Shorts"
+    ],
+    "keywords": [
+      "köpekler hastalıkları hissedebilir mi",
+      "köpek koku duyusu",
+      "köpekler hasta olduğumuzu anlar mı",
+      "uçucu organik bileşikler köpek",
+      "diyabet uyarı köpeği"
+    ],
+    "pinnedCommentSuggestion": "Siz kendinizi iyi hissetmediğinizde köpeğinizin davranışı nasıl değişiyor?",
+    "frameZeroTextSuggestion": "Hasta olduğunuzu nasıl anlar?",
+    "coverFrameTimestampSec": 1.8
+  },
+  "claims": [
+    {
+      "id": "cl-dd-1",
+      "claimTr": "Köpeklerde insana kıyasla çok daha yüksek sayıda (~300 milyona kadar vs ~5 milyon) koku alıcısı ve gelişmiş koku işleme alanı bulunur.",
+      "status": "NEEDS_VERIFICATION",
+      "sourceRef": "Ön web taraması (NIH/PMC, Frontiers in Veterinary Science derlemeleri) — yayın öncesi birincil makale/DOI doğrulanmalı.",
+      "hedgingAppropriate": true,
+      "noteTr": "Kesin tek sayı yerine \"yaklaşık üç yüz milyona kadar\" ifadesi kullanıldı."
+    },
+    {
+      "id": "cl-dd-2",
+      "claimTr": "Bazı metabolik değişimler (ör. hipoglisemi / düşük kan şekeri) ve hastalıklar nefes, ter ve idrardaki uçucu organik bileşik (VOC) profilini değiştirebilir.",
+      "status": "NEEDS_VERIFICATION",
+      "sourceRef": "Ön web taraması (NIH/PMC, Frontiers derlemeleri) — birincil DOI doğrulaması bekleniyor.",
+      "hedgingAppropriate": true,
+      "noteTr": "Günlük dilde \"uçucu koku molekülleri\" olarak açıklandı."
+    },
+    {
+      "id": "cl-dd-3",
+      "claimTr": "Eğitimli köpekler düşük kan şekeri gibi değişimleri ve laboratuvar ortamında bazı hastalık örneklerini ayırt edebilse de standart tıbbi tanı testinin yerini tutmaz.",
+      "status": "NEEDS_VERIFICATION",
+      "sourceRef": "Ön web taraması (veteriner/tıbbi derlemeler — sınırlılıklar bölümü) — birincil DOI doğrulaması bekleniyor.",
+      "hedgingAppropriate": true,
+      "noteTr": "Eğitimsiz ev köpekleri için tanı iddiası kesinlikle yapılmadı."
+    }
+  ],
+  "scientificGuard": {
+    "safeToPublish": false,
+    "allClaimsVerified": false,
+    "verifiedCount": 0,
+    "needsVerificationCount": 3,
+    "unverifiedCount": 0,
+    "checks": [
+      {
+        "id": "claims_sourced",
+        "labelTr": "Bilimsel iddialar doğrulanmış kaynakla destekleniyor mu?",
+        "status": "warn",
+        "detailTr": "0 doğrulandı, 3 doğrulama bekliyor, 0 doğrulanmamış. Kaynak doğrulaması olmadan VERIFIED veya yayına hazır işaretlenemez."
+      },
+      {
+        "id": "hedging_language",
+        "labelTr": "Kesin olmayan bilgiler uygun ifadelerle sunuluyor mu?",
+        "status": "pass",
+        "detailTr": "Abartılı kesinlik ifadesi tespit edilmedi."
+      },
+      {
+        "id": "no_anthropomorphism",
+        "labelTr": "Hayvan davranışları yanlış yorumlanıyor mu?",
+        "status": "pass",
+        "detailTr": "Yanlış antropomorfizm tespit edilmedi."
+      },
+      {
+        "id": "clinical_routing",
+        "labelTr": "Klinik belirtiler ve yönlendirme doğru mu?",
+        "status": "pass",
+        "detailTr": "Konu türüne uygun veteriner hekim yönlendirmesi mevcut."
+      },
+      {
+        "id": "no_dangerous_remedy",
+        "labelTr": "Evde tehlikeli uygulama öneriliyor mu?",
+        "status": "pass",
+        "detailTr": "Tehlikeli ev uygulaması tespit edilmedi."
+      },
+      {
+        "id": "visual_representation",
+        "labelTr": "Görseller bilimsel bilgiyi doğru temsil ediyor mu?",
+        "status": "pass",
+        "detailTr": "Sahne planı ve bilimsel motion grafikler metinle uyumlu eşleştirildi."
+      },
+      {
+        "id": "no_misleading_hook",
+        "labelTr": "Başlık ve hook bilimsel açıdan yanıltıcı mı?",
+        "status": "pass",
+        "detailTr": "Tıklama tuzağı veya yanıltıcı sağlık iddiası yok."
+      }
+    ]
+  },
+  "editorialScore": {
+    "totalScore": 94.1,
+    "breakdown": {
+      "hookStrength": 18.8,
+      "audienceFit": 14.6,
+      "storyFlow": 14.2,
+      "visualStorytelling": 14.1,
+      "scientificClarity": 14,
+      "payoffSatisfaction": 9.3,
+      "shareability": 4.8,
+      "closingAndLoop": 4.3
+    },
+    "scoreDisclaimerTr": "Bu 100 puanlık skor tahmini editoryal değerlendirmedir; gerçek YouTube izleyici tutma oranı veya viral olma garantisi değildir.",
+    "isRealYouTubeRetention": false,
+    "scientificSafetyGatePassed": false,
+    "publishReady": false,
+    "publishBlockersTr": [
+      "Bilimsel kaynak doğrulaması eksik (3 doğrulama bekliyor, 0 doğrulanmamış).",
+      "Yeni 35–42 sn senaryo için kullanıcı onaylı ElevenLabs seslendirmesi henüz üretilmedi."
+    ]
+  }
+}

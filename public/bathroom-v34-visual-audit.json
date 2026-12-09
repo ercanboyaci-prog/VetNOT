@@ -1,0 +1,357 @@
+{
+  "engineVersion": "3.4",
+  "videoId": "bathroom",
+  "generatedAt": "2026-12-05T13:06:29.650Z",
+  "resolution": "1080x1920",
+  "fps": 30,
+  "durationSec": 47.568938,
+  "renderBackend": "@napi-rs/canvas (native Skia Canvas 2D)",
+  "browserAutomationStatus": "NOT_TESTED",
+  "browserAutomationNote": "Chromium / Chrome / Playwright is not installed in this container; real pixel rasterization verified via native Skia Canvas 2D.",
+  "systemsAdded": {
+    "visualStyleEngine": [
+      "applyCentralStroke",
+      "resolveStrokeWidth",
+      "ambientLight",
+      "windowLight",
+      "softDirectionalLight",
+      "contactShadow",
+      "softCastShadow",
+      "subtleHighlight",
+      "Path2D cache",
+      "static offscreen layer cache"
+    ],
+    "brandIconsCount": 15,
+    "motionGraphicsCount": 15,
+    "anatomyStructuresCount": 10,
+    "environmentAssetCategories": [
+      "home",
+      "bathroom",
+      "petEquipment",
+      "vetClinic"
+    ],
+    "characterPolish": [
+      "cat cel-shading & iris ring & fixed left+right whiskers",
+      "human sweater ribs/cuffs/folds & thumb contour & hair shine",
+      "new drawAnimatedVetNotVet clinical rig"
+    ]
+  },
+  "connectedInBathroomRender": [
+    "T1: architectural drawDoorwayAsset + windowLight + closer focusZoom + question brand icon + preserved 5-stage doorHandle IK",
+    "T2: lowAngle close-up + perspective tiles + aluminum threshold + beveled door slab + woven bathmat",
+    "T3: sunlit curtained arched window + plush sofa + animated Territory Floorplan Map + scentParticles",
+    "T4: layered hallway (wainscoting, dual frames, cabinet, plant) + followCharacter + neuralSignal attention link + doorHandle IK",
+    "T5: sunlit arched window + softDirectionalLight + DynamicLayerQueue foreground petting IK + heart icons + purr soundWave",
+    "T6: beveled subway ceramic wainscoting + framed mirror + layered towel rack + temperatureMap + thermometer badge + stretch/lieDown",
+    "T6B: upgraded drawSinkAndFaucetAsset (aerator, lever, drain, soap) + refined 508px mouth-water stream contact & splash droplets",
+    "T7: warm sunlit window + balanced soft mint halo + smiling owner & slow-blinking cat + heart icon",
+    "T8: Feline Grimace discomfort cat + vocal soundWave + warningPulse + warning brand icon",
+    "T9: full vet clinic (cabinet, live ECG patientMonitor, examLamp, examTable anchor) + drawAnimatedVetNotVet + safe zone + seamless T1 loop"
+  ],
+  "performance": {
+    "avgKeyframeRenderMs": 6.86,
+    "maxKeyframeRenderMs": 26.71,
+    "blackKeyframes": 0,
+    "cacheStats": {
+      "pathHits": 0,
+      "pathMisses": 0,
+      "staticLayerHits": 0,
+      "staticLayerMisses": 0
+    },
+    "mp4Export": {
+      "totalFrames": 1428,
+      "totalSec": 124.2,
+      "effectiveFps": 11.5
+    }
+  },
+  "keyframeMetrics": [
+    {
+      "t": 0,
+      "sceneId": "T1_DOOR_PEEK",
+      "meanLuma": 196.9,
+      "isBlack": false,
+      "renderMs": 26.71
+    },
+    {
+      "t": 0.5,
+      "sceneId": "T1_DOOR_PEEK",
+      "meanLuma": 195.7,
+      "isBlack": false,
+      "renderMs": 5.97
+    },
+    {
+      "t": 1,
+      "sceneId": "T1_DOOR_PEEK",
+      "meanLuma": 193.9,
+      "isBlack": false,
+      "renderMs": 5.14
+    },
+    {
+      "t": 1.5,
+      "sceneId": "T1_DOOR_PEEK",
+      "meanLuma": 193.5,
+      "isBlack": false,
+      "renderMs": 13.5
+    },
+    {
+      "t": 2,
+      "sceneId": "T1_DOOR_PEEK",
+      "meanLuma": 191.5,
+      "isBlack": false,
+      "renderMs": 5.17
+    },
+    {
+      "t": 2.5,
+      "sceneId": "T1_DOOR_PEEK",
+      "meanLuma": 196.4,
+      "isBlack": false,
+      "renderMs": 3.33
+    },
+    {
+      "t": 3,
+      "sceneId": "T1_DOOR_PEEK",
+      "meanLuma": 197.1,
+      "isBlack": false,
+      "renderMs": 5.59
+    },
+    {
+      "t": 5,
+      "sceneId": "T2_THREE_INSTINCTS",
+      "meanLuma": 184.1,
+      "isBlack": false,
+      "renderMs": 3.97
+    },
+    {
+      "t": 10,
+      "sceneId": "T3_TERRITORY_HOME",
+      "meanLuma": 194.3,
+      "isBlack": false,
+      "renderMs": 8.02
+    },
+    {
+      "t": 15,
+      "sceneId": "T4_CLOSED_DOOR",
+      "meanLuma": 204.3,
+      "isBlack": false,
+      "renderMs": 6.28
+    },
+    {
+      "t": 20,
+      "sceneId": "T5_SOCIAL_BOND",
+      "meanLuma": 202.7,
+      "isBlack": false,
+      "renderMs": 5.46
+    },
+    {
+      "t": 25,
+      "sceneId": "T6_BATHROOM_APPEAL",
+      "meanLuma": 215.7,
+      "isBlack": false,
+      "renderMs": 4.18
+    },
+    {
+      "t": 30,
+      "sceneId": "T6B_FAUCET_WATER",
+      "meanLuma": 213.4,
+      "isBlack": false,
+      "renderMs": 4.68
+    },
+    {
+      "t": 35,
+      "sceneId": "T7_TRUST_SUMMARY",
+      "meanLuma": 201.9,
+      "isBlack": false,
+      "renderMs": 3.1
+    },
+    {
+      "t": 40,
+      "sceneId": "T8_WATCH_CHANGES",
+      "meanLuma": 202.8,
+      "isBlack": false,
+      "renderMs": 5.29
+    },
+    {
+      "t": 45,
+      "sceneId": "T9_VET_CLOSING",
+      "meanLuma": 205.5,
+      "isBlack": false,
+      "renderMs": 6.6
+    },
+    {
+      "t": 47.56,
+      "sceneId": "T9_VET_CLOSING",
+      "meanLuma": 194.2,
+      "isBlack": false,
+      "renderMs": 3.58
+    }
+  ],
+  "motionStripMetrics": [
+    {
+      "id": "01_t1_hook_door_ik",
+      "label": "T1 Hook Kapı Kolu IK & Kedi Tepkisi",
+      "times": [
+        0.1,
+        0.85,
+        1.65,
+        2.55,
+        3.35
+      ],
+      "stepDiffsPct": [
+        26.42,
+        30.46,
+        34.72,
+        28.32
+      ]
+    },
+    {
+      "id": "02_t3_salon_bolge_haritasi",
+      "label": "T3 Salon & Bölge Haritası + Koku",
+      "times": [
+        8.4,
+        10.2,
+        11.1,
+        12.6
+      ],
+      "stepDiffsPct": [
+        24.01,
+        25.11,
+        18.31
+      ]
+    },
+    {
+      "id": "03_t4_koridor_takip",
+      "label": "T4 Katmanlı Koridor & Takip Kamerası",
+      "times": [
+        13.8,
+        15.5,
+        16.9,
+        17.55
+      ],
+      "stepDiffsPct": [
+        30.27,
+        25.84,
+        16.69
+      ]
+    },
+    {
+      "id": "04_t5_pencere_isigi_sevme",
+      "label": "T5 Pencere Işığı & Ön Plan Sevme IK",
+      "times": [
+        18.1,
+        19.6,
+        21.5,
+        23.4
+      ],
+      "stepDiffsPct": [
+        19.46,
+        18.71,
+        18.59
+      ]
+    },
+    {
+      "id": "05_t6_fayans_termal_liedown",
+      "label": "T6 Fayans, Termal Harita & LieDown",
+      "times": [
+        25.4,
+        26.4,
+        27.1,
+        28.2
+      ],
+      "stepDiffsPct": [
+        15.63,
+        14.36,
+        19.21
+      ]
+    },
+    {
+      "id": "06_t6b_musluk_su_temasi",
+      "label": "T6B Kuva Musluk & Ağız-Su Teması",
+      "times": [
+        29.6,
+        30.7,
+        31.5,
+        32.5
+      ],
+      "stepDiffsPct": [
+        18.66,
+        21.92,
+        7.07
+      ]
+    },
+    {
+      "id": "07_t9_klinik_kapanis_loop",
+      "label": "T9 Veteriner Kliniği & T1 Loop",
+      "times": [
+        43.8,
+        45.2,
+        46.85,
+        47.55
+      ],
+      "stepDiffsPct": [
+        14.26,
+        88.39,
+        72.65
+      ]
+    }
+  ],
+  "comparisonVsV331": [
+    {
+      "label": "T1 · 1.00s (Kapı & Işık)",
+      "timeSec": 1,
+      "diffVsV331Pct": 51.64
+    },
+    {
+      "label": "T2 · 5.00s (Kapı Altı Pati)",
+      "timeSec": 5,
+      "diffVsV331Pct": 42.66
+    },
+    {
+      "label": "T3 · 10.00s (Salon & Harita)",
+      "timeSec": 10,
+      "diffVsV331Pct": 44.36
+    },
+    {
+      "label": "T5 · 20.00s (Pencere & Sevme)",
+      "timeSec": 20,
+      "diffVsV331Pct": 39.95
+    },
+    {
+      "label": "T6 · 27.10s (Fayans & Termal)",
+      "timeSec": 27.1,
+      "diffVsV331Pct": 47.02
+    },
+    {
+      "label": "T6B · 31.50s (Musluk & Su)",
+      "timeSec": 31.5,
+      "diffVsV331Pct": 54.5
+    },
+    {
+      "label": "T8 · 40.00s (Klinik Uyarı)",
+      "timeSec": 40,
+      "diffVsV331Pct": 33.1
+    },
+    {
+      "label": "T9 · 45.00s (Vet Kliniği)",
+      "timeSec": 45,
+      "diffVsV331Pct": 77.19
+    }
+  ],
+  "preservedWarnings": [
+    {
+      "id": "subtitle_audio_sync",
+      "status": "warn",
+      "metric": "estimated_word_fallback",
+      "detail": "ElevenLabs kelime-seviyesi alignment JSON mevcut olmadığı için kelime içi vurgu tahmini Türkçe hece ağırlığıyla çalışır (doğrulanmış kelime hizalaması değildir)."
+    },
+    {
+      "id": "duration_target",
+      "status": "warn",
+      "metric": "47.57s",
+      "detail": "Orijinal ElevenLabs ses hızı (1.0x) korunmuştur; süre 48 sn üst sınırı içinde ancak normal davranış ideal hedefi (35–42 sn) üzerindedir."
+    }
+  ],
+  "notTested": [
+    "Headless Chromium / Playwright live browser playback",
+    "Unrendered anatomical structures outside bathroom (urinary archive kept untouched)"
+  ]
+}
