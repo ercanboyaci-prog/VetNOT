@@ -1,0 +1,478 @@
+=== M2 VERIFICATION BUILD LOG ===
+Timestamp: 2026-12-22T14:02:27Z
+
+>>> COMMAND: npm test
+
+> react-example@0.0.0 test
+> tsx --test src/script/scriptGate.test.ts src/experimental/v37Experimental.test.ts src/engine/m1TimelineSync.test.ts src/engine/m2CharacterDirection.test.ts
+
+TAP version 13
+# Subtest: T01: resolveSceneTimingContext produces valid SceneTimingContext for both pilot cue sets
+ok 1 - T01: resolveSceneTimingContext produces valid SceneTimingContext for both pilot cue sets
+  ---
+  duration_ms: 3.088558
+  type: 'test'
+  ...
+# Subtest: T02: exact cueStart produces localTime=0 and normalizedProgress=0
+ok 2 - T02: exact cueStart produces localTime=0 and normalizedProgress=0
+  ---
+  duration_ms: 0.796153
+  type: 'test'
+  ...
+# Subtest: T03: exact cue midpoint yields normalizedProgress === 0.5
+ok 3 - T03: exact cue midpoint yields normalizedProgress === 0.5
+  ---
+  duration_ms: 0.488341
+  type: 'test'
+  ...
+# Subtest: T04: half-open [cueStart, cueEnd) switches deterministically to next scene at boundary
+ok 4 - T04: half-open [cueStart, cueEnd) switches deterministically to next scene at boundary
+  ---
+  duration_ms: 0.385484
+  type: 'test'
+  ...
+# Subtest: T05: final frame at timeline end resolves deterministically to last cue with isFinalFrame=true
+ok 5 - T05: final frame at timeline end resolves deterministically to last cue with isFinalFrame=true
+  ---
+  duration_ms: 0.25777
+  type: 'test'
+  ...
+# Subtest: T06: zero-duration cue is explicitly rejected with zero_duration_scene diagnostic
+ok 6 - T06: zero-duration cue is explicitly rejected with zero_duration_scene diagnostic
+  ---
+  duration_ms: 1.060304
+  type: 'test'
+  ...
+# Subtest: T07: negative-duration cue is explicitly rejected with negative_duration_scene diagnostic
+ok 7 - T07: negative-duration cue is explicitly rejected with negative_duration_scene diagnostic
+  ---
+  duration_ms: 0.270773
+  type: 'test'
+  ...
+# Subtest: T08: NaN, Infinity, and -Infinity globalTime or cue boundaries are rejected
+ok 8 - T08: NaN, Infinity, and -Infinity globalTime or cue boundaries are rejected
+  ---
+  duration_ms: 0.4502
+  type: 'test'
+  ...
+# Subtest: T09: overlapping cues emit explicit overlapping_cues error diagnostic
+ok 9 - T09: overlapping cues emit explicit overlapping_cues error diagnostic
+  ---
+  duration_ms: 0.597
+  type: 'test'
+  ...
+# Subtest: T10: out-of-order cues emit explicit out_of_order_cues error diagnostic
+ok 10 - T10: out-of-order cues emit explicit out_of_order_cues error diagnostic
+  ---
+  duration_ms: 0.956616
+  type: 'test'
+  ...
+# Subtest: T11: repeated calls with identical inputs return deeply equal contexts
+ok 11 - T11: repeated calls with identical inputs return deeply equal contexts
+  ---
+  duration_ms: 3.418706
+  type: 'test'
+  ...
+# Subtest: T12: shortened pilot cue timelines (0.6x) keep normalized progress and timing state aligned
+ok 12 - T12: shortened pilot cue timelines (0.6x) keep normalized progress and timing state aligned
+  ---
+  duration_ms: 1.806964
+  type: 'test'
+  ...
+# Subtest: T13: extended pilot cue timelines (1.5x) keep normalized progress and timing state aligned
+ok 13 - T13: extended pilot cue timelines (1.5x) keep normalized progress and timing state aligned
+  ---
+  duration_ms: 0.874424
+  type: 'test'
+  ...
+# Subtest: T14: experimental cue copies in v37ExperimentalStore remain isolated from classic pilot cues
+ok 14 - T14: experimental cue copies in v37ExperimentalStore remain isolated from classic pilot cues
+  ---
+  duration_ms: 2.282321
+  type: 'test'
+  ...
+# Subtest: T15: resolveSceneTimingContext and phase evaluation never mutate input cues
+ok 15 - T15: resolveSceneTimingContext and phase evaluation never mutate input cues
+  ---
+  duration_ms: 0.664348
+  type: 'test'
+  ...
+# Subtest: T16: evaluateNormalizedPhase & resolveScenePhaseProgress support all 6 phase names
+ok 16 - T16: evaluateNormalizedPhase & resolveScenePhaseProgress support all 6 phase names
+  ---
+  duration_ms: 0.267661
+  type: 'test'
+  ...
+# Subtest: T17: invalid phase intervals (reversed, zero-span, out-of-range, NaN) throw explicitly
+ok 17 - T17: invalid phase intervals (reversed, zero-span, out-of-range, NaN) throw explicitly
+  ---
+  duration_ms: 0.694896
+  type: 'test'
+  ...
+# Subtest: T18: physical globalTime cycle remains decoupled from scene duration scaling
+ok 18 - T18: physical globalTime cycle remains decoupled from scene duration scaling
+  ---
+  duration_ms: 0.348783
+  type: 'test'
+  ...
+# Subtest: T19: all 8 catTurnsBack scenes expose valid phase schedules and scale identically at normalized checkpoints
+ok 19 - T19: all 8 catTurnsBack scenes expose valid phase schedules and scale identically at normalized checkpoints
+  ---
+  duration_ms: 1.437465
+  type: 'test'
+  ...
+# Subtest: T20: all 8 catFlehmenResponse scenes expose valid phase schedules and scale identically at normalized checkpoints
+ok 20 - T20: all 8 catFlehmenResponse scenes expose valid phase schedules and scale identically at normalized checkpoints
+  ---
+  duration_ms: 1.148898
+  type: 'test'
+  ...
+# Subtest: T21: omitted timingMode and explicit v36_legacy produce byte-identical frames for both pilots
+ok 21 - T21: omitted timingMode and explicit v36_legacy produce byte-identical frames for both pilots
+  ---
+  duration_ms: 355.091168
+  type: 'test'
+  ...
+# Subtest: T22: synthetic 25s, 28s, 30s, and 35s timelines resolve cleanly for both pilot scene sets
+ok 22 - T22: synthetic 25s, 28s, 30s, and 35s timelines resolve cleanly for both pilot scene sets
+  ---
+  duration_ms: 7.845722
+  type: 'test'
+  ...
+# Subtest: T23: synthetic 40s, 42s, and 48s timelines resolve cleanly for both pilot scene sets
+ok 23 - T23: synthetic 40s, 42s, and 48s timelines resolve cleanly for both pilot scene sets
+  ---
+  duration_ms: 4.70354
+  type: 'test'
+  ...
+# Subtest: T24: preview (App.tsx) and exporter (mp4Exporter.ts) forward identical timingMode/fps contract into renderVetNotFrame
+ok 24 - T24: preview (App.tsx) and exporter (mp4Exporter.ts) forward identical timingMode/fps contract into renderVetNotFrame
+  ---
+  duration_ms: 1.963266
+  type: 'test'
+  ...
+# Subtest: T25: zero NaN or Infinity values across every 30fps frame of both pilot topics
+ok 25 - T25: zero NaN or Infinity values across every 30fps frame of both pilot topics
+  ---
+  duration_ms: 28.205487
+  type: 'test'
+  ...
+# Subtest: T01: 8 canonical directions are defined with unique angles 0..315
+ok 26 - T01: 8 canonical directions are defined with unique angles 0..315
+  ---
+  duration_ms: 3.346682
+  type: 'test'
+  ...
+# Subtest: T02: angle normalization wraps negatives and >360 and rejects non-finite values
+ok 27 - T02: angle normalization wraps negatives and >360 and rejects non-finite values
+  ---
+  duration_ms: 0.756193
+  type: 'test'
+  ...
+# Subtest: T03: front direction resolves canonically and allows facial overlays
+ok 28 - T03: front direction resolves canonically and allows facial overlays
+  ---
+  duration_ms: 0.704894
+  type: 'test'
+  ...
+# Subtest: T04: rightSide is canonical drawn and leftSide is explicitly marked mirrored_variant
+ok 29 - T04: rightSide is canonical drawn and leftSide is explicitly marked mirrored_variant
+  ---
+  duration_ms: 0.203474
+  type: 'test'
+  ...
+# Subtest: T05: rear three-quarter directions suppress facial/blink/gaze overlays
+ok 30 - T05: rear three-quarter directions suppress facial/blink/gaze overlays
+  ---
+  duration_ms: 0.229378
+  type: 'test'
+  ...
+# Subtest: T06: back direction is canonical_drawn and strictly suppresses facial overlays
+ok 31 - T06: back direction is canonical_drawn and strictly suppresses facial overlays
+  ---
+  duration_ms: 0.191727
+  type: 'test'
+  ...
+# Subtest: T07: exactly 5 canonical drawn views and 3 mirrored variants are declared
+ok 32 - T07: exactly 5 canonical drawn views and 3 mirrored variants are declared
+  ---
+  duration_ms: 0.396792
+  type: 'test'
+  ...
+# Subtest: T08: invalid direction strings throw CharacterDirectionError explicitly
+ok 33 - T08: invalid direction strings throw CharacterDirectionError explicitly
+  ---
+  duration_ms: 0.224256
+  type: 'test'
+  ...
+# Subtest: T09: motionEngine forwards canonical directions and pose mapping accurately
+ok 34 - T09: motionEngine forwards canonical directions and pose mapping accurately
+  ---
+  duration_ms: 1.402834
+  type: 'test'
+  ...
+# Subtest: T10: drawAnimatedVetNotCat produces distinct pixels for front, side, rear3Q, and back
+ok 35 - T10: drawAnimatedVetNotCat produces distinct pixels for front, side, rear3Q, and back
+  ---
+  duration_ms: 30.082384
+  type: 'test'
+  ...
+# Subtest: T11: sit pose renders visible non-empty silhouettes across all 8 directions
+ok 36 - T11: sit pose renders visible non-empty silhouettes across all 8 directions
+  ---
+  duration_ms: 43.225725
+  type: 'test'
+  ...
+# Subtest: T12: stand pose renders across all 8 directions and differs from sit pose
+ok 37 - T12: stand pose renders across all 8 directions and differs from sit pose
+  ---
+  duration_ms: 97.600835
+  type: 'test'
+  ...
+# Subtest: T13: unsupported pose/direction combinations throw explicit diagnostics
+ok 38 - T13: unsupported pose/direction combinations throw explicit diagnostics
+  ---
+  duration_ms: 0.421306
+  type: 'test'
+  ...
+# Subtest: T14: incompatible body/head yaw combinations are blocked explicitly
+ok 39 - T14: incompatible body/head yaw combinations are blocked explicitly
+  ---
+  duration_ms: 0.425077
+  type: 'test'
+  ...
+# Subtest: T15: back and rearThreeQuarter heads render zero front eye iris green pixels
+ok 40 - T15: back and rearThreeQuarter heads render zero front eye iris green pixels
+  ---
+  duration_ms: 10.633477
+  type: 'test'
+  ...
+# Subtest: T16: blinkOpen/eyeOpen changes produce zero pixel difference on back and rearThreeQuarter heads
+ok 41 - T16: blinkOpen/eyeOpen changes produce zero pixel difference on back and rearThreeQuarter heads
+  ---
+  duration_ms: 30.962116
+  type: 'test'
+  ...
+# Subtest: T17: VETNOT_CAT_01 approved palette tokens remain intact
+ok 42 - T17: VETNOT_CAT_01 approved palette tokens remain intact
+  ---
+  duration_ms: 0.259635
+  type: 'test'
+  ...
+# Subtest: T18: approved character assets remain byte-identical to M2_BASELINE_MANIFEST.json
+ok 43 - T18: approved character assets remain byte-identical to M2_BASELINE_MANIFEST.json
+  ---
+  duration_ms: 38.72878
+  type: 'test'
+  ...
+# Subtest: T19: characterRegistry reports truthful rear-view status without false claims
+ok 44 - T19: characterRegistry reports truthful rear-view status without false claims
+  ---
+  duration_ms: 0.324471
+  type: 'test'
+  ...
+# Subtest: T20: repeated directional rendering produces byte-identical PNG output
+ok 45 - T20: repeated directional rendering produces byte-identical PNG output
+  ---
+  duration_ms: 44.162839
+  type: 'test'
+  ...
+# Subtest: T21: omitted characterDirectionMode matches explicit v36_legacy frame byte-for-byte
+ok 46 - T21: omitted characterDirectionMode matches explicit v36_legacy frame byte-for-byte
+  ---
+  duration_ms: 314.908059
+  type: 'test'
+  ...
+# Subtest: T22: v37_directional opt-in visibly changes Pilot A frame and restores legacy mode state
+ok 47 - T22: v37_directional opt-in visibly changes Pilot A frame and restores legacy mode state
+  ---
+  duration_ms: 34.844218
+  type: 'test'
+  ...
+# Subtest: T23: v37_cue_relative timing mode and v37_directional mode work seamlessly together
+ok 48 - T23: v37_cue_relative timing mode and v37_directional mode work seamlessly together
+  ---
+  duration_ms: 319.938264
+  type: 'test'
+  ...
+# Subtest: T24: App.tsx derives activeCharacterDirectionMode once and forwards to preview and PNG export
+ok 49 - T24: App.tsx derives activeCharacterDirectionMode once and forwards to preview and PNG export
+  ---
+  duration_ms: 1.29332
+  type: 'test'
+  ...
+# Subtest: T25: mp4Exporter.ts declares and forwards characterDirectionMode to renderVetNotFrame
+ok 50 - T25: mp4Exporter.ts declares and forwards characterDirectionMode to renderVetNotFrame
+  ---
+  duration_ms: 0.245296
+  type: 'test'
+  ...
+# Subtest: T26: rear direction requests for dog, vet, and owners are explicitly rejected
+ok 51 - T26: rear direction requests for dog, vet, and owners are explicitly rejected
+  ---
+  duration_ms: 0.534602
+  type: 'test'
+  ...
+# Subtest: T27: zero NaN/Infinity in rendered anchors across 8 directions and 4 M2 poses
+ok 52 - T27: zero NaN/Infinity in rendered anchors across 8 directions and 4 M2 poses
+  ---
+  duration_ms: 46.122993
+  type: 'test'
+  ...
+# Subtest: T28: generated model sheets and 16 individual pose PNGs exist and are readable
+ok 53 - T28: generated model sheets and 16 individual pose PNGs exist and are readable
+  ---
+  duration_ms: 183.13125
+  type: 'test'
+  ...
+# Subtest: Klasik mod varsayılan, v3.6 çekirdek motor/karakter dosyaları snapshot ile birebir aynı ve çıktı deterministik
+ok 54 - Klasik mod varsayılan, v3.6 çekirdek motor/karakter dosyaları snapshot ile birebir aynı ve çıktı deterministik
+  ---
+  duration_ms: 887.995326
+  type: 'test'
+  ...
+# Subtest: Deneysel aç -> düzenle -> Eski düzene dön: orijinal Klasik sahneler bozulmaz ve Deneysel kopya korunur
+ok 55 - Deneysel aç -> düzenle -> Eski düzene dön: orijinal Klasik sahneler bozulmaz ve Deneysel kopya korunur
+  ---
+  duration_ms: 1.512317
+  type: 'test'
+  ...
+# Subtest: Deneysel kopyayı sil yalnızca experimental_settings verisini temizler, Klasik veriyi etkilemez
+ok 56 - Deneysel kopyayı sil yalnızca experimental_settings verisini temizler, Klasik veriyi etkilemez
+  ---
+  duration_ms: 0.598638
+  type: 'test'
+  ...
+# Subtest: 8 deneysel kural tek tek açılıp kapatılabilir, ihlal saniyelerini gösterir ve dışa aktarmayı engellemez
+ok 57 - 8 deneysel kural tek tek açılıp kapatılabilir, ihlal saniyelerini gösterir ve dışa aktarmayı engellemez
+  ---
+  duration_ms: 2.781204
+  type: 'test'
+  ...
+# Subtest: Dokunulmaz sekmeler ve v3.6 metin bölümleri korunuyor
+ok 58 - Dokunulmaz sekmeler ve v3.6 metin bölümleri korunuyor
+  ---
+  duration_ms: 1.651122
+  type: 'test'
+  ...
+# Subtest: reviewScript passes clean Turkish veterinary Shorts script with 4 high scores
+ok 59 - reviewScript passes clean Turkish veterinary Shorts script with 4 high scores
+  ---
+  duration_ms: 63.862535
+  type: 'test'
+  ...
+# Subtest: fixable row gets deterministic correction and requires accept/edit + approveScript
+ok 60 - fixable row gets deterministic correction and requires accept/edit + approveScript
+  ---
+  duration_ms: 2.142308
+  type: 'test'
+  ...
+# Subtest: unsafe row never auto-fixes, asks user question, and blocks approveScript until rewritten safely
+ok 61 - unsafe row never auto-fixes, asks user question, and blocks approveScript until rewritten safely
+  ---
+  duration_ms: 0.811974
+  type: 'test'
+  ...
+# Subtest: editing text after approval immediately resets approved and ttsReady flags
+ok 62 - editing text after approval immediately resets approved and ttsReady flags
+  ---
+  duration_ms: 0.505827
+  type: 'test'
+  ...
+# Subtest: claimsToVerify detects unsourced numbers, doses, and product names
+ok 63 - claimsToVerify detects unsourced numbers, doses, and product names
+  ---
+  duration_ms: 0.532333
+  type: 'test'
+  ...
+# Subtest: generateVoice blocks unapproved scripts and runs post-TTS WER check when approved
+ok 64 - generateVoice blocks unapproved scripts and runs post-TTS WER check when approved
+  ---
+  duration_ms: 11.607497
+  type: 'test'
+  ...
+# Subtest: wordErrorRate computes accurate WER percentage and 5% warning threshold
+ok 65 - wordErrorRate computes accurate WER percentage and 5% warning threshold
+  ---
+  duration_ms: 0.368303
+  type: 'test'
+  ...
+# Subtest: Turkish spelling/imla rules fix common mistakes and flag nonsensical duplicate words as unsafe
+ok 66 - Turkish spelling/imla rules fix common mistakes and flag nonsensical duplicate words as unsafe
+  ---
+  duration_ms: 1.241054
+  type: 'test'
+  ...
+1..66
+# tests 66
+# suites 0
+# pass 66
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5491.955529
+EXIT_CODE=0
+
+>>> COMMAND: npx tsx --test src/formats/fastShortFormat.test.ts
+TAP version 13
+# Subtest: Hızlı test formatı 25–35 sn çizelgesi 6 kesintisiz segmentten oluşur
+ok 1 - Hızlı test formatı 25–35 sn çizelgesi 6 kesintisiz segmentten oluşur
+  ---
+  duration_ms: 1.133459
+  type: 'test'
+  ...
+# Subtest: CTA denetimi kalıp ifadeyi ve birden fazla etkileşim hedefini yakalar
+ok 2 - CTA denetimi kalıp ifadeyi ve birden fazla etkileşim hedefini yakalar
+  ---
+  duration_ms: 4.076991
+  type: 'test'
+  ...
+# Subtest: applySingleCtaToScript eski CTA cümlelerini tek hedefle değiştirir
+ok 3 - applySingleCtaToScript eski CTA cümlelerini tek hedefle değiştirir
+  ---
+  duration_ms: 1.037514
+  type: 'test'
+  ...
+1..3
+# tests 3
+# suites 0
+# pass 3
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 356.472148
+EXIT_CODE=0
+
+>>> COMMAND: npm run lint
+
+> react-example@0.0.0 lint
+> tsc --noEmit
+
+EXIT_CODE=0
+
+>>> COMMAND: npm run build
+
+> react-example@0.0.0 build
+> vite build
+
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - `__dirname` (vite.config.ts:22:40). Use `import.meta.dirname` instead
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+vite v8.4.1 building client environment for production...
+transforming...
+✓ 1755 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                     1.61 kB │ gzip:   0.64 kB
+dist/assets/index-D4wTK_ww.css     43.20 kB │ gzip:   7.74 kB
+dist/assets/index-BRhE2Tu5.js   1,818.96 kB │ gzip: 496.29 kB
+
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 1.73s
+EXIT_CODE=0

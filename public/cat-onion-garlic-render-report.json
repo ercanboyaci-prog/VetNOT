@@ -1,0 +1,306 @@
+{
+  "engineVersion": "3.7 / v3.6.4",
+  "videoId": "catOnionGarlic",
+  "title": "Kedinize Soğan ve Sarımsak Neden Verilmez? Sebebi Ciddi!",
+  "resolution": "1080x1920",
+  "fps": 30,
+  "durationSec": 28.525688,
+  "totalFrames": 856,
+  "narrationFile": "ElevenLabs_2026-12-17T06_29_03_Zuhal_-_Turkish_Narrator_pvc_s50_sim75_v4_05c60d70.mp3",
+  "blackFrameCount": 0,
+  "keyframes": [
+    {
+      "t": 0.55,
+      "sceneId": "COG1_HOOK",
+      "meanLuma": 211.98,
+      "isBlack": false
+    },
+    {
+      "t": 1.65,
+      "sceneId": "COG1_HOOK",
+      "meanLuma": 210.5,
+      "isBlack": false
+    },
+    {
+      "t": 3.6,
+      "sceneId": "COG2_TOXIC_MECHANISM",
+      "meanLuma": 209.66,
+      "isBlack": false
+    },
+    {
+      "t": 7.4,
+      "sceneId": "COG2_TOXIC_MECHANISM",
+      "meanLuma": 210.44,
+      "isBlack": false
+    },
+    {
+      "t": 9.95,
+      "sceneId": "COG3_CLINICAL_EMERGENCY",
+      "meanLuma": 216.28,
+      "isBlack": false
+    },
+    {
+      "t": 12.9,
+      "sceneId": "COG3_CLINICAL_EMERGENCY",
+      "meanLuma": 218.37,
+      "isBlack": false
+    },
+    {
+      "t": 15.2,
+      "sceneId": "COG3_CLINICAL_EMERGENCY",
+      "meanLuma": 217.35,
+      "isBlack": false
+    },
+    {
+      "t": 17.2,
+      "sceneId": "COG4_SAFE_PREVENTION",
+      "meanLuma": 211.21,
+      "isBlack": false
+    },
+    {
+      "t": 19.4,
+      "sceneId": "COG4_SAFE_PREVENTION",
+      "meanLuma": 210.31,
+      "isBlack": false
+    },
+    {
+      "t": 21.8,
+      "sceneId": "COG5_COMMENT_CTA",
+      "meanLuma": 200.44,
+      "isBlack": false
+    },
+    {
+      "t": 25.6,
+      "sceneId": "COG6_SERIES_BRIDGE",
+      "meanLuma": 208.21,
+      "isBlack": false
+    },
+    {
+      "t": 27.9,
+      "sceneId": "COG6_SERIES_BRIDGE",
+      "meanLuma": 210,
+      "isBlack": false
+    }
+  ],
+  "qc": {
+    "engineVersion": "3.6.4",
+    "projectId": "catOnionGarlic",
+    "slug": "vet-not-kedinize-sogan-ve-sarimsak-neden-verilmez",
+    "title": "Kedinize Soğan ve Sarımsak Neden Verilmez? Sebebi Ciddi!",
+    "generatedAt": "2026-12-17T06:36:29.917Z",
+    "contentType": "emergency",
+    "hookType": "clinicalWarning",
+    "loopable": false,
+    "durationSec": 28.526,
+    "frameCount": 856,
+    "fps": 30,
+    "summary": {
+      "total": 15,
+      "passed": 13,
+      "warnings": 2,
+      "failed": 0,
+      "readyForRender": true
+    },
+    "checks": [
+      {
+        "id": "hook_present",
+        "label": "Hook mevcut mu?",
+        "status": "pass",
+        "detail": "Klinik Uyarı (clinicalWarning) 0.00–2.30 sn aralığında tanımlı.",
+        "metric": "clinicalWarning"
+      },
+      {
+        "id": "first_frame_event",
+        "label": "İlk karede ana olay görünüyor mu?",
+        "status": "pass",
+        "detail": "Kedi kum kabında sonuçsuz ıkınır; ıslak topak yoktur, sahip şaşırır. (İlk hareket: 0.05 sn, logo introsu yok.)",
+        "metric": "0.05s"
+      },
+      {
+        "id": "character_anatomy",
+        "label": "Karakter anatomisi eksiksiz mi?",
+        "status": "pass",
+        "detail": "Tüm kedi (21) ve insan (11) animasyonları bacak, arka but, beyaz pati ve ayakkabı bütünlüğünü korur.",
+        "metric": "21+11"
+      },
+      {
+        "id": "safe_area_texts",
+        "label": "Metinler güvenli alan içerisinde mi?",
+        "status": "pass",
+        "detail": "Merkezi Shorts güvenli alanı: x[56..1024], y[130..1620].",
+        "metric": "968x1490"
+      },
+      {
+        "id": "subtitle_overflow",
+        "label": "Altyazı taşması var mı?",
+        "status": "pass",
+        "detail": "Taşma yok; tahmini otomatik font alt sınırı 70 px (2 satır pencereli).",
+        "metric": "70px"
+      },
+      {
+        "id": "subtitle_audio_sync",
+        "label": "Altyazı ve ses zamanlaması uyumlu mu?",
+        "status": "warn",
+        "detail": "Seviye 4 (estimated_sentence_alignment): Sahne ve alt-cümle sınırları gerçek FFmpeg silencedetect ölçümlerine bağlı (9/9); ancak ElevenLabs kelime-seviyesi alignment JSON / yerel ASR mevcut olmadığı için kelime içi zamanlama Türkçe hece ağırlığıyla tahmin edilmektedir (doğrulanmış kelime hizalaması değildir).",
+        "metric": "estimated_sentence_alignment"
+      },
+      {
+        "id": "ground_contact",
+        "label": "Karakterler zeminle temas ediyor mu?",
+        "status": "pass",
+        "detail": "MotionEngine v3.0 karakterleri doğrudan zemin temas noktasına (groundY, offset 0) ve zemin gölgesine sabitlenir.",
+        "metric": "offsetY=0"
+      },
+      {
+        "id": "no_blank_transitions",
+        "label": "Sahne geçişlerinde boş kare var mı?",
+        "status": "pass",
+        "detail": "Tüm sahneler kesintisiz bağlı (maksimum fark: 0.000 sn).",
+        "metric": "0.000s"
+      },
+      {
+        "id": "brand_colors",
+        "label": "Marka renkleri korunuyor mu?",
+        "status": "pass",
+        "detail": "8 ana marka rengi ve 2 yardımcı renk (#159A8C, #67B7B0) brandPalette.ts üzerinde doğrulandı.",
+        "metric": "8/8"
+      },
+      {
+        "id": "voiceover_cutoff",
+        "label": "Seslendirme kesiliyor mu?",
+        "status": "pass",
+        "detail": "Son sahne (28.53 sn) orijinal ses süresiyle (28.53 sn) tam eşleşiyor; hız 1.0x.",
+        "metric": "28.53s"
+      },
+      {
+        "id": "duration_target",
+        "label": "Toplam süre hedef aralığında mı?",
+        "status": "warn",
+        "detail": "Toplam süre 28.53 sn (varsayılan 35 sn alt sınırından kısa).",
+        "metric": "28.53s"
+      },
+      {
+        "id": "scientific_sources",
+        "label": "Bilimsel iddialar doğrulanmış mı?",
+        "status": "pass",
+        "detail": "2 hakemli / kurumsal veterinerlik kaynağı bağlı.",
+        "metric": 2
+      },
+      {
+        "id": "clinical_warning",
+        "label": "Klinik uyarılar konuya uygun mu?",
+        "status": "pass",
+        "detail": "Tür: emergency · Şablon: \"ACİL VETERİNER DEĞERLENDİRMESİ\". Acil klinik uyarı videolarında mesajın net kalması için döngü geçişi kapalıdır.",
+        "metric": "emergency"
+      },
+      {
+        "id": "offline_html",
+        "label": "Offline HTML çalışıyor mu?",
+        "status": "pass",
+        "detail": "vet-not-kedinize-sogan-ve-sarimsak-neden-verilmez.html üretildi ve gömülü betik vm.Script ile doğrulandı.",
+        "metric": "verified"
+      },
+      {
+        "id": "syntax_valid",
+        "label": "JavaScript ve TypeScript sözdizimi geçerli mi?",
+        "status": "pass",
+        "detail": "Modül derlemesi ve gömülü JavaScript sözdizimi geçerli.",
+        "metric": "valid"
+      }
+    ],
+    "channelDataChecks": [
+      {
+        "id": "v364_duration_budget",
+        "label": "v3.6.4 Süre Hedefi (22–30 sn, üst 36 sn)",
+        "status": "pass",
+        "detail": "28.53 sn — 22–30 sn hedefinde.",
+        "metric": "28.5s"
+      },
+      {
+        "id": "v364_word_budget",
+        "label": "v3.6.4 Kelime Bütçesi (2.0 kelime/sn ≈ 44–60 kelime)",
+        "status": "pass",
+        "detail": "60 kelime (ölçülen Zuhal ort. 2.105 k/sn; 2.0 k/sn varsayılanıyla ~30 sn).",
+        "metric": "60w"
+      },
+      {
+        "id": "v364_hook_gate",
+        "label": "v3.6.4 Hook (0–3 sn & ilk 4 kelimede belirti)",
+        "status": "pass",
+        "detail": "İlk sahne 2.30 sn · İlk 4 kelime: \"Kedinize soğan ve sarımsak\".",
+        "metric": "2.3s"
+      },
+      {
+        "id": "v364_clinical_first_half",
+        "label": "v3.6.4 Kritik klinik bilgi (≤ min(18, %60))",
+        "status": "pass",
+        "detail": "Veteriner yönlendirmesi 10.90 sn (üst sınır 17.1 sn).",
+        "metric": "10.9s"
+      },
+      {
+        "id": "v364_comment_cta_gate",
+        "label": "v3.6.4 Yorum çağrısı zaman kapısı (≤ 22 sn)",
+        "status": "pass",
+        "detail": "Yorum çağrısı 20.71 sn.",
+        "metric": "20.7s"
+      },
+      {
+        "id": "v364_min_scene_duration",
+        "label": "v3.6.4 Sahne süresi (sert alt ≥ 1.5 sn, önerilen 3–6 sn)",
+        "status": "pass",
+        "detail": "Tüm sahneler 1.5 sn sert alt sınırının üzerinde.",
+        "metric": 0
+      },
+      {
+        "id": "v364_safe_area_subtitle_y",
+        "label": "v3.6.4 Güvenli alan (y≤1536, x≤950) & Altyazı Y",
+        "status": "pass",
+        "detail": "Altyazı Y=1300 px · Bilgilendirme konumu=top · Sağ aksiyon sınırı=936 px (≤ 950).",
+        "metric": "y=1300"
+      },
+      {
+        "id": "v364_title_rules",
+        "label": "v3.6.4 Başlık (≤ 60 krk, belirsiz ifade yok)",
+        "status": "pass",
+        "detail": "\"Kedinize Soğan ve Sarımsak Neden Verilmez? Sebebi Ciddi!\" (56/60 karakter) kurallara uygun.",
+        "metric": "56/60"
+      }
+    ]
+  },
+  "mp4": {
+    "path": "public/vet-not-kedinize-sogan-ve-sarimsak-neden-verilmez.mp4",
+    "totalFrames": 856,
+    "totalSec": 58.31,
+    "effectiveFps": 14.68,
+    "sizeBytes": 8287616,
+    "sizeMb": 7.9,
+    "videoDurationSec": 28.5333,
+    "audioDurationSec": 28.5257,
+    "avDeltaSec": 0.0076,
+    "videoStream": {
+      "codecType": "video",
+      "codecName": "h264",
+      "width": 1080,
+      "height": 1920,
+      "durationSec": 28.533333,
+      "nbFrames": 856,
+      "rFrameRate": "30/1"
+    },
+    "audioStream": {
+      "codecType": "audio",
+      "codecName": "aac",
+      "sampleRate": 48000,
+      "channels": 2,
+      "durationSec": 28.525729,
+      "nbFrames": 1339,
+      "rFrameRate": "0/0"
+    },
+    "loudness": {
+      "integratedLufs": -15,
+      "truePeakDbtp": -1.8,
+      "loudnessRangeLu": 2.4
+    },
+    "narrationLufs": -17,
+    "musicRmsDbfs": -48.58
+  }
+}

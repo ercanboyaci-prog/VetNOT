@@ -1,0 +1,224 @@
+{
+  "generatedAt": "2026-12-22T13:43:37.840Z",
+  "milestone": "M1",
+  "m0BaselineReference": "output/v37-m0-audit/BASELINE_INVENTORY.json",
+  "projectVersion": "0.0.0",
+  "defaultProjectId": "catFlehmenResponse",
+  "characterIds": [
+    "VETNOT_CAT_01",
+    "VETNOT_DOG_01",
+    "VETNOT_VET_FEMALE_01",
+    "VETNOT_OWNER_FEMALE_01",
+    "VETNOT_OWNER_MALE_01"
+  ],
+  "topicIds": [
+    "catFlehmenResponse",
+    "catTurnsBack",
+    "catKnowsArrival",
+    "catLowEnergy",
+    "catLitterOutside",
+    "catDoorDash",
+    "catLilyToxic",
+    "catDailyTuna",
+    "catOnionGarlic",
+    "catEyeWatering",
+    "catFallSurvival",
+    "catNailTrim",
+    "dogHeadTilt",
+    "catLoveSigns",
+    "catFeeding",
+    "catAdoption",
+    "catPostMealVomit",
+    "catLegRubbing",
+    "catTabbyMyth",
+    "catHeadPressing",
+    "catPurrMyth",
+    "catBiteLick",
+    "catZoomies",
+    "dogPoopWatch",
+    "catNightWatch",
+    "dogDisease",
+    "bathroom",
+    "urinary"
+  ],
+  "rendererRegistrations": [
+    {
+      "handler": "renderBathroomScene",
+      "module": "./bathroomRenderer"
+    },
+    {
+      "handler": "renderCatNightWatchScene",
+      "module": "./catNightWatchRenderer"
+    },
+    {
+      "handler": "renderDogDiseaseScene",
+      "module": "./dogDiseaseRenderer"
+    },
+    {
+      "handler": "renderDogPoopWatchScene",
+      "module": "./dogPoopWatchRenderer"
+    },
+    {
+      "handler": "renderCatZoomiesScene",
+      "module": "./catZoomiesRenderer"
+    },
+    {
+      "handler": "renderCatBiteLickScene",
+      "module": "./catBiteLickRenderer"
+    },
+    {
+      "handler": "renderCatPurrMythScene",
+      "module": "./catPurrMythRenderer"
+    },
+    {
+      "handler": "renderCatHeadPressingScene",
+      "module": "./catHeadPressingRenderer"
+    },
+    {
+      "handler": "renderCatTabbyMythScene",
+      "module": "./catTabbyMythRenderer"
+    },
+    {
+      "handler": "renderCatLegRubbingScene",
+      "module": "./catLegRubbingRenderer"
+    },
+    {
+      "handler": "renderCatPostMealVomitScene",
+      "module": "./catPostMealVomitRenderer"
+    },
+    {
+      "handler": "renderCatAdoptionScene",
+      "module": "./catAdoptionRenderer"
+    },
+    {
+      "handler": "renderCatFeedingScene",
+      "module": "./catFeedingRenderer"
+    },
+    {
+      "handler": "renderCatLoveSignsScene",
+      "module": "./catLoveSignsRenderer"
+    },
+    {
+      "handler": "renderDogHeadTiltScene",
+      "module": "./dogHeadTiltRenderer"
+    },
+    {
+      "handler": "renderCatNailTrimScene",
+      "module": "./catNailTrimRenderer"
+    },
+    {
+      "handler": "renderCatFallSurvivalScene",
+      "module": "./catFallSurvivalRenderer"
+    },
+    {
+      "handler": "renderCatEyeWateringScene",
+      "module": "./catEyeWateringRenderer"
+    },
+    {
+      "handler": "renderCatOnionGarlicScene",
+      "module": "./catOnionGarlicRenderer"
+    },
+    {
+      "handler": "renderCatDailyTunaScene",
+      "module": "./catDailyTunaRenderer"
+    },
+    {
+      "handler": "renderCatLilyToxicScene",
+      "module": "./catLilyToxicRenderer"
+    },
+    {
+      "handler": "renderCatDoorDashScene",
+      "module": "./catDoorDashRenderer"
+    },
+    {
+      "handler": "renderCatLitterOutsideScene",
+      "module": "./catLitterOutsideRenderer"
+    },
+    {
+      "handler": "renderCatLowEnergyScene",
+      "module": "./catLowEnergyRenderer"
+    },
+    {
+      "handler": "renderCatKnowsArrivalScene",
+      "module": "./catKnowsArrivalRenderer"
+    },
+    {
+      "handler": "renderCatTurnsBackScene",
+      "module": "./catTurnsBackRenderer"
+    },
+    {
+      "handler": "renderCatFlehmenResponseScene",
+      "module": "./catFlehmenResponseRenderer"
+    }
+  ],
+  "existingTestCommands": {
+    "dev": "vite --port=3000 --host=0.0.0.0",
+    "build": "vite build",
+    "build:html": "tsx scripts/build-standalone.ts",
+    "preview": "vite preview",
+    "clean": "rm -rf dist server.js",
+    "lint": "tsc --noEmit",
+    "test": "tsx --test src/script/scriptGate.test.ts src/experimental/v37Experimental.test.ts"
+  },
+  "preChangeTargetSnapshots": [
+    {
+      "path": "src/engine/types.ts",
+      "sizeBytes": 15518,
+      "sha256": "abed40e29c827e8198a7f2ad3ef5ef3e04b6aafc338ecbc8be59fcfb2d50c322"
+    },
+    {
+      "path": "src/engine/masterTimelineEngine.ts",
+      "sizeBytes": 25814,
+      "sha256": "4095675b0bd8586a651f23bd0d23e8b3254ae27899d7440c12c8986ff0470515"
+    },
+    {
+      "path": "src/engine/canvasRenderer.ts",
+      "sizeBytes": 101971,
+      "sha256": "ad9bc9d835b418c769676f6ebd3a467c284a7dc52331105b02bcf2485943a4ac"
+    },
+    {
+      "path": "src/engine/catTurnsBackRenderer.ts",
+      "sizeBytes": 25931,
+      "sha256": "8300c057f90102fd11347f4072395fe0a33202a2fb9b785cee2ef87a6cdd8465"
+    },
+    {
+      "path": "src/engine/catFlehmenResponseRenderer.ts",
+      "sizeBytes": 32099,
+      "sha256": "bb33e3373f4bddad86d45458950188724a89baafbf2dcb73803a1366213fa021"
+    },
+    {
+      "path": "src/engine/mp4Exporter.ts",
+      "sizeBytes": 8114,
+      "sha256": "e4e017c6318256de210118381bcebe3e61c909e5b86c6167f51f581d1b413a9f"
+    },
+    {
+      "path": "src/App.tsx",
+      "sizeBytes": 97137,
+      "sha256": "dd3d07ee5b41c804fd5c96c671bed2d8614899ae1551dc7b4307f301bdfe5d6b"
+    },
+    {
+      "path": "package.json",
+      "sizeBytes": 1070,
+      "sha256": "bea839712d1bdcb8965d0db8bfa0b0748eddcf1bfaa4eb032635788e09a063cb"
+    }
+  ],
+  "plannedModifications": [
+    "src/engine/types.ts",
+    "src/engine/masterTimelineEngine.ts",
+    "src/engine/canvasRenderer.ts",
+    "src/engine/catTurnsBackRenderer.ts",
+    "src/engine/catFlehmenResponseRenderer.ts",
+    "src/engine/mp4Exporter.ts",
+    "src/App.tsx",
+    "package.json"
+  ],
+  "plannedAdditions": [
+    "src/engine/m1TimelineSync.test.ts"
+  ],
+  "protectedAssetsUnchanged": {
+    "characterRenderersCount": 5,
+    "audioAssetsCount": 32,
+    "imageAssetsCount": 10,
+    "m0AuditReportsCount": 13
+  }
+}

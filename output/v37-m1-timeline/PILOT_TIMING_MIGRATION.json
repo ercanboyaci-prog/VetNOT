@@ -1,0 +1,47 @@
+{
+  "generatedAt": "2026-12-22T13:50:20.000Z",
+  "milestone": "M1",
+  "timingContractModule": "src/engine/masterTimelineEngine.ts",
+  "pilots": [
+    {
+      "projectId": "catTurnsBack",
+      "rendererFile": "src/engine/catTurnsBackRenderer.ts",
+      "cueConstant": "CAT_TURNS_BACK_PHRASE_CUES",
+      "originalDurationSec": 42.109375,
+      "sceneCount": 8,
+      "migratedScenes": [
+        { "sceneId": "CTB1_HOOK", "legacyStart": 0.0, "legacyDur": 2.83, "phases": ["entrance", "mainAction"], "status": "migrated_behind_v37_flag" },
+        { "sceneId": "CTB2_NOT_ANGRY", "legacyStart": 2.83, "legacyDur": 5.84, "phases": ["entrance", "explanation", "mainAction"], "status": "migrated_behind_v37_flag" },
+        { "sceneId": "CTB3_SAFE_SPACE", "legacyStart": 8.67, "legacyDur": 4.5, "phases": ["entrance", "mainAction"], "status": "migrated_behind_v37_flag" },
+        { "sceneId": "CTB4_TRUST_SIGN", "legacyStart": 13.17, "legacyDur": 5.77, "phases": ["entrance", "mainAction"], "status": "migrated_behind_v37_flag" },
+        { "sceneId": "CTB5_BLIND_SPOT", "legacyStart": 18.94, "legacyDur": 4.11, "phases": ["entrance", "mainAction"], "status": "migrated_behind_v37_flag" },
+        { "sceneId": "CTB6_VET_WARNING", "legacyStart": 23.05, "legacyDur": 7.34, "phases": ["entrance", "explanation", "hold"], "thresholds": [0.027, 0.335, 0.774], "status": "migrated_behind_v37_flag" },
+        { "sceneId": "CTB7_COMMENT_CTA", "legacyStart": 30.39, "legacyDur": 4.66, "phases": ["entrance", "mainAction"], "status": "migrated_behind_v37_flag" },
+        { "sceneId": "CTB8_FOLLOW_SHARE", "legacyStart": 35.05, "legacyDur": 7.06, "phases": ["entrance", "hold"], "status": "migrated_behind_v37_flag" }
+      ],
+      "helperExport": "getCatTurnsBackSceneTimingState",
+      "scheduleExport": "CAT_TURNS_BACK_PHASE_SCHEDULES",
+      "physicalCyclesPreservedOnGlobalTime": true
+    },
+    {
+      "projectId": "catFlehmenResponse",
+      "rendererFile": "src/engine/catFlehmenResponseRenderer.ts",
+      "cueConstant": "CAT_FLEHMEN_PHRASE_CUES",
+      "originalDurationSec": 40.515875,
+      "sceneCount": 8,
+      "migratedScenes": [
+        { "sceneId": "CFR1_HOOK", "legacyStart": 0.0, "legacyDur": 3.52, "phases": ["entrance", "mainAction"], "status": "migrated_behind_v37_flag" },
+        { "sceneId": "CFR2_NOT_DISGUST", "legacyStart": 3.52, "legacyDur": 2.37, "phases": ["entrance", "mainAction"], "status": "migrated_behind_v37_flag" },
+        { "sceneId": "CFR3_CURIOSITY", "legacyStart": 5.89, "legacyDur": 2.55, "phases": ["entrance", "mainAction"], "status": "migrated_behind_v37_flag" },
+        { "sceneId": "CFR4_SCENT_ORGAN", "legacyStart": 8.44, "legacyDur": 6.67, "phases": ["entrance", "explanation"], "status": "migrated_behind_v37_flag" },
+        { "sceneId": "CFR5_FLEHMEN_NAME", "legacyStart": 15.11, "legacyDur": 4.66, "phases": ["entrance", "mainAction"], "status": "migrated_behind_v37_flag" },
+        { "sceneId": "CFR6_VET_WARNING", "legacyStart": 19.77, "legacyDur": 8.69, "phases": ["entrance", "explanation", "hold"], "thresholds": [0.023, 0.334, 0.489], "status": "migrated_behind_v37_flag" },
+        { "sceneId": "CFR7_COMMENT_CTA", "legacyStart": 28.46, "legacyDur": 4.87, "phases": ["entrance", "mainAction"], "status": "migrated_behind_v37_flag" },
+        { "sceneId": "CFR8_FOLLOW_SHARE", "legacyStart": 33.33, "legacyDur": 7.19, "phases": ["entrance", "hold"], "status": "migrated_behind_v37_flag" }
+      ],
+      "helperExport": "getCatFlehmenSceneTimingState",
+      "scheduleExport": "CAT_FLEHMEN_PHASE_SCHEDULES",
+      "physicalCyclesPreservedOnGlobalTime": true
+    }
+  ]
+}

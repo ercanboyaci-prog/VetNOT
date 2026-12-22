@@ -1,0 +1,56 @@
+VET NOT V3.6 — TASLAK SESLENDİRME METNİ (VIDEO 11 · VIDEO 3 FORMATI · MİT VS GERÇEK)
+Konu: Tekir Bir Kedi Cinsi mi? (Çoğu Kişi Yanılıyor!)
+Video ID: catTabbyMyth
+Kategori: mythsVsFacts (mythVsFact)
+Durum: not_recorded_draft | Yayına Hazır: HAYIR (ElevenLabs ses dosyası bekleniyor)
+Tahmini Süre: ~32–36 sn (74 kelime — akıcı, merak uyandırıcı bilgilendirme temposu)
+
+--- TAM SESLENDİRME METNİ (ELEVENLABS'E KOPYALA) ---
+Tekir kedilerin ayrı bir kedi cinsi olduğunu mu sanıyorsunuz? Aslında çoğu kişi bu konuda yanılıyor. Çünkü tekir, belirli bir kedi ırkı değil; sadece bir tüy desenidir. Bu yüzden hem melez sokak kedilerinde hem de birçok safkan ırkta tekir deseni görülebilir. En belirgin ipuçlarından biri de alınlarındaki M harfi şeklindeki izdir. Kısacası tekir bir ırk değil, birbirinden farklı kedilerde karşımıza çıkan ortak bir desendir. Irkı ne olursa olsun, kedinizin sağlıklı kalması için düzenli veteriner kontrollerini aksatmayın.
+
+--- 7 SAHNELİ PLAN (VIDEO 3 STANDARDI · KALIN KONTURLU KARAOKE ALTYAZI) ---
+[0.0-4.2s] CTM1_HOOK: Tekir kedilerin ayrı bir kedi cinsi olduğunu mu sanıyorsunuz?
+  Görsel: Ev salonunda alnında belirgin "M" izi bulunan tekir kedi + ilk kare soru kartı ("TEKİR BİR CİNS Mİ?").
+[4.2-7.0s] CTM2_MYTH_BREAK: Aslında çoğu kişi bu konuda yanılıyor.
+  Görsel: Mit vs Gerçek kartı ("YAYGIN YANILGI: Çoğu Kişi Yanılıyor!") + baş eğen meraklı kedi.
+[7.0-11.5s] CTM3_COAT_PATTERN: Çünkü tekir, belirli bir kedi ırkı değil; sadece bir tüy desenidir.
+  Görsel: İki sütunlu açıklama kartı ("✗ KEDİ IRKI" vs "✓ TÜY DESENİ") + 4 klasik tekir desen örneği (Uskumru, Klasik, Benekli, Kırçıllı/Ticked).
+[11.5-18.0s] CTM4_BREED_EXAMPLES: Bu yüzden hem melez sokak kedilerinde hem de birçok safkan ırkta tekir deseni görülebilir.
+  Görsel: Evcil Melez Kedi + Safkan Örnekler (Maine Coon, British Shorthair, Bengal) — hepsinde ortak tekir çizgileri vurgusu.
+[18.0-23.0s] CTM5_M_MARK_CLUE: En belirgin ipuçlarından biri de alınlarındaki M harfi şeklindeki izdir.
+  Görsel: Kedi alnına odak yakınlaştırması + parlayan altın sarısı "M" desen çizimi ("ALINDAKİ 'M' İŞARETİ").
+[23.0-28.5s] CTM6_SUMMARY_PAYOFF: Kısacası tekir bir ırk değil, birbirinden farklı kedilerde karşımıza çıkan ortak bir desendir.
+  Görsel: Farklı kürk tonlarında tekir desenli kediler + "ORTAK TÜY DESENİ" özet kartı.
+[28.5-34.0s] CTM7_CLINICAL_NOTE: Irkı ne olursa olsun, kedinizin sağlıklı kalması için düzenli veteriner kontrollerini aksatmayın.
+  Görsel: Vet Not Kliniği, düzenli kontrol kartı ("DÜZENLİ VETERİNER KONTROLÜ"), veteriner hekim + tekir kedi + alt yasal uyarı bandı.
+
+--- BİLİMSEL KAYNAKÇA ---
+1. Feline Coat Color & Tabby Pattern Genetics (Agouti / Taqpep) — Cornell Feline Health Center & UC Davis Veterinary Genetics Laboratory
+   Tekir (tabby) deseninin belirli bir ırka özgü olmadığı, tüy pigment dağılımını kontrol eden genetik mekanizmalarla birçok ırkta ve melez kedilerde ortaya çıktığı bilgisi.
+2. Cat Breeds vs. Coat Patterns (CFA / TICA / AAFP)
+   Irk (breed) sınıflandırması ile tüy rengi/deseni (tabby pattern: mackerel, classic, spotted, ticked) arasındaki temel ayrım.
+3. Koruyucu Veteriner Hekimlik & Yıllık Rutin Muayene Rehberi (AAFP / AAHA)
+   Melez veya safkan tüm kedilerde sağlıklı yaşam için düzenli veteriner muayenesi ve koruyucu bakım önemi.
+
+--- YOUTUBE SHORTS METADATA ---
+Önerilen Başlık: Tekir Bir Kedi Cinsi mi? (Çoğu Kişi Yanılıyor!)
+Alternatif Başlıklar:
+  2. Tekir Kedi Diye Bir Irk Yok mu? Gerçeği Öğrenince Şaşıracaksınız! 🐱
+  3. Kedinizin Alnındaki "M" İşareti Ne Anlama Geliyor?
+  4. Tekir Aslında Bir Cins Değil! İşte Sebebi 🩺
+Hashtagler: #VetNot #TekirKedi #Kediler #KediBilgileri #VeterinerBilgi #KediBakımı #Shorts
+Sabit Yorum: Kedinizin alnında o meşhur "M" harfi var mı? Yorumlarda paylaşın! 🐱✨
+Kapak Karesi: 1.5 sn | 0. Kare Metni: Tekir Bir Cins mi? 🐱
+
+Açıklama:
+Tekir kedilerin ayrı bir kedi cinsi olduğunu mu sanıyorsunuz? Çoğu kişi bu konuda yanılıyor! 🐱✨
+
+Aslında "tekir" (tabby), bir kedi ırkının adı değil; kedilerin tüy desenine verilen isimdir:
+- Hem melez sokak kedilerinde hem de Maine Coon, Bengal veya British Shorthair gibi birçok safkan kedi ırkında görülebilir.
+- Tekir desenli kedilerin çoğunun alnında belirgin bir "M" harfi izi bulunur.
+
+Irkı ne olursa olsun, kedinizin sağlıklı kalması için düzenli veteriner kontrollerini aksatmayın.
+
+Not: Genel bilgilendirme amaçlıdır.
+
+#VetNot #TekirKedi #Kediler #KediBilgileri #VeterinerBilgi #KediBakımı #Shorts

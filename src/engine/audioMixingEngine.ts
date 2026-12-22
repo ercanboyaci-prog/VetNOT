@@ -27,6 +27,9 @@ export const ALL_FOLEY_CATEGORIES: readonly FoleyCategory[] = [
   'clinicAmbience',
   'softTransition',
   'scientificAccent',
+  'nailCrack',
+  'whooshPop',
+  'scissorSnip',
 ] as const;
 
 export const ALL_MUSIC_ATMOSPHERES: readonly MusicAtmosphere[] = [
@@ -259,6 +262,39 @@ function addFoleyEventToStereo(
         pan = 0.06;
         break;
       }
+      case 'nailCrack': {
+        // Short crisp "çat" crack at 0.3s: transient snap + woody mid-pop
+        const snap = deterministicNoise(i * 41 + 9) * Math.exp(-lt * 88) * 0.85;
+        const crackTone =
+          (Math.sin(2 * Math.PI * (940 - u * 480) * lt) * 0.65 +
+            Math.sin(2 * Math.PI * (1820 - u * 920) * lt) * 0.35) *
+          Math.exp(-lt * 46);
+        sample = (snap + crackTone) * 0.72;
+        pan = -0.1;
+        break;
+      }
+      case 'whooshPop': {
+        // Very light card transition whoosh + gentle pop
+        const env = Math.sin(u * Math.PI);
+        const n = deterministicNoise(i * 29 + 5);
+        lp = lp * 0.86 + n * 0.14;
+        const whoosh = lp * env * 0.34;
+        const pop =
+          Math.sin(2 * Math.PI * (340 + Math.min(1, u * 2.2) * 260) * lt) *
+          Math.exp(-lt * 32) *
+          0.32;
+        sample = whoosh + pop;
+        pan = (u - 0.5) * 0.25;
+        break;
+      }
+      case 'scissorSnip': {
+        // Crisp light metallic snip sound for nail clipper cue
+        const blade = Math.sin(2 * Math.PI * (2450 - u * 850) * lt) * Math.exp(-lt * 52);
+        const click = deterministicNoise(i * 37 + 13) * Math.exp(-lt * 75) * 0.38;
+        sample = (blade * 0.55 + click) * 0.55;
+        pan = 0.08;
+        break;
+      }
     }
 
     const lg = Math.sqrt(0.5 * (1 - pan));
@@ -392,7 +428,7 @@ export function renderDeterministicAccompanimentStereo(params: {
   // 2. Route Foley events to foley / environment / transitions channels
   let renderedCount = 0;
   for (const ev of params.foleyEvents) {
-    if (ev.category === 'softTransition') {
+    if (ev.category === 'softTransition' || ev.category === 'whooshPop') {
       if (!cfg.transitions.muted) {
         addFoleyEventToStereo(trL, trR, sr, ev, cfg.transitions.gainLinear);
         renderedCount++;

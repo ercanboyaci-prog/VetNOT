@@ -1,32 +1,53 @@
 import React, { useMemo, useState } from 'react';
-import { estimateTurkishScriptDuration } from '../engine/alignmentEngine';
+import {
+  estimateTurkishScriptDuration,
+  MEASURED_ZUHAL_SPEECH_STATS,
+} from '../engine/alignmentEngine';
 import {
   ALL_CONTENT_CATEGORY_IDS,
   analyzeAudienceLanguage,
+  auditTurkishScriptBeforeTts,
   CONTENT_CATEGORIES,
+  DEFAULT_CHANNEL_DATA_PRIORITY_CONFIG,
+  evaluateChannelPriority,
   generateAnalyticsCsvTemplate,
   importYouTubeAnalyticsData,
   runScientificContentGuard,
+  type ChannelDataPriorityConfig,
   type ClaimVerificationStatus,
   type VetNotCategoryId,
   type YouTubeAnalyticsRecord,
 } from '../engine/contentIntelligenceEngine';
 import {
   computeRetentionEditorialScore,
+  evaluateStorytellingTimeGates,
+  validateShortsMetadataV364,
   type V36ContentPlan,
 } from '../engine/storytellingEngine';
 import { buildAllV36Plans } from '../engine/v36TopicPlans';
+import {
+  applySingleCtaToScript,
+  auditScriptCta,
+  detectPetSpeciesFromText,
+  FAST_25_35_TIMELINE_SEGMENTS,
+  getCtaTemplatesForSpecies,
+  PRIMARY_CTA_GOAL_LABELS,
+} from '../formats/fastShortFormat';
 
 /**
- * Vet Not v3.6 — Unified Content Management Studio Panel (§24)
+ * Vet Not v3.6.4 — Unified Content Management Studio Panel (§24 + Kanal Verisi Optimizasyonu)
  * Consolidates topic, category, target duration, hook selection, script + live duration,
  * storyboard scenes, visual beat pacing, scientific claim verification, title/description,
- * voiceover status, publish-readiness gate, and real YouTube Analytics CSV/JSON import
- * inside ONE uncluttered panel. All automatic suggestions remain user-editable.
+ * voiceover status, publish-readiness gate, v3.6.4 time gates / metadata guard / priority
+ * hypothesis, and real YouTube Analytics CSV/JSON import inside ONE uncluttered panel.
  */
 export const ContentManagementPanel: React.FC = () => {
   const [plans, setPlans] = useState<V36ContentPlan[]>(() => buildAllV36Plans());
   const [activeId, setActiveId] = useState<string>('bathroom');
+  const [priorityConfig, setPriorityConfig] = useState<ChannelDataPriorityConfig>(
+    DEFAULT_CHANNEL_DATA_PRIORITY_CONFIG
+  );
+  const [recentTopicsInput, setRecentTopicsInput] = useState<string>('');
   const [analyticsRecords, setAnalyticsRecords] = useState<YouTubeAnalyticsRecord[]>([]);
   const [analyticsWarnings, setAnalyticsWarnings] = useState<string[]>([]);
   const [analyticsError, setAnalyticsError] = useState<string | null>(null);
@@ -45,8 +66,10 @@ export const ContentManagementPanel: React.FC = () => {
       estimateTurkishScriptDuration(plan.scriptText, {
         targetMinSec: plan.targetDurationSec[0],
         targetMaxSec: plan.targetDurationSec[1],
+        channelDataRules: plan.channelDataRules,
+        wordsPerSec: MEASURED_ZUHAL_SPEECH_STATS.fallbackWordsPerSec,
       }),
-    [plan.scriptText, plan.targetDurationSec]
+    [plan.scriptText, plan.targetDurationSec, plan.channelDataRules]
   );
 
   const liveLanguage = useMemo(() => analyzeAudienceLanguage(plan.scriptText), [plan.scriptText]);
@@ -69,10 +92,50 @@ export const ContentManagementPanel: React.FC = () => {
       computeRetentionEditorialScore(
         plan.editorialScore.breakdown,
         liveGuard,
-        plan.voiceoverStatus === 'recorded_and_synced'
+        plan.voiceoverStatus === 'recorded_and_synced',
+        { targetDurationLabelTr: `${plan.targetDurationSec[0]}–${plan.targetDurationSec[1]} sn` }
       ),
-    [plan.editorialScore.breakdown, liveGuard, plan.voiceoverStatus]
+    [plan.editorialScore.breakdown, liveGuard, plan.voiceoverStatus, plan.targetDurationSec]
   );
+
+  const liveTimeGates = useMemo(() => evaluateStorytellingTimeGates(plan), [plan]);
+
+  const liveMetadataValidation = useMemo(
+    () =>
+      validateShortsMetadataV364(plan.metadata, {
+        scriptText: plan.scriptText,
+        recentTitlesOrTopics: recentTopicsInput
+          .split('\n')
+          .map((s) => s.trim())
+          .filter(Boolean),
+      }),
+    [plan.metadata, plan.scriptText, recentTopicsInput]
+  );
+
+  const livePriority = useMemo(
+    () => evaluateChannelPriority(plan.primaryCategory, priorityConfig),
+    [plan.primaryCategory, priorityConfig]
+  );
+
+  const livePreTtsAudit = useMemo(
+    () =>
+      auditTurkishScriptBeforeTts({
+        draftScriptText: plan.draftScriptText ?? plan.scriptText,
+        finalScriptText: plan.scriptText,
+        claims: plan.claims,
+        userApproved:
+          plan.ttsScriptApprovedByUser ?? plan.voiceoverStatus === 'recorded_and_synced',
+      }),
+    [plan.draftScriptText, plan.scriptText, plan.claims, plan.ttsScriptApprovedByUser, plan.voiceoverStatus]
+  );
+
+  const isFast25To35 = plan.targetDurationSec[0] === 25 && plan.targetDurationSec[1] === 35;
+  const planSpecies = useMemo(
+    () => detectPetSpeciesFromText(`${plan.topicTr} ${plan.primaryCategory} ${plan.scriptText}`),
+    [plan.topicTr, plan.primaryCategory, plan.scriptText]
+  );
+  const planCtaTemplates = useMemo(() => getCtaTemplatesForSpecies(planSpecies), [planSpecies]);
+  const liveCtaAudit = useMemo(() => auditScriptCta(plan.scriptText), [plan.scriptText]);
 
   const handleAnalyticsFile = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -102,7 +165,7 @@ export const ContentManagementPanel: React.FC = () => {
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h3 className="text-sm font-semibold text-white">
-              İçerik Yönetimi &amp; Editoryal Plan (v3.6)
+              İçerik Yönetimi &amp; Editoryal Plan (v3.6.4)
             </h3>
             <p className="text-[11px] text-slate-400">
               Tüm otomatik öneriler düzenlenebilir. Editoryal puan gerçek YouTube viral tahmini değildir.
@@ -131,7 +194,11 @@ export const ContentManagementPanel: React.FC = () => {
                   : 'bg-slate-900 text-slate-300 border-slate-800 hover:text-white'
               }`}
             >
-              {p.id === 'bathroom' ? 'Referans: Tuvalet Takibi' : p.topicTr}
+              {p.id === 'bathroom'
+                ? 'Referans: Tuvalet Takibi'
+                : p.channelDataRules
+                  ? `${p.topicTr} (v3.6.4)`
+                  : p.topicTr}
             </button>
           ))}
         </div>
@@ -148,7 +215,7 @@ export const ContentManagementPanel: React.FC = () => {
         )}
       </div>
 
-      {/* Topic, Category, Target Duration & Voiceover Status */}
+      {/* Topic, Category, Target Duration, channelDataRules & Voiceover Status */}
       <div className="p-3.5 rounded-lg border border-slate-800 bg-slate-950 grid grid-cols-1 sm:grid-cols-2 gap-3">
         <label className="space-y-1 sm:col-span-2">
           <span className="text-[11px] font-semibold text-slate-300">Video Konusu</span>
@@ -185,13 +252,13 @@ export const ContentManagementPanel: React.FC = () => {
             <span className="text-[11px] font-semibold text-slate-300">Hedef Süre (Min sn)</span>
             <input
               type="number"
-              min={25}
+              min={18}
               max={46}
               value={plan.targetDurationSec[0]}
               onChange={(e) =>
                 updatePlan((p) => ({
                   ...p,
-                  targetDurationSec: [Number(e.target.value) || 35, p.targetDurationSec[1]] as const,
+                  targetDurationSec: [Math.max(18, Number(e.target.value) || 22), p.targetDurationSec[1]] as const,
                 }))
               }
               className="w-full px-2.5 py-1.5 rounded bg-slate-900 border border-slate-700 text-white text-xs"
@@ -201,19 +268,101 @@ export const ContentManagementPanel: React.FC = () => {
             <span className="text-[11px] font-semibold text-slate-300">Hedef Süre (Maks sn)</span>
             <input
               type="number"
-              min={30}
+              min={22}
               max={48}
               value={plan.targetDurationSec[1]}
               onChange={(e) =>
                 updatePlan((p) => ({
                   ...p,
-                  targetDurationSec: [p.targetDurationSec[0], Math.min(48, Number(e.target.value) || 42)] as const,
+                  targetDurationSec: [
+                    p.targetDurationSec[0],
+                    Math.min(48, Math.max(22, Number(e.target.value) || 30)),
+                  ] as const,
                 }))
               }
               className="w-full px-2.5 py-1.5 rounded bg-slate-900 border border-slate-700 text-white text-xs"
             />
           </label>
         </div>
+
+        <div className="sm:col-span-2 flex flex-wrap items-center gap-2">
+          <span className="text-[11px] font-semibold text-slate-300">Süre Formatı:</span>
+          <button
+            type="button"
+            onClick={() =>
+              updatePlan((p) => ({
+                ...p,
+                targetDurationSec: [35, 48] as const,
+              }))
+            }
+            className={`px-2.5 py-1 rounded text-[11px] font-semibold border cursor-pointer ${
+              plan.targetDurationSec[0] === 35 && plan.targetDurationSec[1] === 48
+                ? 'bg-teal-700 text-white border-teal-500'
+                : 'bg-slate-900 text-slate-300 border-slate-700 hover:text-white'
+            }`}
+          >
+            Standart (35–48 sn)
+          </button>
+          <button
+            type="button"
+            onClick={() =>
+              updatePlan((p) => ({
+                ...p,
+                targetDurationSec: [25, 35] as const,
+              }))
+            }
+            className={`px-2.5 py-1 rounded text-[11px] font-semibold border cursor-pointer ${
+              isFast25To35
+                ? 'bg-amber-500 text-slate-950 border-amber-400'
+                : 'bg-slate-900 text-slate-300 border-slate-700 hover:text-white'
+            }`}
+          >
+            Hızlı Test (25–35 sn)
+          </button>
+        </div>
+
+        {isFast25To35 && (
+          <div className="sm:col-span-2 overflow-x-auto rounded border border-amber-700/40 bg-slate-900/70">
+            <table className="w-full text-left border-collapse text-[11px]">
+              <thead>
+                <tr className="border-b border-slate-800 text-amber-300 bg-slate-950/60">
+                  <th className="py-1.5 px-2 font-semibold whitespace-nowrap">Zaman</th>
+                  <th className="py-1.5 px-2 font-semibold">İçerik</th>
+                  <th className="py-1.5 px-2 font-semibold">Yönerge</th>
+                </tr>
+              </thead>
+              <tbody>
+                {FAST_25_35_TIMELINE_SEGMENTS.map((seg) => (
+                  <tr key={seg.id} className="border-b border-slate-800/60 last:border-b-0">
+                    <td className="py-1 px-2 font-mono text-teal-300 whitespace-nowrap">
+                      {seg.rangeLabel}
+                    </td>
+                    <td className="py-1 px-2 font-semibold text-slate-100">{seg.titleTr}</td>
+                    <td className="py-1 px-2 text-slate-400">{seg.guidanceTr}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+
+        <label className="flex items-center gap-2 sm:col-span-2 px-2.5 py-1.5 rounded bg-slate-900 border border-slate-800 cursor-pointer">
+          <input
+            type="checkbox"
+            checked={Boolean(plan.channelDataRules)}
+            onChange={(e) =>
+              updatePlan((p) => ({
+                ...p,
+                channelDataRules: e.target.checked,
+                targetDurationSec: e.target.checked ? ([22, 30] as const) : ([35, 42] as const),
+              }))
+            }
+            className="accent-teal-500"
+          />
+          <span className="text-[11px] font-medium text-slate-200">
+            v3.6.4 Kanal Verisi Kuralları (22–30 sn · üst 36 sn · zaman kapıları · uyarı katmanı)
+          </span>
+        </label>
 
         <label className="space-y-1 sm:col-span-2">
           <span className="text-[11px] font-semibold text-slate-300">Seslendirme Durumu</span>
@@ -258,11 +407,114 @@ export const ContentManagementPanel: React.FC = () => {
           >
             {liveDuration.estimatedSec} sn
           </div>
+          {liveDuration.wordsPerSecBudget && (
+            <div className="text-[10px] text-slate-400">
+              {liveDuration.wordCount} klm · 2.0 k/sn: ~{liveDuration.wordsPerSecBudget.estimatedSecAtWps} sn
+            </div>
+          )}
         </div>
         <div className="p-2 rounded bg-slate-900 border border-slate-800">
           <div className="text-[10px] text-slate-400">Görsel Beat Sayısı</div>
           <div className="text-lg font-bold text-sky-300">{plan.visualBeats.length}</div>
         </div>
+      </div>
+
+      {liveDuration.splitSeriesSuggestionTr && (
+        <div className="p-2.5 rounded-lg bg-amber-950/40 border border-amber-700/60 text-[11px] text-amber-200">
+          ⚠ {liveDuration.splitSeriesSuggestionTr}
+        </div>
+      )}
+
+      {/* v3.6.4 Series, Comment CTA & 2-Part Split */}
+      <div className="p-3.5 rounded-lg border border-slate-800 bg-slate-950 space-y-2.5">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <span className="font-semibold text-white">Seri Bağlantısı &amp; Yorum Sorusu (v3.6.4)</span>
+          <span className="text-[10px] text-slate-400">
+            Zuhal ort.: {MEASURED_ZUHAL_SPEECH_STATS.avgWordsPerSec} k/sn (1.0x hız korunur)
+          </span>
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+          <label className="space-y-1">
+            <span className="text-[10px] text-slate-400">Seri ID</span>
+            <input
+              type="text"
+              value={plan.seriesId ?? ''}
+              placeholder="örn. kedi-goz-sagligi"
+              onChange={(e) => updatePlan((p) => ({ ...p, seriesId: e.target.value || undefined }))}
+              className="w-full px-2 py-1 rounded bg-slate-900 border border-slate-700 text-white text-[11px]"
+            />
+          </label>
+          <label className="space-y-1">
+            <span className="text-[10px] text-slate-400">Bölüm No</span>
+            <input
+              type="number"
+              min={1}
+              max={20}
+              value={plan.seriesIndex ?? ''}
+              placeholder="1"
+              onChange={(e) =>
+                updatePlan((p) => ({
+                  ...p,
+                  seriesIndex: e.target.value ? Number(e.target.value) : undefined,
+                }))
+              }
+              className="w-full px-2 py-1 rounded bg-slate-900 border border-slate-700 text-white text-[11px]"
+            />
+          </label>
+          <label className="space-y-1">
+            <span className="text-[10px] text-slate-400">Bilgilendirme Konumu</span>
+            <select
+              value={plan.disclaimerPosition ?? (plan.channelDataRules ? 'top' : 'bottom')}
+              onChange={(e) =>
+                updatePlan((p) => ({
+                  ...p,
+                  disclaimerPosition: e.target.value as 'top' | 'bottom',
+                }))
+              }
+              className="w-full px-2 py-1 rounded bg-slate-900 border border-slate-700 text-white text-[11px]"
+            >
+              <option value="top">Üst rozet (top · v3.6.4)</option>
+              <option value="bottom">Alt bant (bottom · arşiv)</option>
+            </select>
+          </label>
+        </div>
+        <label className="space-y-1 block">
+          <span className="text-[10px] text-slate-400">Son 2–3 sn Seri Bağlantısı &amp; Abone Hatırlatması</span>
+          <input
+            type="text"
+            value={plan.seriesBridgeText ?? ''}
+            placeholder='örn. "Kedi Gözü #2 yarın. Devamı için abone olun."'
+            onChange={(e) =>
+              updatePlan((p) => ({ ...p, seriesBridgeText: e.target.value || undefined }))
+            }
+            className="w-full px-2.5 py-1 rounded bg-slate-900 border border-slate-700 text-white text-[11px]"
+          />
+        </label>
+        <label className="space-y-1 block">
+          <span className="text-[10px] text-slate-400">Sabit Yorum Sorusu (Tek A/B veya Evet/Hayır)</span>
+          <input
+            type="text"
+            value={plan.commentQuestion ?? plan.metadata.pinnedCommentSuggestion}
+            onChange={(e) =>
+              updatePlan((p) => ({
+                ...p,
+                commentQuestion: e.target.value,
+                metadata: { ...p.metadata, pinnedCommentSuggestion: e.target.value },
+              }))
+            }
+            className="w-full px-2.5 py-1 rounded bg-slate-900 border border-slate-700 text-white text-[11px]"
+          />
+        </label>
+
+        {plan.part2SplitSuggestion?.needed && (
+          <div className="p-2.5 rounded bg-sky-950/35 border border-sky-800/50 space-y-1 text-[11px]">
+            <div className="font-semibold text-sky-300">
+              2 Parçalı Seri Önerisi: {plan.part2SplitSuggestion.part2SeriesTitleTr}
+            </div>
+            <div className="text-slate-300">{plan.part2SplitSuggestion.reasonTr}</div>
+            <div className="text-slate-400">2. Bölüm Özeti: {plan.part2SplitSuggestion.part2SummaryTr}</div>
+          </div>
+        )}
       </div>
 
       {/* Hook Selector (>= 7 alternatives) */}
@@ -307,7 +559,14 @@ export const ContentManagementPanel: React.FC = () => {
         <textarea
           rows={4}
           value={plan.scriptText}
-          onChange={(e) => updatePlan((p) => ({ ...p, scriptText: e.target.value }))}
+          onChange={(e) =>
+            updatePlan((p) => ({
+              ...p,
+              draftScriptText: p.draftScriptText ?? p.scriptText,
+              scriptText: e.target.value,
+              ttsScriptApprovedByUser: false,
+            }))
+          }
           className="w-full p-2.5 rounded bg-slate-900 border border-slate-700 text-white text-xs leading-relaxed"
         />
         {liveLanguage.issues.length > 0 ? (
@@ -323,6 +582,132 @@ export const ContentManagementPanel: React.FC = () => {
             ✓ Günlük Türkçe dil kontrolü temiz (kalıp AI ifadesi, aşırı kesinlik veya yanlış antropomorfizm yok).
           </div>
         )}
+        {liveGuard.terminologyIssues && liveGuard.terminologyIssues.length > 0 && (
+          <div className="space-y-1 text-[11px] text-amber-300 pt-1">
+            {liveGuard.terminologyIssues.map((ti, idx) => (
+              <div key={idx}>
+                • [Türkçe / Terim] "{ti.matched}" → {ti.suggestionTr}
+              </div>
+            ))}
+          </div>
+        )}
+
+        {/* Tek Etkileşim Hedefi & Değer Odaklı Abone Çağrısı Kontrolü */}
+        <div className="p-2.5 rounded-lg border border-slate-800 bg-slate-900/60 space-y-2">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="font-semibold text-[11px] text-slate-200">
+              Kapanış Çağrısı (Tek Etkileşim Hedefi · Değer Odaklı)
+            </span>
+            <span
+              className={`px-2 py-0.5 rounded text-[10px] font-semibold border ${
+                liveCtaAudit.warningsTr.length === 0
+                  ? 'bg-emerald-950/60 border-emerald-700/60 text-emerald-300'
+                  : 'bg-amber-950/50 border-amber-700/60 text-amber-200'
+              }`}
+            >
+              {liveCtaAudit.summaryLabelTr}
+            </span>
+          </div>
+          {liveCtaAudit.warningsTr.length > 0 && (
+            <div className="space-y-0.5 text-[11px] text-amber-200">
+              {liveCtaAudit.warningsTr.map((w, idx) => (
+                <div key={idx}>• {w}</div>
+              ))}
+            </div>
+          )}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+            {planCtaTemplates.map((tpl) => (
+              <button
+                key={tpl.id}
+                type="button"
+                onClick={() =>
+                  updatePlan((p) => ({
+                    ...p,
+                    draftScriptText: p.draftScriptText ?? p.scriptText,
+                    scriptText: applySingleCtaToScript(p.scriptText, tpl.text),
+                    seriesBridgeText: tpl.text,
+                    ttsScriptApprovedByUser: false,
+                  }))
+                }
+                className="text-left p-2 rounded border border-slate-700/80 bg-slate-950/80 hover:border-teal-500 cursor-pointer space-y-0.5"
+              >
+                <div className="text-[10px] font-semibold text-teal-300">
+                  {PRIMARY_CTA_GOAL_LABELS[tpl.goal]}
+                </div>
+                <div className="text-[11px] text-slate-100 leading-snug">{tpl.text}</div>
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {/* ElevenLabs Öncesi "Önce / Sonra" Cümle Kontrol Tablosu & Kullanıcı Onay Kapısı */}
+        <div className="mt-2 p-2.5 rounded-lg border border-slate-800 bg-slate-900/70 space-y-2">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="font-semibold text-[11px] text-white">
+              ElevenLabs Öncesi "Önce / Sonra" Cümle Kontrol Tablosu
+            </span>
+            <span
+              className={`px-2 py-0.5 rounded text-[10px] font-semibold border ${
+                livePreTtsAudit.statusCode === 'READY_FOR_TTS'
+                  ? 'bg-emerald-950/60 text-emerald-300 border-emerald-700'
+                  : livePreTtsAudit.statusCode === 'BLOCKED_FIX_REQUIRED'
+                    ? 'bg-red-950/60 text-red-300 border-red-700'
+                    : 'bg-amber-950/60 text-amber-300 border-amber-700'
+              }`}
+            >
+              {livePreTtsAudit.statusLabelTr}
+            </span>
+          </div>
+
+          <div className="overflow-x-auto">
+            <table className="w-full text-left border-collapse text-[11px]">
+              <thead>
+                <tr className="border-b border-slate-800 text-slate-400">
+                  <th className="py-1 pr-2">#</th>
+                  <th className="py-1 pr-2">Önce (Taslak)</th>
+                  <th className="py-1 pr-2">Sonra (Düzenlenen)</th>
+                  <th className="py-1">Okunabilirlik · Dil · Anlam · Bilim</th>
+                </tr>
+              </thead>
+              <tbody>
+                {livePreTtsAudit.rows.map((r) => (
+                  <tr key={r.index} className="border-b border-slate-800/60 align-top">
+                    <td className="py-1.5 pr-2 font-mono text-slate-400">{r.index}</td>
+                    <td className="py-1.5 pr-2 text-slate-400">{r.beforeText || '—'}</td>
+                    <td className="py-1.5 pr-2 text-slate-100 font-medium">{r.afterText}</td>
+                    <td className="py-1.5">
+                      {r.hasBlockingIssue ? (
+                        <span className="text-red-300">{r.issuesTr.join(' ')}</span>
+                      ) : (
+                        <span className="text-emerald-300">
+                          ✓ Okunabilir · Dil temiz · Anlam akıcı · Bilimsel uygun
+                        </span>
+                      )}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          <label className="flex items-center gap-2 pt-1 cursor-pointer">
+            <input
+              type="checkbox"
+              disabled={livePreTtsAudit.hasBlockingIssues}
+              checked={livePreTtsAudit.ttsReady}
+              onChange={(e) =>
+                updatePlan((p) => ({
+                  ...p,
+                  ttsScriptApprovedByUser: e.target.checked,
+                }))
+              }
+              className="accent-emerald-500"
+            />
+            <span className="text-[11px] text-slate-200">
+              Tüm cümleleri inceledim; son metni onaylıyorum (**ses üretime hazır** olarak işaretle).
+            </span>
+          </label>
+        </div>
       </div>
 
       {/* Storyboard & Visual Tempo Summary */}
@@ -352,12 +737,71 @@ export const ContentManagementPanel: React.FC = () => {
                 }
                 className="w-full px-2 py-1 rounded bg-slate-950 border border-slate-800 text-[11px] text-slate-200"
               />
+              {sc.cardTextTr !== undefined && (
+                <div className="text-[10px] text-slate-400">
+                  Kart metni: <span className="text-amber-200">{sc.cardTextTr}</span>
+                </div>
+              )}
             </div>
           ))}
         </div>
       </div>
 
-      {/* Scientific Claims & Verification Status */}
+      {/* v3.6.4 Time Gates & Metadata Checks */}
+      {(liveTimeGates.enabled || plan.channelDataRules) && (
+        <div className="p-3.5 rounded-lg border border-slate-800 bg-slate-950 space-y-2.5">
+          <div className="flex items-center justify-between">
+            <span className="font-semibold text-white">
+              v3.6.4 Anlatım Zaman Kapıları &amp; Shorts Metadata Kontrolü
+            </span>
+            <span className="text-[10px] text-slate-400">
+              Klinik sınır: ≤ {liveTimeGates.clinicalDeadlineSec} sn · Yorum: ≤ 22 sn
+            </span>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+            {liveTimeGates.checks.map((c) => (
+              <div
+                key={c.id}
+                className={`p-2 rounded border text-[11px] ${
+                  c.severity === 'pass'
+                    ? 'bg-emerald-950/20 border-emerald-800/40 text-emerald-200'
+                    : 'bg-amber-950/30 border-amber-700/50 text-amber-200'
+                }`}
+              >
+                <div className="font-semibold">{c.labelTr}</div>
+                <div className="text-[10px] text-slate-300 mt-0.5">{c.detailTr}</div>
+              </div>
+            ))}
+            {liveMetadataValidation.checks.map((c) => (
+              <div
+                key={c.id}
+                className={`p-2 rounded border text-[11px] ${
+                  c.severity === 'pass'
+                    ? 'bg-emerald-950/20 border-emerald-800/40 text-emerald-200'
+                    : 'bg-amber-950/30 border-amber-700/50 text-amber-200'
+                }`}
+              >
+                <div className="font-semibold">{c.labelTr}</div>
+                <div className="text-[10px] text-slate-300 mt-0.5">{c.detailTr}</div>
+              </div>
+            ))}
+          </div>
+          <label className="space-y-1 block pt-1">
+            <span className="text-[10px] text-slate-400">
+              Son 3 Gün Videoları (Aynı Konu Çakışma Kontrolü — satır başına bir başlık)
+            </span>
+            <textarea
+              rows={2}
+              value={recentTopicsInput}
+              placeholder="Örn: Kediniz Gece Neden Koşuyor?"
+              onChange={(e) => setRecentTopicsInput(e.target.value)}
+              className="w-full p-2 rounded bg-slate-900 border border-slate-700 text-slate-200 text-[11px]"
+            />
+          </label>
+        </div>
+      )}
+
+      {/* Scientific Claims & Verification Status + Doğrulanacak İddialar */}
       <div className="p-3.5 rounded-lg border border-slate-800 bg-slate-950 space-y-2">
         <div className="flex items-center justify-between">
           <span className="font-semibold text-white">Bilimsel İddialar &amp; Kaynak Durumu</span>
@@ -393,6 +837,28 @@ export const ContentManagementPanel: React.FC = () => {
             </div>
           ))}
         </div>
+
+        {(plan.claimsToVerify?.length || liveGuard.autoClaimsToVerify?.length) ? (
+          <div className="p-2.5 rounded bg-amber-950/30 border border-amber-800/50 space-y-1.5">
+            <div className="font-semibold text-[11px] text-amber-300">
+              Doğrulanacak İddialar (NEEDS_VERIFICATION — Düzenlenebilir)
+            </div>
+            <textarea
+              rows={3}
+              value={(plan.claimsToVerify ?? liveGuard.autoClaimsToVerify ?? []).join('\n')}
+              onChange={(e) =>
+                updatePlan((p) => ({
+                  ...p,
+                  claimsToVerify: e.target.value
+                    .split('\n')
+                    .map((s) => s.trim())
+                    .filter(Boolean),
+                }))
+              }
+              className="w-full p-2 rounded bg-slate-900 border border-slate-700 text-[11px] text-amber-100"
+            />
+          </div>
+        ) : null}
       </div>
 
       {/* Editable Title & Description */}
@@ -419,7 +885,7 @@ export const ContentManagementPanel: React.FC = () => {
               }
               className="px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-[10px] text-slate-300 hover:border-amber-400 cursor-pointer"
             >
-              Öneri {i + 1}
+              Öneri {i + 1} ({t.length}/60)
             </button>
           ))}
         </div>
@@ -434,6 +900,74 @@ export const ContentManagementPanel: React.FC = () => {
           }
           className="w-full p-2 rounded bg-slate-900 border border-slate-700 text-slate-200 text-[11px]"
         />
+      </div>
+
+      {/* v3.6.4 Channel Data Priority Hypothesis (Editable, Time-Bounded) */}
+      <div className="p-3.5 rounded-lg border border-slate-800 bg-slate-950 space-y-2.5">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span className="font-semibold text-white block">
+              Kanal Verisi Önceliği (v3.6.4 · Zaman Sınırlı Hipotez)
+            </span>
+            <span className="text-[10px] text-slate-400">
+              {priorityConfig.sampleBasisTr}
+            </span>
+          </div>
+          <span className="px-2 py-0.5 rounded bg-slate-900 border border-slate-700 text-[10px] text-teal-300">
+            Aktif Kategori Çarpanı: {livePriority.activeWeight.toFixed(2)}x
+          </span>
+        </div>
+
+        {livePriority.warningTr && (
+          <div className="p-2 rounded bg-amber-950/40 border border-amber-700/60 text-[11px] text-amber-200">
+            ⚠ {livePriority.warningTr}
+          </div>
+        )}
+
+        <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
+          {(
+            [
+              { id: 'catBehavior', label: 'Kedi Davranışı' },
+              { id: 'humanAnimalBond', label: 'İnsan-Hayvan Bağı' },
+              { id: 'nutrition', label: 'Beslenme / Yasak' },
+              { id: 'dogBehavior', label: 'Köpek Davranışı' },
+            ] as Array<{ id: VetNotCategoryId; label: string }>
+          ).map((item) => (
+            <label key={item.id} className="space-y-1">
+              <span className="text-[10px] text-slate-400 block">{item.label}</span>
+              <input
+                type="number"
+                step={0.05}
+                min={0.5}
+                max={2.0}
+                value={priorityConfig.weights[item.id] ?? 1.0}
+                onChange={(e) => {
+                  const v = Number(e.target.value) || 1.0;
+                  setPriorityConfig((prev) => ({
+                    ...prev,
+                    weights: { ...prev.weights, [item.id]: v },
+                  }));
+                }}
+                className="w-full px-2 py-1 rounded bg-slate-900 border border-slate-700 text-white text-[11px]"
+              />
+            </label>
+          ))}
+          <label className="space-y-1">
+            <span className="text-[10px] text-slate-400 block">Son Geçerlilik</span>
+            <input
+              type="date"
+              value={priorityConfig.expiresAt}
+              onChange={(e) =>
+                setPriorityConfig((prev) => ({ ...prev, expiresAt: e.target.value }))
+              }
+              className="w-full px-2 py-1 rounded bg-slate-900 border border-slate-700 text-white text-[11px]"
+            />
+          </label>
+        </div>
+        <div className="text-[10px] text-slate-400">
+          Kapsam Dışı Tutulanlar: {priorityConfig.outOfScopeCategories.join(', ')} ·{' '}
+          {livePriority.noteTr ?? 'Bu kategori için nötr (1.0x) ağırlık uygulanır.'}
+        </div>
       </div>
 
       {/* YouTube Analytics CSV/JSON Importer (§20) */}
@@ -475,3 +1009,4 @@ export const ContentManagementPanel: React.FC = () => {
     </div>
   );
 };
+

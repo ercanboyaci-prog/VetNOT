@@ -1,0 +1,113 @@
+{
+  "milestone": "M2",
+  "generatedAt": "2026-12-22T14:03:10.845Z",
+  "characterId": "VETNOT_CAT_01",
+  "m2RequiredPoses": [
+    "sit",
+    "stand",
+    "idle",
+    "relaxedSit"
+  ],
+  "matrix": {
+    "sit": {
+      "front": "SUPPORTED",
+      "frontThreeQuarterRight": "SUPPORTED",
+      "rightSide": "SUPPORTED",
+      "rearThreeQuarterRight": "SUPPORTED",
+      "back": "SUPPORTED",
+      "rearThreeQuarterLeft": "SUPPORTED",
+      "leftSide": "SUPPORTED",
+      "frontThreeQuarterLeft": "SUPPORTED"
+    },
+    "stand": {
+      "front": "SUPPORTED",
+      "frontThreeQuarterRight": "SUPPORTED",
+      "rightSide": "SUPPORTED",
+      "rearThreeQuarterRight": "SUPPORTED",
+      "back": "SUPPORTED",
+      "rearThreeQuarterLeft": "SUPPORTED",
+      "leftSide": "SUPPORTED",
+      "frontThreeQuarterLeft": "SUPPORTED"
+    },
+    "idle": {
+      "front": "SUPPORTED",
+      "frontThreeQuarterRight": "SUPPORTED",
+      "rightSide": "SUPPORTED",
+      "rearThreeQuarterRight": "SUPPORTED",
+      "back": "SUPPORTED",
+      "rearThreeQuarterLeft": "SUPPORTED",
+      "leftSide": "SUPPORTED",
+      "frontThreeQuarterLeft": "SUPPORTED"
+    },
+    "relaxedSit": {
+      "front": "SUPPORTED",
+      "frontThreeQuarterRight": "SUPPORTED",
+      "rightSide": "SUPPORTED",
+      "rearThreeQuarterRight": "SUPPORTED",
+      "back": "SUPPORTED",
+      "rearThreeQuarterLeft": "SUPPORTED",
+      "leftSide": "SUPPORTED",
+      "frontThreeQuarterLeft": "SUPPORTED"
+    },
+    "lieDown": {
+      "front": "UNSUPPORTED",
+      "frontThreeQuarterRight": "PARTIALLY_SUPPORTED",
+      "rightSide": "SUPPORTED",
+      "rearThreeQuarterRight": "UNSUPPORTED",
+      "back": "UNSUPPORTED",
+      "rearThreeQuarterLeft": "UNSUPPORTED",
+      "leftSide": "SUPPORTED",
+      "frontThreeQuarterLeft": "PARTIALLY_SUPPORTED"
+    },
+    "sleep": {
+      "front": "UNSUPPORTED",
+      "frontThreeQuarterRight": "PARTIALLY_SUPPORTED",
+      "rightSide": "SUPPORTED",
+      "rearThreeQuarterRight": "UNSUPPORTED",
+      "back": "UNSUPPORTED",
+      "rearThreeQuarterLeft": "UNSUPPORTED",
+      "leftSide": "SUPPORTED",
+      "frontThreeQuarterLeft": "PARTIALLY_SUPPORTED"
+    },
+    "walk": {
+      "front": "UNSUPPORTED",
+      "frontThreeQuarterRight": "UNSUPPORTED",
+      "rightSide": "SUPPORTED",
+      "rearThreeQuarterRight": "UNSUPPORTED",
+      "back": "UNSUPPORTED",
+      "rearThreeQuarterLeft": "UNSUPPORTED",
+      "leftSide": "SUPPORTED",
+      "frontThreeQuarterLeft": "UNSUPPORTED"
+    },
+    "run": {
+      "front": "UNSUPPORTED",
+      "frontThreeQuarterRight": "UNSUPPORTED",
+      "rightSide": "SUPPORTED",
+      "rearThreeQuarterRight": "UNSUPPORTED",
+      "back": "UNSUPPORTED",
+      "rearThreeQuarterLeft": "UNSUPPORTED",
+      "leftSide": "SUPPORTED",
+      "frontThreeQuarterLeft": "UNSUPPORTED"
+    },
+    "sniff": {
+      "front": "UNSUPPORTED",
+      "frontThreeQuarterRight": "PARTIALLY_SUPPORTED",
+      "rightSide": "SUPPORTED",
+      "rearThreeQuarterRight": "UNSUPPORTED",
+      "back": "UNSUPPORTED",
+      "rearThreeQuarterLeft": "UNSUPPORTED",
+      "leftSide": "SUPPORTED",
+      "frontThreeQuarterLeft": "PARTIALLY_SUPPORTED"
+    },
+    "stretch": {
+      "front": "UNSUPPORTED",
+      "frontThreeQuarterRight": "UNSUPPORTED",
+      "rightSide": "SUPPORTED",
+      "rearThreeQuarterRight": "UNSUPPORTED",
+      "back": "UNSUPPORTED",
+      "rearThreeQuarterLeft": "UNSUPPORTED",
+      "leftSide": "SUPPORTED",
+      "frontThreeQuarterLeft": "UNSUPPORTED"
+    }
+  }
+}

@@ -1,0 +1,306 @@
+{
+  "engineVersion": "3.7 / v3.6.4",
+  "videoId": "catLowEnergy",
+  "title": "Kedinizin Düşük Enerjisi Ne İşaret Eder",
+  "resolution": "1080x1920",
+  "fps": 30,
+  "durationSec": 37.146063,
+  "totalFrames": 1114,
+  "narrationFile": "ElevenLabs_2026-12-19T08_03_39_Zuhal_-_Turkish_Narrator_pvc_s50_sim75_v4_4b8c4708.mp3",
+  "blackFrameCount": 0,
+  "keyframes": [
+    {
+      "t": 1.1,
+      "sceneId": "CLE1_HOOK",
+      "meanLuma": 207.44,
+      "isBlack": false
+    },
+    {
+      "t": 4,
+      "sceneId": "CLE2_HIDE_PAIN",
+      "meanLuma": 211.69,
+      "isBlack": false
+    },
+    {
+      "t": 6.9,
+      "sceneId": "CLE2_HIDE_PAIN",
+      "meanLuma": 212.17,
+      "isBlack": false
+    },
+    {
+      "t": 9.6,
+      "sceneId": "CLE3_NORMAL_VS_WARNING",
+      "meanLuma": 218.63,
+      "isBlack": false
+    },
+    {
+      "t": 12.2,
+      "sceneId": "CLE3_NORMAL_VS_WARNING",
+      "meanLuma": 218.17,
+      "isBlack": false
+    },
+    {
+      "t": 15.2,
+      "sceneId": "CLE4_FOUR_SIGNS",
+      "meanLuma": 214.65,
+      "isBlack": false
+    },
+    {
+      "t": 17.8,
+      "sceneId": "CLE4_FOUR_SIGNS",
+      "meanLuma": 214.48,
+      "isBlack": false
+    },
+    {
+      "t": 20.3,
+      "sceneId": "CLE5_CALL_VET",
+      "meanLuma": 220.13,
+      "isBlack": false
+    },
+    {
+      "t": 23.4,
+      "sceneId": "CLE6_COMMENT_CTA",
+      "meanLuma": 205.19,
+      "isBlack": false
+    },
+    {
+      "t": 25.5,
+      "sceneId": "CLE6_COMMENT_CTA",
+      "meanLuma": 205.04,
+      "isBlack": false
+    },
+    {
+      "t": 28.6,
+      "sceneId": "CLE7_EARLY_SAVES",
+      "meanLuma": 220.86,
+      "isBlack": false
+    },
+    {
+      "t": 33.8,
+      "sceneId": "CLE8_SHARE_BRIDGE",
+      "meanLuma": 205.85,
+      "isBlack": false
+    }
+  ],
+  "qc": {
+    "engineVersion": "3.6.4",
+    "projectId": "catLowEnergy",
+    "slug": "vet-not-kedinizin-dusuk-enerjisi",
+    "title": "Kedinizin Düşük Enerjisi Ne İşaret Eder",
+    "generatedAt": "2026-12-19T08:10:34.688Z",
+    "contentType": "healthIssue",
+    "hookType": "relatableSituation",
+    "loopable": false,
+    "durationSec": 37.146,
+    "frameCount": 1115,
+    "fps": 30,
+    "summary": {
+      "total": 15,
+      "passed": 14,
+      "warnings": 1,
+      "failed": 0,
+      "readyForRender": true
+    },
+    "checks": [
+      {
+        "id": "hook_present",
+        "label": "Hook mevcut mu?",
+        "status": "pass",
+        "detail": "Tanıdık Durum (relatableSituation) 0.00–2.60 sn aralığında tanımlı.",
+        "metric": "relatableSituation"
+      },
+      {
+        "id": "first_frame_event",
+        "label": "İlk karede ana olay görünüyor mu?",
+        "status": "pass",
+        "detail": "Kedi kum kabında sonuçsuz ıkınır; ıslak topak yoktur, sahip şaşırır. (İlk hareket: 0.05 sn, logo introsu yok.)",
+        "metric": "0.05s"
+      },
+      {
+        "id": "character_anatomy",
+        "label": "Karakter anatomisi eksiksiz mi?",
+        "status": "pass",
+        "detail": "Tüm kedi (21) ve insan (11) animasyonları bacak, arka but, beyaz pati ve ayakkabı bütünlüğünü korur.",
+        "metric": "21+11"
+      },
+      {
+        "id": "safe_area_texts",
+        "label": "Metinler güvenli alan içerisinde mi?",
+        "status": "pass",
+        "detail": "Merkezi Shorts güvenli alanı: x[56..1024], y[130..1620].",
+        "metric": "968x1490"
+      },
+      {
+        "id": "subtitle_overflow",
+        "label": "Altyazı taşması var mı?",
+        "status": "pass",
+        "detail": "Taşma yok; tahmini otomatik font alt sınırı 70 px (2 satır pencereli).",
+        "metric": "70px"
+      },
+      {
+        "id": "subtitle_audio_sync",
+        "label": "Altyazı ve ses zamanlaması uyumlu mu?",
+        "status": "warn",
+        "detail": "Seviye 4 (estimated_sentence_alignment): Sahne ve alt-cümle sınırları gerçek FFmpeg silencedetect ölçümlerine bağlı (8/8); ancak ElevenLabs kelime-seviyesi alignment JSON / yerel ASR mevcut olmadığı için kelime içi zamanlama Türkçe hece ağırlığıyla tahmin edilmektedir (doğrulanmış kelime hizalaması değildir).",
+        "metric": "estimated_sentence_alignment"
+      },
+      {
+        "id": "ground_contact",
+        "label": "Karakterler zeminle temas ediyor mu?",
+        "status": "pass",
+        "detail": "MotionEngine v3.0 karakterleri doğrudan zemin temas noktasına (groundY, offset 0) ve zemin gölgesine sabitlenir.",
+        "metric": "offsetY=0"
+      },
+      {
+        "id": "no_blank_transitions",
+        "label": "Sahne geçişlerinde boş kare var mı?",
+        "status": "pass",
+        "detail": "Tüm sahneler kesintisiz bağlı (maksimum fark: 0.000 sn).",
+        "metric": "0.000s"
+      },
+      {
+        "id": "brand_colors",
+        "label": "Marka renkleri korunuyor mu?",
+        "status": "pass",
+        "detail": "8 ana marka rengi ve 2 yardımcı renk (#159A8C, #67B7B0) brandPalette.ts üzerinde doğrulandı.",
+        "metric": "8/8"
+      },
+      {
+        "id": "voiceover_cutoff",
+        "label": "Seslendirme kesiliyor mu?",
+        "status": "pass",
+        "detail": "Son sahne (37.15 sn) orijinal ses süresiyle (37.15 sn) tam eşleşiyor; hız 1.0x.",
+        "metric": "37.15s"
+      },
+      {
+        "id": "duration_target",
+        "label": "Toplam süre hedef aralığında mı?",
+        "status": "pass",
+        "detail": "Toplam süre 37.15 sn (hedef: 35–42 sn). Ortalama sahne: 4.64 sn.",
+        "metric": "37.15s"
+      },
+      {
+        "id": "scientific_sources",
+        "label": "Bilimsel iddialar doğrulanmış mı?",
+        "status": "pass",
+        "detail": "2 hakemli / kurumsal veterinerlik kaynağı bağlı.",
+        "metric": 2
+      },
+      {
+        "id": "clinical_warning",
+        "label": "Klinik uyarılar konuya uygun mu?",
+        "status": "pass",
+        "detail": "Tür: healthIssue · Şablon: \"KLİNİK KONTROL HATIRLATMASI\". Bu video için açık kapanış seçilmiştir; klinik uyarı korunur.",
+        "metric": "healthIssue"
+      },
+      {
+        "id": "offline_html",
+        "label": "Offline HTML çalışıyor mu?",
+        "status": "pass",
+        "detail": "vet-not-kedinizin-dusuk-enerjisi.html üretildi ve gömülü betik vm.Script ile doğrulandı.",
+        "metric": "verified"
+      },
+      {
+        "id": "syntax_valid",
+        "label": "JavaScript ve TypeScript sözdizimi geçerli mi?",
+        "status": "pass",
+        "detail": "Modül derlemesi ve gömülü JavaScript sözdizimi geçerli.",
+        "metric": "valid"
+      }
+    ],
+    "channelDataChecks": [
+      {
+        "id": "v364_duration_budget",
+        "label": "v3.6.4 Süre Hedefi (22–30 sn, üst 36 sn)",
+        "status": "warn",
+        "detail": "37.15 sn > 36 sn üst sınırı: hızı 1.0x koruyarak metni kısaltın veya \"2 parçalı seri\"ye bölün.",
+        "metric": "37.1s"
+      },
+      {
+        "id": "v364_word_budget",
+        "label": "v3.6.4 Kelime Bütçesi (2.0 kelime/sn ≈ 44–60 kelime)",
+        "status": "warn",
+        "detail": "74 kelime (ölçülen Zuhal ort. 2.105 k/sn; 2.0 k/sn varsayılanıyla ~37 sn).",
+        "metric": "74w"
+      },
+      {
+        "id": "v364_hook_gate",
+        "label": "v3.6.4 Hook (0–3 sn & ilk 4 kelimede belirti)",
+        "status": "pass",
+        "detail": "İlk sahne 2.60 sn · İlk 4 kelime: \"Kediniz son günlerde sürekli\".",
+        "metric": "2.6s"
+      },
+      {
+        "id": "v364_clinical_first_half",
+        "label": "v3.6.4 Kritik klinik bilgi (≤ min(18, %60))",
+        "status": "warn",
+        "detail": "Veteriner yönlendirmesi 19.21 sn (üst sınır 18.0 sn).",
+        "metric": "19.2s"
+      },
+      {
+        "id": "v364_comment_cta_gate",
+        "label": "v3.6.4 Yorum çağrısı zaman kapısı (≤ 22 sn)",
+        "status": "pass",
+        "detail": "Yorum çağrısı 21.52 sn.",
+        "metric": "21.5s"
+      },
+      {
+        "id": "v364_min_scene_duration",
+        "label": "v3.6.4 Sahne süresi (sert alt ≥ 1.5 sn, önerilen 3–6 sn)",
+        "status": "pass",
+        "detail": "Tüm sahneler 1.5 sn sert alt sınırının üzerinde.",
+        "metric": 0
+      },
+      {
+        "id": "v364_safe_area_subtitle_y",
+        "label": "v3.6.4 Güvenli alan (y≤1536, x≤950) & Altyazı Y",
+        "status": "pass",
+        "detail": "Altyazı Y=1385 px · Bilgilendirme konumu=top · Sağ aksiyon sınırı=936 px (≤ 950).",
+        "metric": "y=1385"
+      },
+      {
+        "id": "v364_title_rules",
+        "label": "v3.6.4 Başlık (≤ 60 krk, belirsiz ifade yok)",
+        "status": "pass",
+        "detail": "\"Kedinizin Düşük Enerjisi Ne İşaret Eder\" (39/60 karakter) kurallara uygun.",
+        "metric": "39/60"
+      }
+    ]
+  },
+  "mp4": {
+    "path": "public/vet-not-kedinizin-dusuk-enerjisi.mp4",
+    "totalFrames": 1114,
+    "totalSec": 117.94,
+    "effectiveFps": 9.45,
+    "sizeBytes": 10590045,
+    "sizeMb": 10.1,
+    "videoDurationSec": 37.1333,
+    "audioDurationSec": 37.146,
+    "avDeltaSec": 0.0127,
+    "videoStream": {
+      "codecType": "video",
+      "codecName": "h264",
+      "width": 1080,
+      "height": 1920,
+      "durationSec": 37.133333,
+      "nbFrames": 1114,
+      "rFrameRate": "30/1"
+    },
+    "audioStream": {
+      "codecType": "audio",
+      "codecName": "aac",
+      "sampleRate": 48000,
+      "channels": 2,
+      "durationSec": 37.146,
+      "nbFrames": 1743,
+      "rFrameRate": "0/0"
+    },
+    "loudness": {
+      "integratedLufs": -15,
+      "truePeakDbtp": -1.8,
+      "loudnessRangeLu": 2.2
+    },
+    "narrationLufs": -17.4,
+    "musicRmsDbfs": -48.4
+  }
+}

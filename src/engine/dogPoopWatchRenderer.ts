@@ -2,13 +2,15 @@ import { VET_NOT_PALETTE as P } from './brandPalette';
 import { applyCameraTransform, evaluateCamera, renderEntryTransition } from './cameraEngine';
 import { drawAnimatedVetNotDog, evaluateDogMotion } from './dogRig';
 import {
+  drawBookshelfAsset,
   drawClinicCabinetAsset,
   drawPlantAsset,
   drawRoomBackdropAsset,
   drawRugAsset,
+  drawWallClockAsset,
   drawWallFrameAsset,
-  drawWindowAsset,
 } from './environmentAssets';
+import { applyTurkishTextCase, formatCanvasFont as fontStr } from './fontCatalog';
 import {
   drawAnimatedVetNotHuman,
   drawAnimatedVetNotVet,
@@ -18,19 +20,12 @@ import type { DogPoopWatchSceneId, SceneId, TextStyleSettings } from './types';
 import {
   renderContactShadow,
   renderSoftDirectionalLight,
-  renderWindowLight,
   roundedRectPath,
   withSafeContext,
 } from './visualStyleEngine';
 
 const W = 1080;
 const H = 1920;
-
-const FONT_STACKS: Record<TextStyleSettings['fontPreset'], string> = {
-  sans: '"Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif',
-  rounded: 'ui-rounded, "Trebuchet MS", "Avenir Next", "Segoe UI", Verdana, sans-serif',
-  serif: 'Georgia, Cambria, "Times New Roman", Times, serif',
-};
 
 const DOG_POOP_SCENE_SET = new Set<string>([
   'DP1_HOOK',
@@ -110,11 +105,6 @@ function backOut(t: number): number {
   return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2);
 }
 
-function fontStr(style: TextStyleSettings, weight: number, px: number): string {
-  const fam = FONT_STACKS[style.fontPreset] ?? FONT_STACKS.rounded;
-  return `${weight} ${Math.round(px * style.textScale)}px ${fam}`;
-}
-
 function drawInkCard(
   ctx: CanvasRenderingContext2D,
   x: number,
@@ -148,17 +138,21 @@ function drawTopSceneTag(
   style: TextStyleSettings
 ): void {
   withSafeContext(ctx, (c) => {
+    const text = applyTurkishTextCase(label, style.textCase);
     c.font = fontStr(style, 800, 24);
-    const tw = c.measureText(label).width;
+    const tw = c.measureText(text).width;
     const pw = Math.max(210, tw + 56);
     const ph = 48;
     const x = (W - pw) / 2;
     const y = 136;
-    drawInkCard(c, x, y, pw, ph, 24, bg, P.ink, 3.5, 4);
-    c.fillStyle = fg;
+    const r = style.labelStyle === 'card' ? 14 : 24;
+    const cardBg = style.labelStyle === 'outline' ? 'rgba(255, 248, 230, 0.92)' : bg;
+    const cardFg = style.labelStyle === 'outline' ? P.ink : fg;
+    drawInkCard(c, x, y, pw, ph, r, cardBg, P.ink, style.labelStyle === 'soft' ? 0 : 3.5, style.labelStyle === 'card' ? 4 : 0);
+    c.fillStyle = cardFg;
     c.textAlign = 'center';
     c.textBaseline = 'middle';
-    c.fillText(label, W / 2, y + ph / 2 + 1);
+    c.fillText(text, W / 2, y + ph / 2 + 1);
   });
 }
 
@@ -684,8 +678,8 @@ function renderDP2Curiosity(
     applyCameraTransform(c, cam);
     const floorY = 1265;
     drawRoomBackdropAsset(c, W, H, 'wood', { floorY, wainscoting: true });
-    drawWindowAsset(c, 745, 220, 255, 310, { arched: true, withCurtains: true });
-    renderWindowLight(c, 872, 520, 320, 740, 0.12);
+    drawBookshelfAsset(c, 815, floorY, 185, 330);
+    drawWallClockAsset(c, 158, 860, 48);
     drawPlantAsset(c, 130, floorY, 0.92);
     drawRugAsset(c, W / 2, floorY + 22, 340, 42);
 

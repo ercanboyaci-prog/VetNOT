@@ -1,0 +1,106 @@
+{
+  "engineVersion": "3.6",
+  "videoId": "catHeadPressing",
+  "title": "Kediniz Bunu Yapıyorsa Beklemeyin: Veterinere Gidin!",
+  "resolution": "1080x1920",
+  "fps": 30,
+  "subtitleStyle": {
+    "appearance": "outlined",
+    "anim": "karaoke",
+    "outlineWidth": 18
+  },
+  "audioDurationSec": 26.82775,
+  "narrationSpeed": "1.0x (untouched)",
+  "alignmentLevel": "estimated_sentence_alignment (ffmpeg silencedetect -34dB + Turkish syllable weights)",
+  "blackFrameCount": 0,
+  "keyframes": [
+    {
+      "t": 0.4,
+      "sceneId": "CHP1_HOOK",
+      "meanLuma": 194.69,
+      "isBlack": false
+    },
+    {
+      "t": 2.2,
+      "sceneId": "CHP1_HOOK",
+      "meanLuma": 196.53,
+      "isBlack": false
+    },
+    {
+      "t": 4.4,
+      "sceneId": "CHP1_HOOK",
+      "meanLuma": 193.49,
+      "isBlack": false
+    },
+    {
+      "t": 7.2,
+      "sceneId": "CHP2_NEURO_SIGN",
+      "meanLuma": 204.52,
+      "isBlack": false
+    },
+    {
+      "t": 9.6,
+      "sceneId": "CHP2_NEURO_SIGN",
+      "meanLuma": 203.81,
+      "isBlack": false
+    },
+    {
+      "t": 11.4,
+      "sceneId": "CHP3_CAUSES",
+      "meanLuma": 220.98,
+      "isBlack": false
+    },
+    {
+      "t": 13,
+      "sceneId": "CHP3_CAUSES",
+      "meanLuma": 220.19,
+      "isBlack": false
+    },
+    {
+      "t": 15,
+      "sceneId": "CHP3_CAUSES",
+      "meanLuma": 219.84,
+      "isBlack": false
+    },
+    {
+      "t": 17.5,
+      "sceneId": "CHP4_VS_BUNTING",
+      "meanLuma": 212.02,
+      "isBlack": false
+    },
+    {
+      "t": 20.4,
+      "sceneId": "CHP4_VS_BUNTING",
+      "meanLuma": 212.54,
+      "isBlack": false
+    },
+    {
+      "t": 23.4,
+      "sceneId": "CHP5_URGENT_VET",
+      "meanLuma": 220.57,
+      "isBlack": false
+    },
+    {
+      "t": 25.8,
+      "sceneId": "CHP5_URGENT_VET",
+      "meanLuma": 220.99,
+      "isBlack": false
+    }
+  ],
+  "mp4": {
+    "path": "public/vet-not-kediniz-bunu-yapiyorsa-beklemeyin.mp4",
+    "totalFrames": 805,
+    "totalSec": 74.67,
+    "effectiveFps": 10.78,
+    "sizeBytes": 7070898,
+    "sizeMb": 6.74,
+    "videoDurationSec": 26.8333,
+    "audioDurationSec": 26.8278,
+    "avDeltaSec": 0.0056,
+    "loudness": {
+      "integratedLufs": -15,
+      "truePeakDbtp": -1.5,
+      "loudnessRangeLu": 1.9
+    }
+  }
+}

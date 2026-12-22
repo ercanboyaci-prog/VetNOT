@@ -1,0 +1,48 @@
+{
+  "generatedAt": "2026-12-22T13:50:20.000Z",
+  "milestone": "M1",
+  "canonicalEntryPoint": "renderVetNotFrame(ctx, rawTime, width, height, options)",
+  "paths": [
+    {
+      "pathName": "Live Canvas Preview (App.tsx drawAtTime)",
+      "passesTimingMode": true,
+      "passesFps": true,
+      "passesActiveDuration": true,
+      "defaultMode": "v36_legacy",
+      "experimentalMode": "v37_cue_relative",
+      "status": "ALIGNED"
+    },
+    {
+      "pathName": "PNG Frame Export (App.tsx handleExportPngFrame)",
+      "passesTimingMode": true,
+      "passesFps": true,
+      "passesActiveDuration": true,
+      "defaultMode": "v36_legacy",
+      "experimentalMode": "v37_cue_relative",
+      "status": "ALIGNED"
+    },
+    {
+      "pathName": "MP4 Export 720p & 1080p (mp4Exporter.ts)",
+      "passesTimingMode": true,
+      "passesFps": true,
+      "passesActiveDuration": true,
+      "defaultMode": "v36_legacy",
+      "experimentalMode": "v37_cue_relative",
+      "status": "ALIGNED_CONTRACT_CDN_UNMODIFIED",
+      "note": "mp4-muxer@5.1.3 CDN import left unchanged per M1 scope; full browser MP4 export was intentionally disabled during M1."
+    },
+    {
+      "pathName": "CLI / @napi-rs/canvas Diagnostic Renderer",
+      "passesTimingMode": true,
+      "passesFps": true,
+      "passesActiveDuration": true,
+      "status": "VERIFIED_20_FRAMES"
+    },
+    {
+      "pathName": "Standalone HTML Builder (standaloneBuilder.ts)",
+      "passesTimingMode": false,
+      "status": "OUT_OF_SCOPE_M9_LIMITATION",
+      "note": "Per M0 audit, standaloneBuilder.ts only renders S1-S9 urinary scenes. Not modified in M1 and no parity claimed."
+    }
+  ]
+}

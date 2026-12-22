@@ -477,7 +477,10 @@ export function drawDoorwayAsset(
   return anchors;
 }
 
-/** Sunlit arched or rectangular window with sky gradient, soft clouds, sill, and optional sheer curtains. */
+/** Canonical living-room window placement so room continuity stays consistent across scenes. */
+export const HOME_WINDOW_RECT = { x: 745, y: 225, w: 235, h: 285 } as const;
+
+/** Sunlit arched or rectangular window matching the clean Vet Not vector frame style. */
 export function drawWindowAsset(
   ctx: CanvasRenderingContext2D,
   x: number,
@@ -486,88 +489,132 @@ export function drawWindowAsset(
   h: number,
   options: { arched?: boolean; withCurtains?: boolean; castBeam?: boolean; beamBottomY?: number } = {}
 ): void {
-  const r = options.arched ? Math.min(w * 0.48, h * 0.45) : 22;
+  const isArched = options.arched !== false;
+  const archR = isArched ? w * 0.5 : 18;
+  const framePad = 12;
+
+  const traceArchWindowPath = (
+    c: CanvasRenderingContext2D,
+    wx: number,
+    wy: number,
+    ww: number,
+    wh: number,
+    topR: number
+  ) => {
+    if (!isArched) {
+      roundedRectPath(c, wx, wy, ww, wh, topR);
+      return;
+    }
+    const r = Math.min(topR, ww * 0.5, wh * 0.65);
+    const botR = 6;
+    c.beginPath();
+    c.moveTo(wx, wy + wh - botR);
+    c.lineTo(wx, wy + r);
+    c.arc(wx + ww * 0.5, wy + r, ww * 0.5, Math.PI, 0, false);
+    c.lineTo(wx + ww, wy + wh - botR);
+    c.quadraticCurveTo(wx + ww, wy + wh, wx + ww - botR, wy + wh);
+    c.lineTo(wx + botR, wy + wh);
+    c.quadraticCurveTo(wx, wy + wh, wx, wy + wh - botR);
+    c.closePath();
+  };
 
   if (options.castBeam) {
     renderWindowLight(ctx, x + 16, y + 30, w - 32, options.beamBottomY ?? y + h + 640, 260, 0.13, 'gold');
   }
 
   withSafeContext(ctx, (c) => {
-    // Subtle wall frame shadow
-    c.fillStyle = 'rgba(11, 47, 58, 0.1)';
-    roundedRectPath(c, x + 6, y + 7, w, h, r);
+    // Subtle outer wall drop shadow on right/bottom edge
+    c.fillStyle = 'rgba(11, 47, 58, 0.12)';
+    traceArchWindowPath(c, x + 5, y + 5, w, h, archR);
     c.fill();
 
-    // Sky glass fill
-    const sky = c.createLinearGradient(x, y, x, y + h);
-    sky.addColorStop(0, '#BAE6FD');
-    sky.addColorStop(0.65, '#E0F2FE');
-    sky.addColorStop(1, '#FFF8E6');
+    // Outer crisp white window casing
+    c.fillStyle = P.white;
+    traceArchWindowPath(c, x, y, w, h, archR);
+    c.fill();
+    c.strokeStyle = P.ink;
+    c.lineWidth = 4.6;
+    c.stroke();
+
+    // Inner glass opening geometry
+    const gx = x + framePad;
+    const gy = y + framePad;
+    const gw = Math.max(24, w - framePad * 2);
+    const gh = Math.max(24, h - framePad * 2);
+    const innerArchR = isArched ? gw * 0.5 : 10;
+
+    // Sky glass gradient (clean sky blue top to pale morning blue bottom)
+    const sky = c.createLinearGradient(gx, gy, gx, gy + gh);
+    sky.addColorStop(0, '#72B2F5');
+    sky.addColorStop(0.55, '#B6DCFE');
+    sky.addColorStop(1, '#E3F2FE');
     c.fillStyle = sky;
-    roundedRectPath(c, x, y, w, h, r);
+    traceArchWindowPath(c, gx, gy, gw, gh, innerArchR);
     c.fill();
 
-    // Clipped soft cartoon clouds & glass sheen
+    // Clipped fluffy clouds & diagonal glass sheen (no curtains)
     c.save();
-    roundedRectPath(c, x + 4, y + 4, w - 8, h - 8, Math.max(4, r - 4));
+    traceArchWindowPath(c, gx, gy, gw, gh, innerArchR);
     c.clip();
-    c.fillStyle = 'rgba(255, 255, 255, 0.85)';
+
+    // Soft overlapping clouds matching reference
+    c.fillStyle = 'rgba(255, 255, 255, 0.86)';
+    // Upper-left cloud cluster
     c.beginPath();
-    c.ellipse(x + w * 0.32, y + h * 0.34, w * 0.18, h * 0.06, 0, 0, Math.PI * 2);
-    c.ellipse(x + w * 0.46, y + h * 0.31, w * 0.14, h * 0.055, 0, 0, Math.PI * 2);
-    c.ellipse(x + w * 0.72, y + h * 0.56, w * 0.16, h * 0.048, 0, 0, Math.PI * 2);
+    c.arc(gx + gw * 0.36, gy + gh * 0.35, gw * 0.14, 0, Math.PI * 2);
+    c.arc(gx + gw * 0.24, gy + gh * 0.39, gw * 0.11, 0, Math.PI * 2);
+    c.arc(gx + gw * 0.48, gy + gh * 0.39, gw * 0.11, 0, Math.PI * 2);
     c.fill();
 
-    // Diagonal specular glass streak
-    c.fillStyle = 'rgba(255, 255, 255, 0.34)';
+    // Lower-right cloud cluster
     c.beginPath();
-    c.moveTo(x + w * 0.12, y + h);
-    c.lineTo(x + w * 0.34, y + h);
-    c.lineTo(x + w * 0.72, y);
-    c.lineTo(x + w * 0.5, y);
+    c.arc(gx + gw * 0.72, gy + gh * 0.58, gw * 0.13, 0, Math.PI * 2);
+    c.arc(gx + gw * 0.61, gy + gh * 0.61, gw * 0.1, 0, Math.PI * 2);
+    c.arc(gx + gw * 0.83, gy + gh * 0.61, gw * 0.1, 0, Math.PI * 2);
+    c.fill();
+
+    // Diagonal glass reflection streak
+    c.fillStyle = 'rgba(255, 255, 255, 0.28)';
+    c.beginPath();
+    c.moveTo(gx + gw * 0.14, gy + gh);
+    c.lineTo(gx + gw * 0.3, gy + gh);
+    c.lineTo(gx + gw * 0.64, gy);
+    c.lineTo(gx + gw * 0.48, gy);
     c.closePath();
     c.fill();
 
-    // Optional soft curtains draped along inner edges
-    if (options.withCurtains) {
-      c.fillStyle = 'rgba(167, 243, 208, 0.62)';
-      c.beginPath();
-      c.moveTo(x, y);
-      c.lineTo(x + w * 0.25, y);
-      c.quadraticCurveTo(x + w * 0.2, y + h * 0.55, x + w * 0.08, y + h);
-      c.lineTo(x, y + h);
-      c.closePath();
-      c.fill();
-      c.beginPath();
-      c.moveTo(x + w, y);
-      c.lineTo(x + w * 0.75, y);
-      c.quadraticCurveTo(x + w * 0.8, y + h * 0.55, x + w * 0.92, y + h);
-      c.lineTo(x + w, y + h);
-      c.closePath();
-      c.fill();
-    }
+    // White framed cross mullions inside the glass pane
+    const barW = 9;
+    const midX = gx + gw * 0.5;
+    const midY = gy + gh * 0.56;
+
+    // Vertical center mullion
+    c.fillStyle = P.white;
+    c.strokeStyle = P.ink;
+    c.lineWidth = 3.2;
+    c.fillRect(midX - barW / 2, gy - 2, barW, gh + 4);
+    c.strokeRect(midX - barW / 2, gy - 2, barW, gh + 4);
+
+    // Horizontal cross mullion
+    c.fillRect(gx - 2, midY - barW / 2, gw + 4, barW);
+    c.strokeRect(gx - 2, midY - barW / 2, gw + 4, barW);
+
+    // Seamless cross intersection fill
+    c.fillRect(midX - barW / 2 + 1.5, midY - barW / 2 + 1.5, barW - 3, barW - 3);
     c.restore();
 
-    // Mullion bars
-    applyCentralStroke(c, { tier: 'background', color: P.ink });
-    c.lineWidth = 4.5;
-    c.beginPath();
-    c.moveTo(x + w / 2, y + 6);
-    c.lineTo(x + w / 2, y + h - 4);
-    c.moveTo(x + 6, y + h * 0.54);
-    c.lineTo(x + w - 6, y + h * 0.54);
+    // Crisp inner glass frame stroke
+    c.strokeStyle = P.ink;
+    c.lineWidth = 3.8;
+    traceArchWindowPath(c, gx, gy, gw, gh, innerArchR);
     c.stroke();
 
-    // Outer frame stroke
-    c.lineWidth = 5.5;
-    roundedRectPath(c, x, y, w, h, r);
-    c.stroke();
-
-    // Window sill
+    // Crisp white window sill at bottom
     c.fillStyle = P.white;
-    roundedRectPath(c, x - 16, y + h - 10, w + 32, 22, 9);
+    roundedRectPath(c, x - 12, y + h - 8, w + 24, 22, 8);
     c.fill();
     c.lineWidth = 4.2;
+    c.strokeStyle = P.ink;
     c.stroke();
   });
 }
@@ -898,6 +945,229 @@ export function drawCabinetAsset(
     c.arc(x + w / 2 + 14, groundY - h * 0.5, 5, 0, Math.PI * 2);
     c.fill();
   });
+}
+
+/** Cozy wooden home bookshelf with colorful books and decorative vase. */
+export function drawBookshelfAsset(
+  ctx: CanvasRenderingContext2D,
+  x: number,
+  groundY: number,
+  w = 190,
+  h = 330
+): void {
+  withSafeContext(ctx, (c) => {
+    renderContactShadow(c, x + w / 2, groundY, w * 0.48, 13, 0.14);
+    applyCentralStroke(c, { tier: 'inner' });
+
+    // Outer wooden cabinet frame
+    c.fillStyle = '#D99B58';
+    roundedRectPath(c, x, groundY - h, w, h - 14, 14);
+    c.fill();
+    c.stroke();
+
+    // Inner recessed backing
+    c.fillStyle = '#F7E7CE';
+    roundedRectPath(c, x + 14, groundY - h + 14, w - 28, h - 42, 8);
+    c.fill();
+    c.stroke();
+
+    // 3 interior shelves + neat colorful books
+    const shelfCount = 3;
+    const innerTop = groundY - h + 18;
+    const innerH = h - 50;
+    const shelfStep = innerH / shelfCount;
+    const bookColors = [P.teal, P.gold, '#60A5FA', '#FB7185', '#10B981', '#818CF8'];
+
+    for (let s = 0; s < shelfCount; s++) {
+      const sy = innerTop + (s + 1) * shelfStep;
+      // Books sitting on shelf s
+      let bx = x + 22;
+      for (let b = 0; b < 5; b++) {
+        const bw = 18 + ((s * 5 + b * 7) % 10);
+        const bh = Math.min(shelfStep - 16, 46 + ((s * 11 + b * 13) % 24));
+        if (bx + bw > x + w - 22) break;
+        c.fillStyle = bookColors[(s * 2 + b) % bookColors.length];
+        roundedRectPath(c, bx, sy - bh, bw, bh, 4);
+        c.fill();
+        c.lineWidth = 2.6;
+        c.stroke();
+        bx += bw + 4;
+      }
+
+      // Shelf plank
+      if (s < shelfCount - 1) {
+        c.fillStyle = '#C98744';
+        roundedRectPath(c, x + 12, sy, w - 24, 12, 4);
+        c.fill();
+        c.lineWidth = 3;
+        c.stroke();
+      }
+    }
+
+    // Small ceramic vase on top of bookshelf
+    const vx = x + w * 0.72;
+    const vy = groundY - h;
+    c.fillStyle = P.teal;
+    roundedRectPath(c, vx - 18, vy - 38, 36, 38, 12);
+    c.fill();
+    c.lineWidth = 3.2;
+    c.stroke();
+  });
+}
+
+/** Mid-century standing floor lamp casting a subtle warm glow. */
+export function drawFloorLampAsset(
+  ctx: CanvasRenderingContext2D,
+  cx: number,
+  groundY: number,
+  scale = 1
+): void {
+  withSafeContext(ctx, (c) => {
+    c.translate(cx, groundY);
+    c.scale(scale, scale);
+    renderContactShadow(c, 0, 2, 52, 10, 0.14);
+
+    // Subtle warm lamp cone glow
+    const glow = c.createRadialGradient(0, -340, 18, 0, -300, 175);
+    glow.addColorStop(0, 'rgba(251, 191, 36, 0.18)');
+    glow.addColorStop(1, 'rgba(251, 191, 36, 0)');
+    c.fillStyle = glow;
+    c.beginPath();
+    c.arc(0, -300, 175, 0, Math.PI * 2);
+    c.fill();
+
+    applyCentralStroke(c, { tier: 'inner', entityScale: scale });
+
+    // Base disc
+    c.fillStyle = P.navy;
+    roundedRectPath(c, -42, -16, 84, 16, 8);
+    c.fill();
+    c.stroke();
+
+    // Tall slender wooden stem
+    c.fillStyle = P.amberDeep;
+    roundedRectPath(c, -7, -330, 14, 316, 6);
+    c.fill();
+    c.stroke();
+
+    // Warm fabric drum lampshade
+    c.fillStyle = '#FEF3C7';
+    c.beginPath();
+    c.moveTo(-42, -412);
+    c.lineTo(42, -412);
+    c.lineTo(58, -326);
+    c.lineTo(-58, -326);
+    c.closePath();
+    c.fill();
+    c.stroke();
+
+    // Teal trim ribbon on lampshade
+    c.fillStyle = P.teal;
+    c.fillRect(-52, -340, 104, 10);
+  });
+}
+
+/** Minimalist framed round wall clock. */
+export function drawWallClockAsset(
+  ctx: CanvasRenderingContext2D,
+  cx: number,
+  cy: number,
+  r = 52
+): void {
+  withSafeContext(ctx, (c) => {
+    c.fillStyle = 'rgba(11, 47, 58, 0.12)';
+    c.beginPath();
+    c.arc(cx + 5, cy + 6, r + 3, 0, Math.PI * 2);
+    c.fill();
+
+    c.fillStyle = P.white;
+    c.strokeStyle = P.ink;
+    c.lineWidth = 4.2;
+    c.beginPath();
+    c.arc(cx, cy, r, 0, Math.PI * 2);
+    c.fill();
+    c.stroke();
+
+    c.strokeStyle = P.teal;
+    c.lineWidth = 3;
+    c.beginPath();
+    c.arc(cx, cy, r - 10, 0, Math.PI * 2);
+    c.stroke();
+
+    // Hour tick dots
+    c.fillStyle = P.ink;
+    for (let i = 0; i < 4; i++) {
+      const a = (i * Math.PI) / 2;
+      c.beginPath();
+      c.arc(cx + Math.cos(a) * (r - 16), cy + Math.sin(a) * (r - 16), 3, 0, Math.PI * 2);
+      c.fill();
+    }
+
+    // Clock hands
+    c.strokeStyle = P.ink;
+    c.lineWidth = 4;
+    c.lineCap = 'round';
+    c.beginPath();
+    c.moveTo(cx, cy);
+    c.lineTo(cx, cy - r * 0.48);
+    c.moveTo(cx, cy);
+    c.lineTo(cx + r * 0.36, cy + r * 0.12);
+    c.stroke();
+
+    c.fillStyle = P.gold;
+    c.beginPath();
+    c.arc(cx, cy, 4.5, 0, Math.PI * 2);
+    c.fill();
+  });
+}
+
+export type HomeDecorPreset =
+  | 'bookshelfCorner'
+  | 'lampAndCabinet'
+  | 'sideboardArt'
+  | 'catTowerCorner'
+  | 'sofaCorner'
+  | 'minimalCabinet';
+
+/** Places cozy residential furniture and wall decor in background zones (window-free). */
+export function drawHomeDecorBackdrop(
+  ctx: CanvasRenderingContext2D,
+  floorY: number,
+  preset: HomeDecorPreset = 'bookshelfCorner'
+): void {
+  switch (preset) {
+    case 'bookshelfCorner':
+      drawBookshelfAsset(ctx, 815, floorY, 185, 330);
+      drawWallFrameAsset(ctx, 105, 620, 150, 120, P.mint, 'paw');
+      drawFloorLampAsset(ctx, 130, floorY, 0.96);
+      break;
+    case 'lampAndCabinet':
+      drawCabinetAsset(ctx, 790, floorY, 205, 175);
+      drawWallFrameAsset(ctx, 812, floorY - 355, 160, 128, P.creamWarm, 'leaf');
+      drawFloorLampAsset(ctx, 135, floorY, 0.98);
+      break;
+    case 'sideboardArt':
+      drawCabinetAsset(ctx, 795, floorY, 205, 175);
+      drawPlantAsset(ctx, 898, floorY - 175, 0.56);
+      drawWallClockAsset(ctx, 165, 680, 52);
+      drawWallFrameAsset(ctx, 815, 760, 160, 125, P.mint, 'hills');
+      break;
+    case 'catTowerCorner':
+      drawScratchingPostAsset(ctx, 905, floorY, 1.05);
+      drawCabinetAsset(ctx, 75, floorY, 185, 165);
+      drawWallFrameAsset(ctx, 815, 625, 155, 124, P.mint, 'paw');
+      break;
+    case 'sofaCorner':
+      drawSofaAsset(ctx, 560, floorY, 445, 205);
+      drawWallFrameAsset(ctx, 785, 760, 165, 130, P.creamWarm, 'hills');
+      drawFloorLampAsset(ctx, 125, floorY, 0.96);
+      break;
+    case 'minimalCabinet':
+    default:
+      drawCabinetAsset(ctx, 805, floorY, 195, 168);
+      drawWallFrameAsset(ctx, 822, floorY - 345, 160, 126, P.mint, 'leaf');
+      break;
+  }
 }
 
 // ============================================================================

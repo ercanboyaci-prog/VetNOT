@@ -1,6 +1,11 @@
 import { drawVetNotCatV361 } from '../characters/renderers/catRenderer';
 import { drawVetNotHumanV361 } from '../characters/renderers/humanRenderers';
-import type { CharacterView } from '../characters/registry/characterRegistry';
+import type { CharacterView, VetNotCharacterId } from '../characters/registry/characterRegistry';
+import {
+  resolveCatDirectionalRenderPlan,
+  type CanonicalCharacterDirection,
+  type ResolvedCatRenderPlan,
+} from '../characters/direction/characterDirectionContract';
 import { VET_NOT_PALETTE as P } from './brandPalette';
 import {
   applyBrandStroke,
@@ -8,7 +13,7 @@ import {
   worldToHumanTorsoLocal,
   type Vec2,
 } from './interactionPhysics';
-import type { FacialExpression } from './types';
+import type { CharacterDirectionMode, FacialExpression } from './types';
 import {
   renderContactShadow,
   renderEllipseShadowCrescent,
@@ -22,6 +27,18 @@ import {
  */
 let _useV361Characters = false;
 let _v361RenderTime = 0;
+let _characterDirectionMode: CharacterDirectionMode = 'v36_legacy';
+
+export interface CatDirectionRenderOptions {
+  characterId?: VetNotCharacterId;
+  bodyDirection: CanonicalCharacterDirection | CharacterView | number | string;
+  headDirection?: CanonicalCharacterDirection | CharacterView | number | string;
+  pose?: string;
+  lookX?: number;
+  lookY?: number;
+  /** Optional physical animation time override (falls back to frame globalTime). */
+  renderTime?: number;
+}
 
 export function setUseV361Characters(enabled: boolean): void {
   _useV361Characters = enabled;
@@ -31,8 +48,40 @@ export function getUseV361Characters(): boolean {
   return _useV361Characters;
 }
 
+export function setCharacterDirectionMode(mode: CharacterDirectionMode): void {
+  _characterDirectionMode = mode;
+}
+
+export function getCharacterDirectionMode(): CharacterDirectionMode {
+  return _characterDirectionMode;
+}
+
 export function setV361RenderTime(t: number): void {
   _v361RenderTime = t;
+}
+
+export function resolveMotionEngineCatRenderPlan(
+  pose: CatMotionPose,
+  directionOptions: CatDirectionRenderOptions
+): ResolvedCatRenderPlan {
+  const mappedAnim = mapLegacyCatAnimToV361(pose);
+  const resolvedPose =
+    directionOptions.pose ??
+    (mappedAnim === 'walk' || mappedAnim === 'run' || mappedAnim === 'sniff' || mappedAnim === 'stretch' || mappedAnim === 'lieDown'
+      ? mappedAnim
+      : pose.posture === 'seated'
+        ? 'sit'
+        : pose.posture === 'quadruped'
+          ? 'stand'
+          : 'idle');
+  return resolveCatDirectionalRenderPlan({
+    characterId: directionOptions.characterId ?? 'VETNOT_CAT_01',
+    bodyDirection: directionOptions.bodyDirection,
+    headDirection: directionOptions.headDirection,
+    pose: resolvedPose,
+    lookX: directionOptions.lookX,
+    lookY: directionOptions.lookY,
+  });
 }
 
 function mapLegacyCatAnimToV361(pose: CatMotionPose): string {
@@ -1025,8 +1074,50 @@ export function drawAnimatedVetNotCat(
   groundY: number,
   scale: number,
   facing: 1 | -1,
-  pose: CatMotionPose
+  pose: CatMotionPose,
+  directionOptions?: CatDirectionRenderOptions
 ): void {
+  // M2 opt-in V3.7 multi-directional path: routes directly to drawVetNotCatV361 with validated direction plan.
+  if (directionOptions && (_characterDirectionMode === 'v37_directional' || directionOptions.bodyDirection !== undefined)) {
+    const plan = resolveMotionEngineCatRenderPlan(pose, directionOptions);
+    const anim =
+      directionOptions.pose === 'stand'
+        ? 'walk'
+        : directionOptions.pose === 'relaxedSit'
+          ? 'sit'
+          : directionOptions.pose === 'idle'
+            ? 'idle'
+            : directionOptions.pose === 'sit'
+              ? 'sit'
+              : mapLegacyCatAnimToV361(pose);
+    const effectiveAnim = directionOptions.pose === 'stand' ? 'stand' : anim;
+    const renderTime = directionOptions.renderTime ?? _v361RenderTime;
+    const effectiveExpr = directionOptions.pose === 'relaxedSit' ? 'relaxed' : pose.expression;
+    const safeOffset =
+      plan.baseView === 'back' || plan.baseView === 'front'
+        ? 0
+        : pose.torsoOffsetX * scale * (plan.mirrorX ? -1 : 1) * 0.4;
+
+    ctx.save();
+    drawVetNotCatV361(ctx, {
+      x: x + safeOffset,
+      groundY: groundY + pose.jumpArcY * scale,
+      scale: scale * 0.88,
+      view: plan.baseView,
+      bodyDirection: plan.bodyDirection,
+      headDirection: plan.headDirection,
+      mirrorX: plan.mirrorX,
+      animation: effectiveAnim,
+      expression: effectiveExpr,
+      t: renderTime,
+      quality: 'cinematic',
+      lookX: plan.effectiveLookX,
+      lookY: plan.effectiveLookY,
+    });
+    ctx.restore();
+    return;
+  }
+
   if (_useV361Characters) {
     const anim = mapLegacyCatAnimToV361(pose);
     const isSeatedLike =

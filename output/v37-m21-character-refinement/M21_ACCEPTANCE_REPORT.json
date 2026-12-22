@@ -1,0 +1,32 @@
+{
+  "milestone": "M2.1",
+  "title": "Character Anatomy & Directional Perspective Refinement",
+  "generatedAt": "2026-12-22T14:20:29.957Z",
+  "status": "M21_AUTOMATED_PASS_VISUAL_APPROVAL_PENDING",
+  "nextMilestone": "LOCKED_AWAITING_HUMAN_VISUAL_APPROVAL",
+  "m3Status": "LOCKED",
+  "characterId": "VETNOT_CAT_01",
+  "frontSitIdentityLocked": true,
+  "legacyV36AllByteIdentical": true,
+  "rearMedallionAndEyeSuppressionVerified": true,
+  "directionalViews": {
+    "canonicalDrawn": 5,
+    "mirroredVariants": 3,
+    "total": 8
+  },
+  "deliverables": {
+    "modelAndComparisonSheets": 10,
+    "individualTransparentPoses": 16,
+    "pilotDiagnosticFrames": 7,
+    "totalPngs": 33,
+    "reports": 9
+  },
+  "verification": {
+    "npmTest": "73/73 PASS (exit 0)",
+    "fastShortFormatTest": "3/3 PASS (exit 0)",
+    "tscNoEmit": "PASS (exit 0)",
+    "viteBuild": "PASS (exit 0, 1.73s)"
+  },
+  "humanVisualApprovalRequired": true,
+  "artisticSignOffClaimed": false
+}

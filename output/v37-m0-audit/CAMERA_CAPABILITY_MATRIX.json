@@ -1,0 +1,72 @@
+{
+  "generatedAt": "2026-12-22T05:39:00Z",
+  "milestone": "M0",
+  "sourceFile": "src/engine/cameraEngine.ts",
+  "engineCapabilities": {
+    "zoomRangeSupported": {
+      "min": 1.0,
+      "max": 1.48,
+      "evidence": "src/engine/cameraEngine.ts:208"
+    },
+    "focusAnchorSupported": true,
+    "focusAnchorFields": ["focusX", "focusY"],
+    "focusAnchorDefault": "Frame center (540, 921.6) when omitted",
+    "multiLayerParallaxDepthScaleSupported": true,
+    "parallaxApi": "applyCameraTransform(ctx, cam, depthScale)",
+    "supportedMoveTypesCount": 19,
+    "supportedMoveTypes": [
+      "wide",
+      "medium",
+      "closeUp",
+      "extremeCloseUp",
+      "followCharacter",
+      "pushIn",
+      "pullOut",
+      "pan",
+      "focusZoom",
+      "centerFocus",
+      "ruleOfThirds",
+      "overTheShoulder",
+      "lowAngle",
+      "eyeLevel",
+      "objectDetail",
+      "zoomIn",
+      "zoomOut",
+      "parallax",
+      "subtleShake"
+    ]
+  },
+  "pilotUsageAnalysis": {
+    "catTurnsBackRenderer": {
+      "file": "src/engine/catTurnsBackRenderer.ts",
+      "sceneMoves": [
+        { "sceneId": "CTB1_HOOK", "line": 299, "type": "pushIn", "fromZoom": 1.0, "toZoom": 1.03, "focusAnchorProvided": false, "depthScalePassed": false },
+        { "sceneId": "CTB2_NOT_ANGRY", "line": 342, "type": "medium", "fromZoom": 1.0, "toZoom": 1.02, "focusAnchorProvided": false, "depthScalePassed": false },
+        { "sceneId": "CTB3_SAFE_SPACE", "line": 399, "type": "pushIn", "fromZoom": 1.0, "toZoom": 1.025, "focusAnchorProvided": false, "depthScalePassed": false },
+        { "sceneId": "CTB4_TRUST_SIGN", "line": 439, "type": "medium", "fromZoom": 1.0, "toZoom": 1.02, "focusAnchorProvided": false, "depthScalePassed": false },
+        { "sceneId": "CTB5_BLIND_SPOT", "line": 484, "type": "pushIn", "fromZoom": 1.0, "toZoom": 1.025, "focusAnchorProvided": false, "depthScalePassed": false },
+        { "sceneId": "CTB6_VET_WARNING", "line": 537, "type": "medium", "fromZoom": 1.0, "toZoom": 1.02, "focusAnchorProvided": false, "depthScalePassed": false },
+        { "sceneId": "CTB7_COMMENT_CTA", "line": 592, "type": "medium", "fromZoom": 1.0, "toZoom": 1.02, "focusAnchorProvided": false, "depthScalePassed": false },
+        { "sceneId": "CTB8_FOLLOW_SHARE", "line": 649, "type": "pullOut", "fromZoom": 1.03, "toZoom": 1.0, "focusAnchorProvided": false, "depthScalePassed": false }
+      ],
+      "maxZoomUsed": 1.03,
+      "unusedDynamicShots": ["closeUp", "extremeCloseUp", "followCharacter", "pan", "focusZoom", "overTheShoulder", "lowAngle", "objectDetail", "parallax"]
+    },
+    "catFlehmenResponseRenderer": {
+      "file": "src/engine/catFlehmenResponseRenderer.ts",
+      "sceneMoves": [
+        { "sceneId": "CFR1_HOOK", "line": 504, "type": "pushIn", "fromZoom": 1.0, "toZoom": 1.03, "focusAnchorProvided": false, "depthScalePassed": false },
+        { "sceneId": "CFR2_NOT_DISGUST", "line": 552, "type": "medium", "fromZoom": 1.0, "toZoom": 1.02, "focusAnchorProvided": false, "depthScalePassed": false },
+        { "sceneId": "CFR3_CURIOSITY", "line": 595, "type": "pushIn", "fromZoom": 1.0, "toZoom": 1.03, "focusAnchorProvided": false, "depthScalePassed": false },
+        { "sceneId": "CFR4_SCENT_ORGAN", "line": 644, "type": "medium", "fromZoom": 1.0, "toZoom": 1.02, "focusAnchorProvided": false, "depthScalePassed": false },
+        { "sceneId": "CFR5_FLEHMEN_NAME", "line": 687, "type": "pushIn", "fromZoom": 1.0, "toZoom": 1.02, "focusAnchorProvided": false, "depthScalePassed": false },
+        { "sceneId": "CFR6_VET_WARNING", "line": 744, "type": "medium", "fromZoom": 1.0, "toZoom": 1.02, "focusAnchorProvided": false, "depthScalePassed": false },
+        { "sceneId": "CFR7_COMMENT_CTA", "line": 800, "type": "medium", "fromZoom": 1.0, "toZoom": 1.02, "focusAnchorProvided": false, "depthScalePassed": false },
+        { "sceneId": "CFR8_FOLLOW_SHARE", "line": 858, "type": "pullOut", "fromZoom": 1.03, "toZoom": 1.0, "focusAnchorProvided": false, "depthScalePassed": false }
+      ],
+      "maxZoomUsed": 1.03,
+      "unusedDynamicShots": ["closeUp", "extremeCloseUp", "followCharacter", "pan", "focusZoom", "overTheShoulder", "lowAngle", "objectDetail", "parallax"]
+    }
+  },
+  "rootCauseSummary": "cameraEngine.ts already supports zoom up to 1.48, target anchors (focusX/focusY), 19 shot presets, and differential parallax layers. Pilot videos appear nearly static strictly because topic renderers hardcode zoom 1.00–1.03, omit focus anchors, never switch depthScale layers, and draw top UI cards inside the same flat camera transform."
+}

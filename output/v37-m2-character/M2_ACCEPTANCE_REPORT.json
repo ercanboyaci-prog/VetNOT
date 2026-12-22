@@ -1,0 +1,48 @@
+{
+  "milestone": "M2",
+  "title": "Multi-Directional Character Integration",
+  "generatedAt": "2026-12-22T14:03:10.845Z",
+  "status": "M2_AUTOMATED_PASS_VISUAL_APPROVAL_PENDING",
+  "nextMilestone": "LOCKED_AWAITING_HUMAN_VISUAL_APPROVAL",
+  "productionReadyClaimed": false,
+  "humanVisualApprovalRequired": true,
+  "deliverables": {
+    "reportsCount": 17,
+    "modelSheetsCount": 6,
+    "individualPosesCount": 16,
+    "pilotFramesCount": 7,
+    "totalGeneratedPngs": 29
+  },
+  "verificationSummary": {
+    "npmTest": "66/66 passed (exit 0)",
+    "fastShortFormatTest": "3/3 passed (exit 0)",
+    "typecheck": "tsc --noEmit (exit 0)",
+    "productionBuild": "vite build (exit 0)",
+    "legacyPixelParity": "5/5 byte-identical (0 diff pixels)",
+    "approvedAssetsUnchanged": true,
+    "m0ReportsUnchanged": true,
+    "m1ReportsUnchanged": true,
+    "dependenciesChanged": false
+  },
+  "honestScopeDisclosure": {
+    "canonicalDrawnViews": 5,
+    "mirroredVariants": 3,
+    "rearViewsSupportedCharacters": [
+      "VETNOT_CAT_01"
+    ],
+    "rearViewsNotReadyCharacters": [
+      "VETNOT_DOG_01 (NOT_VERIFIED)",
+      "VETNOT_VET_FEMALE_01 (UNSUPPORTED)",
+      "VETNOT_OWNER_FEMALE_01 (UNSUPPORTED)",
+      "VETNOT_OWNER_MALE_01 (UNSUPPORTED)"
+    ],
+    "deferredToLaterMilestones": [
+      "Animated directional turning transitions (M3)",
+      "Full Flehmen expression rigging (M3+)",
+      "Rear walking cycles",
+      "New owner/vet/dog rear-view artwork",
+      "Standalone HTML replacement (M9)",
+      "Full MP4 video production exports"
+    ]
+  }
+}

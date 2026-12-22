@@ -1,0 +1,35 @@
+{
+  "milestone": "M2.1",
+  "generatedAt": "2026-12-22T14:20:29.954Z",
+  "modifiedSourceFiles": [
+    {
+      "path": "src/characters/renderers/catRenderer.ts",
+      "sha256": "d0a19cd23f8bfd2adef978cc247251523376018beb24d2b44f1d25065e296d2e",
+      "sizeBytes": 65498,
+      "summary": "Refined VETNOT_CAT_01 quadrupedal standing anatomy across all 8 directions, coherent side-profile seated torso, integrated rear 3/4 cheek/snout contour & sculpted haunch, blended back tail root with openBase stroke, openTopStroke limb seams, and subtle front 3/4 shift. Locked front seated view pixel-identically."
+    },
+    {
+      "path": "package.json",
+      "sha256": "915d5e1eb129596e69c869b109a0f836e9da76547775a350ef3bbbfdbd5717ef",
+      "sizeBytes": 1184,
+      "summary": "Appended src/engine/m21AnatomyRefinement.test.ts to scripts.test without altering existing tests or dependencies."
+    }
+  ],
+  "addedSourceFiles": [
+    {
+      "path": "src/engine/m21AnatomyRefinement.test.ts",
+      "sha256": "13ebe4119d97f126d127fbd2bfbcb7b1309ef36778a7275852dbd3eb4381575d",
+      "sizeBytes": 7826,
+      "summary": "7 focused M2.1 regression tests (M21-T01..M21-T07) verifying front lock, rear medallion/eye/blink suppression, refined pose deltas vs M2, determinism, 33 PNG readability, and 5/5 legacy V3.6 parity."
+    }
+  ],
+  "untouchedSystems": [
+    "Classic (v36_legacy) rendering pipeline",
+    "M1 cue-relative timing engine",
+    "M2 characterDirectionContract.ts",
+    "characterRegistry.ts approved palette & IDs",
+    "App.tsx, mp4Exporter.ts, experimental store",
+    "All M0, M1, and M2 reports and PNG outputs",
+    "VETNOT-V37-M2-VISUAL-REVIEW.zip"
+  ]
+}

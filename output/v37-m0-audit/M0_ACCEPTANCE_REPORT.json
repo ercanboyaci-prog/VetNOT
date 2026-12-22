@@ -1,0 +1,55 @@
+{
+  "generatedAt": "2026-12-22T05:39:00Z",
+  "milestone": "M0",
+  "finalStatus": "M0_AUDIT_COMPLETE_AWAITING_APPROVAL",
+  "nextMilestoneLocked": true,
+  "acceptanceGates": {
+    "sourceCodePhysicallyInspected": true,
+    "allRequiredReportsGenerated": true,
+    "expectedReportCount": 13,
+    "generatedReportCount": 13,
+    "zeroExistingSourceFilesModified": true,
+    "zeroPackagesInstalled": true,
+    "zeroVideosGenerated": true,
+    "zeroSecretsExposed": true,
+    "baselineInventoryWithSha256Created": true,
+    "baselineTestsExecutedAndRecorded": true,
+    "unexecutedChecksMarkedNotExecuted": true,
+    "jsonFilesValidated": true
+  },
+  "generatedReports": [
+    "output/v37-m0-audit/BASELINE_INVENTORY.json",
+    "output/v37-m0-audit/ARCHITECTURE_MAP.md",
+    "output/v37-m0-audit/SOURCE_CODE_AUDIT.md",
+    "output/v37-m0-audit/RENDER_PIPELINE_AUDIT.md",
+    "output/v37-m0-audit/CHARACTER_CAPABILITY_MATRIX.json",
+    "output/v37-m0-audit/CAMERA_CAPABILITY_MATRIX.json",
+    "output/v37-m0-audit/TIMELINE_SYNC_AUDIT.md",
+    "output/v37-m0-audit/EXPERIMENTAL_INTEGRATION_AUDIT.md",
+    "output/v37-m0-audit/FAST_FORMAT_INTEGRATION_AUDIT.md",
+    "output/v37-m0-audit/SCIENTIFIC_ACCURACY_AUDIT.md",
+    "output/v37-m0-audit/BASELINE_TEST_RESULTS.json",
+    "output/v37-m0-audit/V37_IMPLEMENTATION_PLAN.md",
+    "output/v37-m0-audit/M0_ACCEPTANCE_REPORT.json"
+  ],
+  "confirmedCriticalDefects": [
+    "motionEngine.ts:23 defaults _useV361Characters=false; even when true, L1039-1043 never passes back/rearThreeQuarter to drawVetNotCatV361",
+    "catTurnsBackRenderer.ts:312 uses mirrored sitting pose (facing -1) with no directional turn or rear view",
+    "catFlehmenResponseRenderer.ts:514-526 uses floating drawFlehmenFaceBadge instead of main-rig sniff-to-Flehmen facial animation",
+    "Pilot renderers lock camera zoom to 1.00-1.03, omit focusX/focusY, flatten layers (depthScale=1.0), and draw cards inside camera transform",
+    "Pilot renderers discard progress in scenes 2-8 and hardcode absolute timestamps (localT = t - <absStart>)",
+    "standaloneBuilder.ts:1196-1382 embeds legacy renderFrameTo()/renderScene() handling only urinary S1-S9 (broken for 27/28 projects including both pilots)",
+    "mp4Exporter.ts:39-40 imports mp4-muxer@5.1.3 from external CDNs at runtime",
+    "hookEngine.ts:118 hardcodes urinary litter-box first_frame_event text for every non-bathroom project",
+    "qualityControlEngine.ts:157 defaults effectiveSubY to 1300 while canvasRenderer.ts:3269 renders Videos 24-29 at 1385",
+    "catFlehmenResponseRenderer.ts:366-496 palate diagram omits incisive papilla/nasopalatine duct pathway and L728 prints unsupported '1-3 sn' threshold",
+    "package.json:13 omits src/formats/fastShortFormat.test.ts from npm test",
+    "v37Experimental* is strictly advisory (canExport: true) and fast_25_35 is UI-only"
+  ],
+  "unverifiedAssumptions": [
+    "Offline browser MP4 export without CDN access (mp4-muxer fetched dynamically from jsdelivr/esm.sh)",
+    "Scientific reference URLs/DOIs for pilot videos (SOURCE_VERIFICATION_REQUIRED)",
+    "True provider/ASR word-level subtitle alignment (currently estimated_sentence_alignment)",
+    "Exact visual parity of npm run build:html across projects (NOT_EXECUTED to preserve baseline)"
+  ]
+}

@@ -22,6 +22,19 @@ export type CharacterView =
   | 'rearThreeQuarter'
   | 'back';
 
+export type CharacterCapabilityStatus =
+  | 'SUPPORTED'
+  | 'PARTIALLY_SUPPORTED'
+  | 'UNSUPPORTED'
+  | 'NOT_VERIFIED';
+
+export interface CharacterViewRuntimeCapability {
+  view: CharacterView;
+  status: CharacterCapabilityStatus;
+  source: 'canonical_drawn' | 'mirrored_variant' | 'unavailable';
+  note: string;
+}
+
 export const ALL_CHARACTER_VIEWS: readonly CharacterView[] = [
   'front',
   'frontThreeQuarter',
@@ -277,6 +290,12 @@ export interface CharacterIdentity {
   animationSet: readonly string[];
   interactionAnchors: readonly string[];
   supportedViews: readonly CharacterView[];
+  /** M2 verified runtime directional capability matrix (matches actual renderer behavior). */
+  runtimeViewCapabilities?: Record<CharacterView, CharacterCapabilityStatus>;
+  /** Explicit statement of rear-view readiness in live production runtime. */
+  rearViewStatus?: CharacterCapabilityStatus;
+  /** Sub-engine accuracy notes (e.g. facial rig, hybrid atlas, legacy engine). */
+  runtimeCapabilityNotes?: string;
   renderStyle: string;
 }
 
@@ -344,6 +363,17 @@ export const CHARACTER_REGISTRY: Record<VetNotCharacterId, CharacterIdentity> = 
     animationSet: CAT_ANIMATIONS,
     interactionAnchors: ANIMAL_ANCHOR_NAMES,
     supportedViews: ALL_CHARACTER_VIEWS,
+    runtimeViewCapabilities: {
+      front: 'SUPPORTED',
+      frontThreeQuarter: 'SUPPORTED',
+      sideRight: 'SUPPORTED',
+      sideLeft: 'SUPPORTED',
+      rearThreeQuarter: 'SUPPORTED',
+      back: 'SUPPORTED',
+    },
+    rearViewStatus: 'SUPPORTED',
+    runtimeCapabilityNotes:
+      'VETNOT_CAT_01 drawVetNotCatV361 uses 5 canonical drawn views (front, frontThreeQuarterRight, rightSide, rearThreeQuarterRight, back) plus 3 horizontally mirrored variants (frontThreeQuarterLeft, leftSide, rearThreeQuarterLeft). catFacialRig supports threeQuarter & side only (UNSUPPORTED for rear). hybridCharacterRenderer atlas includes cat_turn_front/cat_turn_rear34/cat_turn_back sprites (NOT_VERIFIED in default live Studio). V3.6 legacy default stays unchanged.',
     renderStyle: 'Canvas 2D stylized 2.5D Bézier vector + layered gradient shading',
   },
 
@@ -415,7 +445,18 @@ export const CHARACTER_REGISTRY: Record<VetNotCharacterId, CharacterIdentity> = 
     ],
     animationSet: DOG_ANIMATIONS,
     interactionAnchors: ANIMAL_ANCHOR_NAMES,
-    supportedViews: ALL_CHARACTER_VIEWS,
+    supportedViews: ['front', 'frontThreeQuarter', 'sideLeft', 'sideRight'],
+    runtimeViewCapabilities: {
+      front: 'PARTIALLY_SUPPORTED',
+      frontThreeQuarter: 'SUPPORTED',
+      sideRight: 'SUPPORTED',
+      sideLeft: 'SUPPORTED',
+      rearThreeQuarter: 'NOT_VERIFIED',
+      back: 'NOT_VERIFIED',
+    },
+    rearViewStatus: 'NOT_VERIFIED',
+    runtimeCapabilityNotes:
+      'M2 production directional integration targets VETNOT_CAT_01 only. VETNOT_DOG_01 rear views have not been verified in M2 and motionEngine blocks rear directional requests for non-pilot characters.',
     renderStyle: 'Canvas 2D stylized 2.5D Bézier vector + layered gradient shading',
   },
 
@@ -483,7 +524,18 @@ export const CHARACTER_REGISTRY: Record<VetNotCharacterId, CharacterIdentity> = 
     ],
     animationSet: VET_ANIMATIONS,
     interactionAnchors: HUMAN_ANCHOR_NAMES,
-    supportedViews: ALL_CHARACTER_VIEWS,
+    supportedViews: ['front', 'frontThreeQuarter', 'sideLeft', 'sideRight'],
+    runtimeViewCapabilities: {
+      front: 'SUPPORTED',
+      frontThreeQuarter: 'SUPPORTED',
+      sideRight: 'SUPPORTED',
+      sideLeft: 'SUPPORTED',
+      rearThreeQuarter: 'UNSUPPORTED',
+      back: 'UNSUPPORTED',
+    },
+    rearViewStatus: 'UNSUPPORTED',
+    runtimeCapabilityNotes:
+      'M2 excludes veterinarian rear-view integration. Rear directional requests are explicitly rejected.',
     renderStyle: 'Canvas 2D stylized 2.5D Bézier vector + layered gradient shading',
   },
 
@@ -553,7 +605,18 @@ export const CHARACTER_REGISTRY: Record<VetNotCharacterId, CharacterIdentity> = 
     ],
     animationSet: OWNER_ANIMATIONS,
     interactionAnchors: HUMAN_ANCHOR_NAMES,
-    supportedViews: ALL_CHARACTER_VIEWS,
+    supportedViews: ['front', 'frontThreeQuarter', 'sideLeft', 'sideRight'],
+    runtimeViewCapabilities: {
+      front: 'SUPPORTED',
+      frontThreeQuarter: 'SUPPORTED',
+      sideRight: 'SUPPORTED',
+      sideLeft: 'SUPPORTED',
+      rearThreeQuarter: 'UNSUPPORTED',
+      back: 'UNSUPPORTED',
+    },
+    rearViewStatus: 'UNSUPPORTED',
+    runtimeCapabilityNotes:
+      'hybridCharacterRenderer and public/v363-owner-rig.json explicitly lack rearThreeQuarter and back assets (return NOT_READY). M2 preserves honest NOT_READY behavior.',
     renderStyle: 'Canvas 2D stylized 2.5D Bézier vector + layered gradient shading',
   },
 
@@ -625,7 +688,18 @@ export const CHARACTER_REGISTRY: Record<VetNotCharacterId, CharacterIdentity> = 
     ],
     animationSet: OWNER_ANIMATIONS,
     interactionAnchors: HUMAN_ANCHOR_NAMES,
-    supportedViews: ALL_CHARACTER_VIEWS,
+    supportedViews: ['front', 'frontThreeQuarter', 'sideLeft', 'sideRight'],
+    runtimeViewCapabilities: {
+      front: 'SUPPORTED',
+      frontThreeQuarter: 'SUPPORTED',
+      sideRight: 'SUPPORTED',
+      sideLeft: 'SUPPORTED',
+      rearThreeQuarter: 'UNSUPPORTED',
+      back: 'UNSUPPORTED',
+    },
+    rearViewStatus: 'UNSUPPORTED',
+    runtimeCapabilityNotes:
+      'M2 excludes male owner rear-view integration. Rear directional requests are explicitly rejected.',
     renderStyle: 'Canvas 2D stylized 2.5D Bézier vector + layered gradient shading',
   },
 };

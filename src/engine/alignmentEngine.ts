@@ -1,3 +1,5 @@
+import { createScriptGateState, type ScriptGateState } from '../script/scriptGate';
+import { generateVoice } from '../script/voiceGuard';
 import {
   countTurkishSyllables,
   normalizeTurkishText,
@@ -172,12 +174,16 @@ export interface ElevenLabsTtsWithTimestampsOptions {
   similarityBoost?: number;
   maxRetries?: number;
   userApprovedPaidCall: boolean;
+  /** Onaylanmış Seslendirme Kalite Kapısı durumu; verilmezse generateVoice() çağrıyı engeller. */
+  gateState?: ScriptGateState;
+  endpointOverride?: string;
+  fetchImpl?: typeof fetch;
+  transcribeFn?: (audio: { audioBase64: string; mimeType: string }) => Promise<string>;
 }
 
 /**
- * Server-side wrapper for official ElevenLabs `POST /v1/text-to-speech/:voice_id/with-timestamps`.
- * Requires explicit `userApprovedPaidCall: true` so paid calls never fire silently.
- * Never logs or returns `apiKey`.
+ * Guarded wrapper routing official ElevenLabs TTS strictly through `generateVoice()`.
+ * Never calls ElevenLabs directly and never bypasses `scriptGate`.
  */
 export async function requestElevenLabsTtsWithTimestamps(
   opts: ElevenLabsTtsWithTimestampsOptions
@@ -188,72 +194,28 @@ export async function requestElevenLabsTtsWithTimestamps(
   words: WordTimestamp[];
   alignmentStatus: AlignmentSourceStatus;
 }> {
-  if (!opts.userApprovedPaidCall) {
-    throw new Error('Ücretli ElevenLabs TTS çağrısı için açık kullanıcı onayı (userApprovedPaidCall=true) gereklidir.');
-  }
-  if (!opts.apiKey || opts.apiKey === 'MY_ELEVENLABS_API_KEY') {
-    throw new Error('Geçerli sunucu tarafı ELEVENLABS_API_KEY tanımlı değil.');
-  }
-  const modelId = opts.modelId ?? 'eleven_multilingual_v2';
-  const maxRetries = Math.min(3, Math.max(0, opts.maxRetries ?? 2));
-  const url = `https://api.elevenlabs.io/v1/text-to-speech/${encodeURIComponent(opts.voiceId)}/with-timestamps`;
+  const gateState = opts.gateState ?? createScriptGateState(opts.text);
+  const res = await generateVoice({
+    gateState,
+    apiKey: opts.apiKey,
+    voiceId: opts.voiceId,
+    modelId: opts.modelId,
+    stability: opts.stability,
+    similarityBoost: opts.similarityBoost,
+    maxRetries: opts.maxRetries,
+    userApprovedPaidCall: opts.userApprovedPaidCall,
+    endpointOverride: opts.endpointOverride,
+    fetchImpl: opts.fetchImpl,
+    transcribeFn: opts.transcribeFn,
+  });
 
-  let lastErr: unknown = null;
-  for (let attempt = 0; attempt <= maxRetries; attempt++) {
-    try {
-      const res = await fetch(url, {
-        method: 'POST',
-        headers: {
-          'xi-api-key': opts.apiKey,
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          text: opts.text,
-          model_id: modelId,
-          voice_settings: {
-            stability: opts.stability ?? 0.5,
-            similarity_boost: opts.similarityBoost ?? 0.75,
-          },
-        }),
-      });
-      if (!res.ok) {
-        if (res.status >= 500 && attempt < maxRetries) {
-          await new Promise((r) => setTimeout(r, 400 * (attempt + 1)));
-          continue;
-        }
-        throw new Error(`ElevenLabs HTTP ${res.status}`);
-      }
-      const data = (await res.json()) as {
-        audio_base64: string;
-        alignment?: {
-          characters: string[];
-          character_start_times_seconds: number[];
-          character_end_times_seconds: number[];
-        } | null;
-      };
-      const charAlign: CharacterAlignment | null = data.alignment
-        ? {
-            characters: data.alignment.characters,
-            characterStartTimesSeconds: data.alignment.character_start_times_seconds,
-            characterEndTimesSeconds: data.alignment.character_end_times_seconds,
-          }
-        : null;
-      const words = charAlign ? mergeElevenLabsCharsToTurkishWords(charAlign) : [];
-      return {
-        audioBase64: data.audio_base64,
-        modelId,
-        characterAlignment: charAlign,
-        words,
-        alignmentStatus: words.length > 0 ? 'provider_alignment' : 'estimated_word_fallback',
-      };
-    } catch (err) {
-      lastErr = err;
-      if (attempt < maxRetries) {
-        await new Promise((r) => setTimeout(r, 400 * (attempt + 1)));
-      }
-    }
-  }
-  throw lastErr instanceof Error ? lastErr : new Error('ElevenLabs isteği başarısız oldu.');
+  return {
+    audioBase64: res.audioBase64,
+    modelId: res.modelId,
+    characterAlignment: res.characterAlignment,
+    words: res.words.map((w) => ({ word: w.word, start: w.start, end: w.end })),
+    alignmentStatus: res.alignmentStatus,
+  };
 }
 
 /**
@@ -463,6 +425,47 @@ export function buildSentenceAlignedDocument(params: {
 // Script Duration Engine (§14)
 // ---------------------------------------------------------------------------
 
+/**
+ * Projedeki mevcut 19 ElevenLabs (Zuhal - Turkish Narrator) ses dosyası üzerinden ölçülen
+ * gerçek konuşma hızı istatistikleri (1500 kelime / 712.51 sn = 2.105 kelime/sn).
+ * Ölçüm bulunmayan yeni senaryolarda güvenli varsayılan olarak 2.0 kelime/sn kullanılır (22–30 sn ≈ 44–60 kelime).
+ */
+export const MEASURED_ZUHAL_SPEECH_STATS = {
+  projectCount: 19,
+  totalWords: 1500,
+  totalDurationSec: 712.51,
+  avgWordsPerSec: 2.105,
+  fallbackWordsPerSec: 2.0,
+  minWordsPerSec: 1.943,
+  maxWordsPerSec: 2.486,
+  calibrationSourceTr:
+    'Projedeki 19 Zuhal ElevenLabs MP3 dosyasının ffprobe süresi ve okunan kelime sayısından ölçüldü (hız 1.0x).',
+} as const;
+
+export interface WordsPerSecBudgetEstimate {
+  wordCount: number;
+  wordsPerSecUsed: number;
+  estimatedSecAtWps: number;
+  recommended22to30SecWords: readonly [number, number];
+  max36SecWords: number;
+}
+
+export function estimateWordsPerSecBudget(
+  scriptText: string,
+  wordsPerSec: number = MEASURED_ZUHAL_SPEECH_STATS.fallbackWordsPerSec
+): WordsPerSecBudgetEstimate {
+  const norm = normalizeTurkishText(scriptText);
+  const wps = Math.max(1.2, Math.min(3.5, wordsPerSec));
+  const wordCount = norm.tokens.length;
+  return {
+    wordCount,
+    wordsPerSecUsed: Number(wps.toFixed(3)),
+    estimatedSecAtWps: Number((wordCount / wps).toFixed(2)),
+    recommended22to30SecWords: [Math.round(22 * wps), Math.round(30 * wps)] as const,
+    max36SecWords: Math.round(36 * wps),
+  };
+}
+
 export interface ScriptDurationEstimate {
   wordCount: number;
   syllableCount: number;
@@ -472,6 +475,8 @@ export interface ScriptDurationEstimate {
   maxSec: number;
   status: 'in_target' | 'above_ideal_within_max' | 'too_long' | 'too_short';
   recommendedWordDelta: number;
+  wordsPerSecBudget?: WordsPerSecBudgetEstimate;
+  splitSeriesSuggestionTr?: string;
   /** Always requires user approval & bounded attempts before paid TTS regeneration. */
   regenGuard: {
     requireUserApproval: true;
@@ -484,6 +489,7 @@ export interface ScriptDurationEstimate {
  * Estimates spoken Turkish narration duration from measured ElevenLabs voice speed.
  * Default calibration derived from real Zuhal Turkish Narrator `bathroom` MP3:
  * 92 words / 276 syllables / 10 pauses across 47.57s (~5.80 syl/sec incl. pauses).
+ * When `channelDataRules` is true (v3.6.4), targets 22–30s (hard max 36s -> 2-part series suggestion).
  */
 export function estimateTurkishScriptDuration(
   scriptText: string,
@@ -494,6 +500,8 @@ export function estimateTurkishScriptDuration(
     targetMaxSec?: number;
     hardMaxSec?: number;
     maxRegenAttempts?: number;
+    channelDataRules?: boolean;
+    wordsPerSec?: number;
   }
 ): ScriptDurationEstimate {
   const norm = normalizeTurkishText(scriptText);
@@ -508,9 +516,11 @@ export function estimateTurkishScriptDuration(
   const sylRate = options?.syllablesPerSec ?? 6.68;
   const sentPause = options?.pauseSecPerSentence ?? 0.43;
   const commaPause = 0.17;
-  const targetMin = options?.targetMinSec ?? 35;
-  const targetMax = options?.targetMaxSec ?? 42;
-  const hardMax = options?.hardMaxSec ?? 48;
+  const isV364 = Boolean(options?.channelDataRules);
+  const targetMin = options?.targetMinSec ?? (isV364 ? 22 : 35);
+  const targetMax = options?.targetMaxSec ?? (isV364 ? 30 : 42);
+  const hardMax = options?.hardMaxSec ?? (isV364 ? 36 : 48);
+  const idealMid = (targetMin + targetMax) / 2;
 
   const speechSec = norm.syllableCount / sylRate;
   const pausesSec = Math.max(0, sentences.length - 1) * sentPause + commas * commaPause + 0.25;
@@ -525,11 +535,21 @@ export function estimateTurkishScriptDuration(
     recommendedWordDelta = -Math.ceil((estimatedSec - targetMax) / avgSecPerWord);
   } else if (estimatedSec > targetMax) {
     status = 'above_ideal_within_max';
-    recommendedWordDelta = -Math.ceil((estimatedSec - 39.5) / avgSecPerWord);
+    recommendedWordDelta = -Math.ceil((estimatedSec - (isV364 ? idealMid : 39.5)) / avgSecPerWord);
   } else if (estimatedSec < targetMin) {
     status = 'too_short';
-    recommendedWordDelta = Math.ceil((38 - estimatedSec) / avgSecPerWord);
+    recommendedWordDelta = Math.ceil(((isV364 ? idealMid : 38) - estimatedSec) / avgSecPerWord);
   }
+
+  const wordsPerSecBudget = estimateWordsPerSecBudget(
+    scriptText,
+    options?.wordsPerSec ?? MEASURED_ZUHAL_SPEECH_STATS.fallbackWordsPerSec
+  );
+
+  const splitSeriesSuggestionTr =
+    isV364 && estimatedSec > hardMax
+      ? `Tahmini süre (${estimatedSec} sn) ${hardMax} sn üst sınırını aşıyor. Ses hızını değiştirmeden (1.0x) metni ${wordsPerSecBudget.recommended22to30SecWords[0]}–${wordsPerSecBudget.recommended22to30SecWords[1]} kelimeye kısaltın veya "2 parçalı seri"ye bölün.`
+      : undefined;
 
   return {
     wordCount: words.length,
@@ -540,6 +560,8 @@ export function estimateTurkishScriptDuration(
     maxSec: hardMax,
     status,
     recommendedWordDelta,
+    wordsPerSecBudget,
+    splitSeriesSuggestionTr,
     regenGuard: {
       requireUserApproval: true,
       maxRegenAttempts: options?.maxRegenAttempts ?? 2,

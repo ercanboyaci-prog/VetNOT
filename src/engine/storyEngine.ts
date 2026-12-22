@@ -91,6 +91,189 @@ const SCENE_STORY_MAP: Record<SceneId, StoryBeatRole> = {
   CPM6_CLINICAL_WARNING: 'clinicalWarning',
   CPM7_CLINICAL_NOTE: 'loopBridge',
 
+  // Video 10: Cat head pressing (clinical emergency 5-scene narrative)
+  CHP1_HOOK: 'hook',
+  CHP2_NEURO_SIGN: 'firstExplanation',
+  CHP3_CAUSES: 'surprisingDetail',
+  CHP4_VS_BUNTING: 'visualProof',
+  CHP5_URGENT_VET: 'clinicalWarning',
+
+  // Video 11: Tabby cat myth (7-scene narrative)
+  CTM1_HOOK: 'hook',
+  CTM2_MYTH_BREAK: 'curiosityGap',
+  CTM3_M_MARK: 'surprisingDetail',
+  CTM4_BREEDS: 'firstExplanation',
+  CTM5_CAMOUFLAGE: 'visualProof',
+  CTM6_CLINICAL_NOTE: 'clinicalWarning',
+  CTM7_INTERACTIVE_CTA: 'loopBridge',
+
+  // Video 12: Cat leg rubbing & scent marking (8-scene narrative)
+  CLR1_HOOK: 'hook',
+  CLR2_MYTH_BREAK: 'curiosityGap',
+  CLR3_SCENT_GLANDS: 'firstExplanation',
+  CLR4_SAFE_MARKING: 'visualProof',
+  CLR5_DOOR_RETURN: 'secondExplanation',
+  CLR6_FAMILY_BOND: 'conclusion',
+  CLR7_CLINICAL_NOTE: 'clinicalWarning',
+  CLR8_INTERACTIVE_CTA: 'loopBridge',
+
+  // Video 13: Cat post-meal regurgitation / vomiting (8-scene narrative)
+  CV1_HOOK: 'hook',
+  CV2_FAST_EATING: 'firstExplanation',
+  CV3_REGURG_VS_VOMIT: 'visualProof',
+  CV4_OTHER_CAUSES: 'secondExplanation',
+  CV5_SLOW_FEEDER: 'surprisingDetail',
+  CV6_GRADUAL_CALM: 'conclusion',
+  CV7_CLINICAL_WARNING: 'clinicalWarning',
+  CV8_INTERACTIVE_CTA: 'loopBridge',
+
+  // Video 14: Cat adoption checklist (8-scene narrative)
+  CA1_HOOK: 'hook',
+  CA2_HOME_PREP: 'firstExplanation',
+  CA3_HOME_HAZARDS: 'surprisingDetail',
+  CA4_FIRST_VET: 'visualProof',
+  CA5_GRADUAL_INTRO: 'secondExplanation',
+  CA6_BUDGET_CARE: 'conclusion',
+  CA7_ADOPT_NOT_SHOP: 'clinicalWarning',
+  CA8_INTERACTIVE_CTA: 'loopBridge',
+
+  // Video 15: Cat feeding best practices (8-scene narrative)
+  CF1_HOOK: 'hook',
+  CF2_PORTION_AGE: 'firstExplanation',
+  CF3_BOWL_LOCATION: 'visualProof',
+  CF4_WATER_HYGIENE: 'secondExplanation',
+  CF5_GRADUAL_CHANGE: 'surprisingDetail',
+  CF6_NO_HUMAN_FOOD: 'conclusion',
+  CF7_CLINICAL_WARNING: 'clinicalWarning',
+  CF8_INTERACTIVE_CTA: 'loopBridge',
+
+  // Video 16: Cat love signs (8-scene narrative)
+  CLS1_HOOK: 'hook',
+  CLS2_SLOW_BLINK: 'firstExplanation',
+  CLS3_SCENT_RUB: 'visualProof',
+  CLS4_TAIL_KNEAD: 'secondExplanation',
+  CLS5_SLEEP_BELLY: 'surprisingDetail',
+  CLS6_GREET_FOLLOW: 'conclusion',
+  CLS7_CLINICAL_WARNING: 'clinicalWarning',
+  CLS8_INTERACTIVE_CTA: 'loopBridge',
+
+  // Video 17: Dog head tilt (7-scene narrative)
+  DHT1_HOOK: 'hook',
+  DHT2_SOUND_LOCALIZE: 'firstExplanation',
+  DHT3_VISION_ANGLE: 'visualProof',
+  DHT4_WORD_ATTENTION: 'secondExplanation',
+  DHT5_PAYOFF: 'conclusion',
+  DHT6_CLINICAL_WARNING: 'clinicalWarning',
+  DHT7_INTERACTIVE_CTA: 'loopBridge',
+
+  // Video 18: Cat nail trimming (6-part 20s quick guide)
+  CNT1_HOOK: 'hook',
+  CNT2_PAW_CLIPPER: 'firstExplanation',
+  CNT3_QUICK_ANATOMY: 'visualProof',
+  CNT4_INTERACTIVE_CTA: 'conclusion',
+  CNT5_CLINICAL_SAFETY: 'clinicalWarning',
+  CNT6_LOOP: 'loopBridge',
+
+  // Video 19: Cat fall survival & righting reflex (6-scene physics + safety guide)
+  CFS1_HOOK: 'hook',
+  CFS2_RIGHTING_REFLEX: 'firstExplanation',
+  CFS3_PARACHUTE_DRAG: 'secondExplanation',
+  CFS4_PAW_ABSORPTION: 'visualProof',
+  CFS5_SAFETY_NET_CLINIC: 'clinicalWarning',
+  CFS6_INTERACTIVE_CTA: 'loopBridge',
+
+  // Video 20: Cat eye watering & drop safety (6-scene medical + hygiene guide)
+  CEW1_HOOK: 'hook',
+  CEW2_DROP_RISK: 'firstExplanation',
+  CEW3_CAUSES: 'secondExplanation',
+  CEW4_SAFE_CLEAN: 'visualProof',
+  CEW5_CLINICAL_WARNING: 'clinicalWarning',
+  CEW6_INTERACTIVE_CTA: 'loopBridge',
+
+  // Video 21: Cat onion & garlic toxicity (v3.6.4 6-scene emergency & prevention guide)
+  COG1_HOOK: 'hook',
+  COG2_TOXIC_MECHANISM: 'firstExplanation',
+  COG3_CLINICAL_EMERGENCY: 'clinicalWarning',
+  COG4_SAFE_PREVENTION: 'visualProof',
+  COG5_COMMENT_CTA: 'conclusion',
+  COG6_SERIES_BRIDGE: 'loopBridge',
+
+  // Video 22: Cat daily tuna feeding risks (v3.6.4 6-scene nutrition & clinical guide)
+  CTN1_HOOK: 'hook',
+  CTN2_NUTRITION_RISK: 'firstExplanation',
+  CTN3_CLINICAL_WARNING: 'clinicalWarning',
+  CTN4_SAFE_PORTION: 'visualProof',
+  CTN5_COMMENT_CTA: 'conclusion',
+  CTN6_SERIES_BRIDGE: 'loopBridge',
+
+  // Video 23: Cat lily toxicity (v3.6.4 6-scene clinical & prevention guide)
+  ZMB1_HOOK: 'hook',
+  ZMB2_MECHANISM: 'firstExplanation',
+  ZMB3_CLINICAL_WARNING: 'clinicalWarning',
+  ZMB4_SAFE_ACTION: 'visualProof',
+  ZMB5_COMMENT_CTA: 'conclusion',
+  ZMB6_SERIES_BRIDGE: 'loopBridge',
+
+  // Video 24: Cat door-dashing (v3.6.4 8-scene behavior & safety guide)
+  CDD1_HOOK: 'hook',
+  CDD2_DONT_CHASE: 'curiosityGap',
+  CDD3_METHOD1_TREAT: 'firstExplanation',
+  CDD4_METHOD2_PLAY: 'secondExplanation',
+  CDD5_METHOD3_BARRIER: 'visualProof',
+  CDD6_CLINICAL_WARNING: 'clinicalWarning',
+  CDD7_COMMENT_CTA: 'conclusion',
+  CDD8_SERIES_BRIDGE: 'loopBridge',
+
+  // Video 25: Cat litter box outside (v3.6.4 8-scene behavior & urinary triage guide)
+  CLO1_HOOK: 'hook',
+  CLO2_NO_PUNISHMENT: 'curiosityGap',
+  CLO3_CAUSES: 'firstExplanation',
+  CLO4_ATTENTION_SIGNS: 'clinicalWarning',
+  CLO5_CALL_VET: 'clinicalWarning',
+  CLO6_EMERGENCY: 'clinicalWarning',
+  CLO7_COMMENT_CTA: 'conclusion',
+  CLO8_SHARE_BRIDGE: 'loopBridge',
+
+  // Video 26: Cat low energy / lethargy (v3.6.4 8-scene behavior & triage guide)
+  CLE1_HOOK: 'hook',
+  CLE2_HIDE_PAIN: 'curiosityGap',
+  CLE3_NORMAL_VS_WARNING: 'firstExplanation',
+  CLE4_FOUR_SIGNS: 'clinicalWarning',
+  CLE5_CALL_VET: 'clinicalWarning',
+  CLE6_COMMENT_CTA: 'conclusion',
+  CLE7_EARLY_SAVES: 'visualProof',
+  CLE8_SHARE_BRIDGE: 'loopBridge',
+
+  // Video 27: Cat knows when owner comes home (8-scene behavior & hearing guide)
+  CKA1_HOOK: 'hook',
+  CKA2_SECRET: 'curiosityGap',
+  CKA3_HEARING: 'firstExplanation',
+  CKA4_ROUTINE: 'secondExplanation',
+  CKA5_THREE_SOUNDS: 'visualProof',
+  CKA6_NOT_COINCIDENCE: 'conclusion',
+  CKA7_COMMENT_CTA: 'surprisingDetail',
+  CKA8_FOLLOW_SHARE: 'loopBridge',
+
+  // Video 28: Cat turns back to owner (8-scene behavior & trust guide)
+  CTB1_HOOK: 'hook',
+  CTB2_NOT_ANGRY: 'curiosityGap',
+  CTB3_SAFE_SPACE: 'firstExplanation',
+  CTB4_TRUST_SIGN: 'conclusion',
+  CTB5_BLIND_SPOT: 'visualProof',
+  CTB6_VET_WARNING: 'clinicalWarning',
+  CTB7_COMMENT_CTA: 'surprisingDetail',
+  CTB8_FOLLOW_SHARE: 'loopBridge',
+
+  // Video 29: Cat Flehmen response / open mouth after sniffing (8-scene guide)
+  CFR1_HOOK: 'hook',
+  CFR2_NOT_DISGUST: 'curiosityGap',
+  CFR3_CURIOSITY: 'curiosityGap',
+  CFR4_SCENT_ORGAN: 'visualProof',
+  CFR5_FLEHMEN_NAME: 'firstExplanation',
+  CFR6_VET_WARNING: 'clinicalWarning',
+  CFR7_COMMENT_CTA: 'surprisingDetail',
+  CFR8_FOLLOW_SHARE: 'loopBridge',
+
   // Video 1: Urinary (emergency 10-scene narrative)
   S1_LITTER_STRAIN: 'hook',
   S2_CONSTIPATION_MYTH: 'curiosityGap',

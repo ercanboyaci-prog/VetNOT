@@ -1,0 +1,1211 @@
+{
+  "generatedAt": "2026-12-22T13:38:31.904Z",
+  "milestone": "M0",
+  "baselineProtection": {
+    "sourceFilesModified": false,
+    "packagesInstalled": false,
+    "secretsExposed": false,
+    "hashAlgorithm": "SHA-256"
+  },
+  "projectMetadata": {
+    "packageName": "react-example",
+    "packageVersion": "0.0.0",
+    "engineVersionMarkersFound": [
+      {
+        "source": "src/engine/masterTimelineEngine.ts",
+        "version": "3.5"
+      },
+      {
+        "source": "src/characters/registry/characterRegistry.ts",
+        "version": "3.6.1"
+      },
+      {
+        "source": "src/characters/spriteRig/hybridCharacterRenderer.ts",
+        "version": "3.6.3"
+      },
+      {
+        "source": "src/experimental/v37ExperimentalTypes.ts",
+        "version": "v3.7-deneysel (advisory only)"
+      }
+    ],
+    "defaultProjectId": "catFlehmenResponse"
+  },
+  "counts": {
+    "totalSourceAndConfigFiles": 151,
+    "totalAudioAssets": 32,
+    "totalImageAssets": 10,
+    "totalTopicIds": 28,
+    "totalCharacterIds": 5,
+    "totalModularSceneRenderers": 27,
+    "totalTestFilesDiscovered": 3
+  },
+  "characterIds": [
+    "VETNOT_CAT_01",
+    "VETNOT_DOG_01",
+    "VETNOT_VET_FEMALE_01",
+    "VETNOT_OWNER_FEMALE_01",
+    "VETNOT_OWNER_MALE_01"
+  ],
+  "topicIds": [
+    "catFlehmenResponse",
+    "catTurnsBack",
+    "catKnowsArrival",
+    "catLowEnergy",
+    "catLitterOutside",
+    "catDoorDash",
+    "catLilyToxic",
+    "catDailyTuna",
+    "catOnionGarlic",
+    "catEyeWatering",
+    "catFallSurvival",
+    "catNailTrim",
+    "dogHeadTilt",
+    "catLoveSigns",
+    "catFeeding",
+    "catAdoption",
+    "catPostMealVomit",
+    "catLegRubbing",
+    "catTabbyMyth",
+    "catHeadPressing",
+    "catPurrMyth",
+    "catBiteLick",
+    "catZoomies",
+    "dogPoopWatch",
+    "catNightWatch",
+    "dogDisease",
+    "bathroom",
+    "urinary"
+  ],
+  "rendererRegistrations": [
+    {
+      "handler": "renderBathroomScene",
+      "module": "./bathroomRenderer"
+    },
+    {
+      "handler": "renderCatNightWatchScene",
+      "module": "./catNightWatchRenderer"
+    },
+    {
+      "handler": "renderDogDiseaseScene",
+      "module": "./dogDiseaseRenderer"
+    },
+    {
+      "handler": "renderDogPoopWatchScene",
+      "module": "./dogPoopWatchRenderer"
+    },
+    {
+      "handler": "renderCatZoomiesScene",
+      "module": "./catZoomiesRenderer"
+    },
+    {
+      "handler": "renderCatBiteLickScene",
+      "module": "./catBiteLickRenderer"
+    },
+    {
+      "handler": "renderCatPurrMythScene",
+      "module": "./catPurrMythRenderer"
+    },
+    {
+      "handler": "renderCatHeadPressingScene",
+      "module": "./catHeadPressingRenderer"
+    },
+    {
+      "handler": "renderCatTabbyMythScene",
+      "module": "./catTabbyMythRenderer"
+    },
+    {
+      "handler": "renderCatLegRubbingScene",
+      "module": "./catLegRubbingRenderer"
+    },
+    {
+      "handler": "renderCatPostMealVomitScene",
+      "module": "./catPostMealVomitRenderer"
+    },
+    {
+      "handler": "renderCatAdoptionScene",
+      "module": "./catAdoptionRenderer"
+    },
+    {
+      "handler": "renderCatFeedingScene",
+      "module": "./catFeedingRenderer"
+    },
+    {
+      "handler": "renderCatLoveSignsScene",
+      "module": "./catLoveSignsRenderer"
+    },
+    {
+      "handler": "renderDogHeadTiltScene",
+      "module": "./dogHeadTiltRenderer"
+    },
+    {
+      "handler": "renderCatNailTrimScene",
+      "module": "./catNailTrimRenderer"
+    },
+    {
+      "handler": "renderCatFallSurvivalScene",
+      "module": "./catFallSurvivalRenderer"
+    },
+    {
+      "handler": "renderCatEyeWateringScene",
+      "module": "./catEyeWateringRenderer"
+    },
+    {
+      "handler": "renderCatOnionGarlicScene",
+      "module": "./catOnionGarlicRenderer"
+    },
+    {
+      "handler": "renderCatDailyTunaScene",
+      "module": "./catDailyTunaRenderer"
+    },
+    {
+      "handler": "renderCatLilyToxicScene",
+      "module": "./catLilyToxicRenderer"
+    },
+    {
+      "handler": "renderCatDoorDashScene",
+      "module": "./catDoorDashRenderer"
+    },
+    {
+      "handler": "renderCatLitterOutsideScene",
+      "module": "./catLitterOutsideRenderer"
+    },
+    {
+      "handler": "renderCatLowEnergyScene",
+      "module": "./catLowEnergyRenderer"
+    },
+    {
+      "handler": "renderCatKnowsArrivalScene",
+      "module": "./catKnowsArrivalRenderer"
+    },
+    {
+      "handler": "renderCatTurnsBackScene",
+      "module": "./catTurnsBackRenderer"
+    },
+    {
+      "handler": "renderCatFlehmenResponseScene",
+      "module": "./catFlehmenResponseRenderer"
+    }
+  ],
+  "exportModes": [
+    {
+      "id": "live_preview",
+      "path": "src/App.tsx -> drawAtTime() -> renderVetNotFrame()",
+      "sharedWithCanonical": true
+    },
+    {
+      "id": "png_frame_export",
+      "path": "src/App.tsx -> handleExportPngFrame() -> renderVetNotFrame()",
+      "sharedWithCanonical": true
+    },
+    {
+      "id": "mp4_720p_browser",
+      "path": "src/App.tsx -> handleExportMp4(720,1280) -> exportVetNotMp4() -> renderVetNotFrame()",
+      "sharedWithCanonical": true
+    },
+    {
+      "id": "mp4_1080p_browser",
+      "path": "src/App.tsx -> handleExportMp4(1080,1920) -> exportVetNotMp4() -> renderVetNotFrame()",
+      "sharedWithCanonical": true
+    },
+    {
+      "id": "mp4_1080p_cli_skia",
+      "path": "scripts/render-*.ts -> @napi-rs/canvas -> renderVetNotFrame() + FFmpeg",
+      "sharedWithCanonical": true
+    },
+    {
+      "id": "standalone_html",
+      "path": "src/App.tsx / scripts/build-standalone.ts -> buildStandaloneHtml() -> embedded JS renderFrameTo()",
+      "sharedWithCanonical": false
+    }
+  ],
+  "testCommands": {
+    "configuredNpmScripts": {
+      "dev": "vite --port=3000 --host=0.0.0.0",
+      "build": "vite build",
+      "build:html": "tsx scripts/build-standalone.ts",
+      "preview": "vite preview",
+      "clean": "rm -rf dist server.js",
+      "lint": "tsc --noEmit",
+      "test": "tsx --test src/script/scriptGate.test.ts src/experimental/v37Experimental.test.ts"
+    },
+    "discoveredTestFiles": [
+      "src/experimental/v37Experimental.test.ts",
+      "src/formats/fastShortFormat.test.ts",
+      "src/script/scriptGate.test.ts"
+    ],
+    "excludedFromNpmTest": [
+      "src/formats/fastShortFormat.test.ts"
+    ]
+  },
+  "sourceFiles": [
+    {
+      "path": "KURULUM_REHBERI.md",
+      "sizeBytes": 3510,
+      "sha256": "e1a177c54905f8bd214ee4cc99d069ee31e6cb1123743490a5d4c5226b196060"
+    },
+    {
+      "path": "VET_NOT_FORMAT.md",
+      "sizeBytes": 25098,
+      "sha256": "3c5e2179afa29325311bcda96543e6bc285b93fdae79d1f40962d9057167889e"
+    },
+    {
+      "path": "VET_NOT_KURULUM_SKILL.md",
+      "sizeBytes": 10282,
+      "sha256": "817efc4547858b658b426bcd786323e8cfbc8efc419afb0d0bb1128ef436ccf1"
+    },
+    {
+      "path": "index.html",
+      "sizeBytes": 1517,
+      "sha256": "f68f528ef8aeee66591a712c586ca44531b95986b036c5e5fde4e78c7f716aee"
+    },
+    {
+      "path": "metadata.json",
+      "sizeBytes": 326,
+      "sha256": "076e69c3a702b4727e736ca6a03ec9f19138b16a8e9ad515756ff736dc2fb7f1"
+    },
+    {
+      "path": "package.json",
+      "sizeBytes": 1070,
+      "sha256": "bea839712d1bdcb8965d0db8bfa0b0748eddcf1bfaa4eb032635788e09a063cb"
+    },
+    {
+      "path": "scripts/build-standalone.ts",
+      "sizeBytes": 3985,
+      "sha256": "872721312d920d77bf4bb7fa0770051892723fb7ee0c5c0a3317d08bcc2199a1"
+    },
+    {
+      "path": "scripts/build-v363-atlases.ts",
+      "sizeBytes": 47512,
+      "sha256": "82484feb8dbb6d5a7456ea7523153299097779d99644125525568812d267c204"
+    },
+    {
+      "path": "scripts/build-v3631-atlases.ts",
+      "sizeBytes": 24676,
+      "sha256": "3fea49915df8be062c444f9c7fb93266dcd855c451802275f6a44c98ae4d9063"
+    },
+    {
+      "path": "scripts/generate-v36-artifacts.ts",
+      "sizeBytes": 15613,
+      "sha256": "11cfa57ae9e69749e75243cfb62e8be7e82682e12e1df253677daf818f285fb4"
+    },
+    {
+      "path": "scripts/render-cat-bite-lick-video.ts",
+      "sizeBytes": 16857,
+      "sha256": "a92639ae785f3861467ab8da0a189ff74b14a2cc9c68f77781d7e4fb594e2587"
+    },
+    {
+      "path": "scripts/render-cat-daily-tuna-video.ts",
+      "sizeBytes": 17309,
+      "sha256": "e75158401caf9dd7376c163a2b5ec1eb4f9bb5f7dc48f7223bd2059f0bb6d659"
+    },
+    {
+      "path": "scripts/render-cat-door-dash-video.ts",
+      "sizeBytes": 16942,
+      "sha256": "66fdd6213425a90605e2329f6fbaef8b1f9b4832efc1b648b557853718c67ec2"
+    },
+    {
+      "path": "scripts/render-cat-eye-watering-video.ts",
+      "sizeBytes": 16160,
+      "sha256": "d7216ebf8e24ebfc50cc27d69ff6a328048936ad00efc0317b6cae20bb70164b"
+    },
+    {
+      "path": "scripts/render-cat-fall-survival-video.ts",
+      "sizeBytes": 16672,
+      "sha256": "b258b19bbdeaaedb2189feca128dbe3ed64d0b9e227087e98c89596261e7362f"
+    },
+    {
+      "path": "scripts/render-cat-flehmen-response-video.ts",
+      "sizeBytes": 16659,
+      "sha256": "63e83969ff7f59181559453f33a8ee2e8b9bc98c8183d24c4449ded7c97f62c3"
+    },
+    {
+      "path": "scripts/render-cat-head-pressing-video.ts",
+      "sizeBytes": 16305,
+      "sha256": "d8ff26aa18002aa64d47e97caf4092fb9d016f32fa836c02bb40db4554c68617"
+    },
+    {
+      "path": "scripts/render-cat-knows-arrival-video.ts",
+      "sizeBytes": 16395,
+      "sha256": "a045486743a13b9d357ab46fcaf86edb5a89d9eec7d18d0a29d6662b01949b29"
+    },
+    {
+      "path": "scripts/render-cat-leg-rubbing-video.ts",
+      "sizeBytes": 16430,
+      "sha256": "eb20dfc33770d4f351bb29643552f31134a3d15c2eeb91da26506f6536dcbbde"
+    },
+    {
+      "path": "scripts/render-cat-lily-toxic-video.ts",
+      "sizeBytes": 17040,
+      "sha256": "ced3f18752a958ba4d823b4deaa9bd1083a48e6bb62dc2a81a98a0bd22390800"
+    },
+    {
+      "path": "scripts/render-cat-litter-outside-video.ts",
+      "sizeBytes": 16841,
+      "sha256": "769513cec8ffae4ee9f6243791430d40b7133b6531b49bd37f0317b78724e2e0"
+    },
+    {
+      "path": "scripts/render-cat-low-energy-video.ts",
+      "sizeBytes": 16809,
+      "sha256": "7f0134c96bf58fae845054f8f0696282b1b89d30f5b7e9cb7744595a65d6ebe0"
+    },
+    {
+      "path": "scripts/render-cat-nail-trim-video.ts",
+      "sizeBytes": 15851,
+      "sha256": "d42a9724c816b8bd57c41e2b58c5c00608bb34f3fdd10a7bdbc56cdf39cef8db"
+    },
+    {
+      "path": "scripts/render-cat-night-watch-video.ts",
+      "sizeBytes": 16709,
+      "sha256": "5b692ea113681a9ee79377fe8176ec4841e2be7355c23dc9e3cfa78ae1a9eb32"
+    },
+    {
+      "path": "scripts/render-cat-onion-garlic-video.ts",
+      "sizeBytes": 17002,
+      "sha256": "baefdd2b9cb3e2049627d02e8f21216614708f00f95a5993e4ea5b0b37264132"
+    },
+    {
+      "path": "scripts/render-cat-purr-myth-video.ts",
+      "sizeBytes": 16452,
+      "sha256": "fc41e73966f0db42f77018bb084b9f5196e20500755c8dc50175c2fd834c53df"
+    },
+    {
+      "path": "scripts/render-cat-tabby-myth-video.ts",
+      "sizeBytes": 16200,
+      "sha256": "ed99707647b7ef9c1b9418f4972b012afda4d2b3a749bc4a8ab7b60e0c833300"
+    },
+    {
+      "path": "scripts/render-cat-turns-back-video.ts",
+      "sizeBytes": 16485,
+      "sha256": "1dfee92d3b6cc0e50a0035b692df4ecf91203bee7ef746586e58631f74ec8cf8"
+    },
+    {
+      "path": "scripts/render-cat-zoomies-video.ts",
+      "sizeBytes": 16528,
+      "sha256": "d689058b1d840a67f6b0ec435a639139fb7bb6c42c809a00b8455f0c59b2556e"
+    },
+    {
+      "path": "scripts/render-dog-disease-video.ts",
+      "sizeBytes": 17262,
+      "sha256": "954549d117d2653b11a79dfac61f4b7f550c00c44ae4b0936555f8a5a81ea3f6"
+    },
+    {
+      "path": "scripts/render-dog-poop-watch-video.ts",
+      "sizeBytes": 16691,
+      "sha256": "62339d6590eb42df71913cc5a2be0c56a65b9e7319b371f471bac58659309361"
+    },
+    {
+      "path": "scripts/render-v33-visual-audit.ts",
+      "sizeBytes": 10615,
+      "sha256": "7585b317e19f9770bfd8218d363d3c019c1c30256458a21764e65d3be1777c68"
+    },
+    {
+      "path": "scripts/render-v331-regression.ts",
+      "sizeBytes": 12268,
+      "sha256": "a483933bd55d3bce17b232b3cc999cca318eaa73470e9da7b95be0db79663c99"
+    },
+    {
+      "path": "scripts/render-v34-regression.ts",
+      "sizeBytes": 17902,
+      "sha256": "b5e83d99a1a25e90584968ee74d9450034f8780e6916d111455922ae8373c8db"
+    },
+    {
+      "path": "scripts/render-v35-regression.ts",
+      "sizeBytes": 28665,
+      "sha256": "d4a2aaff239b14ecc128a354a8162d5954a0ac189705817cdab0d40d4e38f276"
+    },
+    {
+      "path": "scripts/render-v361-artifacts.ts",
+      "sizeBytes": 40706,
+      "sha256": "b540dcad7a05a27d181c0f78aa4ea1fc7806ff2c3ccc07dca6e9387241f941e8"
+    },
+    {
+      "path": "scripts/render-v362-artifacts.ts",
+      "sizeBytes": 38896,
+      "sha256": "ed20fbd7414600890745882981ccea5704fd6fd3c7ed3ca821f60b09f32d58d6"
+    },
+    {
+      "path": "scripts/render-v363-prototype.ts",
+      "sizeBytes": 33432,
+      "sha256": "f856178afee8c62343deae71b3e4e7cbc205c73b9296f8b8188af9d44e2b6c4d"
+    },
+    {
+      "path": "scripts/render-v3631-artifacts.ts",
+      "sizeBytes": 74510,
+      "sha256": "31b427ec7e815f1378f4b4252c8fa646bb07f64f9f49400f61a541035b1dd640"
+    },
+    {
+      "path": "scripts/verify-v33-frames.ts",
+      "sizeBytes": 8246,
+      "sha256": "eaf224ff5e3082b9e4c37ece4419e03c3799f3f621f212fc6d33dc18041884e0"
+    },
+    {
+      "path": "src/App.tsx",
+      "sizeBytes": 97137,
+      "sha256": "dd3d07ee5b41c804fd5c96c671bed2d8614899ae1551dc7b4307f301bdfe5d6b"
+    },
+    {
+      "path": "src/assets/images/v3631_cat_facial_layers_1796573046374.jpg",
+      "sizeBytes": 296134,
+      "sha256": "bdbf12673d15b546a919a6af172daa3c8ba8c58cd1e7fd70c248e273c612c207"
+    },
+    {
+      "path": "src/assets/images/v3631_owner_hands_1796573045304.jpg",
+      "sizeBytes": 321878,
+      "sha256": "ca42e6056af932136610cd3302342439e77d0c2f60eba6e3f59442c7cb012cff"
+    },
+    {
+      "path": "src/assets/images/v363_cat_parts_1796571292429.jpg",
+      "sizeBytes": 416921,
+      "sha256": "e3a45a85e4ebccfe1e9afb025db7d4fed967e2c9983507120344bec3b63d8f97"
+    },
+    {
+      "path": "src/assets/images/v363_owner_expressions_1796571289903.jpg",
+      "sizeBytes": 628085,
+      "sha256": "dd83dd4d4df80e963ae878ab15393fbdab521c597dcd5e496e0b758f3c91e50e"
+    },
+    {
+      "path": "src/assets/images/v363_owner_parts_1796571286184.jpg",
+      "sizeBytes": 445727,
+      "sha256": "ad65142978b7f3d9091f7fed5fb6c6e98de7ebcfc6449e0b2d7e5aadf9e940d6"
+    },
+    {
+      "path": "src/assets/images/v363_owner_turnaround_1796571283346.jpg",
+      "sizeBytes": 435406,
+      "sha256": "8578ee49e052d316ae9611827c05ede84fdda66ea8a1c10236d2e29f9016507d"
+    },
+    {
+      "path": "src/characters/animations/actingEngine.ts",
+      "sizeBytes": 17041,
+      "sha256": "af7166a200d652e0ec75538e8356435dabf9bebe6ef3bae81027a73b4fb39df9"
+    },
+    {
+      "path": "src/characters/expressions/expressionSystem.ts",
+      "sizeBytes": 9477,
+      "sha256": "6b7983168d2835864c938f1708be3dcc07e7818ea4362df754c6c5ffd3ad4aa2"
+    },
+    {
+      "path": "src/characters/geometry/animalAnatomyGeometry.ts",
+      "sizeBytes": 67685,
+      "sha256": "eacc5c92caca55d7f7f591896c8810568feb47e8706028bb172f04bb50808fe5"
+    },
+    {
+      "path": "src/characters/geometry/characterGeometryEngine.ts",
+      "sizeBytes": 10893,
+      "sha256": "76e72b79a1e6230bd56566ef46abf11bbfe4c130141024be19f0a16ea2503f79"
+    },
+    {
+      "path": "src/characters/geometry/characterProportionValidator.ts",
+      "sizeBytes": 6477,
+      "sha256": "813262cdb2e82ae85a904689d11cc8d99e0251c22242253981a17525ce72bcd9"
+    },
+    {
+      "path": "src/characters/geometry/humanAnatomyGeometry.ts",
+      "sizeBytes": 56713,
+      "sha256": "d03c6c47942dbea3aa5dc45cfcb2097060182430b5b8fac118b3fb7cf0dc998b"
+    },
+    {
+      "path": "src/characters/geometry/organicLimbRenderer.ts",
+      "sizeBytes": 21803,
+      "sha256": "784219650f37083c98320673c3eb70f805d214381444af63b7a6300d26437283"
+    },
+    {
+      "path": "src/characters/index.ts",
+      "sizeBytes": 2533,
+      "sha256": "46dbb489cd9b5c16ae669b364eeb2b6f2fb90508964027fe5f5d52bebbecd4a7"
+    },
+    {
+      "path": "src/characters/interactions/characterAnchors.ts",
+      "sizeBytes": 1352,
+      "sha256": "2724a4468f7ceaf7610df627ead940995586313f11d52d6b85312629f0010875"
+    },
+    {
+      "path": "src/characters/materials/materialSystem.ts",
+      "sizeBytes": 6715,
+      "sha256": "44108de687e3ed27a3618be1eefee60b262783548c3b7ff9a90724f57277021e"
+    },
+    {
+      "path": "src/characters/registry/characterRegistry.ts",
+      "sizeBytes": 17480,
+      "sha256": "f92aa8c742f1ab7c80712fb44e2893cc341aee5f3543b3ba8624c02ac433f6bc"
+    },
+    {
+      "path": "src/characters/renderers/catRenderer.ts",
+      "sizeBytes": 28912,
+      "sha256": "7bc903ff87d2afe4aba19158520e71acef9257f2863eec22a4b2178732a196b6"
+    },
+    {
+      "path": "src/characters/renderers/dogRenderer.ts",
+      "sizeBytes": 24188,
+      "sha256": "8b2ab21b475649490390dbbb084a1f49d702d650277ef0a2d50d140179eb9ceb"
+    },
+    {
+      "path": "src/characters/renderers/eyeRenderer.ts",
+      "sizeBytes": 9817,
+      "sha256": "410b7f7e09aea27713a051d8b011167f6a82f251ec71ac3f9286862fb256b166"
+    },
+    {
+      "path": "src/characters/renderers/hairAndFurRenderer.ts",
+      "sizeBytes": 6840,
+      "sha256": "d5a4b78807428d244278cff361c8768f2eca4ed78c650590358b332256be0518"
+    },
+    {
+      "path": "src/characters/renderers/humanRenderers.ts",
+      "sizeBytes": 31856,
+      "sha256": "6bd6aec5b89301a6d62fd36d05a81a1e64007bebfc712802a8aa787b0d52379e"
+    },
+    {
+      "path": "src/characters/spriteRig/catFacialRig.ts",
+      "sizeBytes": 16447,
+      "sha256": "8d74b5a687d29a228ea86f40176de05b32dfdeb9e137af8c4e44ae7691bbf910"
+    },
+    {
+      "path": "src/characters/spriteRig/hybridCharacterRenderer.ts",
+      "sizeBytes": 35840,
+      "sha256": "e2c4c00d7a685f40c41d4212a106b7a1562e79a3a49b4a934d12a1b49e729488"
+    },
+    {
+      "path": "src/characters/spriteRig/index.ts",
+      "sizeBytes": 418,
+      "sha256": "5cf9fe04472324fc3a6f2e49df9327a8d8a69bbb0614aff533c1f8a1df8a5052"
+    },
+    {
+      "path": "src/characters/spriteRig/locomotionEngine.ts",
+      "sizeBytes": 9565,
+      "sha256": "3793df8dc373fc0c11f792fc76a95243e184c4b7730a25a5c33116e5f2a24745"
+    },
+    {
+      "path": "src/characters/spriteRig/meshDeformationEngine.ts",
+      "sizeBytes": 10235,
+      "sha256": "3348b5a75a8215496bb35e4f086332b349cb69a12d1477935441783f7731f832"
+    },
+    {
+      "path": "src/characters/spriteRig/poseTransitionEngine.ts",
+      "sizeBytes": 2871,
+      "sha256": "99e9ab5fa2e0c4d7e995fe5e58602e8d424245c5b96b6798534d4e83230b6253"
+    },
+    {
+      "path": "src/characters/spriteRig/seamlessJointRenderer.ts",
+      "sizeBytes": 35934,
+      "sha256": "8e270c182b85bf3f09f1368190cf8e6b6a312071429f1e05280f849e54e6635f"
+    },
+    {
+      "path": "src/characters/spriteRig/skeletalRigEngine.ts",
+      "sizeBytes": 10986,
+      "sha256": "0f8ecd40282bef299853defa020d609123cfa02ef7775d46706672f9ca0444ec"
+    },
+    {
+      "path": "src/characters/spriteRig/spriteAssetManager.ts",
+      "sizeBytes": 3274,
+      "sha256": "c0471132a850adbe832358447b2a7c17ca465196a4582e47bcbd09ef17ed5b8d"
+    },
+    {
+      "path": "src/characters/spriteRig/types.ts",
+      "sizeBytes": 6610,
+      "sha256": "8806210aef6296712ccaaae5a93625a39fcb35657706e5da01c13939828518ac"
+    },
+    {
+      "path": "src/components/CharacterLibraryPanel.tsx",
+      "sizeBytes": 18143,
+      "sha256": "5ccb435ca2f2c7eb34e13b5992bdfebff4452a8cd9b17b76b5fde5e0736f6a4a"
+    },
+    {
+      "path": "src/components/ContentManagementPanel.tsx",
+      "sizeBytes": 44084,
+      "sha256": "3867e676bf82c741b4c70af404867d290335a212f4af33c96b6728c8ecd3aa78"
+    },
+    {
+      "path": "src/components/V37ExperimentalControlPanel.tsx",
+      "sizeBytes": 9096,
+      "sha256": "783136afadf3ab5bd68bbd2f6993050b7967d019d79ab395c88d5dae47698731"
+    },
+    {
+      "path": "src/components/VoiceQualityGatePanel.tsx",
+      "sizeBytes": 32009,
+      "sha256": "d4711fcd145b18ec848ae4a1618c52776d7e65e8ed63b593031d1f2e2179e471"
+    },
+    {
+      "path": "src/engine/alignmentEngine.ts",
+      "sizeBytes": 19010,
+      "sha256": "b94f72f3d5f93e51d110d19d74f0682f20fd3ef3ff4e2cbb8b5f870db53e2702"
+    },
+    {
+      "path": "src/engine/audioMixingEngine.ts",
+      "sizeBytes": 17883,
+      "sha256": "6b50eee7dde43199600b802dea563372c58f9967d1df50e93ec914adf6ff69d2"
+    },
+    {
+      "path": "src/engine/bathroomRenderer.ts",
+      "sizeBytes": 69426,
+      "sha256": "1a4ddc739ce6d5caf906e1ef392e281887f689e2adfff38f748eca6f495c33d2"
+    },
+    {
+      "path": "src/engine/brandIcons.ts",
+      "sizeBytes": 9704,
+      "sha256": "5826f3c2b2c61b6a6c0766fbda53d86a69a055b8fed8adabaaf0270065d13596"
+    },
+    {
+      "path": "src/engine/brandPalette.ts",
+      "sizeBytes": 1683,
+      "sha256": "330bedcde205f6368200e5799df6c9abdb0db850b7252a1a6e4293903dd25135"
+    },
+    {
+      "path": "src/engine/cameraEngine.ts",
+      "sizeBytes": 10040,
+      "sha256": "fca485cd32c7a61ae774835be3ac5344cf79c0c62a452cd741669b410ca41910"
+    },
+    {
+      "path": "src/engine/canvasRenderer.ts",
+      "sizeBytes": 101971,
+      "sha256": "ad9bc9d835b418c769676f6ebd3a467c284a7dc52331105b02bcf2485943a4ac"
+    },
+    {
+      "path": "src/engine/catAdoptionRenderer.ts",
+      "sizeBytes": 37536,
+      "sha256": "bcab7655e7195d4c7303860807f2204ea3363a71fe4744ee194c962babe2b2a2"
+    },
+    {
+      "path": "src/engine/catBiteLickRenderer.ts",
+      "sizeBytes": 33069,
+      "sha256": "746eb1cf51bdb8a9c8c7b549c0e4e0c637a40466d14f39877d58e53288691f47"
+    },
+    {
+      "path": "src/engine/catDailyTunaRenderer.ts",
+      "sizeBytes": 29279,
+      "sha256": "67e18dfb3dd72b4c429369352329b56dbc08e958a1649b98efce52bfaf0cfe8e"
+    },
+    {
+      "path": "src/engine/catDoorDashRenderer.ts",
+      "sizeBytes": 31144,
+      "sha256": "d04c094be8c60139343a10d75878afa0a85ff765931140dbf21c0bc6fc10fb98"
+    },
+    {
+      "path": "src/engine/catEyeWateringRenderer.ts",
+      "sizeBytes": 36285,
+      "sha256": "af756858d1417ef95d0c218bc9a02c34b98d047b3c4a7745d041888e369b2906"
+    },
+    {
+      "path": "src/engine/catFallSurvivalRenderer.ts",
+      "sizeBytes": 36900,
+      "sha256": "ea5073baaf620499ade86788b406f2eb6101dade510062792519c6e9f078cd62"
+    },
+    {
+      "path": "src/engine/catFeedingRenderer.ts",
+      "sizeBytes": 39607,
+      "sha256": "aba4f43b2a90ae018d98516be6952b47b4b5dfde72f39394f4a7daf1bca44133"
+    },
+    {
+      "path": "src/engine/catFlehmenResponseRenderer.ts",
+      "sizeBytes": 32099,
+      "sha256": "bb33e3373f4bddad86d45458950188724a89baafbf2dcb73803a1366213fa021"
+    },
+    {
+      "path": "src/engine/catHeadPressingRenderer.ts",
+      "sizeBytes": 36362,
+      "sha256": "29982b9789f7806138516d30c42b3c60ba564c0b99fab99c16218505870d416d"
+    },
+    {
+      "path": "src/engine/catKnowsArrivalRenderer.ts",
+      "sizeBytes": 28570,
+      "sha256": "21e9ec86dacb1a7dca00eb5026582560b4b47408512c0f2153fdb1de64581300"
+    },
+    {
+      "path": "src/engine/catLegRubbingRenderer.ts",
+      "sizeBytes": 41136,
+      "sha256": "e512a9b5278c18e3fd1c4f4352b50a0ec5ee39670025ae083e18b919edb4ac1c"
+    },
+    {
+      "path": "src/engine/catLilyToxicRenderer.ts",
+      "sizeBytes": 36406,
+      "sha256": "9afc95ebbcedde142e3bc30fc746ba7dc67146f7524455708d2ccc7ca97a673e"
+    },
+    {
+      "path": "src/engine/catLitterOutsideRenderer.ts",
+      "sizeBytes": 29484,
+      "sha256": "ca10c591aaa0a9f47f085f0a532653d2e17a89bf2fb2ac81a899cd3108423b7c"
+    },
+    {
+      "path": "src/engine/catLoveSignsRenderer.ts",
+      "sizeBytes": 36472,
+      "sha256": "da5fcf04dcd7f751ef0d49ce5d9547dbc71129546a88fe7441174bf27b3be71d"
+    },
+    {
+      "path": "src/engine/catLowEnergyRenderer.ts",
+      "sizeBytes": 28111,
+      "sha256": "fa7f3e422a3f379610c2622dcf669b8a1fe5507f4bf51193ae2fc0b7b635da39"
+    },
+    {
+      "path": "src/engine/catNailTrimRenderer.ts",
+      "sizeBytes": 30757,
+      "sha256": "9c3537ff9053e6e4ae77685094268d3e2d4a9c41bb2a188a43735b96e8479414"
+    },
+    {
+      "path": "src/engine/catNightWatchRenderer.ts",
+      "sizeBytes": 39735,
+      "sha256": "47cb84d1f7c5bc4e79fbb265a07801bb799afca81e7748107d3204a8996f4a41"
+    },
+    {
+      "path": "src/engine/catOnionGarlicRenderer.ts",
+      "sizeBytes": 33945,
+      "sha256": "f291b972d7d5d2beed67add3dd7e0df4627b92a78e9b11aaeb722a83885b932f"
+    },
+    {
+      "path": "src/engine/catPostMealVomitRenderer.ts",
+      "sizeBytes": 40217,
+      "sha256": "22dbb12389e042deda45732a62e0e45cab873009c96d6f7900df7a5786bd9b31"
+    },
+    {
+      "path": "src/engine/catPurrMythRenderer.ts",
+      "sizeBytes": 33554,
+      "sha256": "c050f50c2a9dc8dc5147342bb3174d046856fea2e3513a176ee7046b92356295"
+    },
+    {
+      "path": "src/engine/catTabbyMythRenderer.ts",
+      "sizeBytes": 42059,
+      "sha256": "83e4ba7bf37003bdb0a6fb4de92403b3f5e9f44c1aabe87505c9086a899d4adc"
+    },
+    {
+      "path": "src/engine/catTurnsBackRenderer.ts",
+      "sizeBytes": 25931,
+      "sha256": "8300c057f90102fd11347f4072395fe0a33202a2fb9b785cee2ef87a6cdd8465"
+    },
+    {
+      "path": "src/engine/catZoomiesRenderer.ts",
+      "sizeBytes": 36703,
+      "sha256": "4ea3c56f20fcbf9c68e24c6b672cd23473a3c8cd686b0b78778eadd0c634067b"
+    },
+    {
+      "path": "src/engine/contentIntelligenceEngine.ts",
+      "sizeBytes": 40719,
+      "sha256": "282484131a8e0c5f5b6d3a2211db19c4c2ce321df5bdf349a3a9363974a93727"
+    },
+    {
+      "path": "src/engine/dogDiseaseRenderer.ts",
+      "sizeBytes": 43335,
+      "sha256": "3f0c302eb034bdc06487b4d8c2ea328debc3c87725244156c911aeca90d1f584"
+    },
+    {
+      "path": "src/engine/dogHeadTiltRenderer.ts",
+      "sizeBytes": 28925,
+      "sha256": "74577a0a0023b042be433abe3ca348075f427f033aa1c78e02ad7cd5e27f81ce"
+    },
+    {
+      "path": "src/engine/dogPoopWatchRenderer.ts",
+      "sizeBytes": 51199,
+      "sha256": "6120b33e7dcd6476ee17a86cf6b0e4b4c6bf08d3d201067b7869dc823e1f200b"
+    },
+    {
+      "path": "src/engine/dogRig.ts",
+      "sizeBytes": 26063,
+      "sha256": "d6a706ad216bed269f6ce96d1d50ff5636a610c41e45628a05aae0c227ad4ce9"
+    },
+    {
+      "path": "src/engine/environmentAssets.ts",
+      "sizeBytes": 55542,
+      "sha256": "ec28cbc402848e502731fc8254fb8bec993dc0b3bf4621ae7294dc1f05903b8b"
+    },
+    {
+      "path": "src/engine/fontCatalog.ts",
+      "sizeBytes": 6291,
+      "sha256": "d80809b182bea3e68f04ab147c1060e3be9c75845af4a897709e112cd29b5b08"
+    },
+    {
+      "path": "src/engine/hookEngine.ts",
+      "sizeBytes": 5550,
+      "sha256": "3beb5184e3c0ed9ccfdd0fd0426636a09b7d55d61559bce1eee3c932052ecd5f"
+    },
+    {
+      "path": "src/engine/interactionPhysics.ts",
+      "sizeBytes": 13485,
+      "sha256": "ce7e02bec8bd5ef9f20eb13b1703826b92b4694b4d86bf5956112745f456cf5f"
+    },
+    {
+      "path": "src/engine/loopEngine.ts",
+      "sizeBytes": 2124,
+      "sha256": "6e7195c56b100a02720c87fad66e2afe20cbec77422a4dd62ea501bc1cbe9cc4"
+    },
+    {
+      "path": "src/engine/masterTimelineEngine.ts",
+      "sizeBytes": 25814,
+      "sha256": "4095675b0bd8586a651f23bd0d23e8b3254ae27899d7440c12c8986ff0470515"
+    },
+    {
+      "path": "src/engine/motionEngine.ts",
+      "sizeBytes": 69999,
+      "sha256": "96250847883968be306a2f9f35c02452afe182bea43d2017eb4dd79d258a51d9"
+    },
+    {
+      "path": "src/engine/mp4Exporter.ts",
+      "sizeBytes": 8114,
+      "sha256": "e4e017c6318256de210118381bcebe3e61c909e5b86c6167f51f581d1b413a9f"
+    },
+    {
+      "path": "src/engine/qualityControlEngine.ts",
+      "sizeBytes": 19525,
+      "sha256": "b419a134e1cc5f63a9b963ec1ac0deac29819c3f824ad91d3fb39f00fe3dd803"
+    },
+    {
+      "path": "src/engine/retentionEngine.ts",
+      "sizeBytes": 2903,
+      "sha256": "dde52e22d62567031e0e912936a66f09fae4a8483e6f1ae2c79f2bbae4f52acd"
+    },
+    {
+      "path": "src/engine/sceneCompositionEngine.ts",
+      "sizeBytes": 2438,
+      "sha256": "1fbbaa9eba5f3d21170ec8b45b3752122fb0a4e0e5fcc6164b10e47cf8e682c9"
+    },
+    {
+      "path": "src/engine/scientificGraphics.ts",
+      "sizeBytes": 25122,
+      "sha256": "f50c9dbe4f54484fc6164525a75797f7d7cb2be60ce4d652cf9aa2da69020229"
+    },
+    {
+      "path": "src/engine/sfxAndMusic.ts",
+      "sizeBytes": 38251,
+      "sha256": "ba75dfb0323c3abf5a856ab92a4e5431227a127402a1d1adb5a5abee01b3c62c"
+    },
+    {
+      "path": "src/engine/soundDesignEngine.ts",
+      "sizeBytes": 2924,
+      "sha256": "8c56698aa6d7a0501d8cc5ead649a557ad5d4e63e9a60e4eb579d858d7383b0b"
+    },
+    {
+      "path": "src/engine/standaloneBuilder.ts",
+      "sizeBytes": 102977,
+      "sha256": "596021f55b8a9185fe22a47a71475c4ad97383d30190b3c84d40608dd74263de"
+    },
+    {
+      "path": "src/engine/storyEngine.ts",
+      "sizeBytes": 12645,
+      "sha256": "634e62ab8dd50b3704fa60173d8ac7a5e2afd76de04bbf0dce31bd5e79cc6c93"
+    },
+    {
+      "path": "src/engine/storytellingEngine.ts",
+      "sizeBytes": 23387,
+      "sha256": "7e1bf938c6332aa49e3c86b038000a4d6feb3ece5e78e0aa6a6bcec020b07ee3"
+    },
+    {
+      "path": "src/engine/subtitleEngine.ts",
+      "sizeBytes": 24214,
+      "sha256": "44363a17b5a6b580e905b14cbee0a15e38a5ad354bdcbc0aa69add0a93ef9dfd"
+    },
+    {
+      "path": "src/engine/timelineData.ts",
+      "sizeBytes": 247485,
+      "sha256": "417a2657bbfd8526b1c39c4f5515e3d673a7531055455f5d270c63f3f68fc09f"
+    },
+    {
+      "path": "src/engine/turkishTextNormalizer.ts",
+      "sizeBytes": 8051,
+      "sha256": "e857c3f302c08abb12a4caf6a7cf30c36424523a2325a5a9b0151bcc9f97fea7"
+    },
+    {
+      "path": "src/engine/types.ts",
+      "sizeBytes": 15518,
+      "sha256": "abed40e29c827e8198a7f2ad3ef5ef3e04b6aafc338ecbc8be59fcfb2d50c322"
+    },
+    {
+      "path": "src/engine/v36TopicPlans.ts",
+      "sizeBytes": 119087,
+      "sha256": "f8942a2e4102300983837d4839b5f98e2d8b05e760d8281092e5eb4ca4770b89"
+    },
+    {
+      "path": "src/engine/vetNotPreset.ts",
+      "sizeBytes": 5649,
+      "sha256": "1bb9868d6c1ed8cdc1ea2ad4fccb45b665e112c35f290cb60b14284e0f7662ac"
+    },
+    {
+      "path": "src/engine/visualStyleEngine.ts",
+      "sizeBytes": 13771,
+      "sha256": "e7faf3b61a465aa74a265d96911c64fda42b26b84f8cd6cc211720ee32be877e"
+    },
+    {
+      "path": "src/experimental/v37Experimental.test.ts",
+      "sizeBytes": 10578,
+      "sha256": "2f106ee66dfc05879e5a150ba2d8bb21736d47865529605480974058734bc10b"
+    },
+    {
+      "path": "src/experimental/v37ExperimentalRules.ts",
+      "sizeBytes": 14883,
+      "sha256": "e94e52cd3c0c6fd01222b12b9f067c1880a112a67a3117185671eb343b7b22f3"
+    },
+    {
+      "path": "src/experimental/v37ExperimentalStore.ts",
+      "sizeBytes": 6894,
+      "sha256": "d77e3c2bd0f240637ce3360525b419a2c40d411a6bccd732465c27647c3670c2"
+    },
+    {
+      "path": "src/experimental/v37ExperimentalTypes.ts",
+      "sizeBytes": 2695,
+      "sha256": "fcbba06c6dc46e3ac57c8503d5ff82985f8065259edc3424992f870644f11783"
+    },
+    {
+      "path": "src/formats/fastShortFormat.test.ts",
+      "sizeBytes": 2811,
+      "sha256": "a2fc02ed8de37875eb5ab437f756cacbb11edac62fd50b74595d258feca690a4"
+    },
+    {
+      "path": "src/formats/fastShortFormat.ts",
+      "sizeBytes": 10429,
+      "sha256": "4a52bbd7b2039c67686e639085d73cd78489b9b0af100ce6177c9303e0ac9b0c"
+    },
+    {
+      "path": "src/index.css",
+      "sizeBytes": 317,
+      "sha256": "1da3b81da303600d4fbbf9ef60f18b89fd5b8da9aa2374fcddda2466ad4ec197"
+    },
+    {
+      "path": "src/main.tsx",
+      "sizeBytes": 159,
+      "sha256": "30d02ee59cb6576973dea4368093b2dcae692a40668f288fdbc66a114873fcd3"
+    },
+    {
+      "path": "src/script/scriptGate.test.ts",
+      "sizeBytes": 7643,
+      "sha256": "afbefd65f6653b92b3e73d4e52392c5bb33b4f9fd049d85e89a013f83e305228"
+    },
+    {
+      "path": "src/script/scriptGate.ts",
+      "sizeBytes": 9700,
+      "sha256": "eb9bbcff2376a68e6cc6ffde514308cf60c8bc6102423379a00b72b447ef6e34"
+    },
+    {
+      "path": "src/script/scriptReview.ts",
+      "sizeBytes": 14594,
+      "sha256": "b322f77dee46bf5545b9feb815e9c470c611b7029b34be96a76a8ab9557ad05e"
+    },
+    {
+      "path": "src/script/transcriptCheck.ts",
+      "sizeBytes": 5216,
+      "sha256": "efba0489e03e5cb4248498da456d0ac3c325ddc5b78ce42c57776f349d0127cc"
+    },
+    {
+      "path": "src/script/voiceGuard.ts",
+      "sizeBytes": 7177,
+      "sha256": "5b6945e934f6e99d3f7ef0e4c7110db5e2b6da75f45dabc679f74221319a8544"
+    },
+    {
+      "path": "tsconfig.json",
+      "sizeBytes": 574,
+      "sha256": "ea903fb6b9b172ac2ac0dae5281cb79bfa3b0364d63392932072650ddc82b2fe"
+    },
+    {
+      "path": "vite.config.ts",
+      "sizeBytes": 1476,
+      "sha256": "5c317b39e41ca016ab32286f970e72d6a20a8df2f7db81ac61e661a7d3e4760d"
+    }
+  ],
+  "audioAssets": [
+    {
+      "path": "public/assets/aistudio/ElevenLabs_2026-12-04T15_23_59_Zuhal_-_Turkish_Narrator_pvc_s50_sim75_v4_3fce0a37.mp3",
+      "sizeBytes": 829031,
+      "sha256": "3fce0a374bc02fa3a6b509b30298651fa66821ec268ea68753b263aa422cd3d5"
+    },
+    {
+      "path": "public/assets/aistudio/ElevenLabs_2026-12-05T06_08_45_Zuhal_-_Turkish_Narrator_pvc_s50_sim75_v4_686dc5d8.mp3",
+      "sizeBytes": 707405,
+      "sha256": "686dc5d831ccff4749e1ea12b096e686429bce26b2ab3ae77bc858a4f9c035b0"
+    },
+    {
+      "path": "public/assets/aistudio/ElevenLabs_2026-12-05T06_37_20_Zuhal_-_Turkish_Narrator_pvc_s50_sim75_v4_fb7681c1.mp3",
+      "sizeBytes": 778040,
+      "sha256": "fb7681c1b0e1dd33fc7806052f9847bccba62397ca5a1e0f21f3e7c3082ebf14"
+    },
+    {
+      "path": "public/assets/aistudio/ElevenLabs_2026-12-05T15_21_10_Zuhal_-_Turkish_Narrator_pvc_s50_sim75_v4_54684f3a.mp3",
+      "sizeBytes": 642203,
+      "sha256": "54684f3a6f64f2078b0c73bb61254c04f46d00bfee60eb897bf26142094d858e"
+    },
+    {
+      "path": "public/assets/aistudio/ElevenLabs_2026-12-06T16_43_17_Zuhal_-_Turkish_Narrator_pvc_s50_sim75_v4_784ae255.mp3",
+      "sizeBytes": 708659,
+      "sha256": "784ae255b5c64ca4c4ff43415d688cd64467ea9f837ff83c7f9d57c812744d67"
+    },
+    {
+      "path": "public/assets/aistudio/ElevenLabs_2026-12-06T17_57_29_Zuhal_-_Turkish_Narrator_pvc_s50_sim75_v4_995fc795.mp3",
+      "sizeBytes": 622977,
+      "sha256": "995fc795e6b64cca9d182936970a6fa93e121eee75eb28be9449380fedfad9ae"
+    },
+    {
+      "path": "public/assets/aistudio/ElevenLabs_2026-12-07T10_43_41_Zuhal_-_Turkish_Narrator_pvc_s50_sim75_v4_743f2663.mp3",
+      "sizeBytes": 395190,
+      "sha256": "743f2663965d1ca20abd7c1542f4ef269abdad4b5e8ea16056714e63a33ac790"
+    },
+    {
+      "path": "public/assets/aistudio/ElevenLabs_2026-12-09T09_31_19_Zuhal_-_Turkish_Narrator_pvc_s50_sim75_v4_7934f79a.mp3",
+      "sizeBytes": 566553,
+      "sha256": "7934f79ad46cfbdc2da31a38bb320cf395a374412b5cd58e7416fad9f80daf98"
+    },
+    {
+      "path": "public/assets/aistudio/ElevenLabs_2026-12-09T11_05_31_Zuhal_-_Turkish_Narrator_pvc_s50_sim75_v4_357a3c53.mp3",
+      "sizeBytes": 584525,
+      "sha256": "357a3c531eacda061149c668b3cfe0a9131fca245f3323334d42ff44b3077dad"
+    },
+    {
+      "path": "public/assets/aistudio/ElevenLabs_2026-12-09T13_06_58_Zuhal_-_Turkish_Narrator_pvc_s50_sim75_v4_d5501768.mp3",
+      "sizeBytes": 446181,
+      "sha256": "d55017685d57b6060d83f417601968cf090a0ca63cfb06c949a244a64f4f8439"
+    },
+    {
+      "path": "public/assets/aistudio/ElevenLabs_2026-12-10T10_36_21_Zuhal_-_Turkish_Narrator_pvc_s50_sim75_v4_e70ddf16.mp3",
+      "sizeBytes": 567807,
+      "sha256": "e70ddf161803792656fb91303a995b24209da824cd695d85c7bbb5703ca01104"
+    },
+    {
+      "path": "public/assets/aistudio/ElevenLabs_2026-12-10T14_00_31_Zuhal_-_Turkish_Narrator_pvc_s50_sim75_v4_12e2a65b.mp3",
+      "sizeBytes": 703643,
+      "sha256": "12e2a65b083ae14c4050f0b359eda31c97f848e81f414a6ed36764e7f759e16b"
+    },
+    {
+      "path": "public/assets/aistudio/ElevenLabs_2026-12-11T09_47_41_Zuhal_-_Turkish_Narrator_pvc_s50_sim75_v4_19f47513.mp3",
+      "sizeBytes": 620470,
+      "sha256": "19f47513a5c67cb85fe666bc14971e25702929af3f0231ff17837829622cffee"
+    },
+    {
+      "path": "public/assets/aistudio/ElevenLabs_2026-12-12T08_24_06_Zuhal_-_Turkish_Narrator_pvc_s50_sim75_v4_a3fee27d.mp3",
+      "sizeBytes": 639696,
+      "sha256": "a3fee27d1a9721844319db6fc6c161403b640363d7b77b9078c612eaaa22328d"
+    },
+    {
+      "path": "public/assets/aistudio/ElevenLabs_2026-12-12T08_54_33_Zuhal_-_Turkish_Narrator_pvc_s50_sim75_v4_93ab6d72.mp3",
+      "sizeBytes": 583271,
+      "sha256": "93ab6d72f351883256fd875211c2addfdd9159bca74937085073e376c71a86ae"
+    },
+    {
+      "path": "public/assets/aistudio/ElevenLabs_2026-12-12T09_36_58_Zuhal_-_Turkish_Narrator_pvc_s50_sim75_v4_df7d6607.mp3",
+      "sizeBytes": 661430,
+      "sha256": "df7d6607cbe2fc7c8ed9262799912c05fa54ca491ad2f55b5de7981384bdccbf"
+    },
+    {
+      "path": "public/assets/aistudio/ElevenLabs_2026-12-13T18_47_33_Zuhal_-_Turkish_Narrator_pvc_s50_sim75_v4_d9a70f1b.mp3",
+      "sizeBytes": 650981,
+      "sha256": "d9a70f1bd3171ae74e088fa0e1f8894f9dea266922a5b210574b468a99612032"
+    },
+    {
+      "path": "public/assets/aistudio/ElevenLabs_2026-12-14T13_41_58_Zuhal_-_Turkish_Narrator_pvc_s50_sim75_v4_9525f361.mp3",
+      "sizeBytes": 429880,
+      "sha256": "9525f361a9a9960279b17b3aefe49d33803adbd47c8a687d9c5d9887ddccfb22"
+    },
+    {
+      "path": "public/assets/aistudio/ElevenLabs_2026-12-14T13_48_38_Zuhal_-_Turkish_Narrator_pvc_s50_sim75_v4_b879b03b.mp3",
+      "sizeBytes": 392682,
+      "sha256": "b879b03b89f37dae9ce06da228bab8bad690f1a522ea88a11e263299c4175f04"
+    },
+    {
+      "path": "public/assets/aistudio/ElevenLabs_2026-12-16T06_43_36_Zuhal_-_Turkish_Narrator_pvc_s50_sim75_v4_67bc29bc.mp3",
+      "sizeBytes": 703643,
+      "sha256": "67bc29bc3f3cccf05965f03cbfee8585ddf58aff1d18e4cac924e6242327a742"
+    },
+    {
+      "path": "public/assets/aistudio/ElevenLabs_2026-12-16T07_36_03_Zuhal_-_Turkish_Narrator_pvc_s50_sim75_v4_bf79ca6d.mp3",
+      "sizeBytes": 680656,
+      "sha256": "bf79ca6d0503bb376a85134bebbf2c1800aafaf465e26155f70fe97b0dff3ca2"
+    },
+    {
+      "path": "public/assets/aistudio/ElevenLabs_2026-12-17T06_29_03_Zuhal_-_Turkish_Narrator_pvc_s50_sim75_v4_05c60d70.mp3",
+      "sizeBytes": 473348,
+      "sha256": "05c60d70bce5bd281b4ec5f58b0aeeda67ffdfe94cbca1996159d0d7de9a5aa4"
+    },
+    {
+      "path": "public/assets/aistudio/ElevenLabs_2026-12-17T13_36_27_Zuhal_-_Turkish_Narrator_pvc_s50_sim75_v4_e3182ab2.mp3",
+      "sizeBytes": 429880,
+      "sha256": "e3182ab25dda89c2af7599272e129130e11464862bdf048f458c454acd7ade49"
+    },
+    {
+      "path": "public/assets/aistudio/ElevenLabs_2026-12-17T16_09_15_Zuhal_-_Turkish_Narrator_pvc_s50_sim75_v4_a66f7c6d.mp3",
+      "sizeBytes": 395190,
+      "sha256": "a66f7c6d760ed438183a83fcae573a782c9018eada98cbcd93d38505f1a4df85"
+    },
+    {
+      "path": "public/assets/aistudio/ElevenLabs_2026-12-18T07_08_31_Zuhal_-_Turkish_Narrator_pvc_s50_sim75_v4_60b13a83.mp3",
+      "sizeBytes": 653906,
+      "sha256": "60b13a8359a5e315427e12e397c7615ff7f35cf5324b11909bd10981ae9ca012"
+    },
+    {
+      "path": "public/assets/aistudio/ElevenLabs_2026-12-18T17_16_59_Zuhal_-_Turkish_Narrator_pvc_s50_sim75_v4_85e94fa6.mp3",
+      "sizeBytes": 485887,
+      "sha256": "85e94fa67e3abdebe0206594acf718a074a3f48962c1e1feb96a4a1babfef490"
+    },
+    {
+      "path": "public/assets/aistudio/ElevenLabs_2026-12-19T08_03_39_Zuhal_-_Turkish_Narrator_pvc_s50_sim75_v4_4b8c4708.mp3",
+      "sizeBytes": 611274,
+      "sha256": "4b8c470897d51e6ccc63da492bdcbc4a74af05c7e46f57ea822dbb31ad5fd2b4"
+    },
+    {
+      "path": "public/assets/aistudio/ElevenLabs_2026-12-21T11_54_14_Zuhal_-_Turkish_Narrator_pvc_s50_sim75_v4_7a06bed0.mp3",
+      "sizeBytes": 645965,
+      "sha256": "7a06bed008d4274de6674acf41249f5954db5271530149e80659e7c80cdc96d2"
+    },
+    {
+      "path": "public/assets/aistudio/ElevenLabs_2026-12-21T12_12_02_Zuhal_-_Turkish_Narrator_pvc_s50_sim75_v4_a62c4699.mp3",
+      "sizeBytes": 690687,
+      "sha256": "a62c46993e440969c26b0b0bfb627a73c32ba2890cfee083844e07ca608b13a0"
+    },
+    {
+      "path": "public/assets/aistudio/ElevenLabs_2026-12-22T13_00_38_Zuhal_-_Turkish_Narrator_pvc_s50_sim75_v4_e060f224.mp3",
+      "sizeBytes": 665191,
+      "sha256": "e060f2244e8da9250f6c2df286bd12a331ad94431a02c1aad16df790e2511fdd"
+    },
+    {
+      "path": "public/assets/aistudio/Generated_Audio_December_16__2026_-_9_17AM_619212de.wav",
+      "sizeBytes": 2155724,
+      "sha256": "619212de4960edff8960249b97a17f0439b34b4b72908097d57a9a90641efd05"
+    },
+    {
+      "path": "public/assets/aistudio/vet_not_cat_nail_trim_20s_narration.mp3",
+      "sizeBytes": 642093,
+      "sha256": "5884d80001dbe39378212a7b30cc901fc08a44d9e20ca3a45be9c501d590e06b"
+    }
+  ],
+  "imageAssets": [
+    {
+      "path": "public/assets/aistudio/Karakter_Referans_Sayfas___Sevimli_K_pek-2_c04222da.png",
+      "sizeBytes": 2249452,
+      "sha256": "c04222da3032140b94a92e3c0e2652b1ae402d281d1ef67b9b36046df5244f8c"
+    },
+    {
+      "path": "public/assets/aistudio/Ne_eli_Evcil_Hayvan_Sahipleri-2_57795c62.png",
+      "sizeBytes": 1607886,
+      "sha256": "57795c62336a06a9e468fc1000a56e70953f1360fa658e0b63042551fb762d49"
+    },
+    {
+      "path": "public/assets/aistudio/Sevimli_Tekir_Kedi_Karakter_Referans_-1_38bdc11d.png",
+      "sizeBytes": 2129583,
+      "sha256": "38bdc11d3d94918bedab94ad7d31289720971813b5b8a1e9cc2b17c3ba3f9f55"
+    },
+    {
+      "path": "public/assets/aistudio/Veteriner_Karakter_Referans_Sayfas_-1_6256a001.png",
+      "sizeBytes": 1981422,
+      "sha256": "6256a00172fe652b71c33f1c074f9bbbd63ab3cb8764f6eee935ad631021278b"
+    },
+    {
+      "path": "public/assets/aistudio/_2A4BB850-09B8-4321-8FBD-404E3C0C5327__af2c48f5.png",
+      "sizeBytes": 36445,
+      "sha256": "af2c48f5f1875abbee5698b8d3d630637415cd73089c10eaa065be4522c5f897"
+    },
+    {
+      "path": "public/assets/aistudio/_550CACB1-3151-4161-BD4F-690A66D51912__c2674f2a.png",
+      "sizeBytes": 10832,
+      "sha256": "c2674f2a30bf9597fb6cd8c5bda05c3796e0896f46fe95930bde0305f4c8abed"
+    },
+    {
+      "path": "public/assets/aistudio/_7100D751-88F5-4D85-B236-A416CB0918C6__819d4785.png",
+      "sizeBytes": 18110,
+      "sha256": "819d47851eeb817c5e01fc3c8389271e95e66c0281e5987348986ae7094293eb"
+    },
+    {
+      "path": "public/assets/aistudio/_D5D193E0-245A-4E38-B203-7D4EC874641B__cae731b6.png",
+      "sizeBytes": 92289,
+      "sha256": "cae731b62e03b830b10e35abc09b28ee73ee4b28cee25da8fa6908c378b79053"
+    },
+    {
+      "path": "public/assets/aistudio/_F764B182-182A-4E56-9206-0C3051361931__134a011f.png",
+      "sizeBytes": 63369,
+      "sha256": "134a011f2e7765a7db6c657bac5e4b56cf5067565d4dc1e7ad0f8e74124046b9"
+    },
+    {
+      "path": "public/assets/aistudio/_FCB58FC9-636B-477D-9F7F-DC3E6348F096__304bcbc7.png",
+      "sizeBytes": 458853,
+      "sha256": "304bcbc7494dc8b3c95fe86fb7c0daa3607d477ed82a1262065e442ae9234dba"
+    }
+  ]
+}

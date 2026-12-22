@@ -1,0 +1,121 @@
+{
+  "engineVersion": "3.7",
+  "videoId": "catEyeWatering",
+  "title": "Kedinizin Gözü Sulanıyorsa Sakın Bunu Yapmayın!",
+  "resolution": "1080x1920",
+  "fps": 30,
+  "durationSec": 41.482438,
+  "totalFrames": 1244,
+  "narrationFile": "ElevenLabs_2026-12-16T07_36_03_Zuhal_-_Turkish_Narrator_pvc_s50_sim75_v4_bf79ca6d.mp3",
+  "blackFrameCount": 0,
+  "keyframes": [
+    {
+      "t": 0.55,
+      "sceneId": "CEW1_HOOK",
+      "meanLuma": 199.27,
+      "isBlack": false
+    },
+    {
+      "t": 2.75,
+      "sceneId": "CEW1_HOOK",
+      "meanLuma": 198.78,
+      "isBlack": false
+    },
+    {
+      "t": 5.2,
+      "sceneId": "CEW2_DROP_RISK",
+      "meanLuma": 208.37,
+      "isBlack": false
+    },
+    {
+      "t": 8.8,
+      "sceneId": "CEW2_DROP_RISK",
+      "meanLuma": 208.77,
+      "isBlack": false
+    },
+    {
+      "t": 13,
+      "sceneId": "CEW3_CAUSES",
+      "meanLuma": 210.41,
+      "isBlack": false
+    },
+    {
+      "t": 17.8,
+      "sceneId": "CEW3_CAUSES",
+      "meanLuma": 207.86,
+      "isBlack": false
+    },
+    {
+      "t": 21.8,
+      "sceneId": "CEW4_SAFE_CLEAN",
+      "meanLuma": 211.2,
+      "isBlack": false
+    },
+    {
+      "t": 25.4,
+      "sceneId": "CEW4_SAFE_CLEAN",
+      "meanLuma": 209.55,
+      "isBlack": false
+    },
+    {
+      "t": 30.8,
+      "sceneId": "CEW5_CLINICAL_WARNING",
+      "meanLuma": 215.09,
+      "isBlack": false
+    },
+    {
+      "t": 35.1,
+      "sceneId": "CEW5_CLINICAL_WARNING",
+      "meanLuma": 215.03,
+      "isBlack": false
+    },
+    {
+      "t": 38,
+      "sceneId": "CEW6_INTERACTIVE_CTA",
+      "meanLuma": 197.25,
+      "isBlack": false
+    },
+    {
+      "t": 40.3,
+      "sceneId": "CEW6_INTERACTIVE_CTA",
+      "meanLuma": 198.05,
+      "isBlack": false
+    }
+  ],
+  "mp4": {
+    "path": "public/vet-not-kedinizin-gozu-sulaniyorsa-sakin-bunu-yapmayin.mp4",
+    "totalFrames": 1244,
+    "totalSec": 89.12,
+    "effectiveFps": 13.96,
+    "sizeBytes": 12426784,
+    "sizeMb": 11.85,
+    "videoDurationSec": 41.4667,
+    "audioDurationSec": 41.482,
+    "avDeltaSec": 0.0153,
+    "videoStream": {
+      "codecType": "video",
+      "codecName": "h264",
+      "width": 1080,
+      "height": 1920,
+      "durationSec": 41.466667,
+      "nbFrames": 1244,
+      "rFrameRate": "30/1"
+    },
+    "audioStream": {
+      "codecType": "audio",
+      "codecName": "aac",
+      "sampleRate": 48000,
+      "channels": 2,
+      "durationSec": 41.482,
+      "nbFrames": 1946,
+      "rFrameRate": "0/0"
+    },
+    "loudness": {
+      "integratedLufs": -14.1,
+      "truePeakDbtp": -2.2,
+      "loudnessRangeLu": 2.3
+    },
+    "narrationLufs": -16,
+    "musicRmsDbfs": -48.6
+  }
+}

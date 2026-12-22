@@ -1,0 +1,306 @@
+{
+  "engineVersion": "3.7 / v3.6.4",
+  "videoId": "catDoorDash",
+  "title": "Kapıyı Açtığınız Anda Dışarı Fırlayan Kedileri Durdurmanın En Etkili Üç Yolu",
+  "resolution": "1080x1920",
+  "fps": 30,
+  "durationSec": 39.810563,
+  "totalFrames": 1194,
+  "narrationFile": "ElevenLabs_2026-12-18T07_08_31_Zuhal_-_Turkish_Narrator_pvc_s50_sim75_v4_60b13a83.mp3",
+  "blackFrameCount": 0,
+  "keyframes": [
+    {
+      "t": 1.15,
+      "sceneId": "CDD1_HOOK",
+      "meanLuma": 202.17,
+      "isBlack": false
+    },
+    {
+      "t": 4.6,
+      "sceneId": "CDD2_DONT_CHASE",
+      "meanLuma": 208.84,
+      "isBlack": false
+    },
+    {
+      "t": 7.5,
+      "sceneId": "CDD3_METHOD1_TREAT",
+      "meanLuma": 206.21,
+      "isBlack": false
+    },
+    {
+      "t": 10.4,
+      "sceneId": "CDD3_METHOD1_TREAT",
+      "meanLuma": 203.47,
+      "isBlack": false
+    },
+    {
+      "t": 14.9,
+      "sceneId": "CDD4_METHOD2_PLAY",
+      "meanLuma": 205.95,
+      "isBlack": false
+    },
+    {
+      "t": 17.1,
+      "sceneId": "CDD4_METHOD2_PLAY",
+      "meanLuma": 204.72,
+      "isBlack": false
+    },
+    {
+      "t": 21.8,
+      "sceneId": "CDD5_METHOD3_BARRIER",
+      "meanLuma": 208.57,
+      "isBlack": false
+    },
+    {
+      "t": 24.4,
+      "sceneId": "CDD5_METHOD3_BARRIER",
+      "meanLuma": 207.74,
+      "isBlack": false
+    },
+    {
+      "t": 29.2,
+      "sceneId": "CDD6_CLINICAL_WARNING",
+      "meanLuma": 214.27,
+      "isBlack": false
+    },
+    {
+      "t": 35.1,
+      "sceneId": "CDD7_COMMENT_CTA",
+      "meanLuma": 200.04,
+      "isBlack": false
+    },
+    {
+      "t": 37.4,
+      "sceneId": "CDD7_COMMENT_CTA",
+      "meanLuma": 199.93,
+      "isBlack": false
+    },
+    {
+      "t": 39,
+      "sceneId": "CDD8_SERIES_BRIDGE",
+      "meanLuma": 204.82,
+      "isBlack": false
+    }
+  ],
+  "qc": {
+    "engineVersion": "3.6.4",
+    "projectId": "catDoorDash",
+    "slug": "vet-not-kapidan-firlayan-kedi-3-etkili-yol",
+    "title": "Kapıyı Açtığınız Anda Dışarı Fırlayan Kedileri Durdurmanın En Etkili Üç Yolu",
+    "generatedAt": "2026-12-18T16:47:49.275Z",
+    "contentType": "normalBehavior",
+    "hookType": "relatableSituation",
+    "loopable": false,
+    "durationSec": 39.811,
+    "frameCount": 1195,
+    "fps": 30,
+    "summary": {
+      "total": 15,
+      "passed": 14,
+      "warnings": 1,
+      "failed": 0,
+      "readyForRender": true
+    },
+    "checks": [
+      {
+        "id": "hook_present",
+        "label": "Hook mevcut mu?",
+        "status": "pass",
+        "detail": "Tanıdık Durum (relatableSituation) 0.00–2.78 sn aralığında tanımlı.",
+        "metric": "relatableSituation"
+      },
+      {
+        "id": "first_frame_event",
+        "label": "İlk karede ana olay görünüyor mu?",
+        "status": "pass",
+        "detail": "Kedi kum kabında sonuçsuz ıkınır; ıslak topak yoktur, sahip şaşırır. (İlk hareket: 0.05 sn, logo introsu yok.)",
+        "metric": "0.05s"
+      },
+      {
+        "id": "character_anatomy",
+        "label": "Karakter anatomisi eksiksiz mi?",
+        "status": "pass",
+        "detail": "Tüm kedi (21) ve insan (11) animasyonları bacak, arka but, beyaz pati ve ayakkabı bütünlüğünü korur.",
+        "metric": "21+11"
+      },
+      {
+        "id": "safe_area_texts",
+        "label": "Metinler güvenli alan içerisinde mi?",
+        "status": "pass",
+        "detail": "Merkezi Shorts güvenli alanı: x[56..1024], y[130..1620].",
+        "metric": "968x1490"
+      },
+      {
+        "id": "subtitle_overflow",
+        "label": "Altyazı taşması var mı?",
+        "status": "pass",
+        "detail": "Taşma yok; tahmini otomatik font alt sınırı 70 px (2 satır pencereli).",
+        "metric": "70px"
+      },
+      {
+        "id": "subtitle_audio_sync",
+        "label": "Altyazı ve ses zamanlaması uyumlu mu?",
+        "status": "warn",
+        "detail": "Seviye 4 (estimated_sentence_alignment): Sahne ve alt-cümle sınırları gerçek FFmpeg silencedetect ölçümlerine bağlı (12/12); ancak ElevenLabs kelime-seviyesi alignment JSON / yerel ASR mevcut olmadığı için kelime içi zamanlama Türkçe hece ağırlığıyla tahmin edilmektedir (doğrulanmış kelime hizalaması değildir).",
+        "metric": "estimated_sentence_alignment"
+      },
+      {
+        "id": "ground_contact",
+        "label": "Karakterler zeminle temas ediyor mu?",
+        "status": "pass",
+        "detail": "MotionEngine v3.0 karakterleri doğrudan zemin temas noktasına (groundY, offset 0) ve zemin gölgesine sabitlenir.",
+        "metric": "offsetY=0"
+      },
+      {
+        "id": "no_blank_transitions",
+        "label": "Sahne geçişlerinde boş kare var mı?",
+        "status": "pass",
+        "detail": "Tüm sahneler kesintisiz bağlı (maksimum fark: 0.000 sn).",
+        "metric": "0.000s"
+      },
+      {
+        "id": "brand_colors",
+        "label": "Marka renkleri korunuyor mu?",
+        "status": "pass",
+        "detail": "8 ana marka rengi ve 2 yardımcı renk (#159A8C, #67B7B0) brandPalette.ts üzerinde doğrulandı.",
+        "metric": "8/8"
+      },
+      {
+        "id": "voiceover_cutoff",
+        "label": "Seslendirme kesiliyor mu?",
+        "status": "pass",
+        "detail": "Son sahne (39.81 sn) orijinal ses süresiyle (39.81 sn) tam eşleşiyor; hız 1.0x.",
+        "metric": "39.81s"
+      },
+      {
+        "id": "duration_target",
+        "label": "Toplam süre hedef aralığında mı?",
+        "status": "pass",
+        "detail": "Toplam süre 39.81 sn (hedef: 35–42 sn). Ortalama sahne: 3.32 sn.",
+        "metric": "39.81s"
+      },
+      {
+        "id": "scientific_sources",
+        "label": "Bilimsel iddialar doğrulanmış mı?",
+        "status": "pass",
+        "detail": "2 hakemli / kurumsal veterinerlik kaynağı bağlı.",
+        "metric": 2
+      },
+      {
+        "id": "clinical_warning",
+        "label": "Klinik uyarılar konuya uygun mu?",
+        "status": "pass",
+        "detail": "Tür: normalBehavior · Şablon: \"GÜVEN & MERAK İŞARETİ\". Bu video için açık kapanış seçilmiştir; klinik uyarı korunur.",
+        "metric": "normalBehavior"
+      },
+      {
+        "id": "offline_html",
+        "label": "Offline HTML çalışıyor mu?",
+        "status": "pass",
+        "detail": "vet-not-kapidan-firlayan-kedi-3-etkili-yol.html üretildi ve gömülü betik vm.Script ile doğrulandı.",
+        "metric": "verified"
+      },
+      {
+        "id": "syntax_valid",
+        "label": "JavaScript ve TypeScript sözdizimi geçerli mi?",
+        "status": "pass",
+        "detail": "Modül derlemesi ve gömülü JavaScript sözdizimi geçerli.",
+        "metric": "valid"
+      }
+    ],
+    "channelDataChecks": [
+      {
+        "id": "v364_duration_budget",
+        "label": "v3.6.4 Süre Hedefi (22–30 sn, üst 36 sn)",
+        "status": "warn",
+        "detail": "39.81 sn > 36 sn üst sınırı: hızı 1.0x koruyarak metni kısaltın veya \"2 parçalı seri\"ye bölün.",
+        "metric": "39.8s"
+      },
+      {
+        "id": "v364_word_budget",
+        "label": "v3.6.4 Kelime Bütçesi (2.0 kelime/sn ≈ 44–60 kelime)",
+        "status": "warn",
+        "detail": "85 kelime (ölçülen Zuhal ort. 2.105 k/sn; 2.0 k/sn varsayılanıyla ~42.5 sn).",
+        "metric": "85w"
+      },
+      {
+        "id": "v364_hook_gate",
+        "label": "v3.6.4 Hook (0–3 sn & ilk 4 kelimede belirti)",
+        "status": "pass",
+        "detail": "İlk sahne 2.78 sn · İlk 4 kelime: \"Kediniz kapıyı açtığınız anda\".",
+        "metric": "2.8s"
+      },
+      {
+        "id": "v364_clinical_first_half",
+        "label": "v3.6.4 Kritik klinik bilgi (≤ min(18, %60))",
+        "status": "warn",
+        "detail": "Veteriner yönlendirmesi 26.18 sn (üst sınır 18.0 sn).",
+        "metric": "26.2s"
+      },
+      {
+        "id": "v364_comment_cta_gate",
+        "label": "v3.6.4 Yorum çağrısı zaman kapısı (≤ 22 sn)",
+        "status": "warn",
+        "detail": "Yorum çağrısı 36.88 sn.",
+        "metric": "36.9s"
+      },
+      {
+        "id": "v364_min_scene_duration",
+        "label": "v3.6.4 Sahne süresi (sert alt ≥ 1.5 sn, önerilen 3–6 sn)",
+        "status": "warn",
+        "detail": "1.5 sn altı sahneler: cdd-cue-3 (1.27s), cdd-cue-5 (1.24s), cdd-cue-7 (1.25s), cdd-cue-11 (1.13s).",
+        "metric": 4
+      },
+      {
+        "id": "v364_safe_area_subtitle_y",
+        "label": "v3.6.4 Güvenli alan (y≤1536, x≤950) & Altyazı Y",
+        "status": "pass",
+        "detail": "Altyazı Y=1385 px · Bilgilendirme konumu=top · Sağ aksiyon sınırı=936 px (≤ 950).",
+        "metric": "y=1385"
+      },
+      {
+        "id": "v364_title_rules",
+        "label": "v3.6.4 Başlık (≤ 60 krk, belirsiz ifade yok)",
+        "status": "warn",
+        "detail": "Başlık uzunluğu 76/60 veya belirsiz ifade (\"bunu/bu belirtiyi\") içeriyor.",
+        "metric": "76/60"
+      }
+    ]
+  },
+  "mp4": {
+    "path": "public/vet-not-kapidan-firlayan-kedi-3-etkili-yol.mp4",
+    "totalFrames": 1194,
+    "totalSec": 122.89,
+    "effectiveFps": 9.72,
+    "sizeBytes": 12779924,
+    "sizeMb": 12.19,
+    "videoDurationSec": 39.8,
+    "audioDurationSec": 39.81,
+    "avDeltaSec": 0.01,
+    "videoStream": {
+      "codecType": "video",
+      "codecName": "h264",
+      "width": 1080,
+      "height": 1920,
+      "durationSec": 39.8,
+      "nbFrames": 1194,
+      "rFrameRate": "30/1"
+    },
+    "audioStream": {
+      "codecType": "audio",
+      "codecName": "aac",
+      "sampleRate": 48000,
+      "channels": 2,
+      "durationSec": 39.81,
+      "nbFrames": 1868,
+      "rFrameRate": "0/0"
+    },
+    "loudness": {
+      "integratedLufs": -15,
+      "truePeakDbtp": -1.7,
+      "loudnessRangeLu": 2.5
+    },
+    "narrationLufs": -17.2,
+    "musicRmsDbfs": -48.27
+  }
+}

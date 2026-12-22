@@ -1,0 +1,29 @@
+{
+  "generatedAt": "2026-12-22T13:50:20.000Z",
+  "milestone": "M1",
+  "title": "Dynamic Timeline Synchronization Engine",
+  "status": "M1_COMPLETE_AWAITING_APPROVAL",
+  "nextMilestone": "LOCKED (M2 requires explicit user approval)",
+  "acceptanceGates": [
+    { "gate": "Canonical cue-relative timing contract implemented in masterTimelineEngine.ts", "status": "PASS" },
+    { "gate": "Zero silent NaN/Infinity; explicit TimelineValidationError diagnostics", "status": "PASS" },
+    { "gate": "Both pilot renderers migrated behind opt-in timingMode=v37_cue_relative", "status": "PASS" },
+    { "gate": "Zero hardcoded scene timestamps executing in v37_cue_relative mode", "status": "PASS" },
+    { "gate": "Physical globalTime cycles decoupled from scene duration scaling", "status": "PASS" },
+    { "gate": "Existing v37ExperimentalStore reused (no duplicate store)", "status": "PASS" },
+    { "gate": "T01-T25 automated tests pass (25/25)", "status": "PASS" },
+    { "gate": "Full npm test passes (38/38)", "status": "PASS" },
+    { "gate": "fastShortFormat.test.ts passes (3/3) + synthetic 25-48s timelines pass (14/14)", "status": "PASS" },
+    { "gate": "tsc --noEmit exits 0 and vite build exits 0", "status": "PASS" },
+    { "gate": "20 diagnostic PNG frames rendered at 540x960; phase match 10/10; 4 key comparison frames visually inspected", "status": "PASS" },
+    { "gate": "Protected assets, characters, audio, M0 audit reports, and snapshots/v3.6-yedek untouched", "status": "PASS" }
+  ],
+  "transparentNotes": [
+    "src/experimental/v37Experimental.test.ts registryFiles allowlist was updated to include masterTimelineEngine.ts and mp4Exporter.ts so V3.7 M1 shared timing infrastructure can coexist with strict byte-for-byte parity checks on all remaining V3.6 engine, character, and script files.",
+    "standaloneBuilder.ts remains urinary-only (S1-S9); repair belongs to M9.",
+    "subtitle_audio_sync remains estimated_sentence_alignment.",
+    "No dependencies were installed or modified."
+  ],
+  "deliverablesCount": 15,
+  "deliverablesDirectory": "output/v37-m1-timeline/"
+}

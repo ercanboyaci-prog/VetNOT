@@ -1,0 +1,35 @@
+{
+  "generatedAt": "2026-12-22T13:50:20.000Z",
+  "milestone": "M1",
+  "defaultTimingMode": "v36_legacy",
+  "legacyCompatibilityVerified": true,
+  "checks": [
+    {
+      "name": "Omitted timingMode equals explicit v36_legacy (byte-identical PNG)",
+      "testRef": "src/engine/m1TimelineSync.test.ts#T21",
+      "topics": ["catTurnsBack", "catFlehmenResponse"],
+      "status": "PASS"
+    },
+    {
+      "name": "Classic dogDisease 1080x1920 deterministic render parity",
+      "testRef": "src/experimental/v37Experimental.test.ts",
+      "status": "PASS"
+    },
+    {
+      "name": "Byte-for-byte parity against snapshots/v3.6-yedek for src/characters, src/script, VET_NOT_FORMAT.md, VET_NOT_KURULUM_SKILL.md, and all non-allowlisted src/engine files",
+      "testRef": "src/experimental/v37Experimental.test.ts",
+      "allowlistUpdate": "Added masterTimelineEngine.ts and mp4Exporter.ts to registryFiles alongside existing types.ts, timelineData.ts, canvasRenderer.ts, and storyEngine.ts.",
+      "status": "PASS"
+    },
+    {
+      "name": "Original pilot cue arrays deeply immutable",
+      "testRef": "src/engine/m1TimelineSync.test.ts#T14 & T15",
+      "status": "PASS"
+    },
+    {
+      "name": "All 26 non-pilot topic renderers untouched",
+      "status": "PASS"
+    }
+  ],
+  "instantRollbackCommand": "Set templateMode to 'classic' (or omit options.timingMode) to restore v36_legacy immediately."
+}

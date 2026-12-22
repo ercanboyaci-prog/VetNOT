@@ -43,3 +43,32 @@ Açıklama:
 Şiddetli ishal veya kusma görürseniz veteriner hekiminize danışın.
 
 Not: Genel bilgilendirme amaçlıdır; tanı ve tedavi yerine geçmez.
+
+================================================================================
+V3.6.4 KANAL VERİSİ OPTİMİZASYONU — KISALTILMIŞ SÜRÜM (22–30 SN · 53 KELİME)
+================================================================================
+Süre Bütçesi Kontrolü: Önceki 68 kelimelik taslak, 2.0 kelime/sn varsayılanıyla ~34 sn (Zuhal ort. 2.105 k/sn ile ~32.3 sn) tutarak 22–30 sn v3.6.4 hedefinin üstündeydi. Ses hızını 1.0x koruyarak 53 kelimeye (~25–26.5 sn) kısaltıldı.
+
+--- V3.6.4 SESLENDİRME METNİ (ELEVENLABS'E KOPYALA · 53 KELİME · ~25–26.5 SN) ---
+Kedilere süt vermek faydalı sanılır ama çoğu zaman zararlıdır. Yetişkin kediler laktozu sindiremez; inek sütü gaz ve ishal yapabilir. Şiddetli ishal veya kusma başlarsa beklemeyin; hemen veteriner hekime başvurun. Yavru kedilere özel kedi süt tozu, yetişkineyse taze su verin. Kediniz süt seviyor muydu? Yorumlarda yazın. Kedi Beslenmesi ikinci bölüm yarın; abone olmayı unutmayın.
+
+--- V3.6.4 ZAMAN KAPILARI (6 SAHNE · 25.0 SN) ---
+[0.0–3.0s]  CM1_MYTH_HOOK: "Kedilere süt vermek faydalı sanılır ama çoğu zaman zararlıdır." (Kart: ✗ Süt Faydalı Değil | İlk 3 sn olay: süt kasesi kırılan ✗)
+[3.0–7.5s]  CM2_LACTASE_SYMPTOMS: "Yetişkin kediler laktozu sindiremez; inek sütü gaz ve ishal yapabilir." (Kart: Gaz ve İshal Riski)
+[7.5–13.0s] CM3_CLINICAL_WARNING: "Şiddetli ishal veya kusma başlarsa beklemeyin; hemen veteriner hekime başvurun." (Kart: NE ZAMAN VETERİNER? — ilk yarı ≤ 15 sn!)
+[13.0–18.5s] CM4_KITTEN_WATER: "Yavru kedilere özel kedi süt tozu, yetişkineyse taze su verin." (Kart: ✗ İnek Sütü / ✓ Su)
+[18.5–22.0s] CM5_COMMENT_CTA: "Kediniz süt seviyor muydu? Yorumlarda yazın." (≤ 22 sn!)
+[22.0–25.0s] CM6_SERIES_BRIDGE: "Kedi Beslenmesi ikinci bölüm yarın; abone olmayı unutmayın." (3 sn seri köprüsü + abone hatırlatması)
+
+--- V3.6.4 YOUTUBE BAŞLIKLARI (≤ 60 KRK) & SABİT YORUM ---
+1. Kedilere İnek Sütü Vermeyin! Gaz ve İshal Yapabilir (50 krk)
+2. Kediler Süt İçer mi? Ne Yapmalı, Ne Zaman Veteriner? (52 krk)
+3. Yavru Kediye Süt Verilir mi? (Yanlış Bilinen Gerçek) (51 krk)
+4. Kedilere Süt Neden Zararlı? Doğru Alternatifi Ne? (48 krk)
+5. Kedi Beslenmesi: Süt Yerine Ne Verilmeli? (42 krk)
+Sabit Yorum: Siz kedinize daha önce süt vermeyi denediniz mi, yoksa sadece su mu veriyorsunuz?
+
+--- DOĞRULANACAK İDDİALAR (NEEDS_VERIFICATION) ---
+- [NEEDS_VERIFICATION] Yetişkin kedilerde laktaz azalması ve laktoz sindirim güçlüğü (Cornell/AAFP kaynağı bağlanmalı).
+- [NEEDS_VERIFICATION] Yavru kediler için "özel kedi süt tozu" gerekliliği (klinik beslenme kaynağı bağlanmalı).
+

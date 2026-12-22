@@ -1,0 +1,306 @@
+{
+  "engineVersion": "3.7 / v3.6.4",
+  "videoId": "catLitterOutside",
+  "title": "Kediniz Kum Kabının Dışına Yapıyorsa Sakın Ceza Vermeyin İşte Asıl Sebebi",
+  "resolution": "1080x1920",
+  "fps": 30,
+  "durationSec": 29.309375,
+  "totalFrames": 879,
+  "narrationFile": "ElevenLabs_2026-12-18T17_16_59_Zuhal_-_Turkish_Narrator_pvc_s50_sim75_v4_85e94fa6.mp3",
+  "blackFrameCount": 0,
+  "keyframes": [
+    {
+      "t": 1.1,
+      "sceneId": "CLO1_HOOK",
+      "meanLuma": 208.42,
+      "isBlack": false
+    },
+    {
+      "t": 4.1,
+      "sceneId": "CLO2_NO_PUNISHMENT",
+      "meanLuma": 211.55,
+      "isBlack": false
+    },
+    {
+      "t": 6.7,
+      "sceneId": "CLO2_NO_PUNISHMENT",
+      "meanLuma": 211.31,
+      "isBlack": false
+    },
+    {
+      "t": 9.2,
+      "sceneId": "CLO3_CAUSES",
+      "meanLuma": 218.78,
+      "isBlack": false
+    },
+    {
+      "t": 10.9,
+      "sceneId": "CLO3_CAUSES",
+      "meanLuma": 218.21,
+      "isBlack": false
+    },
+    {
+      "t": 13.8,
+      "sceneId": "CLO4_ATTENTION_SIGNS",
+      "meanLuma": 213.15,
+      "isBlack": false
+    },
+    {
+      "t": 16.5,
+      "sceneId": "CLO4_ATTENTION_SIGNS",
+      "meanLuma": 212.78,
+      "isBlack": false
+    },
+    {
+      "t": 18.2,
+      "sceneId": "CLO4_ATTENTION_SIGNS",
+      "meanLuma": 211.18,
+      "isBlack": false
+    },
+    {
+      "t": 19.7,
+      "sceneId": "CLO5_CALL_VET",
+      "meanLuma": 219.77,
+      "isBlack": false
+    },
+    {
+      "t": 22.3,
+      "sceneId": "CLO6_EMERGENCY",
+      "meanLuma": 213.76,
+      "isBlack": false
+    },
+    {
+      "t": 25.1,
+      "sceneId": "CLO7_COMMENT_CTA",
+      "meanLuma": 208.09,
+      "isBlack": false
+    },
+    {
+      "t": 27.6,
+      "sceneId": "CLO8_SHARE_BRIDGE",
+      "meanLuma": 205.71,
+      "isBlack": false
+    }
+  ],
+  "qc": {
+    "engineVersion": "3.6.4",
+    "projectId": "catLitterOutside",
+    "slug": "vet-not-kedi-kum-kabi-disina-yapiyorsa",
+    "title": "Kediniz Kum Kabının Dışına Yapıyorsa Sakın Ceza Vermeyin İşte Asıl Sebebi",
+    "generatedAt": "2026-12-18T17:23:43.820Z",
+    "contentType": "healthIssue",
+    "hookType": "relatableSituation",
+    "loopable": false,
+    "durationSec": 29.309,
+    "frameCount": 880,
+    "fps": 30,
+    "summary": {
+      "total": 15,
+      "passed": 13,
+      "warnings": 2,
+      "failed": 0,
+      "readyForRender": true
+    },
+    "checks": [
+      {
+        "id": "hook_present",
+        "label": "Hook mevcut mu?",
+        "status": "pass",
+        "detail": "Tanıdık Durum (relatableSituation) 0.00–2.70 sn aralığında tanımlı.",
+        "metric": "relatableSituation"
+      },
+      {
+        "id": "first_frame_event",
+        "label": "İlk karede ana olay görünüyor mu?",
+        "status": "pass",
+        "detail": "Kedi kum kabında sonuçsuz ıkınır; ıslak topak yoktur, sahip şaşırır. (İlk hareket: 0.05 sn, logo introsu yok.)",
+        "metric": "0.05s"
+      },
+      {
+        "id": "character_anatomy",
+        "label": "Karakter anatomisi eksiksiz mi?",
+        "status": "pass",
+        "detail": "Tüm kedi (21) ve insan (11) animasyonları bacak, arka but, beyaz pati ve ayakkabı bütünlüğünü korur.",
+        "metric": "21+11"
+      },
+      {
+        "id": "safe_area_texts",
+        "label": "Metinler güvenli alan içerisinde mi?",
+        "status": "pass",
+        "detail": "Merkezi Shorts güvenli alanı: x[56..1024], y[130..1620].",
+        "metric": "968x1490"
+      },
+      {
+        "id": "subtitle_overflow",
+        "label": "Altyazı taşması var mı?",
+        "status": "pass",
+        "detail": "Taşma yok; tahmini otomatik font alt sınırı 70 px (2 satır pencereli).",
+        "metric": "70px"
+      },
+      {
+        "id": "subtitle_audio_sync",
+        "label": "Altyazı ve ses zamanlaması uyumlu mu?",
+        "status": "warn",
+        "detail": "Seviye 4 (estimated_sentence_alignment): Sahne ve alt-cümle sınırları gerçek FFmpeg silencedetect ölçümlerine bağlı (8/8); ancak ElevenLabs kelime-seviyesi alignment JSON / yerel ASR mevcut olmadığı için kelime içi zamanlama Türkçe hece ağırlığıyla tahmin edilmektedir (doğrulanmış kelime hizalaması değildir).",
+        "metric": "estimated_sentence_alignment"
+      },
+      {
+        "id": "ground_contact",
+        "label": "Karakterler zeminle temas ediyor mu?",
+        "status": "pass",
+        "detail": "MotionEngine v3.0 karakterleri doğrudan zemin temas noktasına (groundY, offset 0) ve zemin gölgesine sabitlenir.",
+        "metric": "offsetY=0"
+      },
+      {
+        "id": "no_blank_transitions",
+        "label": "Sahne geçişlerinde boş kare var mı?",
+        "status": "pass",
+        "detail": "Tüm sahneler kesintisiz bağlı (maksimum fark: 0.000 sn).",
+        "metric": "0.000s"
+      },
+      {
+        "id": "brand_colors",
+        "label": "Marka renkleri korunuyor mu?",
+        "status": "pass",
+        "detail": "8 ana marka rengi ve 2 yardımcı renk (#159A8C, #67B7B0) brandPalette.ts üzerinde doğrulandı.",
+        "metric": "8/8"
+      },
+      {
+        "id": "voiceover_cutoff",
+        "label": "Seslendirme kesiliyor mu?",
+        "status": "pass",
+        "detail": "Son sahne (29.31 sn) orijinal ses süresiyle (29.31 sn) tam eşleşiyor; hız 1.0x.",
+        "metric": "29.31s"
+      },
+      {
+        "id": "duration_target",
+        "label": "Toplam süre hedef aralığında mı?",
+        "status": "warn",
+        "detail": "Toplam süre 29.31 sn (varsayılan 35 sn alt sınırından kısa).",
+        "metric": "29.31s"
+      },
+      {
+        "id": "scientific_sources",
+        "label": "Bilimsel iddialar doğrulanmış mı?",
+        "status": "pass",
+        "detail": "2 hakemli / kurumsal veterinerlik kaynağı bağlı.",
+        "metric": 2
+      },
+      {
+        "id": "clinical_warning",
+        "label": "Klinik uyarılar konuya uygun mu?",
+        "status": "pass",
+        "detail": "Tür: healthIssue · Şablon: \"KLİNİK KONTROL HATIRLATMASI\". Bu video için açık kapanış seçilmiştir; klinik uyarı korunur.",
+        "metric": "healthIssue"
+      },
+      {
+        "id": "offline_html",
+        "label": "Offline HTML çalışıyor mu?",
+        "status": "pass",
+        "detail": "vet-not-kedi-kum-kabi-disina-yapiyorsa.html üretildi ve gömülü betik vm.Script ile doğrulandı.",
+        "metric": "verified"
+      },
+      {
+        "id": "syntax_valid",
+        "label": "JavaScript ve TypeScript sözdizimi geçerli mi?",
+        "status": "pass",
+        "detail": "Modül derlemesi ve gömülü JavaScript sözdizimi geçerli.",
+        "metric": "valid"
+      }
+    ],
+    "channelDataChecks": [
+      {
+        "id": "v364_duration_budget",
+        "label": "v3.6.4 Süre Hedefi (22–30 sn, üst 36 sn)",
+        "status": "pass",
+        "detail": "29.31 sn — 22–30 sn hedefinde.",
+        "metric": "29.3s"
+      },
+      {
+        "id": "v364_word_budget",
+        "label": "v3.6.4 Kelime Bütçesi (2.0 kelime/sn ≈ 44–60 kelime)",
+        "status": "warn",
+        "detail": "64 kelime (ölçülen Zuhal ort. 2.105 k/sn; 2.0 k/sn varsayılanıyla ~32 sn).",
+        "metric": "64w"
+      },
+      {
+        "id": "v364_hook_gate",
+        "label": "v3.6.4 Hook (0–3 sn & ilk 4 kelimede belirti)",
+        "status": "pass",
+        "detail": "İlk sahne 2.70 sn · İlk 4 kelime: \"Kediniz kum kabının dışına\".",
+        "metric": "2.7s"
+      },
+      {
+        "id": "v364_clinical_first_half",
+        "label": "v3.6.4 Kritik klinik bilgi (≤ min(18, %60))",
+        "status": "warn",
+        "detail": "Veteriner yönlendirmesi 18.97 sn (üst sınır 17.6 sn).",
+        "metric": "19.0s"
+      },
+      {
+        "id": "v364_comment_cta_gate",
+        "label": "v3.6.4 Yorum çağrısı zaman kapısı (≤ 22 sn)",
+        "status": "warn",
+        "detail": "Yorum çağrısı 25.98 sn.",
+        "metric": "26.0s"
+      },
+      {
+        "id": "v364_min_scene_duration",
+        "label": "v3.6.4 Sahne süresi (sert alt ≥ 1.5 sn, önerilen 3–6 sn)",
+        "status": "pass",
+        "detail": "Tüm sahneler 1.5 sn sert alt sınırının üzerinde.",
+        "metric": 0
+      },
+      {
+        "id": "v364_safe_area_subtitle_y",
+        "label": "v3.6.4 Güvenli alan (y≤1536, x≤950) & Altyazı Y",
+        "status": "pass",
+        "detail": "Altyazı Y=1385 px · Bilgilendirme konumu=top · Sağ aksiyon sınırı=936 px (≤ 950).",
+        "metric": "y=1385"
+      },
+      {
+        "id": "v364_title_rules",
+        "label": "v3.6.4 Başlık (≤ 60 krk, belirsiz ifade yok)",
+        "status": "warn",
+        "detail": "Başlık uzunluğu 73/60 veya belirsiz ifade (\"bunu/bu belirtiyi\") içeriyor.",
+        "metric": "73/60"
+      }
+    ]
+  },
+  "mp4": {
+    "path": "public/vet-not-kedi-kum-kabi-disina-yapiyorsa.mp4",
+    "totalFrames": 879,
+    "totalSec": 95.82,
+    "effectiveFps": 9.17,
+    "sizeBytes": 9037073,
+    "sizeMb": 8.62,
+    "videoDurationSec": 29.3,
+    "audioDurationSec": 29.309,
+    "avDeltaSec": 0.009,
+    "videoStream": {
+      "codecType": "video",
+      "codecName": "h264",
+      "width": 1080,
+      "height": 1920,
+      "durationSec": 29.3,
+      "nbFrames": 879,
+      "rFrameRate": "30/1"
+    },
+    "audioStream": {
+      "codecType": "audio",
+      "codecName": "aac",
+      "sampleRate": 48000,
+      "channels": 2,
+      "durationSec": 29.309,
+      "nbFrames": 1375,
+      "rFrameRate": "0/0"
+    },
+    "loudness": {
+      "integratedLufs": -15.1,
+      "truePeakDbtp": -2,
+      "loudnessRangeLu": 2.6
+    },
+    "narrationLufs": -17.1,
+    "musicRmsDbfs": -48.34
+  }
+}

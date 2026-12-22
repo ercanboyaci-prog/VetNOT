@@ -1,0 +1,39 @@
+{
+  "milestone": "M2",
+  "generatedAt": "2026-12-22T14:03:10.845Z",
+  "buildLogPath": "output/v37-m2-character/BUILD_LOG.txt",
+  "commands": [
+    {
+      "command": "npm test",
+      "exitCode": 0,
+      "total": 66,
+      "passed": 66,
+      "failed": 0,
+      "includes": [
+        "scriptGate.test.ts",
+        "v37Experimental.test.ts",
+        "m1TimelineSync.test.ts",
+        "m2CharacterDirection.test.ts (T01-T28)"
+      ]
+    },
+    {
+      "command": "npx tsx --test src/formats/fastShortFormat.test.ts",
+      "exitCode": 0,
+      "total": 3,
+      "passed": 3,
+      "failed": 0
+    },
+    {
+      "command": "npm run lint",
+      "exitCode": 0,
+      "commandDetail": "tsc --noEmit"
+    },
+    {
+      "command": "npm run build",
+      "exitCode": 0,
+      "commandDetail": "vite build"
+    }
+  ],
+  "legacyByteParityVerified": true,
+  "legacyFramesCompared": 5
+}

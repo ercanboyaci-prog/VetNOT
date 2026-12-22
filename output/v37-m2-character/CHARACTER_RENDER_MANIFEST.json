@@ -1,0 +1,274 @@
+{
+  "milestone": "M2",
+  "generatedAt": "2026-12-22T14:02:08.664Z",
+  "characterId": "VETNOT_CAT_01",
+  "totalGeneratedPngs": 29,
+  "counts": {
+    "modelSheets": 6,
+    "individualPoses": 16,
+    "pilotFrames": 7
+  },
+  "entries": [
+    {
+      "path": "output/v37-m2-character/individual-poses/CAT_SIT_FRONT.png",
+      "category": "individual_pose",
+      "width": 420,
+      "height": 480,
+      "sizeBytes": 61402,
+      "sha256": "cd100fe954f870a051719cc9d2d915ee3ab9da9d48c292ac05f458cdda2723eb",
+      "description": "VETNOT_CAT_01 transparent sit pose facing front"
+    },
+    {
+      "path": "output/v37-m2-character/individual-poses/CAT_SIT_FRONT_3Q_RIGHT.png",
+      "category": "individual_pose",
+      "width": 420,
+      "height": 480,
+      "sizeBytes": 61232,
+      "sha256": "bfc0aea2745df2964da5036fe6cdc203473a73a9f3c4cd54df4bae19faa51ab6",
+      "description": "VETNOT_CAT_01 transparent sit pose facing frontThreeQuarterRight"
+    },
+    {
+      "path": "output/v37-m2-character/individual-poses/CAT_SIT_SIDE_RIGHT.png",
+      "category": "individual_pose",
+      "width": 420,
+      "height": 480,
+      "sizeBytes": 55470,
+      "sha256": "2f036a94d8a39b83101513c7712acebeed1a98be744f7d418428823594957eb9",
+      "description": "VETNOT_CAT_01 transparent sit pose facing rightSide"
+    },
+    {
+      "path": "output/v37-m2-character/individual-poses/CAT_SIT_REAR_3Q_RIGHT.png",
+      "category": "individual_pose",
+      "width": 420,
+      "height": 480,
+      "sizeBytes": 51005,
+      "sha256": "c67414311522cad255297670e9850b4bab9c7021b2b01fa757c684d5750c1bde",
+      "description": "VETNOT_CAT_01 transparent sit pose facing rearThreeQuarterRight"
+    },
+    {
+      "path": "output/v37-m2-character/individual-poses/CAT_SIT_BACK.png",
+      "category": "individual_pose",
+      "width": 420,
+      "height": 480,
+      "sizeBytes": 46725,
+      "sha256": "6a40b2b5f7038fd053a8b2f6beafd831a4c79cbff38ac55552d7c1c379285262",
+      "description": "VETNOT_CAT_01 transparent sit pose facing back"
+    },
+    {
+      "path": "output/v37-m2-character/individual-poses/CAT_SIT_REAR_3Q_LEFT.png",
+      "category": "individual_pose",
+      "width": 420,
+      "height": 480,
+      "sizeBytes": 48806,
+      "sha256": "705834df91041b07538ef64daed742c302c0a9dd79a2ab1343eafcfe2a99dc36",
+      "description": "VETNOT_CAT_01 transparent sit pose facing rearThreeQuarterLeft"
+    },
+    {
+      "path": "output/v37-m2-character/individual-poses/CAT_SIT_SIDE_LEFT.png",
+      "category": "individual_pose",
+      "width": 420,
+      "height": 480,
+      "sizeBytes": 53679,
+      "sha256": "c08aa540388e67261fceef02d35c56cd4f45d494bc308bcd48adee76b1259f84",
+      "description": "VETNOT_CAT_01 transparent sit pose facing leftSide"
+    },
+    {
+      "path": "output/v37-m2-character/individual-poses/CAT_SIT_FRONT_3Q_LEFT.png",
+      "category": "individual_pose",
+      "width": 420,
+      "height": 480,
+      "sizeBytes": 59802,
+      "sha256": "2407a5dc031a31954d2a2ca4dbc5ef18c34a7c63dcfa854fed47663a5413b907",
+      "description": "VETNOT_CAT_01 transparent sit pose facing frontThreeQuarterLeft"
+    },
+    {
+      "path": "output/v37-m2-character/individual-poses/CAT_STAND_FRONT.png",
+      "category": "individual_pose",
+      "width": 420,
+      "height": 480,
+      "sizeBytes": 60842,
+      "sha256": "6f11f250f81d308e1c93afec982eeece4cc382a5236361e78655459d24c7725c",
+      "description": "VETNOT_CAT_01 transparent stand pose facing front"
+    },
+    {
+      "path": "output/v37-m2-character/individual-poses/CAT_STAND_FRONT_3Q_RIGHT.png",
+      "category": "individual_pose",
+      "width": 420,
+      "height": 480,
+      "sizeBytes": 63261,
+      "sha256": "c014ab790affcb1fc8b54e0a5e9291e9f49cae141494813438de86913ce571fd",
+      "description": "VETNOT_CAT_01 transparent stand pose facing frontThreeQuarterRight"
+    },
+    {
+      "path": "output/v37-m2-character/individual-poses/CAT_STAND_SIDE_RIGHT.png",
+      "category": "individual_pose",
+      "width": 420,
+      "height": 480,
+      "sizeBytes": 61165,
+      "sha256": "493dde05d7a04e75d523b678be12445d628126fbb1077ed77f529043458c97c2",
+      "description": "VETNOT_CAT_01 transparent stand pose facing rightSide"
+    },
+    {
+      "path": "output/v37-m2-character/individual-poses/CAT_STAND_REAR_3Q_RIGHT.png",
+      "category": "individual_pose",
+      "width": 420,
+      "height": 480,
+      "sizeBytes": 51050,
+      "sha256": "b3549731bc3731db54b782c73a0233d45e7a4e36a8461193923b5db4cf6b0a31",
+      "description": "VETNOT_CAT_01 transparent stand pose facing rearThreeQuarterRight"
+    },
+    {
+      "path": "output/v37-m2-character/individual-poses/CAT_STAND_BACK.png",
+      "category": "individual_pose",
+      "width": 420,
+      "height": 480,
+      "sizeBytes": 47728,
+      "sha256": "9bdeb0206e7c46466329711d291cee66dc623ba922c4f1f3f06d0ffc92155c7f",
+      "description": "VETNOT_CAT_01 transparent stand pose facing back"
+    },
+    {
+      "path": "output/v37-m2-character/individual-poses/CAT_STAND_REAR_3Q_LEFT.png",
+      "category": "individual_pose",
+      "width": 420,
+      "height": 480,
+      "sizeBytes": 49455,
+      "sha256": "c25e44a616247d13c61e4d207c7bd95530668d6acf254d4e2c05c15e9be7f635",
+      "description": "VETNOT_CAT_01 transparent stand pose facing rearThreeQuarterLeft"
+    },
+    {
+      "path": "output/v37-m2-character/individual-poses/CAT_STAND_SIDE_LEFT.png",
+      "category": "individual_pose",
+      "width": 420,
+      "height": 480,
+      "sizeBytes": 58616,
+      "sha256": "7f10ac3fac59957fee2890482245abd36f0e50476f89bfc5332d62c84a464465",
+      "description": "VETNOT_CAT_01 transparent stand pose facing leftSide"
+    },
+    {
+      "path": "output/v37-m2-character/individual-poses/CAT_STAND_FRONT_3Q_LEFT.png",
+      "category": "individual_pose",
+      "width": 420,
+      "height": 480,
+      "sizeBytes": 62364,
+      "sha256": "75969328cee249808dfed3b017dca13505e0e13ea6e6d2015f92e5b12ed96386",
+      "description": "VETNOT_CAT_01 transparent stand pose facing frontThreeQuarterLeft"
+    },
+    {
+      "path": "output/v37-m2-character/model-sheets/CAT_DIRECTION_MODEL_SHEET.png",
+      "category": "model_sheet",
+      "width": 1600,
+      "height": 980,
+      "sizeBytes": 348673,
+      "sha256": "b473fc5319a555ee25980fb7710dd26e803ea5687d9c9d75ce46e08b53e231fb",
+      "description": "VETNOT_CAT_01 — 8-Direction Turnaround Model Sheet (M2) — 5 canonical drawn views + 3 horizontally mirrored variants (never front→back mirrored) · Approved identity locked"
+    },
+    {
+      "path": "output/v37-m2-character/model-sheets/CAT_SITTING_POSE_SHEET.png",
+      "category": "model_sheet",
+      "width": 1600,
+      "height": 980,
+      "sizeBytes": 332122,
+      "sha256": "833156ddef754d4cfd80bdb3bbdf348952f8bd0b0aa9cb39262ae2ebb6e55509",
+      "description": "VETNOT_CAT_01 — Sitting Pose Sheet (All 8 Directions) — Seated silhouette consistency, collar/medallion occlusion on rear views, zero eye/blink leakage on rear views"
+    },
+    {
+      "path": "output/v37-m2-character/model-sheets/CAT_STANDING_POSE_SHEET.png",
+      "category": "model_sheet",
+      "width": 1600,
+      "height": 980,
+      "sizeBytes": 400729,
+      "sha256": "4cd50278398144b720528a239ca84817a70db28b8470306d45313bc33388c433",
+      "description": "VETNOT_CAT_01 — Standing Pose Sheet (All 8 Directions) — M2 anatomically corrected standing silhouettes for front, front 3/4, side, rear 3/4, and back views"
+    },
+    {
+      "path": "output/v37-m2-character/model-sheets/CAT_REAR_ANATOMY_DETAIL.png",
+      "category": "model_sheet",
+      "width": 1600,
+      "height": 920,
+      "sizeBytes": 297832,
+      "sha256": "f3c1440bec3e60db919c11818db0f018511f33a601e8264f7ff88123dfdf95eb",
+      "description": "Zoomed back and rear 3/4 anatomy verification sheet with callouts"
+    },
+    {
+      "path": "output/v37-m2-character/model-sheets/CAT_LEGACY_IDENTITY_COMPARISON.png",
+      "category": "model_sheet",
+      "width": 1600,
+      "height": 820,
+      "sizeBytes": 335152,
+      "sha256": "30a4e8fbd135d15fda884bda128309474b7963fc3b67dcee586f41ada1d7c4b8",
+      "description": "Side-by-side comparison of approved V3.6 cat identity vs M2 directional contract output"
+    },
+    {
+      "path": "output/v37-m2-character/model-sheets/CAT_IDLE_MOTION_CONTACT_SHEET.png",
+      "category": "model_sheet",
+      "width": 1600,
+      "height": 860,
+      "sizeBytes": 194204,
+      "sha256": "e39c9010be16e7fd16bb209f1e85bf5334d352444a6c3ce89c2054a5e86939f2",
+      "description": "Idle motion contact sheet showing back breathing/tail sway and rear blink suppression proof"
+    },
+    {
+      "path": "output/v37-m2-character/pilot-frames/PILOT_A_CTB1_HOOK_BACK.png",
+      "category": "pilot_frame",
+      "width": 540,
+      "height": 960,
+      "sizeBytes": 282878,
+      "sha256": "5d6e8ac7ba1596f5eafe2e28e822a194ef6ac1f23ff4f44001750dfaff08a8d7",
+      "description": "Pilot A CTB1_HOOK with v37_cue_relative + v37_directional (back view)"
+    },
+    {
+      "path": "output/v37-m2-character/pilot-frames/PILOT_A_CTB2_REAR_3Q_RIGHT.png",
+      "category": "pilot_frame",
+      "width": 540,
+      "height": 960,
+      "sizeBytes": 283428,
+      "sha256": "f728c346cd6d2623f9acccfa421af5da333e55d52214a9d8158d6a22fd6ca948",
+      "description": "Pilot A CTB2_NOT_ANGRY with v37_cue_relative + v37_directional (rearThreeQuarterRight)"
+    },
+    {
+      "path": "output/v37-m2-character/pilot-frames/PILOT_A_CTB3_FRONT_3Q_LEFT.png",
+      "category": "pilot_frame",
+      "width": 540,
+      "height": 960,
+      "sizeBytes": 272242,
+      "sha256": "97be1efea0d3050060f3b9ffcdd138dfcc6d71cc288694af7ef5ee8809a4aefb",
+      "description": "Pilot A CTB3_SAFE_SPACE with v37_cue_relative + v37_directional (frontThreeQuarterLeft)"
+    },
+    {
+      "path": "output/v37-m2-character/pilot-frames/PILOT_A_CTB4_SIDE_RIGHT.png",
+      "category": "pilot_frame",
+      "width": 540,
+      "height": 960,
+      "sizeBytes": 273918,
+      "sha256": "27f8ad184228e80ccb629e3b78bac4a14f4d98e297a3e168adf5b02702b3d514",
+      "description": "Pilot A CTB4_TRUST_SIGN with v37_cue_relative + v37_directional (frontThreeQuarterRight / side check)"
+    },
+    {
+      "path": "output/v37-m2-character/pilot-frames/PILOT_B_CFR1_HOOK_LEFT_SIDE.png",
+      "category": "pilot_frame",
+      "width": 540,
+      "height": 960,
+      "sizeBytes": 291930,
+      "sha256": "6f93539678e455b8d32369347da0aa5a51001f55f45bf1e9777db8b6daff2b34",
+      "description": "Pilot B CFR1_HOOK with v37_cue_relative + v37_directional (leftSide toward scent)"
+    },
+    {
+      "path": "output/v37-m2-character/pilot-frames/PILOT_B_CFR4_FRONT_3Q_LEFT.png",
+      "category": "pilot_frame",
+      "width": 540,
+      "height": 960,
+      "sizeBytes": 269050,
+      "sha256": "ba376c14d7a265c39ac13c52a471e38f6e0b0453df39f7a2f762959f0bf0da87",
+      "description": "Pilot B CFR4_SCENT_ORGAN with v37_cue_relative + v37_directional (frontThreeQuarterLeft)"
+    },
+    {
+      "path": "output/v37-m2-character/pilot-frames/PILOT_B_CFR5_FRONT_3Q_RIGHT.png",
+      "category": "pilot_frame",
+      "width": 540,
+      "height": 960,
+      "sizeBytes": 272476,
+      "sha256": "52b87837b245ae61c0e108aeaeffc455c00219a98e19731c1d8c6e4219716a44",
+      "description": "Pilot B CFR5_FLEHMEN_NAME with v37_cue_relative + v37_directional (frontThreeQuarterRight)"
+    }
+  ]
+}

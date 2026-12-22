@@ -34,7 +34,113 @@ import {
   isCatPurrMythScene,
   renderCatPurrMythScene,
 } from './catPurrMythRenderer';
-import { setV361RenderTime } from './motionEngine';
+import {
+  CAT_HEAD_PRESSING_BOTTOM_CALLOUTS,
+  isCatHeadPressingScene,
+  renderCatHeadPressingScene,
+} from './catHeadPressingRenderer';
+import {
+  CAT_TABBY_MYTH_BOTTOM_CALLOUTS,
+  isCatTabbyMythScene,
+  renderCatTabbyMythScene,
+} from './catTabbyMythRenderer';
+import {
+  CAT_LEG_RUBBING_BOTTOM_CALLOUTS,
+  isCatLegRubbingScene,
+  renderCatLegRubbingScene,
+} from './catLegRubbingRenderer';
+import {
+  CAT_POST_MEAL_VOMIT_BOTTOM_CALLOUTS,
+  isCatPostMealVomitScene,
+  renderCatPostMealVomitScene,
+} from './catPostMealVomitRenderer';
+import {
+  CAT_ADOPTION_BOTTOM_CALLOUTS,
+  isCatAdoptionScene,
+  renderCatAdoptionScene,
+} from './catAdoptionRenderer';
+import {
+  CAT_FEEDING_BOTTOM_CALLOUTS,
+  isCatFeedingScene,
+  renderCatFeedingScene,
+} from './catFeedingRenderer';
+import {
+  CAT_LOVE_SIGNS_BOTTOM_CALLOUTS,
+  isCatLoveSignsScene,
+  renderCatLoveSignsScene,
+} from './catLoveSignsRenderer';
+import {
+  DOG_HEAD_TILT_BOTTOM_CALLOUTS,
+  isDogHeadTiltScene,
+  renderDogHeadTiltScene,
+} from './dogHeadTiltRenderer';
+import {
+  CAT_NAIL_TRIM_BOTTOM_CALLOUTS,
+  isCatNailTrimScene,
+  renderCatNailTrimScene,
+} from './catNailTrimRenderer';
+import {
+  CAT_FALL_SURVIVAL_BOTTOM_CALLOUTS,
+  isCatFallSurvivalScene,
+  renderCatFallSurvivalScene,
+} from './catFallSurvivalRenderer';
+import {
+  CAT_EYE_WATERING_BOTTOM_CALLOUTS,
+  isCatEyeWateringScene,
+  renderCatEyeWateringScene,
+} from './catEyeWateringRenderer';
+import {
+  CAT_ONION_GARLIC_BOTTOM_CALLOUTS,
+  isCatOnionGarlicScene,
+  renderCatOnionGarlicScene,
+} from './catOnionGarlicRenderer';
+import {
+  CAT_DAILY_TUNA_BOTTOM_CALLOUTS,
+  isCatDailyTunaScene,
+  renderCatDailyTunaScene,
+} from './catDailyTunaRenderer';
+import {
+  CAT_LILY_TOXIC_BOTTOM_CALLOUTS,
+  isCatLilyToxicScene,
+  renderCatLilyToxicScene,
+} from './catLilyToxicRenderer';
+import {
+  CAT_DOOR_DASH_BOTTOM_CALLOUTS,
+  isCatDoorDashScene,
+  renderCatDoorDashScene,
+} from './catDoorDashRenderer';
+import {
+  CAT_LITTER_OUTSIDE_BOTTOM_CALLOUTS,
+  isCatLitterOutsideScene,
+  renderCatLitterOutsideScene,
+} from './catLitterOutsideRenderer';
+import {
+  CAT_LOW_ENERGY_BOTTOM_CALLOUTS,
+  isCatLowEnergyScene,
+  renderCatLowEnergyScene,
+} from './catLowEnergyRenderer';
+import {
+  CAT_KNOWS_ARRIVAL_BOTTOM_CALLOUTS,
+  isCatKnowsArrivalScene,
+  renderCatKnowsArrivalScene,
+} from './catKnowsArrivalRenderer';
+import {
+  CAT_TURNS_BACK_BOTTOM_CALLOUTS,
+  isCatTurnsBackScene,
+  renderCatTurnsBackScene,
+} from './catTurnsBackRenderer';
+import {
+  CAT_FLEHMEN_RESPONSE_BOTTOM_CALLOUTS,
+  isCatFlehmenResponseScene,
+  renderCatFlehmenResponseScene,
+} from './catFlehmenResponseRenderer';
+import { applyTurkishTextCase, resolveFontStack, resolveScaledFontWeight } from './fontCatalog';
+import { resolveSceneTimingContext, type SceneTimingContext } from './masterTimelineEngine';
+import {
+  getCharacterDirectionMode,
+  setCharacterDirectionMode,
+  setV361RenderTime,
+} from './motionEngine';
 import { renderKineticSubtitles } from './subtitleEngine';
 import {
   DEFAULT_TEXT_STYLE,
@@ -42,7 +148,6 @@ import {
   type RenderOptions,
   type TextStyleSettings,
   type UrinarySceneId,
-  type VideoFontPreset,
 } from './types';
 
 export const LOGICAL_W = 1080;
@@ -50,40 +155,23 @@ export const LOGICAL_H = 1920;
 
 export const PALETTE = VET_NOT_PALETTE;
 
-const FONT_STACKS: Record<VideoFontPreset, string> = {
-  sans: '"Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif',
-  rounded: 'ui-rounded, "Trebuchet MS", "Avenir Next", "Segoe UI", Verdana, sans-serif',
-  serif: 'Georgia, Cambria, "Times New Roman", Times, serif',
-};
-
 let activeTextStyle: TextStyleSettings = { ...DEFAULT_TEXT_STYLE };
 
 function getFontFamily(): string {
-  return FONT_STACKS[activeTextStyle.fontPreset] ?? FONT_STACKS.sans;
+  return resolveFontStack(activeTextStyle.fontPreset);
+}
+
+function getScaledWeight(baseWeight: number): number {
+  return resolveScaledFontWeight(baseWeight, activeTextStyle);
 }
 
 function makeFont(weight: number, sizePx: number, scaleAware = true): string {
   const scaled = scaleAware ? Math.round(sizePx * activeTextStyle.textScale) : sizePx;
-  return `${weight} ${scaled}px ${getFontFamily()}`;
+  return `${getScaledWeight(weight)} ${scaled}px ${getFontFamily()}`;
 }
 
-const LOWER_TR_WORDS = new Set(['ve', 'veya', 'ile', 'mı?', 'mi?', 'mu?', 'mü?', 'mı', 'mi', 'için', 'ya', 'da', 'de']);
-
 function formatDisplayLabel(text: string): string {
-  if (activeTextStyle.textCase === 'upper') {
-    return text.toLocaleUpperCase('tr-TR');
-  }
-  const lower = text.toLocaleLowerCase('tr-TR');
-  return lower
-    .split(/(\s+|·|\/|–)/)
-    .map((part, idx) => {
-      if (!part || /^(\s+|·|\/|–)$/.test(part)) return part;
-      if (idx > 0 && LOWER_TR_WORDS.has(part)) return part;
-      const chars = Array.from(part);
-      chars[0] = chars[0].toLocaleUpperCase('tr-TR');
-      return chars.join('');
-    })
-    .join('');
+  return applyTurkishTextCase(text, activeTextStyle.textCase);
 }
 
 function drawFittedText(
@@ -105,12 +193,13 @@ function drawFittedText(
   const text = options?.applyCase === false ? rawText : formatDisplayLabel(rawText);
   const minSize = options?.minSizePx ?? 16;
   let size = Math.round(baseSizePx * activeTextStyle.textScale);
+  const resolvedW = getScaledWeight(weight);
   ctx.save();
-  ctx.font = `${weight} ${size}px ${getFontFamily()}`;
+  ctx.font = `${resolvedW} ${size}px ${getFontFamily()}`;
   const measured = ctx.measureText(text).width;
   if (measured > maxWidth && maxWidth > 0) {
     size = Math.max(minSize, Math.floor(size * (maxWidth / measured)));
-    ctx.font = `${weight} ${size}px ${getFontFamily()}`;
+    ctx.font = `${resolvedW} ${size}px ${getFontFamily()}`;
   }
   ctx.fillStyle = color;
   ctx.textAlign = options?.align ?? 'center';
@@ -149,13 +238,14 @@ function drawCalloutBadge(
   const borderColor = opts?.borderColor ?? PALETTE.ink;
 
   let size = Math.round((opts?.baseSizePx ?? 24) * activeTextStyle.textScale);
+  const badgeWeight = getScaledWeight(800);
   ctx.save();
-  ctx.font = `800 ${size}px ${getFontFamily()}`;
+  ctx.font = `${badgeWeight} ${size}px ${getFontFamily()}`;
   const availTextW = Math.max(80, maxWidth - padX * 2);
   let textW = ctx.measureText(fullText).width;
   if (textW > availTextW) {
     size = Math.max(15, Math.floor(size * (availTextW / textW)));
-    ctx.font = `800 ${size}px ${getFontFamily()}`;
+    ctx.font = `${badgeWeight} ${size}px ${getFontFamily()}`;
     textW = ctx.measureText(fullText).width;
   }
 
@@ -601,13 +691,14 @@ function drawBottomCalloutBanner(
   const textCx = boxX + boxW / 2 + (hasIcon ? 12 : 0);
 
   // Line 1 (clean dark ink sentence case)
+  const calloutWeight = getScaledWeight(800);
   let sz1 = Math.round(35 * activeTextStyle.textScale);
-  ctx.font = `800 ${sz1}px ${getFontFamily()}`;
+  ctx.font = `${calloutWeight} ${sz1}px ${getFontFamily()}`;
   const maxW1 = boxW - 76;
   const m1 = ctx.measureText(spec.line1).width;
   if (m1 > maxW1) {
     sz1 = Math.max(22, Math.floor(sz1 * (maxW1 / m1)));
-    ctx.font = `800 ${sz1}px ${getFontFamily()}`;
+    ctx.font = `${calloutWeight} ${sz1}px ${getFontFamily()}`;
   }
   ctx.fillStyle = PALETTE.ink;
   ctx.textAlign = 'center';
@@ -616,12 +707,12 @@ function drawBottomCalloutBanner(
 
   // Line 2 inside golden amber (#FBBF24) highlight capsule
   let sz2 = Math.round(35 * activeTextStyle.textScale);
-  ctx.font = `800 ${sz2}px ${getFontFamily()}`;
+  ctx.font = `${calloutWeight} ${sz2}px ${getFontFamily()}`;
   const maxW2 = boxW - 110;
   const m2 = ctx.measureText(spec.highlight).width;
   if (m2 > maxW2) {
     sz2 = Math.max(22, Math.floor(sz2 * (maxW2 / m2)));
-    ctx.font = `800 ${sz2}px ${getFontFamily()}`;
+    ctx.font = `${calloutWeight} ${sz2}px ${getFontFamily()}`;
   }
   const pillW = Math.min(boxW - 44, ctx.measureText(spec.highlight).width + 58);
   const pillH = Math.max(58, sz2 + 24);
@@ -662,12 +753,13 @@ function drawTopHookTag(
 
   ctx.save();
   let size = Math.round(35 * activeTextStyle.textScale);
-  ctx.font = `900 ${size}px ${getFontFamily()}`;
+  const tagWeight = getScaledWeight(900);
+  ctx.font = `${tagWeight} ${size}px ${getFontFamily()}`;
   const maxTextW = 800;
   const measured = ctx.measureText(fullDisplay).width;
   if (measured > maxTextW) {
     size = Math.max(22, Math.floor(size * (maxTextW / measured)));
-    ctx.font = `900 ${size}px ${getFontFamily()}`;
+    ctx.font = `${tagWeight} ${size}px ${getFontFamily()}`;
   }
   const padX = 46;
   const w = Math.min(900, ctx.measureText(fullDisplay).width + padX * 2);
@@ -718,7 +810,7 @@ function drawVetNotWatermark(ctx: CanvasRenderingContext2D, darkBg = false) {
   ctx.textAlign = 'left';
   ctx.textBaseline = 'middle';
   ctx.fillStyle = darkBg ? PALETTE.cream : PALETTE.ink;
-  const brandText = activeTextStyle.textCase === 'upper' ? 'VET NOT' : 'Vet Not';
+  const brandText = applyTurkishTextCase('Vet Not', activeTextStyle.textCase);
   ctx.fillText(brandText, 118, 82);
 
   // Signature subtle curved teal underline under wordmark
@@ -730,6 +822,32 @@ function drawVetNotWatermark(ctx: CanvasRenderingContext2D, darkBg = false) {
   ctx.moveTo(118, 105);
   ctx.quadraticCurveTo(118 + tw * 0.5, 98, 118 + tw, 104);
   ctx.stroke();
+  ctx.restore();
+}
+
+function drawTopDisclaimerBadge(
+  ctx: CanvasRenderingContext2D,
+  text = 'Genel bilgilendirme amaçlıdır',
+  darkBg = false
+) {
+  ctx.save();
+  ctx.font = makeFont(700, 21, false);
+  const label = text.length > 42 ? 'Genel bilgilendirme amaçlıdır' : text;
+  const tw = ctx.measureText(label).width;
+  const x = 68;
+  const y = 114;
+  const w = Math.min(460, Math.ceil(tw + 26));
+  const h = 30;
+  ctx.fillStyle = darkBg ? 'rgba(11, 47, 58, 0.78)' : 'rgba(255, 248, 230, 0.90)';
+  drawRoundedRectPath(ctx, x, y, w, h, 10);
+  ctx.fill();
+  ctx.lineWidth = 2;
+  ctx.strokeStyle = darkBg ? 'rgba(167, 243, 208, 0.45)' : 'rgba(11, 47, 58, 0.28)';
+  ctx.stroke();
+  ctx.fillStyle = darkBg ? PALETTE.cream : PALETTE.ink;
+  ctx.textAlign = 'left';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(label, x + 13, y + h / 2 + 1);
   ctx.restore();
 }
 
@@ -754,7 +872,7 @@ function drawSubtitlesIfEnabled(
   const animMode = activeTextStyle.subtitleAnim ?? 'karaoke';
   const size = Math.round(35 * activeTextStyle.textScale);
   const fontFamily = getFontFamily();
-  const baseFont = `800 ${size}px ${fontFamily}`;
+  const baseFont = `${getScaledWeight(800)} ${size}px ${fontFamily}`;
 
   ctx.save();
   ctx.font = baseFont;
@@ -891,7 +1009,7 @@ function drawSubtitlesIfEnabled(
         ctx.fillStyle = PALETTE.gold;
         drawRoundedRectPath(ctx, -pillW / 2, -pillH / 2, pillW, pillH, 13);
         ctx.fill();
-        ctx.font = `900 ${size}px ${fontFamily}`;
+        ctx.font = `${getScaledWeight(900)} ${size}px ${fontFamily}`;
         ctx.fillStyle = PALETTE.ink;
         ctx.fillText(item.word, 0, 1);
         ctx.restore();
@@ -3010,22 +3128,45 @@ export function renderVetNotFrame(
     ? { ...DEFAULT_TEXT_STYLE, ...options.textStyle }
     : { ...DEFAULT_TEXT_STYLE };
   const duration = Math.max(0.1, options.duration);
-  const t = clamp(rawTime, 0, duration);
-  setV361RenderTime(t);
+  const timingMode = options.timingMode ?? 'v36_legacy';
+  const fps = options.fps ?? 30;
   const cues = options.cues;
 
-  // Locate active cue cleanly (no gaps or black frames ever)
-  let activeCue = cues[cues.length - 1];
-  for (let i = 0; i < cues.length; i++) {
-    if (t >= cues[i].start && (t < cues[i].end || i === cues.length - 1)) {
-      activeCue = cues[i];
-      break;
+  // M1: In explicit V3.7 mode, resolve one canonical, validated SceneTimingContext.
+  // In V3.6 legacy mode (default), preserve exact existing cue-lookup math unchanged.
+  let timingCtx: SceneTimingContext | undefined;
+  let activeCue: PhraseCue;
+  let progress: number;
+  let t: number;
+
+  if (timingMode === 'v37_cue_relative') {
+    timingCtx = resolveSceneTimingContext(cues, rawTime, {
+      fps,
+      duration: options.duration,
+      timingMode,
+    });
+    activeCue = cues[timingCtx.sceneIndex];
+    progress = timingCtx.normalizedProgress;
+    t = timingCtx.globalTime;
+  } else {
+    t = clamp(rawTime, 0, duration);
+    activeCue = cues[cues.length - 1];
+    for (let i = 0; i < cues.length; i++) {
+      if (t >= cues[i].start && (t < cues[i].end || i === cues.length - 1)) {
+        activeCue = cues[i];
+        break;
+      }
     }
+    const cueDur = Math.max(0.05, activeCue.end - activeCue.start);
+    progress = clamp((t - activeCue.start) / cueDur, 0, 1);
   }
 
-  const cueDur = Math.max(0.05, activeCue.end - activeCue.start);
-  const progress = clamp((t - activeCue.start) / cueDur, 0, 1);
+  const characterDirectionMode = options.characterDirectionMode ?? 'v36_legacy';
+  const prevDirectionMode = getCharacterDirectionMode();
+  setCharacterDirectionMode(characterDirectionMode);
+  setV361RenderTime(t);
 
+  try {
   ctx.save();
   ctx.clearRect(0, 0, targetWidth, targetHeight);
   ctx.scale(targetWidth / LOGICAL_W, targetHeight / LOGICAL_H);
@@ -3044,6 +3185,62 @@ export function renderVetNotFrame(
     renderCatBiteLickScene(ctx, activeCue.sceneId, progress, t, activeTextStyle);
   } else if (isCatPurrMythScene(activeCue.sceneId)) {
     renderCatPurrMythScene(ctx, activeCue.sceneId, progress, t, activeTextStyle);
+  } else if (isCatHeadPressingScene(activeCue.sceneId)) {
+    renderCatHeadPressingScene(ctx, activeCue.sceneId, progress, t, activeTextStyle);
+  } else if (isCatTabbyMythScene(activeCue.sceneId)) {
+    renderCatTabbyMythScene(ctx, activeCue.sceneId, progress, t, activeTextStyle);
+  } else if (isCatLegRubbingScene(activeCue.sceneId)) {
+    renderCatLegRubbingScene(ctx, activeCue.sceneId, progress, t, activeTextStyle);
+  } else if (isCatPostMealVomitScene(activeCue.sceneId)) {
+    renderCatPostMealVomitScene(ctx, activeCue.sceneId, progress, t, activeTextStyle);
+  } else if (isCatAdoptionScene(activeCue.sceneId)) {
+    renderCatAdoptionScene(ctx, activeCue.sceneId, progress, t, activeTextStyle);
+  } else if (isCatFeedingScene(activeCue.sceneId)) {
+    renderCatFeedingScene(ctx, activeCue.sceneId, progress, t, activeTextStyle);
+  } else if (isCatLoveSignsScene(activeCue.sceneId)) {
+    renderCatLoveSignsScene(ctx, activeCue.sceneId, progress, t, activeTextStyle);
+  } else if (isDogHeadTiltScene(activeCue.sceneId)) {
+    renderDogHeadTiltScene(ctx, activeCue.sceneId, progress, t, activeTextStyle);
+  } else if (isCatNailTrimScene(activeCue.sceneId)) {
+    renderCatNailTrimScene(ctx, activeCue.sceneId, progress, t, activeTextStyle);
+  } else if (isCatFallSurvivalScene(activeCue.sceneId)) {
+    renderCatFallSurvivalScene(ctx, activeCue.sceneId, progress, t, activeTextStyle);
+  } else if (isCatEyeWateringScene(activeCue.sceneId)) {
+    renderCatEyeWateringScene(ctx, activeCue.sceneId, progress, t, activeTextStyle);
+  } else if (isCatOnionGarlicScene(activeCue.sceneId)) {
+    renderCatOnionGarlicScene(ctx, activeCue.sceneId, progress, t, activeTextStyle);
+  } else if (isCatDailyTunaScene(activeCue.sceneId)) {
+    renderCatDailyTunaScene(ctx, activeCue.sceneId, progress, t, activeTextStyle);
+  } else if (isCatLilyToxicScene(activeCue.sceneId)) {
+    renderCatLilyToxicScene(ctx, activeCue.sceneId, progress, t, activeTextStyle);
+  } else if (isCatDoorDashScene(activeCue.sceneId)) {
+    renderCatDoorDashScene(ctx, activeCue.sceneId, progress, t, activeTextStyle);
+  } else if (isCatLitterOutsideScene(activeCue.sceneId)) {
+    renderCatLitterOutsideScene(ctx, activeCue.sceneId, progress, t, activeTextStyle);
+  } else if (isCatLowEnergyScene(activeCue.sceneId)) {
+    renderCatLowEnergyScene(ctx, activeCue.sceneId, progress, t, activeTextStyle);
+  } else if (isCatKnowsArrivalScene(activeCue.sceneId)) {
+    renderCatKnowsArrivalScene(ctx, activeCue.sceneId, progress, t, activeTextStyle);
+  } else if (isCatTurnsBackScene(activeCue.sceneId)) {
+    renderCatTurnsBackScene(
+      ctx,
+      activeCue.sceneId,
+      progress,
+      t,
+      activeTextStyle,
+      timingCtx,
+      characterDirectionMode
+    );
+  } else if (isCatFlehmenResponseScene(activeCue.sceneId)) {
+    renderCatFlehmenResponseScene(
+      ctx,
+      activeCue.sceneId,
+      progress,
+      t,
+      activeTextStyle,
+      timingCtx,
+      characterDirectionMode
+    );
   } else {
     const handler = SCENE_HANDLERS[activeCue.sceneId] ?? renderScene1;
     handler(ctx, progress, t);
@@ -3057,6 +3254,9 @@ export function renderVetNotFrame(
     activeCue.sceneId === 'CZ1_CLOCK_HOOK' ||
     activeCue.sceneId === 'CZ2_HALLWAY_ZOOM';
   drawVetNotWatermark(ctx, isDarkBg);
+  if (options.disclaimerPosition === 'top') {
+    drawTopDisclaimerBadge(ctx, options.disclaimerText || 'Genel bilgilendirme amaçlıdır', isDarkBg);
+  }
 
   // Signature Vet Not bottom takeaway callout banner (or v3.0 64-80px kinetic subtitles, always OUTSIDE camera transform)
   const isEndDisclaimer =
@@ -3067,9 +3267,54 @@ export function renderVetNotFrame(
     activeCue.sceneId === 'DP8_CLINICAL_NOTE' ||
     activeCue.sceneId === 'CZ6_ROUTINE_CLOSE' ||
     activeCue.sceneId === 'CBL6_CLINICAL_NOTE' ||
-    activeCue.sceneId === 'CPM7_CLINICAL_NOTE';
+    activeCue.sceneId === 'CPM7_CLINICAL_NOTE' ||
+    activeCue.sceneId === 'CHP5_URGENT_VET' ||
+    activeCue.sceneId === 'CTM6_CLINICAL_NOTE' ||
+    activeCue.sceneId === 'CLR7_CLINICAL_NOTE' ||
+    activeCue.sceneId === 'CV7_CLINICAL_WARNING' ||
+    activeCue.sceneId === 'CA7_ADOPT_NOT_SHOP' ||
+    activeCue.sceneId === 'CF7_CLINICAL_WARNING' ||
+    activeCue.sceneId === 'CLS7_CLINICAL_WARNING' ||
+    activeCue.sceneId === 'DHT6_CLINICAL_WARNING' ||
+    activeCue.sceneId === 'CNT5_CLINICAL_SAFETY' ||
+    activeCue.sceneId === 'CNT6_LOOP' ||
+    activeCue.sceneId === 'CFS5_SAFETY_NET_CLINIC' ||
+    activeCue.sceneId === 'CFS6_INTERACTIVE_CTA' ||
+    activeCue.sceneId === 'CEW5_CLINICAL_WARNING' ||
+    activeCue.sceneId === 'CEW6_INTERACTIVE_CTA' ||
+    activeCue.sceneId === 'COG3_CLINICAL_EMERGENCY' ||
+    activeCue.sceneId === 'COG6_SERIES_BRIDGE' ||
+    activeCue.sceneId === 'CTN3_CLINICAL_WARNING' ||
+    activeCue.sceneId === 'CTN6_SERIES_BRIDGE' ||
+    activeCue.sceneId === 'ZMB3_CLINICAL_WARNING' ||
+    activeCue.sceneId === 'ZMB6_SERIES_BRIDGE' ||
+    activeCue.sceneId === 'CDD6_CLINICAL_WARNING' ||
+    activeCue.sceneId === 'CDD8_SERIES_BRIDGE' ||
+    activeCue.sceneId === 'CLO5_CALL_VET' ||
+    activeCue.sceneId === 'CLO6_EMERGENCY' ||
+    activeCue.sceneId === 'CLO8_SHARE_BRIDGE' ||
+    activeCue.sceneId === 'CLE5_CALL_VET' ||
+    activeCue.sceneId === 'CLE7_EARLY_SAVES' ||
+    activeCue.sceneId === 'CLE8_SHARE_BRIDGE' ||
+    activeCue.sceneId === 'CKA8_FOLLOW_SHARE' ||
+    activeCue.sceneId === 'CTB6_VET_WARNING' ||
+    activeCue.sceneId === 'CTB8_FOLLOW_SHARE' ||
+    activeCue.sceneId === 'CFR6_VET_WARNING' ||
+    activeCue.sceneId === 'CFR8_FOLLOW_SHARE';
   if (options.showSubtitles && activeCue.text) {
-    renderKineticSubtitles(ctx, activeCue, progress, activeTextStyle, isEndDisclaimer);
+    const resolvedSubStyle =
+      activeTextStyle.subtitleY === undefined &&
+      (isCatDoorDashScene(activeCue.sceneId) ||
+        isCatLitterOutsideScene(activeCue.sceneId) ||
+        isCatLowEnergyScene(activeCue.sceneId) ||
+        isCatKnowsArrivalScene(activeCue.sceneId) ||
+        isCatTurnsBackScene(activeCue.sceneId) ||
+        isCatFlehmenResponseScene(activeCue.sceneId))
+        ? { ...activeTextStyle, subtitleY: 1385 }
+        : activeTextStyle;
+    renderKineticSubtitles(ctx, activeCue, progress, resolvedSubStyle, isEndDisclaimer, {
+      channelDataRules: options.channelDataRules,
+    });
   } else if (!isDarkBg && !isEndDisclaimer) {
     const callout = isBathroomScene(activeCue.sceneId)
       ? BATHROOM_BOTTOM_CALLOUTS[activeCue.sceneId]
@@ -3085,7 +3330,47 @@ export function renderVetNotFrame(
                 ? CAT_BITE_LICK_BOTTOM_CALLOUTS[activeCue.sceneId]
                 : isCatPurrMythScene(activeCue.sceneId)
                   ? CAT_PURR_MYTH_BOTTOM_CALLOUTS[activeCue.sceneId]
-                  : SCENE_BOTTOM_CALLOUTS[activeCue.sceneId];
+                  : isCatHeadPressingScene(activeCue.sceneId)
+                    ? CAT_HEAD_PRESSING_BOTTOM_CALLOUTS[activeCue.sceneId]
+                    : isCatTabbyMythScene(activeCue.sceneId)
+                      ? CAT_TABBY_MYTH_BOTTOM_CALLOUTS[activeCue.sceneId]
+                      : isCatLegRubbingScene(activeCue.sceneId)
+                        ? CAT_LEG_RUBBING_BOTTOM_CALLOUTS[activeCue.sceneId]
+                        : isCatPostMealVomitScene(activeCue.sceneId)
+                          ? CAT_POST_MEAL_VOMIT_BOTTOM_CALLOUTS[activeCue.sceneId]
+                          : isCatAdoptionScene(activeCue.sceneId)
+                            ? CAT_ADOPTION_BOTTOM_CALLOUTS[activeCue.sceneId]
+                            : isCatFeedingScene(activeCue.sceneId)
+                              ? CAT_FEEDING_BOTTOM_CALLOUTS[activeCue.sceneId]
+                              : isCatLoveSignsScene(activeCue.sceneId)
+                                ? CAT_LOVE_SIGNS_BOTTOM_CALLOUTS[activeCue.sceneId]
+                                : isDogHeadTiltScene(activeCue.sceneId)
+                                  ? DOG_HEAD_TILT_BOTTOM_CALLOUTS[activeCue.sceneId]
+                                  : isCatNailTrimScene(activeCue.sceneId)
+                                    ? CAT_NAIL_TRIM_BOTTOM_CALLOUTS[activeCue.sceneId]
+                                    : isCatFallSurvivalScene(activeCue.sceneId)
+                                      ? CAT_FALL_SURVIVAL_BOTTOM_CALLOUTS[activeCue.sceneId]
+                                      : isCatEyeWateringScene(activeCue.sceneId)
+                                        ? CAT_EYE_WATERING_BOTTOM_CALLOUTS[activeCue.sceneId]
+                                        : isCatOnionGarlicScene(activeCue.sceneId)
+                                          ? CAT_ONION_GARLIC_BOTTOM_CALLOUTS[activeCue.sceneId]
+                                          : isCatDailyTunaScene(activeCue.sceneId)
+                                            ? CAT_DAILY_TUNA_BOTTOM_CALLOUTS[activeCue.sceneId]
+                                            : isCatLilyToxicScene(activeCue.sceneId)
+                                              ? CAT_LILY_TOXIC_BOTTOM_CALLOUTS[activeCue.sceneId]
+                                              : isCatDoorDashScene(activeCue.sceneId)
+                                                ? CAT_DOOR_DASH_BOTTOM_CALLOUTS[activeCue.sceneId]
+                                                : isCatLitterOutsideScene(activeCue.sceneId)
+                                                  ? CAT_LITTER_OUTSIDE_BOTTOM_CALLOUTS[activeCue.sceneId]
+                                                  : isCatLowEnergyScene(activeCue.sceneId)
+                                                    ? CAT_LOW_ENERGY_BOTTOM_CALLOUTS[activeCue.sceneId]
+                                                    : isCatKnowsArrivalScene(activeCue.sceneId)
+                                                      ? CAT_KNOWS_ARRIVAL_BOTTOM_CALLOUTS[activeCue.sceneId]
+                                                      : isCatTurnsBackScene(activeCue.sceneId)
+                                                        ? CAT_TURNS_BACK_BOTTOM_CALLOUTS[activeCue.sceneId]
+                                                        : isCatFlehmenResponseScene(activeCue.sceneId)
+                                                          ? CAT_FLEHMEN_RESPONSE_BOTTOM_CALLOUTS[activeCue.sceneId]
+                                                          : SCENE_BOTTOM_CALLOUTS[activeCue.sceneId];
     if (callout) {
       drawBottomCalloutBanner(ctx, callout, 1525);
     }
@@ -3096,4 +3381,7 @@ export function renderVetNotFrame(
   }
 
   ctx.restore();
+  } finally {
+    setCharacterDirectionMode(prevDirectionMode);
+  }
 }

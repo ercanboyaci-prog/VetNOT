@@ -1,0 +1,428 @@
+{
+  "generatedAt": "2026-12-22T13:49:56.963Z",
+  "milestone": "M1",
+  "conclusion": "All remaining absolute timestamp subtractions and fixed-duration divisors in both pilot renderers sit strictly inside legacy v36_legacy fallback branches (timingCtx === undefined). Zero hardcoded scene timestamps execute when timingMode === v37_cue_relative.",
+  "pilotRenderers": {
+    "src/engine/catTurnsBackRenderer.ts": {
+      "totalMatches": 29,
+      "v37ActiveMatches": 0,
+      "legacyOnlyMatches": 29,
+      "occurrences": [
+        {
+          "line": 383,
+          "code": "const sceneP = timingCtx ? timingCtx.normalizedProgress : clamp(t / 2.83);",
+          "classification": "legacy_v36_fallback_only",
+          "executesInV37Mode": false,
+          "guard": "timingCtx"
+        },
+        {
+          "line": 433,
+          "code": "const localT = timingCtx ? timingCtx.localTime : t - 2.83;",
+          "classification": "legacy_v36_fallback_only",
+          "executesInV37Mode": false,
+          "guard": "timingCtx"
+        },
+        {
+          "line": 434,
+          "code": "const sceneP = timingCtx ? timingCtx.normalizedProgress : clamp(localT / 5.84);",
+          "classification": "legacy_v36_fallback_only",
+          "executesInV37Mode": false,
+          "guard": "timingCtx"
+        },
+        {
+          "line": 440,
+          "code": ": backOut(clamp(localT / 0.24));",
+          "classification": "legacy_v36_fallback_only",
+          "executesInV37Mode": false,
+          "guard": "state"
+        },
+        {
+          "line": 442,
+          "code": "const fadeP = state ? state.entryFadeProgress : clamp(localT / 0.2);",
+          "classification": "legacy_v36_fallback_only",
+          "executesInV37Mode": false,
+          "guard": "state"
+        },
+        {
+          "line": 501,
+          "code": "const localT = timingCtx ? timingCtx.localTime : t - 8.67;",
+          "classification": "legacy_v36_fallback_only",
+          "executesInV37Mode": false,
+          "guard": "timingCtx"
+        },
+        {
+          "line": 502,
+          "code": "const sceneP = timingCtx ? timingCtx.normalizedProgress : clamp(localT / 4.5);",
+          "classification": "legacy_v36_fallback_only",
+          "executesInV37Mode": false,
+          "guard": "timingCtx"
+        },
+        {
+          "line": 504,
+          "code": "const enterP = state ? backOut(state.entranceProgress) : backOut(clamp(localT / 0.24));",
+          "classification": "legacy_v36_fallback_only",
+          "executesInV37Mode": false,
+          "guard": "state"
+        },
+        {
+          "line": 506,
+          "code": "const fadeP = state ? state.entryFadeProgress : clamp(localT / 0.2);",
+          "classification": "legacy_v36_fallback_only",
+          "executesInV37Mode": false,
+          "guard": "state"
+        },
+        {
+          "line": 550,
+          "code": "const localT = timingCtx ? timingCtx.localTime : t - 13.17;",
+          "classification": "legacy_v36_fallback_only",
+          "executesInV37Mode": false,
+          "guard": "timingCtx"
+        },
+        {
+          "line": 551,
+          "code": "const sceneP = timingCtx ? timingCtx.normalizedProgress : clamp(localT / 5.77);",
+          "classification": "legacy_v36_fallback_only",
+          "executesInV37Mode": false,
+          "guard": "timingCtx"
+        },
+        {
+          "line": 553,
+          "code": "const enterP = state ? backOut(state.entranceProgress) : backOut(clamp(localT / 0.24));",
+          "classification": "legacy_v36_fallback_only",
+          "executesInV37Mode": false,
+          "guard": "state"
+        },
+        {
+          "line": 555,
+          "code": "const fadeP = state ? state.entryFadeProgress : clamp(localT / 0.2);",
+          "classification": "legacy_v36_fallback_only",
+          "executesInV37Mode": false,
+          "guard": "state"
+        },
+        {
+          "line": 604,
+          "code": "const localT = timingCtx ? timingCtx.localTime : t - 18.94;",
+          "classification": "legacy_v36_fallback_only",
+          "executesInV37Mode": false,
+          "guard": "timingCtx"
+        },
+        {
+          "line": 605,
+          "code": "const sceneP = timingCtx ? timingCtx.normalizedProgress : clamp(localT / 4.11);",
+          "classification": "legacy_v36_fallback_only",
+          "executesInV37Mode": false,
+          "guard": "timingCtx"
+        },
+        {
+          "line": 607,
+          "code": "const enterP = state ? backOut(state.entranceProgress) : backOut(clamp(localT / 0.24));",
+          "classification": "legacy_v36_fallback_only",
+          "executesInV37Mode": false,
+          "guard": "state"
+        },
+        {
+          "line": 609,
+          "code": "const fadeP = state ? state.entryFadeProgress : clamp(localT / 0.2);",
+          "classification": "legacy_v36_fallback_only",
+          "executesInV37Mode": false,
+          "guard": "state"
+        },
+        {
+          "line": 666,
+          "code": "const localT = timingCtx ? timingCtx.localTime : t - 23.05;",
+          "classification": "legacy_v36_fallback_only",
+          "executesInV37Mode": false,
+          "guard": "timingCtx"
+        },
+        {
+          "line": 667,
+          "code": "const sceneP = timingCtx ? timingCtx.normalizedProgress : clamp(localT / 7.34);",
+          "classification": "legacy_v36_fallback_only",
+          "executesInV37Mode": false,
+          "guard": "timingCtx"
+        },
+        {
+          "line": 669,
+          "code": "const pop = state ? backOut(state.entranceProgress) : backOut(clamp(localT / 0.22));",
+          "classification": "legacy_v36_fallback_only",
+          "executesInV37Mode": false,
+          "guard": "state"
+        },
+        {
+          "line": 671,
+          "code": "const fadeP = state ? state.entryFadeProgress : clamp(localT / 0.2);",
+          "classification": "legacy_v36_fallback_only",
+          "executesInV37Mode": false,
+          "guard": "state"
+        },
+        {
+          "line": 730,
+          "code": "const localT = timingCtx ? timingCtx.localTime : t - 30.39;",
+          "classification": "legacy_v36_fallback_only",
+          "executesInV37Mode": false,
+          "guard": "timingCtx"
+        },
+        {
+          "line": 731,
+          "code": "const sceneP = timingCtx ? timingCtx.normalizedProgress : clamp(localT / 4.66);",
+          "classification": "legacy_v36_fallback_only",
+          "executesInV37Mode": false,
+          "guard": "timingCtx"
+        },
+        {
+          "line": 733,
+          "code": "const pop = state ? backOut(state.entranceProgress) : backOut(clamp(localT / 0.22));",
+          "classification": "legacy_v36_fallback_only",
+          "executesInV37Mode": false,
+          "guard": "state"
+        },
+        {
+          "line": 735,
+          "code": "const fadeP = state ? state.entryFadeProgress : clamp(localT / 0.2);",
+          "classification": "legacy_v36_fallback_only",
+          "executesInV37Mode": false,
+          "guard": "state"
+        },
+        {
+          "line": 797,
+          "code": "const localT = timingCtx ? timingCtx.localTime : t - 35.05;",
+          "classification": "legacy_v36_fallback_only",
+          "executesInV37Mode": false,
+          "guard": "timingCtx"
+        },
+        {
+          "line": 798,
+          "code": "const sceneP = timingCtx ? timingCtx.normalizedProgress : clamp(localT / 7.06);",
+          "classification": "legacy_v36_fallback_only",
+          "executesInV37Mode": false,
+          "guard": "timingCtx"
+        },
+        {
+          "line": 800,
+          "code": "const pop = state ? backOut(state.entranceProgress) : backOut(clamp(localT / 0.22));",
+          "classification": "legacy_v36_fallback_only",
+          "executesInV37Mode": false,
+          "guard": "state"
+        },
+        {
+          "line": 802,
+          "code": "const fadeP = state ? state.entryFadeProgress : clamp(localT / 0.2);",
+          "classification": "legacy_v36_fallback_only",
+          "executesInV37Mode": false,
+          "guard": "state"
+        }
+      ]
+    },
+    "src/engine/catFlehmenResponseRenderer.ts": {
+      "totalMatches": 29,
+      "v37ActiveMatches": 0,
+      "legacyOnlyMatches": 29,
+      "occurrences": [
+        {
+          "line": 591,
+          "code": "const sceneP = timingCtx ? timingCtx.normalizedProgress : clamp(t / 3.52);",
+          "classification": "legacy_v36_fallback_only",
+          "executesInV37Mode": false,
+          "guard": "timingCtx"
+        },
+        {
+          "line": 646,
+          "code": "const localT = timingCtx ? timingCtx.localTime : t - 3.52;",
+          "classification": "legacy_v36_fallback_only",
+          "executesInV37Mode": false,
+          "guard": "timingCtx"
+        },
+        {
+          "line": 647,
+          "code": "const sceneP = timingCtx ? timingCtx.normalizedProgress : clamp(localT / 2.37);",
+          "classification": "legacy_v36_fallback_only",
+          "executesInV37Mode": false,
+          "guard": "timingCtx"
+        },
+        {
+          "line": 649,
+          "code": "const pop = state ? backOut(state.entranceProgress) : backOut(clamp(localT / 0.22));",
+          "classification": "legacy_v36_fallback_only",
+          "executesInV37Mode": false,
+          "guard": "state"
+        },
+        {
+          "line": 651,
+          "code": "const fadeP = state ? state.entryFadeProgress : clamp(localT / 0.2);",
+          "classification": "legacy_v36_fallback_only",
+          "executesInV37Mode": false,
+          "guard": "state"
+        },
+        {
+          "line": 698,
+          "code": "const localT = timingCtx ? timingCtx.localTime : t - 5.89;",
+          "classification": "legacy_v36_fallback_only",
+          "executesInV37Mode": false,
+          "guard": "timingCtx"
+        },
+        {
+          "line": 699,
+          "code": "const sceneP = timingCtx ? timingCtx.normalizedProgress : clamp(localT / 2.55);",
+          "classification": "legacy_v36_fallback_only",
+          "executesInV37Mode": false,
+          "guard": "timingCtx"
+        },
+        {
+          "line": 701,
+          "code": "const pop = state ? backOut(state.entranceProgress) : backOut(clamp(localT / 0.22));",
+          "classification": "legacy_v36_fallback_only",
+          "executesInV37Mode": false,
+          "guard": "state"
+        },
+        {
+          "line": 703,
+          "code": "const fadeP = state ? state.entryFadeProgress : clamp(localT / 0.2);",
+          "classification": "legacy_v36_fallback_only",
+          "executesInV37Mode": false,
+          "guard": "state"
+        },
+        {
+          "line": 756,
+          "code": "const localT = timingCtx ? timingCtx.localTime : t - 8.44;",
+          "classification": "legacy_v36_fallback_only",
+          "executesInV37Mode": false,
+          "guard": "timingCtx"
+        },
+        {
+          "line": 757,
+          "code": "const sceneP = timingCtx ? timingCtx.normalizedProgress : clamp(localT / 6.67);",
+          "classification": "legacy_v36_fallback_only",
+          "executesInV37Mode": false,
+          "guard": "timingCtx"
+        },
+        {
+          "line": 759,
+          "code": "const pop = state ? backOut(state.entranceProgress) : backOut(clamp(localT / 0.24));",
+          "classification": "legacy_v36_fallback_only",
+          "executesInV37Mode": false,
+          "guard": "state"
+        },
+        {
+          "line": 761,
+          "code": "const fadeP = state ? state.entryFadeProgress : clamp(localT / 0.2);",
+          "classification": "legacy_v36_fallback_only",
+          "executesInV37Mode": false,
+          "guard": "state"
+        },
+        {
+          "line": 808,
+          "code": "const localT = timingCtx ? timingCtx.localTime : t - 15.11;",
+          "classification": "legacy_v36_fallback_only",
+          "executesInV37Mode": false,
+          "guard": "timingCtx"
+        },
+        {
+          "line": 809,
+          "code": "const sceneP = timingCtx ? timingCtx.normalizedProgress : clamp(localT / 4.66);",
+          "classification": "legacy_v36_fallback_only",
+          "executesInV37Mode": false,
+          "guard": "timingCtx"
+        },
+        {
+          "line": 811,
+          "code": "const enterP = state ? backOut(state.entranceProgress) : backOut(clamp(localT / 0.24));",
+          "classification": "legacy_v36_fallback_only",
+          "executesInV37Mode": false,
+          "guard": "state"
+        },
+        {
+          "line": 814,
+          "code": "const fadeP = state ? state.entryFadeProgress : clamp(localT / 0.2);",
+          "classification": "legacy_v36_fallback_only",
+          "executesInV37Mode": false,
+          "guard": "state"
+        },
+        {
+          "line": 874,
+          "code": "const localT = timingCtx ? timingCtx.localTime : t - 19.77;",
+          "classification": "legacy_v36_fallback_only",
+          "executesInV37Mode": false,
+          "guard": "timingCtx"
+        },
+        {
+          "line": 875,
+          "code": "const sceneP = timingCtx ? timingCtx.normalizedProgress : clamp(localT / 8.69);",
+          "classification": "legacy_v36_fallback_only",
+          "executesInV37Mode": false,
+          "guard": "timingCtx"
+        },
+        {
+          "line": 877,
+          "code": "const pop = state ? backOut(state.entranceProgress) : backOut(clamp(localT / 0.22));",
+          "classification": "legacy_v36_fallback_only",
+          "executesInV37Mode": false,
+          "guard": "state"
+        },
+        {
+          "line": 880,
+          "code": "const fadeP = state ? state.entryFadeProgress : clamp(localT / 0.2);",
+          "classification": "legacy_v36_fallback_only",
+          "executesInV37Mode": false,
+          "guard": "state"
+        },
+        {
+          "line": 940,
+          "code": "const localT = timingCtx ? timingCtx.localTime : t - 28.46;",
+          "classification": "legacy_v36_fallback_only",
+          "executesInV37Mode": false,
+          "guard": "timingCtx"
+        },
+        {
+          "line": 941,
+          "code": "const sceneP = timingCtx ? timingCtx.normalizedProgress : clamp(localT / 4.87);",
+          "classification": "legacy_v36_fallback_only",
+          "executesInV37Mode": false,
+          "guard": "timingCtx"
+        },
+        {
+          "line": 943,
+          "code": "const pop = state ? backOut(state.entranceProgress) : backOut(clamp(localT / 0.22));",
+          "classification": "legacy_v36_fallback_only",
+          "executesInV37Mode": false,
+          "guard": "state"
+        },
+        {
+          "line": 946,
+          "code": "const fadeP = state ? state.entryFadeProgress : clamp(localT / 0.2);",
+          "classification": "legacy_v36_fallback_only",
+          "executesInV37Mode": false,
+          "guard": "state"
+        },
+        {
+          "line": 1008,
+          "code": "const localT = timingCtx ? timingCtx.localTime : t - 33.33;",
+          "classification": "legacy_v36_fallback_only",
+          "executesInV37Mode": false,
+          "guard": "timingCtx"
+        },
+        {
+          "line": 1009,
+          "code": "const sceneP = timingCtx ? timingCtx.normalizedProgress : clamp(localT / 7.19);",
+          "classification": "legacy_v36_fallback_only",
+          "executesInV37Mode": false,
+          "guard": "timingCtx"
+        },
+        {
+          "line": 1011,
+          "code": "const pop = state ? backOut(state.entranceProgress) : backOut(clamp(localT / 0.22));",
+          "classification": "legacy_v36_fallback_only",
+          "executesInV37Mode": false,
+          "guard": "state"
+        },
+        {
+          "line": 1013,
+          "code": "const fadeP = state ? state.entryFadeProgress : clamp(localT / 0.2);",
+          "classification": "legacy_v36_fallback_only",
+          "executesInV37Mode": false,
+          "guard": "state"
+        }
+      ]
+    }
+  },
+  "intentionalPhysicalCyclesNote": "Physical oscillations such as Math.sin(t * 6), Math.sin(t * 8), Math.sin(t * 10), blinking, breathing, and aroma wisps intentionally use globalTime t so physical motion speed stays natural regardless of scene duration."
+}

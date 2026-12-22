@@ -1,0 +1,136 @@
+{
+  "milestone": "M2",
+  "generatedAt": "2026-12-22T14:03:10.845Z",
+  "dependenciesChanged": false,
+  "modifiedCount": 11,
+  "addedCount": 2,
+  "modifiedFiles": [
+    {
+      "path": "src/characters/registry/characterRegistry.ts",
+      "status": "modified",
+      "beforeSha256": "f92aa8c742f1ab7c80712fb44e2893cc341aee5f3543b3ba8624c02ac433f6bc",
+      "afterSha256": "fea9aef27896703eccf29a1ccf242e6289f97cb9ecac63aef970cd7594391fce",
+      "beforeSizeBytes": 17480,
+      "afterSizeBytes": 20881
+    },
+    {
+      "path": "src/characters/renderers/catRenderer.ts",
+      "status": "modified",
+      "beforeSha256": "7bc903ff87d2afe4aba19158520e71acef9257f2863eec22a4b2178732a196b6",
+      "afterSha256": "04a80af0ff263b9d01b99674a5597f75cbb9cec452ff7c7f9e93d40c57818a6d",
+      "beforeSizeBytes": 28912,
+      "afterSizeBytes": 36248
+    },
+    {
+      "path": "src/engine/types.ts",
+      "status": "modified",
+      "beforeSha256": "b53b65930e7fc9d8fd9b316f733c9df41d299fe3119b768104d383f5a37b20e3",
+      "afterSha256": "d070205502d9df7592077540ee064c80333d55af98aed8edc666abf22d2d96b1",
+      "beforeSizeBytes": 15821,
+      "afterSizeBytes": 16032
+    },
+    {
+      "path": "src/engine/motionEngine.ts",
+      "status": "modified",
+      "beforeSha256": "96250847883968be306a2f9f35c02452afe182bea43d2017eb4dd79d258a51d9",
+      "afterSha256": "c7e40ee858fa932a9582a0acaf81f60d1a6172c98e64254aac4cd4cbbe88231f",
+      "beforeSizeBytes": 69999,
+      "afterSizeBytes": 73355
+    },
+    {
+      "path": "src/engine/canvasRenderer.ts",
+      "status": "modified",
+      "beforeSha256": "6d04710b0705a44d4a50acc209079a20966bc7775d92a2af5a12957acce269bf",
+      "afterSha256": "6a063a2baeed90eac57929ed4248cbfa00fbc4c78cda4aabcc1e34a444e6eae5",
+      "beforeSizeBytes": 102716,
+      "afterSizeBytes": 103188
+    },
+    {
+      "path": "src/engine/mp4Exporter.ts",
+      "status": "modified",
+      "beforeSha256": "f1a1d0f165cd36e8cb6d8a50cf117fb2a50282980bc7ec8e6b72366e95e03372",
+      "afterSha256": "b2f69a9cba6ad780fc125bbfff17ea4e981ab4fdb9e664da76a1a45799a7ed6e",
+      "beforeSizeBytes": 8288,
+      "afterSizeBytes": 8511
+    },
+    {
+      "path": "src/engine/catTurnsBackRenderer.ts",
+      "status": "modified",
+      "beforeSha256": "3e757e1cb4716f8c575f1479604ac4c2b7b2ab79c6cad722b3ecd6a841589c71",
+      "afterSha256": "a57d1dbd05a9d865b440e0b1e6ecef184eb84eeb1d5ae2098ad270b859951395",
+      "beforeSizeBytes": 31872,
+      "afterSizeBytes": 34616
+    },
+    {
+      "path": "src/engine/catFlehmenResponseRenderer.ts",
+      "status": "modified",
+      "beforeSha256": "1765a015a054b50d8f0d4fe6462f0a27ae9b86ad4b05d41164c66c379a157bf8",
+      "afterSha256": "64d26f252c163f2650f72cfb9d4f99f81704e3c1e8001153f7ecadf1800b3e2c",
+      "beforeSizeBytes": 38307,
+      "afterSizeBytes": 41034
+    },
+    {
+      "path": "src/experimental/v37Experimental.test.ts",
+      "status": "modified",
+      "beforeSha256": "55674b1bf6cafd4ad1e2bcafcb4875634abfda068c201a7186e906dc6bc75e6d",
+      "afterSha256": "238bc0a5d2dd15fa5951ffbf22f884b57b2af1379fd672663e9b5d1d9595e051",
+      "beforeSizeBytes": 10812,
+      "afterSizeBytes": 11922
+    },
+    {
+      "path": "src/App.tsx",
+      "status": "modified",
+      "beforeSha256": "8d37bc64f7ce8dc2f7d75913c23b77983e9a8478b064aa185064264761213549",
+      "afterSha256": "cdbbad55736f62a2c1b4369a3045b0e72fcda2b43efaa5c9fb4ac51d30001a86",
+      "beforeSizeBytes": 97671,
+      "afterSizeBytes": 98107
+    },
+    {
+      "path": "package.json",
+      "status": "modified",
+      "beforeSha256": "2061abc06c87783be30d51819b9d1f7f026a403af059d01d3b9386a6129de1f3",
+      "afterSha256": "965b29cb46e1636b6a2e0dff6980edec16e6b50c852184a1db7918aa81263f20",
+      "beforeSizeBytes": 1104,
+      "afterSizeBytes": 1144
+    }
+  ],
+  "addedFiles": [
+    {
+      "path": "src/characters/direction/characterDirectionContract.ts",
+      "status": "added",
+      "sizeBytes": 16327,
+      "sha256": "c439c3bd5cc9effa8f26a10e14fdaf205784114f1cd12a23fe34f409b729d32a"
+    },
+    {
+      "path": "src/engine/m2CharacterDirection.test.ts",
+      "status": "added",
+      "sizeBytes": 24926,
+      "sha256": "07ca1c5ec64451e8c87a008b291c498fb1a345b9791fa511640b9607bad9dd3b"
+    }
+  ],
+  "snapshotGuardRelaxations": [
+    {
+      "file": "src/characters/direction/characterDirectionContract.ts",
+      "kind": "added",
+      "reason": "Single source of truth for canonical 8-direction contract, pose matrix, and validation errors."
+    },
+    {
+      "file": "src/characters/registry/characterRegistry.ts",
+      "kind": "modified",
+      "reason": "Truthful runtimeViewCapabilities and rearViewStatus metadata correcting false rear-view claims for non-cat characters."
+    },
+    {
+      "file": "src/characters/renderers/catRenderer.ts",
+      "kind": "modified",
+      "reason": "Opt-in body/head direction, mirrorX, standing silhouettes for front/3Q/rear3Q/back, rear3Q seated dorsal anatomy, and strict rear facial/blink suppression."
+    },
+    {
+      "file": "src/engine/motionEngine.ts",
+      "kind": "modified",
+      "reason": "Opt-in characterDirectionMode forwarding to drawVetNotCatV361; default V3.6 inline code path untouched."
+    }
+  ],
+  "approvedAssetsAllUnchanged": true,
+  "m0ReportsAllUnchanged": true,
+  "m1ReportsAllUnchanged": true
+}

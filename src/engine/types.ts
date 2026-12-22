@@ -1,4 +1,4 @@
-export type VideoProjectId = 'catPurrMyth' | 'catBiteLick' | 'catZoomies' | 'dogPoopWatch' | 'catNightWatch' | 'dogDisease' | 'bathroom' | 'urinary';
+export type VideoProjectId = 'catFlehmenResponse' | 'catTurnsBack' | 'catKnowsArrival' | 'catLowEnergy' | 'catLitterOutside' | 'catDoorDash' | 'catLilyToxic' | 'catDailyTuna' | 'catOnionGarlic' | 'catEyeWatering' | 'catFallSurvival' | 'catNailTrim' | 'dogHeadTilt' | 'catLoveSigns' | 'catFeeding' | 'catAdoption' | 'catPostMealVomit' | 'catLegRubbing' | 'catTabbyMyth' | 'catHeadPressing' | 'catPurrMyth' | 'catBiteLick' | 'catZoomies' | 'dogPoopWatch' | 'catNightWatch' | 'dogDisease' | 'bathroom' | 'urinary';
 
 export type UrinarySceneId =
   | 'S1_LITTER_STRAIN'
@@ -79,6 +79,189 @@ export type CatPurrMythSceneId =
   | 'CPM6_CLINICAL_WARNING'
   | 'CPM7_CLINICAL_NOTE';
 
+export type CatHeadPressingSceneId =
+  | 'CHP1_HOOK'
+  | 'CHP2_NEURO_SIGN'
+  | 'CHP3_CAUSES'
+  | 'CHP4_VS_BUNTING'
+  | 'CHP5_URGENT_VET';
+
+export type CatTabbyMythSceneId =
+  | 'CTM1_HOOK'
+  | 'CTM2_MYTH_BREAK'
+  | 'CTM3_M_MARK'
+  | 'CTM4_BREEDS'
+  | 'CTM5_CAMOUFLAGE'
+  | 'CTM6_CLINICAL_NOTE'
+  | 'CTM7_INTERACTIVE_CTA';
+
+export type CatLegRubbingSceneId =
+  | 'CLR1_HOOK'
+  | 'CLR2_MYTH_BREAK'
+  | 'CLR3_SCENT_GLANDS'
+  | 'CLR4_SAFE_MARKING'
+  | 'CLR5_DOOR_RETURN'
+  | 'CLR6_FAMILY_BOND'
+  | 'CLR7_CLINICAL_NOTE'
+  | 'CLR8_INTERACTIVE_CTA';
+
+export type CatPostMealVomitSceneId =
+  | 'CV1_HOOK'
+  | 'CV2_FAST_EATING'
+  | 'CV3_REGURG_VS_VOMIT'
+  | 'CV4_OTHER_CAUSES'
+  | 'CV5_SLOW_FEEDER'
+  | 'CV6_GRADUAL_CALM'
+  | 'CV7_CLINICAL_WARNING'
+  | 'CV8_INTERACTIVE_CTA';
+
+export type CatAdoptionSceneId =
+  | 'CA1_HOOK'
+  | 'CA2_HOME_PREP'
+  | 'CA3_HOME_HAZARDS'
+  | 'CA4_FIRST_VET'
+  | 'CA5_GRADUAL_INTRO'
+  | 'CA6_BUDGET_CARE'
+  | 'CA7_ADOPT_NOT_SHOP'
+  | 'CA8_INTERACTIVE_CTA';
+
+export type CatFeedingSceneId =
+  | 'CF1_HOOK'
+  | 'CF2_PORTION_AGE'
+  | 'CF3_BOWL_LOCATION'
+  | 'CF4_WATER_HYGIENE'
+  | 'CF5_GRADUAL_CHANGE'
+  | 'CF6_NO_HUMAN_FOOD'
+  | 'CF7_CLINICAL_WARNING'
+  | 'CF8_INTERACTIVE_CTA';
+
+export type CatLoveSignsSceneId =
+  | 'CLS1_HOOK'
+  | 'CLS2_SLOW_BLINK'
+  | 'CLS3_SCENT_RUB'
+  | 'CLS4_TAIL_KNEAD'
+  | 'CLS5_SLEEP_BELLY'
+  | 'CLS6_GREET_FOLLOW'
+  | 'CLS7_CLINICAL_WARNING'
+  | 'CLS8_INTERACTIVE_CTA';
+
+export type DogHeadTiltSceneId =
+  | 'DHT1_HOOK'
+  | 'DHT2_SOUND_LOCALIZE'
+  | 'DHT3_VISION_ANGLE'
+  | 'DHT4_WORD_ATTENTION'
+  | 'DHT5_PAYOFF'
+  | 'DHT6_CLINICAL_WARNING'
+  | 'DHT7_INTERACTIVE_CTA';
+
+export type CatNailTrimSceneId =
+  | 'CNT1_HOOK'
+  | 'CNT2_PAW_CLIPPER'
+  | 'CNT3_QUICK_ANATOMY'
+  | 'CNT4_INTERACTIVE_CTA'
+  | 'CNT5_CLINICAL_SAFETY'
+  | 'CNT6_LOOP';
+
+export type CatFallSurvivalSceneId =
+  | 'CFS1_HOOK'
+  | 'CFS2_RIGHTING_REFLEX'
+  | 'CFS3_PARACHUTE_DRAG'
+  | 'CFS4_PAW_ABSORPTION'
+  | 'CFS5_SAFETY_NET_CLINIC'
+  | 'CFS6_INTERACTIVE_CTA';
+
+export type CatEyeWateringSceneId =
+  | 'CEW1_HOOK'
+  | 'CEW2_DROP_RISK'
+  | 'CEW3_CAUSES'
+  | 'CEW4_SAFE_CLEAN'
+  | 'CEW5_CLINICAL_WARNING'
+  | 'CEW6_INTERACTIVE_CTA';
+
+export type CatOnionGarlicSceneId =
+  | 'COG1_HOOK'
+  | 'COG2_TOXIC_MECHANISM'
+  | 'COG3_CLINICAL_EMERGENCY'
+  | 'COG4_SAFE_PREVENTION'
+  | 'COG5_COMMENT_CTA'
+  | 'COG6_SERIES_BRIDGE';
+
+export type CatDailyTunaSceneId =
+  | 'CTN1_HOOK'
+  | 'CTN2_NUTRITION_RISK'
+  | 'CTN3_CLINICAL_WARNING'
+  | 'CTN4_SAFE_PORTION'
+  | 'CTN5_COMMENT_CTA'
+  | 'CTN6_SERIES_BRIDGE';
+
+export type CatLilyToxicSceneId =
+  | 'ZMB1_HOOK'
+  | 'ZMB2_MECHANISM'
+  | 'ZMB3_CLINICAL_WARNING'
+  | 'ZMB4_SAFE_ACTION'
+  | 'ZMB5_COMMENT_CTA'
+  | 'ZMB6_SERIES_BRIDGE';
+
+export type CatDoorDashSceneId =
+  | 'CDD1_HOOK'
+  | 'CDD2_DONT_CHASE'
+  | 'CDD3_METHOD1_TREAT'
+  | 'CDD4_METHOD2_PLAY'
+  | 'CDD5_METHOD3_BARRIER'
+  | 'CDD6_CLINICAL_WARNING'
+  | 'CDD7_COMMENT_CTA'
+  | 'CDD8_SERIES_BRIDGE';
+
+export type CatLitterOutsideSceneId =
+  | 'CLO1_HOOK'
+  | 'CLO2_NO_PUNISHMENT'
+  | 'CLO3_CAUSES'
+  | 'CLO4_ATTENTION_SIGNS'
+  | 'CLO5_CALL_VET'
+  | 'CLO6_EMERGENCY'
+  | 'CLO7_COMMENT_CTA'
+  | 'CLO8_SHARE_BRIDGE';
+
+export type CatLowEnergySceneId =
+  | 'CLE1_HOOK'
+  | 'CLE2_HIDE_PAIN'
+  | 'CLE3_NORMAL_VS_WARNING'
+  | 'CLE4_FOUR_SIGNS'
+  | 'CLE5_CALL_VET'
+  | 'CLE6_COMMENT_CTA'
+  | 'CLE7_EARLY_SAVES'
+  | 'CLE8_SHARE_BRIDGE';
+
+export type CatKnowsArrivalSceneId =
+  | 'CKA1_HOOK'
+  | 'CKA2_SECRET'
+  | 'CKA3_HEARING'
+  | 'CKA4_ROUTINE'
+  | 'CKA5_THREE_SOUNDS'
+  | 'CKA6_NOT_COINCIDENCE'
+  | 'CKA7_COMMENT_CTA'
+  | 'CKA8_FOLLOW_SHARE';
+
+export type CatTurnsBackSceneId =
+  | 'CTB1_HOOK'
+  | 'CTB2_NOT_ANGRY'
+  | 'CTB3_SAFE_SPACE'
+  | 'CTB4_TRUST_SIGN'
+  | 'CTB5_BLIND_SPOT'
+  | 'CTB6_VET_WARNING'
+  | 'CTB7_COMMENT_CTA'
+  | 'CTB8_FOLLOW_SHARE';
+
+export type CatFlehmenResponseSceneId =
+  | 'CFR1_HOOK'
+  | 'CFR2_NOT_DISGUST'
+  | 'CFR3_CURIOSITY'
+  | 'CFR4_SCENT_ORGAN'
+  | 'CFR5_FLEHMEN_NAME'
+  | 'CFR6_VET_WARNING'
+  | 'CFR7_COMMENT_CTA'
+  | 'CFR8_FOLLOW_SHARE';
+
 /** 8 facial expressions supported by Vet Not v3.3 Facial Expression System. */
 export type FacialExpression =
   | 'curiosity'
@@ -114,7 +297,27 @@ export type SceneId =
   | DogPoopWatchSceneId
   | CatZoomiesSceneId
   | CatBiteLickSceneId
-  | CatPurrMythSceneId;
+  | CatPurrMythSceneId
+  | CatHeadPressingSceneId
+  | CatTabbyMythSceneId
+  | CatLegRubbingSceneId
+  | CatPostMealVomitSceneId
+  | CatAdoptionSceneId
+  | CatFeedingSceneId
+  | CatLoveSignsSceneId
+  | DogHeadTiltSceneId
+  | CatNailTrimSceneId
+  | CatFallSurvivalSceneId
+  | CatEyeWateringSceneId
+  | CatOnionGarlicSceneId
+  | CatDailyTunaSceneId
+  | CatLilyToxicSceneId
+  | CatDoorDashSceneId
+  | CatLitterOutsideSceneId
+  | CatLowEnergySceneId
+  | CatKnowsArrivalSceneId
+  | CatTurnsBackSceneId
+  | CatFlehmenResponseSceneId;
 
 export type TimingSource = 'measured' | 'estimated' | 'manual' | 'alignment';
 
@@ -172,6 +375,14 @@ export interface VideoSourceRef {
   detail: string;
 }
 
+export interface YouTubePublishMetadata {
+  title: string;
+  hook: string;
+  description: string;
+  pinnedComment: string;
+  hashtags: string[];
+}
+
 export interface VideoProjectSpec {
   id: VideoProjectId;
   shortLabel: string;
@@ -191,6 +402,15 @@ export interface VideoProjectSpec {
   hookType?: HookType;
   /** v3.0 whether the final scene links visually/auditorily back to frame 0. */
   loopable?: boolean;
+  /** Ready-to-copy YouTube Shorts publishing package shown at the end of every video. */
+  youtube?: YouTubePublishMetadata;
+  /** v3.6.4 Kanal Verisi Optimizasyonu kuralları (yeni projelerde true, arşiv projelerde false/undefined). */
+  channelDataRules?: boolean;
+  /** v3.6.4 bilgilendirme bandı konumu ('top' = üst sabit rozet, 'bottom' = arşiv alt bant). */
+  disclaimerPosition?: 'top' | 'bottom';
+  /** v3.6.4 seri kimliği ve bölüm numarası (örn. 'kedi-goz-sagligi', 1). */
+  seriesId?: string;
+  seriesIndex?: number;
 }
 
 export interface AudioAnalysisResult {
@@ -202,11 +422,21 @@ export interface AudioAnalysisResult {
   speechIntervals: Array<{ start: number; end: number }>;
 }
 
-export type VideoFontPreset = 'sans' | 'rounded' | 'serif';
+export type VideoFontPreset =
+  | 'rounded'
+  | 'sans'
+  | 'poppins'
+  | 'montserrat'
+  | 'rubik'
+  | 'inter'
+  | 'condensed'
+  | 'serif';
 export type VideoLabelStyle = 'card' | 'soft' | 'outline';
-export type VideoTextCase = 'title' | 'upper';
+export type VideoTextCase = 'natural' | 'upper' | 'title' | 'lower';
 export type SubtitleAnimationMode = 'semanticKinetic' | 'karaoke' | 'reveal' | 'static';
-export type SubtitleAppearance = 'outlined' | 'capsule';
+export type SubtitleAppearance = 'outlined' | 'capsule' | 'softBand';
+export type SubtitlePosition = 'bottom' | 'middle' | 'top';
+export type SubtitleWordsPerBlock = 2 | 3 | 4 | 6 | 8;
 
 /** 5-level Alignment Fallback Hierarchy status (v3.5). Never misreport fallback as verified alignment. */
 export type AlignmentSourceStatus =
@@ -252,7 +482,10 @@ export type FoleyCategory =
   | 'litterContact'
   | 'clinicAmbience'
   | 'softTransition'
-  | 'scientificAccent';
+  | 'scientificAccent'
+  | 'nailCrack'
+  | 'whooshPop'
+  | 'scissorSnip';
 
 /** 8 smart background music atmospheres (v3.5). */
 export type MusicAtmosphere =
@@ -295,23 +528,43 @@ export interface SemanticEvent {
 
 export interface TextStyleSettings {
   fontPreset: VideoFontPreset;
+  fontWeight?: number; // 400 .. 900 (step 100)
   labelStyle: VideoLabelStyle;
   textCase: VideoTextCase;
   textScale: number; // 0.9 .. 1.15
   subtitleAnim?: SubtitleAnimationMode;
   subtitleAppearance?: SubtitleAppearance;
-  subtitleOutlineWidth?: number; // 10 .. 26 px for 'outlined' mode
+  subtitleOutlineWidth?: number; // 8 .. 28 px for 'outlined' mode
+  subtitleFontPreset?: 'inherit' | VideoFontPreset;
+  subtitleTextCase?: 'inherit' | VideoTextCase;
+  subtitleFontSize?: number; // 42 .. 88 px
+  subtitlePosition?: SubtitlePosition;
+  subtitleWordsPerBlock?: SubtitleWordsPerBlock;
+  subtitleAccentColor?: string;
+  /** v3.6.4 Stüdyo alt yazı dikey konum kaydırıcısı (1150–1400 px; tanımlı değilse kurala göre varsayılan). */
+  subtitleY?: number;
 }
 
 export const DEFAULT_TEXT_STYLE: TextStyleSettings = {
   fontPreset: 'rounded',
+  fontWeight: 900,
   labelStyle: 'card',
-  textCase: 'upper',
+  textCase: 'natural',
   textScale: 1.0,
   subtitleAnim: 'karaoke',
   subtitleAppearance: 'outlined',
-  subtitleOutlineWidth: 18,
+  subtitleOutlineWidth: 15,
+  subtitleFontPreset: 'poppins',
+  subtitleTextCase: 'lower',
+  subtitleFontSize: 58,
+  subtitlePosition: 'bottom',
+  subtitleWordsPerBlock: 3,
+  subtitleAccentColor: '#FBBF24',
 };
+
+export type SceneTimingMode = 'v36_legacy' | 'v37_cue_relative';
+
+export type CharacterDirectionMode = 'v36_legacy' | 'v37_directional';
 
 export interface RenderOptions {
   showSubtitles: boolean;
@@ -319,6 +572,15 @@ export interface RenderOptions {
   cues: PhraseCue[];
   duration: number;
   textStyle?: TextStyleSettings;
+  channelDataRules?: boolean;
+  disclaimerPosition?: 'top' | 'bottom';
+  disclaimerText?: string;
+  /** M1 opt-in V3.7 cue-relative timing mode. Defaults to 'v36_legacy' for exact V3.6 parity. */
+  timingMode?: SceneTimingMode;
+  /** M2 opt-in V3.7 multi-directional cat rendering mode. Defaults to 'v36_legacy'. */
+  characterDirectionMode?: CharacterDirectionMode;
+  /** Optional deterministic frame rate used for canonical frameIndex (defaults to 30). */
+  fps?: number;
 }
 
 export type QualityCheckStatus = 'pass' | 'warn' | 'fail';
@@ -351,4 +613,6 @@ export interface QualityControlReport {
     readyForRender: boolean;
   };
   checks: QualityCheckItem[];
+  /** v3.6.4 Kanal Verisi Optimizasyonu (yalnızca uyarı katmanı — readyForRender'ı değiştirmez). */
+  channelDataChecks?: QualityCheckItem[];
 }

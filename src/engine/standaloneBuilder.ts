@@ -1,3 +1,4 @@
+import { FONT_STACKS } from './fontCatalog';
 import type { SoundMixSettings } from './sfxAndMusic';
 import { DEFAULT_TEXT_STYLE, type PhraseCue, type TextStyleSettings } from './types';
 
@@ -319,21 +320,49 @@ export function buildStandaloneHtml(params: StandaloneBuildParams): string {
   const INITIAL = ${configJson};
   const LOGICAL_W = 1080;
   const LOGICAL_H = 1920;
-  const FONT_STACKS = {
-    sans: '"Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif',
-    rounded: 'ui-rounded, "Trebuchet MS", "Avenir Next", "Segoe UI", Verdana, sans-serif',
-    serif: 'Georgia, Cambria, "Times New Roman", Times, serif'
-  };
-  const TEXT_STYLE = Object.assign({ fontPreset: 'rounded', labelStyle: 'card', textCase: 'upper', textScale: 1.0, subtitleAnim: 'karaoke', subtitleAppearance: 'outlined', subtitleOutlineWidth: 18 }, INITIAL.textStyle || {});
-  const FONT = FONT_STACKS[TEXT_STYLE.fontPreset] || FONT_STACKS.sans;
-  const LOWER_TR = new Set(['ve', 'veya', 'ile', 'mı?', 'mi?', 'mu?', 'mü?', 'mı', 'mi', 'için', 'ya', 'da', 'de']);
-  function fmtLabel(txt) {
-    if (TEXT_STYLE.textCase === 'upper') return String(txt).toLocaleUpperCase('tr-TR');
-    return String(txt).toLocaleLowerCase('tr-TR').split(/(\\s+|·|\\/|–)/).map((part, idx) => {
-      if (!part || /^(\\s+|·|\\/|–)$/.test(part)) return part;
+  const FONT_STACKS = ${JSON.stringify(FONT_STACKS)};
+  const TEXT_STYLE = Object.assign({
+    fontPreset: 'rounded',
+    fontWeight: 900,
+    labelStyle: 'card',
+    textCase: 'natural',
+    textScale: 1.0,
+    subtitleAnim: 'karaoke',
+    subtitleAppearance: 'outlined',
+    subtitleOutlineWidth: 15,
+    subtitleFontPreset: 'poppins',
+    subtitleTextCase: 'lower',
+    subtitleFontSize: 58,
+    subtitlePosition: 'bottom',
+    subtitleWordsPerBlock: 3,
+    subtitleAccentColor: '#FBBF24'
+  }, INITIAL.textStyle || {});
+  const FONT = FONT_STACKS[TEXT_STYLE.fontPreset] || FONT_STACKS.rounded;
+  const SUB_FONT = (TEXT_STYLE.subtitleFontPreset && TEXT_STYLE.subtitleFontPreset !== 'inherit' && FONT_STACKS[TEXT_STYLE.subtitleFontPreset]) || FONT;
+  const SUB_W = Math.max(400, Math.min(900, Math.round((Number(TEXT_STYLE.fontWeight) || 900) / 100) * 100));
+  function fontW(baseW) {
+    return Math.max(400, Math.min(900, Math.round((baseW + (SUB_W - 900)) / 100) * 100));
+  }
+  const LOWER_TR = new Set(['ve', 'veya', 'ile', 'mı?', 'mi?', 'mu?', 'mü?', 'mı', 'mi', 'mu', 'mü', 'için', 'ya', 'da', 'de']);
+  function applyCase(txt, mode) {
+    const s = String(txt || '');
+    if (!mode || mode === 'natural') return s;
+    if (mode === 'upper') return s.toLocaleUpperCase('tr-TR');
+    if (mode === 'lower') return s.toLocaleLowerCase('tr-TR');
+    return s.toLocaleLowerCase('tr-TR').split(/(\\s+|·|\\/|–|-)/).map((part, idx) => {
+      if (!part || /^(\\s+|·|\\/|–|-)$/.test(part)) return part;
       if (idx > 0 && LOWER_TR.has(part)) return part;
       const ch = Array.from(part); ch[0] = ch[0].toLocaleUpperCase('tr-TR'); return ch.join('');
     }).join('');
+  }
+  function fmtLabel(txt) {
+    return applyCase(txt, TEXT_STYLE.textCase);
+  }
+  function isLightHex(hex) {
+    const clean = String(hex || '').replace('#', '').trim();
+    if (clean.length !== 6) return true;
+    const r = parseInt(clean.slice(0, 2), 16), g = parseInt(clean.slice(2, 4), 16), b = parseInt(clean.slice(4, 6), 16);
+    return (0.299 * r + 0.587 * g + 0.114 * b) > 155;
   }
   const PAL = {
     ink: '#0B2F3A', navy: '#0B2F3A', teal: '#0F766E', tealBright: '#159A8C',
@@ -470,9 +499,9 @@ export function buildStandaloneHtml(params: StandaloneBuildParams): string {
     const padX = o.padX || 22, padY = o.padY || 12, rad = o.rad || 14;
     let sz = Math.round((o.size || 24) * (TEXT_STYLE.textScale || 1));
     c.save();
-    c.font = '800 ' + sz + 'px ' + FONT;
+    c.font = fontW(800) + ' ' + sz + 'px ' + FONT;
     let tw = c.measureText(full).width;
-    if (tw > maxW - padX*2) { sz = Math.max(15, Math.floor(sz * ((maxW - padX*2) / tw))); c.font = '800 ' + sz + 'px ' + FONT; tw = c.measureText(full).width; }
+    if (tw > maxW - padX*2) { sz = Math.max(15, Math.floor(sz * ((maxW - padX*2) / tw))); c.font = fontW(800) + ' ' + sz + 'px ' + FONT; tw = c.measureText(full).width; }
     const bw = tw + padX*2, bh = sz + padY*2, x = cx - bw/2, y = cy - bh/2;
     if (TEXT_STYLE.labelStyle === 'card') {
       const sh = o.shadow != null ? o.shadow : 5;
@@ -579,16 +608,16 @@ export function buildStandaloneHtml(params: StandaloneBuildParams): string {
     c.lineWidth = 3; c.strokeStyle = 'rgba(11, 47, 58, 0.1)'; c.stroke();
     const textCx = bx + bw/2;
     let sz1 = Math.round(35 * (TEXT_STYLE.textScale || 1));
-    c.font = '800 ' + sz1 + 'px ' + FONT;
+    c.font = fontW(800) + ' ' + sz1 + 'px ' + FONT;
     const w1 = c.measureText(spec.l1).width;
-    if (w1 > bw - 68) { sz1 = Math.max(22, Math.floor(sz1 * ((bw - 68) / w1))); c.font = '800 ' + sz1 + 'px ' + FONT; }
+    if (w1 > bw - 68) { sz1 = Math.max(22, Math.floor(sz1 * ((bw - 68) / w1))); c.font = fontW(800) + ' ' + sz1 + 'px ' + FONT; }
     c.fillStyle = PAL.ink; c.textAlign = 'center'; c.textBaseline = 'middle';
     c.fillText(spec.l1, textCx, by + 50);
 
     let sz2 = Math.round(34 * (TEXT_STYLE.textScale || 1));
-    c.font = '800 ' + sz2 + 'px ' + FONT;
+    c.font = fontW(800) + ' ' + sz2 + 'px ' + FONT;
     const w2 = c.measureText(spec.hi).width;
-    if (w2 > bw - 108) { sz2 = Math.max(21, Math.floor(sz2 * ((bw - 108) / w2))); c.font = '800 ' + sz2 + 'px ' + FONT; }
+    if (w2 > bw - 108) { sz2 = Math.max(21, Math.floor(sz2 * ((bw - 108) / w2))); c.font = fontW(800) + ' ' + sz2 + 'px ' + FONT; }
     const tw2 = c.measureText(spec.hi).width;
     const pw = Math.min(bw - 44, tw2 + 52), ph = sz2 + 24;
     c.fillStyle = spec.v === 'safe' ? PAL.mint : PAL.gold;
@@ -611,9 +640,9 @@ export function buildStandaloneHtml(params: StandaloneBuildParams): string {
     const disp = fmtLabel(label).replace(/\\s*·\\s*/g, ' – ');
     c.save();
     let sz = Math.round(35 * (TEXT_STYLE.textScale || 1));
-    c.font = '900 ' + sz + 'px ' + FONT;
+    c.font = fontW(900) + ' ' + sz + 'px ' + FONT;
     const tw = c.measureText(disp).width;
-    if (tw > 800) { sz = Math.max(22, Math.floor(sz * (800 / tw))); c.font = '900 ' + sz + 'px ' + FONT; }
+    if (tw > 800) { sz = Math.max(22, Math.floor(sz * (800 / tw))); c.font = fontW(900) + ' ' + sz + 'px ' + FONT; }
     const w = Math.min(890, c.measureText(disp).width + 82);
     const h = Math.max(82, sz + 44); const x = (LOGICAL_W - w)/2; const y = 148 - pulse*4;
     const isDark = bg === PAL.navy || bg === PAL.ink;
@@ -1378,11 +1407,17 @@ export function buildStandaloneHtml(params: StandaloneBuildParams): string {
 
     const isEndDisc = (cue.sceneId === 'S10_CARRIER_VET_END' && p >= 0.45) || cue.sceneId === 'T9_VET_CLOSING';
     if (state.showSubtitles && cue.text) {
-      const words = String(cue.text).trim().split(/\\s+/).filter(Boolean);
+      const subCase = (!TEXT_STYLE.subtitleTextCase || TEXT_STYLE.subtitleTextCase === 'inherit') ? TEXT_STYLE.textCase : TEXT_STYLE.subtitleTextCase;
+      const words = applyCase(cue.text, subCase).trim().split(/\\s+/).filter(Boolean);
       if (words.length > 0) {
         const animMode = TEXT_STYLE.subtitleAnim || 'karaoke';
-        const isOutlined = (TEXT_STYLE.subtitleAppearance || 'outlined') === 'outlined';
-        const outlineW = clamp(TEXT_STYLE.subtitleOutlineWidth || 18, 8, 30);
+        const appearance = TEXT_STYLE.subtitleAppearance || 'outlined';
+        const isOutlined = appearance === 'outlined';
+        const isSoftBand = appearance === 'softBand';
+        const accentColor = TEXT_STYLE.subtitleAccentColor || '#FBBF24';
+        const accentInk = isLightHex(accentColor) ? '#0B2F3A' : '#FFFFFF';
+        const outlineW = clamp(TEXT_STYLE.subtitleOutlineWidth || 15, 8, 30);
+        const effSubWeight = isOutlined ? Math.min(SUB_W, 800) : SUB_W;
         const cueDur = Math.max(0.05, cue.end - cue.start);
         let spans = [];
         if (Array.isArray(cue.wordTimestamps) && cue.wordTimestamps.length === words.length) {
@@ -1409,15 +1444,20 @@ export function buildStandaloneHtml(params: StandaloneBuildParams): string {
         for (let i = 0; i < spans.length; i++) if (p >= spans[i].start) aIdx = i;
         const innerMaxW = isOutlined ? 854 : 834;
         const tScale = TEXT_STYLE.textScale || 1;
-        const prefSz = animMode === 'static'
-          ? Math.round(clamp(54 * tScale, 46, 66))
-          : Math.round(clamp((words.length <= 7 ? 74 : words.length <= 11 ? 68 : 64) * tScale, 64, 80));
-        const maxPerLine = animMode === 'static' ? 5 : isOutlined ? 3 : 4;
-        let sz = prefSz, spW = 18, allLines = [];
-        for (let trySz = prefSz; trySz >= 44; trySz -= 2) {
+        const customSz = Number(TEXT_STYLE.subtitleFontSize);
+        const prefSz = Number.isFinite(customSz) && customSz > 0
+          ? Math.round(clamp(customSz * tScale, 36, 94))
+          : animMode === 'static'
+            ? Math.round(clamp(54 * tScale, 46, 66))
+            : Math.round(clamp((words.length <= 7 ? 74 : words.length <= 11 ? 68 : 64) * tScale, 64, 80));
+        const wordsPerBlock = Number(TEXT_STYLE.subtitleWordsPerBlock) || 3;
+        const isSingleLineMode = wordsPerBlock <= 3 && animMode !== 'static';
+        const maxPerLine = animMode === 'static' ? Math.max(4, Math.ceil(wordsPerBlock / 2) + 1) : isSingleLineMode ? wordsPerBlock : Math.max(2, Math.round(wordsPerBlock / 2));
+        let sz = prefSz, spW = 16, allLines = [];
+        for (let trySz = prefSz; trySz >= 34; trySz -= 2) {
           sz = trySz;
-          targetCtx.font = '900 ' + sz + 'px ' + FONT;
-          spW = targetCtx.measureText(' ').width + (isOutlined ? 15 : 10);
+          targetCtx.font = effSubWeight + ' ' + sz + 'px ' + SUB_FONT;
+          spW = targetCtx.measureText(' ').width + (isOutlined ? 7 : 10);
           const cand = []; let curL = []; let curW = 0;
           for (let i = 0; i < words.length; i++) {
             const ww = targetCtx.measureText(words[i]).width;
@@ -1434,38 +1474,53 @@ export function buildStandaloneHtml(params: StandaloneBuildParams): string {
           if (widest <= innerMaxW && (animMode !== 'static' || cand.length <= 3)) break;
         }
         let vis = allLines;
-        if (allLines.length > 2) {
+        const maxVisLines = isSingleLineMode ? 1 : 2;
+        if (allLines.length > maxVisLines) {
           let aLi = 0;
           for (let li = 0; li < allLines.length; li++) if (allLines[li].some((it) => it.idx === aIdx)) { aLi = li; break; }
-          const ps = Math.floor(aLi / 2) * 2;
-          vis = allLines.slice(ps, ps + 2);
+          const ps = Math.floor(aLi / maxVisLines) * maxVisLines;
+          vis = allLines.slice(ps, ps + maxVisLines);
         }
-        targetCtx.font = '900 ' + sz + 'px ' + FONT;
-        const lineH = Math.round(sz * (isOutlined ? 1.24 : 1.28)), padX = isOutlined ? 16 : 34, padY = isOutlined ? 12 : 20;
+        targetCtx.font = effSubWeight + ' ' + sz + 'px ' + SUB_FONT;
+        const lineH = Math.round(sz * (isOutlined ? 1.24 : 1.28)), padX = isOutlined ? 16 : isSoftBand ? 38 : 34, padY = isOutlined ? 12 : isSoftBand ? 18 : 20;
         const lws = vis.map((ln) => ln.reduce((s, it) => s + it.m, 0) + Math.max(0, ln.length - 1) * spW);
         const widestVis = Math.max(0, ...lws);
         const bw = Math.min(952, Math.max(320, widestVis + padX * 2 + 28));
         const fitSc = widestVis > bw - padX * 2 - 12 ? (bw - padX * 2 - 12) / widestVis : 1;
         const bh = vis.length * lineH + padY * 2 + 6;
-        const baseCy = clamp(isEndDisc ? 1390 : (isOutlined ? 1515 : 1485), 142 + bh / 2, 1608 - bh / 2);
+        const posMode = TEXT_STYLE.subtitlePosition || 'bottom';
+        let rawBaseCy =
+          typeof TEXT_STYLE.subtitleY === 'number' && Number.isFinite(TEXT_STYLE.subtitleY)
+            ? clamp(TEXT_STYLE.subtitleY, 1100, 1520)
+            : isEndDisc ? (isOutlined ? 1440 : 1390) : (isOutlined ? 1495 : 1485);
+        if (posMode === 'middle') rawBaseCy = 960;
+        else if (posMode === 'top') rawBaseCy = 305;
+        const baseCy = clamp(rawBaseCy, 142 + bh / 2, 1608 - bh / 2);
         const x = (LOGICAL_W - bw) / 2, y = baseCy - bh / 2;
         targetCtx.save();
         targetCtx.globalAlpha = 1;
-        if (!isOutlined) {
+        if (isSoftBand) {
+          targetCtx.fillStyle = 'rgba(11,20,32,0.72)'; rrPath(targetCtx, x, y, bw, bh, 24); targetCtx.fill();
+          targetCtx.lineWidth = 2; targetCtx.strokeStyle = 'rgba(255,255,255,0.16)'; targetCtx.stroke();
+          if (animMode !== 'static') {
+            targetCtx.fillStyle = 'rgba(255,255,255,0.14)'; rrPath(targetCtx, x + 28, y + bh - 9, bw - 56, 4, 2); targetCtx.fill();
+            targetCtx.fillStyle = accentColor; rrPath(targetCtx, x + 28, y + bh - 9, Math.max(0, (bw - 56) * clamp(p)), 4, 2); targetCtx.fill();
+          }
+        } else if (!isOutlined) {
           targetCtx.fillStyle = 'rgba(11,47,58,0.34)'; rrPath(targetCtx, x + 5, y + 7, bw, bh, 30); targetCtx.fill();
           targetCtx.fillStyle = 'rgba(11,47,58,0.94)'; rrPath(targetCtx, x, y, bw, bh, 30); targetCtx.fill();
           targetCtx.lineWidth = 4; targetCtx.strokeStyle = PAL.cream; targetCtx.stroke();
           if (animMode !== 'static') {
             targetCtx.fillStyle = 'rgba(255,248,230,0.18)'; rrPath(targetCtx, x + 32, y + bh - 11, bw - 64, 5, 2.5); targetCtx.fill();
-            targetCtx.fillStyle = PAL.gold; rrPath(targetCtx, x + 32, y + bh - 11, Math.max(0, (bw - 64) * clamp(p)), 5, 2.5); targetCtx.fill();
+            targetCtx.fillStyle = accentColor; rrPath(targetCtx, x + 32, y + bh - 11, Math.max(0, (bw - 64) * clamp(p)), 5, 2.5); targetCtx.fill();
           }
         }
         const drawOutlined = (word, wx, wy, fillHex) => {
           targetCtx.save();
           targetCtx.lineJoin = 'round'; targetCtx.lineCap = 'round'; targetCtx.miterLimit = 2;
-          targetCtx.strokeStyle = '#14181F';
-          targetCtx.lineWidth = Math.round(outlineW * (sz / 70));
-          targetCtx.shadowColor = 'rgba(0,0,0,0.42)'; targetCtx.shadowBlur = 7; targetCtx.shadowOffsetX = 0; targetCtx.shadowOffsetY = 4;
+          targetCtx.strokeStyle = '#000000';
+          targetCtx.lineWidth = Math.round(outlineW * (sz / 58));
+          targetCtx.shadowColor = 'rgba(0,0,0,0.55)'; targetCtx.shadowBlur = 6; targetCtx.shadowOffsetX = 0; targetCtx.shadowOffsetY = 4;
           targetCtx.strokeText(word, wx, wy);
           targetCtx.shadowColor = 'transparent'; targetCtx.shadowBlur = 0; targetCtx.shadowOffsetY = 0;
           targetCtx.fillStyle = fillHex;
@@ -1486,12 +1541,31 @@ export function buildStandaloneHtml(params: StandaloneBuildParams): string {
               if (it.idx === aIdx && animMode !== 'static') {
                 const wp = clamp((p - spans[it.idx].start) / Math.max(0.015, spans[it.idx].end - spans[it.idx].start));
                 const pt = clamp(wp * 5.6);
-                const sc = 1 + Math.sin(pt * Math.PI) * 0.068;
-                targetCtx.save(); targetCtx.translate(wx, -Math.sin(pt * Math.PI) * 2.5); targetCtx.scale(sc, sc);
-                drawOutlined(it.w, 0, 2, '#FACC15');
+                const sc = 1 + Math.sin(pt * Math.PI) * 0.045;
+                targetCtx.save(); targetCtx.translate(wx, -Math.sin(pt * Math.PI) * 1.8); targetCtx.scale(sc, sc);
+                drawOutlined(it.w, 0, 2, accentColor);
                 targetCtx.restore();
               } else {
                 drawOutlined(it.w, wx, 2, '#FFFFFF');
+              }
+              continue;
+            }
+            if (isSoftBand) {
+              if (it.idx === aIdx && animMode !== 'static') {
+                const wp = clamp((p - spans[it.idx].start) / Math.max(0.015, spans[it.idx].end - spans[it.idx].start));
+                const pt = clamp(wp * 5.6);
+                const sc = 1 + Math.sin(pt * Math.PI) * 0.055;
+                targetCtx.save(); targetCtx.translate(wx, -Math.sin(pt * Math.PI) * 2.0); targetCtx.scale(sc, sc);
+                targetCtx.fillStyle = accentColor;
+                targetCtx.shadowColor = 'rgba(0,0,0,0.45)'; targetCtx.shadowBlur = 8;
+                targetCtx.fillText(it.w, 0, 2);
+                targetCtx.restore();
+              } else {
+                targetCtx.save();
+                targetCtx.globalAlpha = (animMode === 'static' ? 1 : it.idx < aIdx ? 0.96 : 0.86);
+                targetCtx.fillStyle = '#FFFFFF';
+                targetCtx.fillText(it.w, wx, 2);
+                targetCtx.restore();
               }
               continue;
             }
@@ -1510,9 +1584,9 @@ export function buildStandaloneHtml(params: StandaloneBuildParams): string {
                 const pw = it.m + 24, ph = Math.round(sz * 1.1);
                 if (isDanger) { targetCtx.fillStyle = PAL.red; rrPath(targetCtx, -pw / 2, -ph / 2 + 1, pw, ph, 18); targetCtx.fill(); targetCtx.fillStyle = PAL.cream; }
                 else if (isPos) { targetCtx.fillStyle = PAL.mint; rrPath(targetCtx, -pw / 2, -ph / 2 + 1, pw, ph, 18); targetCtx.fill(); targetCtx.fillStyle = PAL.ink; }
-                else if (isSci) { targetCtx.fillStyle = 'rgba(15,118,110,0.92)'; rrPath(targetCtx, -pw / 2, -ph / 2 + 1, pw, ph, 18); targetCtx.fill(); targetCtx.fillStyle = PAL.gold; rrPath(targetCtx, -it.m / 2, ph / 2 - 7, it.m, 4.5, 2.25); targetCtx.fill(); targetCtx.fillStyle = PAL.cream; }
-                else if (isKey) { targetCtx.fillStyle = PAL.gold; rrPath(targetCtx, -pw / 2, -ph / 2 + 1, pw, ph, 18); targetCtx.fill(); targetCtx.fillStyle = PAL.ink; }
-                else { targetCtx.fillStyle = 'rgba(251,191,36,0.72)'; rrPath(targetCtx, -it.m / 2, Math.round(sz * 0.52), it.m, 4, 2); targetCtx.fill(); targetCtx.fillStyle = PAL.cream; }
+                else if (isSci) { targetCtx.fillStyle = 'rgba(15,118,110,0.92)'; rrPath(targetCtx, -pw / 2, -ph / 2 + 1, pw, ph, 18); targetCtx.fill(); targetCtx.fillStyle = accentColor; rrPath(targetCtx, -it.m / 2, ph / 2 - 7, it.m, 4.5, 2.25); targetCtx.fill(); targetCtx.fillStyle = PAL.cream; }
+                else if (isKey) { targetCtx.fillStyle = accentColor; rrPath(targetCtx, -pw / 2, -ph / 2 + 1, pw, ph, 18); targetCtx.fill(); targetCtx.fillStyle = accentInk; }
+                else { targetCtx.fillStyle = accentColor; rrPath(targetCtx, -it.m / 2, Math.round(sz * 0.52), it.m, 4, 2); targetCtx.fill(); targetCtx.fillStyle = PAL.cream; }
                 targetCtx.fillText(it.w, 0, 2);
                 targetCtx.restore();
               } else {
@@ -1520,10 +1594,10 @@ export function buildStandaloneHtml(params: StandaloneBuildParams): string {
                 targetCtx.save(); targetCtx.translate(wx, -Math.sin(pt * Math.PI) * 3.0); targetCtx.scale(sc, sc);
                 if (animMode === 'karaoke') {
                   const pw = it.m + 26, ph = Math.round(sz * 1.12);
-                  targetCtx.fillStyle = PAL.gold; rrPath(targetCtx, -pw / 2, -ph / 2 + 1, pw, ph, 18); targetCtx.fill();
-                  targetCtx.fillStyle = PAL.ink;
+                  targetCtx.fillStyle = accentColor; rrPath(targetCtx, -pw / 2, -ph / 2 + 1, pw, ph, 18); targetCtx.fill();
+                  targetCtx.fillStyle = accentInk;
                 } else {
-                  targetCtx.fillStyle = PAL.gold;
+                  targetCtx.fillStyle = accentColor;
                 }
                 targetCtx.fillText(it.w, 0, 2);
                 targetCtx.restore();
@@ -1642,22 +1716,102 @@ export function buildStandaloneHtml(params: StandaloneBuildParams): string {
     }
     if (mix.sfxEnabled && mix.sfxVolume > 0) {
       const sGain = audioCtx.createGain();
-      sGain.gain.value = 0.32 * mix.sfxVolume;
+      sGain.gain.value = 0.36 * mix.sfxVolume;
       sGain.connect(dest);
       nodes.push(sGain);
-      state.cues.forEach((cue) => {
-        if (cue.start < offsetSec - 0.02) return;
-        const w = now + (cue.start - offsetSec) + 0.15;
+      const addPurr = (absStart, absEnd, peak) => {
+        if (absEnd <= offsetSec + 0.05) return;
+        const totalDur = Math.max(0.25, absEnd - absStart);
+        const effStart = Math.max(absStart, offsetSec);
+        const trimOffset = effStart - absStart;
+        const playDur = Math.max(0.08, absEnd - effStart);
+        const w = now + (effStart - offsetSec);
+        const sr = audioCtx.sampleRate;
+        const count = Math.max(256, Math.floor(sr * totalDur));
+        const buf = audioCtx.createBuffer(1, count, sr);
+        const ch = buf.getChannelData(0);
+        let seed = 4242 + Math.floor((w + trimOffset) * 97);
+        let lp = 0, hpIn = 0, hpOut = 0, phase = 0;
+        const lpC = Math.exp((-2 * Math.PI * 360) / sr);
+        const hpC = Math.exp((-2 * Math.PI * 85) / sr);
+        const fIn = Math.min(0.18, totalDur * 0.22);
+        const fOut = Math.min(0.24, totalDur * 0.25);
+        for (let i = 0; i < count; i++) {
+          const t = i / sr;
+          seed = (seed * 1664525 + 1013904223) >>> 0;
+          const white = (seed / 0xffffffff) * 2 - 1;
+          lp = lp * lpC + white * (1 - lpC);
+          const hp = hpC * (hpOut + lp - hpIn);
+          hpIn = lp; hpOut = hp;
+          const bMod = Math.sin(2 * Math.PI * 0.45 * t);
+          const inTilt = 0.5 + 0.5 * bMod;
+          const bSwell = 0.42 + 0.58 * Math.pow(Math.sin(Math.PI * ((t * 0.9) % 1)), 0.65);
+          phase += (2 * Math.PI * (25.6 + 1.3 * bMod)) / sr;
+          const h1 = Math.sin(phase);
+          const body = 0.22 * h1 + 0.34 * Math.sin(2 * phase) + 0.40 * Math.sin(3 * phase) + 0.36 * Math.sin(4 * phase) + (0.20 + 0.10 * inTilt) * Math.sin(5 * phase) + (0.10 + 0.08 * inTilt) * Math.sin(6 * phase);
+          const flutter = Math.pow(0.5 + 0.5 * h1, 1.5);
+          const throat = hp * (0.22 + 0.78 * flutter) * 4.2;
+          let env = 1.0;
+          if (t < fIn) env *= t / Math.max(0.001, fIn);
+          if (t > totalDur - fOut) env *= Math.max(0, (totalDur - t) / Math.max(0.001, fOut));
+          ch[i] = Math.max(-0.98, Math.min(0.98, (body * 0.44 + throat) * bSwell * env));
+        }
+        const src = audioCtx.createBufferSource();
+        src.buffer = buf;
+        const flt = audioCtx.createBiquadFilter();
+        flt.type = 'lowpass';
+        flt.frequency.setValueAtTime(440, w);
+        flt.Q.setValueAtTime(0.7, w);
+        const eg = audioCtx.createGain();
+        if (trimOffset > 0.02) {
+          eg.gain.setValueAtTime(0.0001, w);
+          eg.gain.linearRampToValueAtTime(peak, w + 0.04);
+        } else {
+          eg.gain.setValueAtTime(peak, w);
+        }
+        src.connect(flt); flt.connect(eg); eg.connect(sGain);
+        src.start(w, trimOffset, playDur);
+        src.stop(w + playDur + 0.02);
+        nodes.push(src, flt, eg);
+      };
+      const addTone = (absTime, f0, f1, dur, type, peak) => {
+        if (absTime < offsetSec - 0.02) return;
+        const w = now + (absTime - offsetSec);
         const osc = audioCtx.createOscillator();
         const env = audioCtx.createGain();
-        osc.type = 'triangle';
-        osc.frequency.setValueAtTime(cue.sceneId === 'S3_EMERGENCY_CLINIC' ? 880 : 420, w);
+        osc.type = type || 'sine';
+        osc.frequency.setValueAtTime(f0, w);
+        if (f1 !== f0) osc.frequency.exponentialRampToValueAtTime(Math.max(20, f1), w + dur);
         env.gain.setValueAtTime(0.0001, w);
-        env.gain.linearRampToValueAtTime(0.22, w + 0.01);
-        env.gain.exponentialRampToValueAtTime(0.0001, w + 0.18);
+        env.gain.linearRampToValueAtTime(peak, w + 0.012);
+        env.gain.exponentialRampToValueAtTime(0.0001, w + dur);
         osc.connect(env); env.connect(sGain);
-        osc.start(w); osc.stop(w + 0.2);
+        osc.start(w); osc.stop(w + dur + 0.02);
         nodes.push(osc, env);
+      };
+      state.cues.forEach((cue) => {
+        const sid = cue.sceneId;
+        if (sid === 'CLR1_HOOK') {
+          addPurr(cue.start + 0.12, cue.end - 0.1, 0.42);
+        } else if (sid === 'CLR4_SAFE_MARKING') {
+          addPurr(cue.start + 0.06, cue.end - 0.06, 0.44);
+          if (cue.index === 5 || (cue.keyword || '').indexOf('GÜVENLİ') !== -1) addTone(cue.start + 0.18, 523.25, 659.25, 0.28, 'sine', 0.15);
+        } else if (sid === 'CLR5_DOOR_RETURN') {
+          addTone(cue.start + 0.12, 440, 290, 0.09, 'triangle', 0.16);
+          addPurr(cue.start + 0.42, cue.end - 0.1, 0.42);
+        } else if (sid === 'CLR6_FAMILY_BOND') {
+          addTone(cue.start + 0.2, 392, 523.25, 0.45, 'sine', 0.14);
+          addPurr(cue.start + 0.25, cue.end - 0.18, 0.30);
+        } else if (sid === 'CLR8_INTERACTIVE_CTA' && (cue.keyword || '').indexOf('EVE DÖNÜNCE') !== -1) {
+          addPurr(cue.start + 0.06, cue.end - 0.06, 0.38);
+          addTone(cue.start + 0.12, 659.25, 783.99, 0.16, 'sine', 0.14);
+        } else if (sid === 'CLR2_MYTH_BREAK' || sid === 'CLR3_SCENT_GLANDS' || sid === 'CLR7_CLINICAL_NOTE' || sid === 'CLR8_INTERACTIVE_CTA') {
+          addTone(cue.start + 0.18, 523.25, 659.25, 0.2, 'sine', 0.14);
+        } else if (sid.indexOf('CV') === 0 || sid.indexOf('CA') === 0 || sid.indexOf('CF') === 0) {
+          addTone(cue.start + 0.18, (sid === 'CV7_CLINICAL_WARNING' || sid === 'CA3_HOME_HAZARDS' || sid === 'CF6_NO_HUMAN_FOOD' || sid === 'CF7_CLINICAL_WARNING') ? 480 : 587.33, (sid === 'CV7_CLINICAL_WARNING' || sid === 'CA3_HOME_HAZARDS' || sid === 'CF6_NO_HUMAN_FOOD' || sid === 'CF7_CLINICAL_WARNING') ? 410 : 659.25, 0.22, 'sine', 0.14);
+        } else {
+          addTone(cue.start + 0.15, sid === 'S3_EMERGENCY_CLINIC' ? 880 : 420, sid === 'S3_EMERGENCY_CLINIC' ? 880 : 420, 0.18, 'triangle', 0.22);
+        }
       });
     }
     return nodes;

@@ -1,4 +1,5 @@
 import { VET_NOT_PALETTE as P } from './brandPalette';
+import { applyTurkishTextCase, normalizeFontWeight, resolveFontStack } from './fontCatalog';
 import {
   CANVAS_WIDTH,
   COMPOSITION_ZONES,
@@ -17,12 +18,6 @@ import type { PhraseCue, SemanticWordRole, SubtitleAnimationMode, TextStyleSetti
  * - Turkish character safe, semantic phrase grouping, automatic overflow guard.
  * - Priority timing: ElevenLabs alignment / wordTimestamps -> fallback silence + Turkish syllable weight.
  */
-
-const FONT_STACKS: Record<TextStyleSettings['fontPreset'], string> = {
-  sans: '"Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif',
-  rounded: 'ui-rounded, "Trebuchet MS", "Avenir Next", "Segoe UI", Verdana, sans-serif',
-  serif: 'Georgia, Cambria, "Times New Roman", Times, serif',
-};
 
 /** Short Turkish connectors kept with adjacent words when grouping subtitle lines. */
 const TR_GLUE_WORDS = new Set([
@@ -252,6 +247,16 @@ export function estimateSubtitleOverflowInNode(cue: PhraseCue, textScale = 1.0):
   };
 }
 
+function isLightHex(hex: string): boolean {
+  const clean = hex.replace('#', '').trim();
+  if (clean.length !== 6) return true;
+  const r = parseInt(clean.slice(0, 2), 16);
+  const g = parseInt(clean.slice(2, 4), 16);
+  const b = parseInt(clean.slice(4, 6), 16);
+  const luma = 0.299 * r + 0.587 * g + 0.114 * b;
+  return luma > 155;
+}
+
 /**
  * Renders v3.0 kinetic subtitles OUTSIDE any virtual camera transform so text
  * always remains razor-sharp and locked inside the YouTube Shorts safe area.
@@ -261,21 +266,45 @@ export function renderKineticSubtitles(
   cue: PhraseCue,
   progress: number,
   textStyle: TextStyleSettings,
-  isEndDisclaimer = false
+  isEndDisclaimer = false,
+  options?: { channelDataRules?: boolean }
 ): void {
-  const words = cue.text.trim().split(/\s+/).filter(Boolean);
+  const effectiveCase =
+    !textStyle.subtitleTextCase || textStyle.subtitleTextCase === 'inherit'
+      ? textStyle.textCase
+      : textStyle.subtitleTextCase;
+  const displayText = applyTurkishTextCase(cue.text, effectiveCase);
+  const words = displayText.trim().split(/\s+/).filter(Boolean);
   if (words.length === 0) return;
 
   const animMode: SubtitleAnimationMode = textStyle.subtitleAnim ?? 'karaoke';
   const appearance = textStyle.subtitleAppearance ?? 'outlined';
   const isOutlined = appearance === 'outlined';
+  const isSoftBand = appearance === 'softBand';
+  const accentColor = textStyle.subtitleAccentColor || '#FBBF24';
+  const accentContrastInk = isLightHex(accentColor) ? '#0B2F3A' : '#FFFFFF';
   const outlineWidth = clamp(
-    textStyle.subtitleOutlineWidth ?? Math.round(70 * 0.26 * textStyle.textScale),
+    textStyle.subtitleOutlineWidth ?? Math.round(58 * 0.26 * textStyle.textScale),
     8,
     30
   );
-  const fontFamily = FONT_STACKS[textStyle.fontPreset ?? 'rounded'];
+  const effectiveFontPreset =
+    !textStyle.subtitleFontPreset || textStyle.subtitleFontPreset === 'inherit'
+      ? textStyle.fontPreset
+      : textStyle.subtitleFontPreset;
+  const fontFamily = resolveFontStack(effectiveFontPreset);
+  const rawFontWeight = normalizeFontWeight(textStyle.fontWeight);
+  const fontWeight = isOutlined ? Math.min(rawFontWeight, 800) : rawFontWeight;
   const spans = resolveWordSpans(cue.text, cue.start, cue.end, cue.wordTimestamps);
+
+  const wordsPerBlock = textStyle.subtitleWordsPerBlock ?? 3;
+  const isSingleLineMode = wordsPerBlock <= 3 && animMode !== 'static';
+  const maxWordsPerLine =
+    animMode === 'static'
+      ? Math.max(4, Math.ceil(wordsPerBlock / 2) + 1)
+      : isSingleLineMode
+        ? wordsPerBlock
+        : Math.max(2, Math.round(wordsPerBlock / 2));
 
   // Active word index
   let activeIdx = 0;
@@ -283,35 +312,58 @@ export function renderKineticSubtitles(
     if (progress >= spans[i].start) activeIdx = i;
   }
 
-  ctx.save();
+  const isCatNailTrim = cue.sceneId.startsWith('CNT');
+  const isCatFallSurvival = cue.sceneId.startsWith('CFS');
+  const isCatEyeWatering = cue.sceneId.startsWith('CEW');
+  const isCatOnionGarlic = cue.sceneId.startsWith('COG');
+  const isCatDailyTuna = cue.sceneId.startsWith('CTN');
+  const isCatLilyToxic = cue.sceneId.startsWith('ZMB');
+  if (
+    (isCatNailTrim || isCatFallSurvival || isCatEyeWatering || isCatOnionGarlic || isCatDailyTuna || isCatLilyToxic) &&
+    spans.length > 0
+  ) {
+    if (progress < spans[0].start - 0.015 || progress > spans[spans.length - 1].end + 0.14) {
+      return;
+    }
+  }
 
+  ctx.save();
   const innerMaxW = COMPOSITION_ZONES.subtitleMaxWidth - (isOutlined ? 56 : 76);
-  // Auto-size karaoke/reveal between 64–80 px (compact slightly for static multi-line fallback if > 2 lines)
+  const customBaseSize =
+    (isCatNailTrim || isCatFallSurvival || isCatEyeWatering || isCatOnionGarlic || isCatDailyTuna || isCatLilyToxic) &&
+    textStyle.subtitleFontSize === 58
+      ? isCatFallSurvival || isCatEyeWatering || isCatOnionGarlic || isCatDailyTuna || isCatLilyToxic
+        ? 64
+        : 68
+      : textStyle.subtitleFontSize;
+  const autoBase = words.length <= 7 ? 74 : words.length <= 11 ? 68 : 64;
   const preferredSize =
-    animMode === 'static'
-      ? Math.round(clamp(54 * textStyle.textScale, 46, 66))
-      : Math.round(
-          clamp(
-            (words.length <= 7 ? 74 : words.length <= 11 ? 68 : 64) * textStyle.textScale,
-            MOBILE_SCALE_GUIDELINES.minSubtitleFontPx,
-            MOBILE_SCALE_GUIDELINES.maxSubtitleFontPx
-          )
-        );
+    typeof customBaseSize === 'number' && Number.isFinite(customBaseSize)
+      ? Math.round(clamp(customBaseSize * textStyle.textScale, 36, 94))
+      : animMode === 'static'
+        ? Math.round(clamp(54 * textStyle.textScale, 46, 66))
+        : Math.round(
+            clamp(
+              autoBase * textStyle.textScale,
+              MOBILE_SCALE_GUIDELINES.minSubtitleFontPx,
+              MOBILE_SCALE_GUIDELINES.maxSubtitleFontPx
+            )
+          );
 
   let fontSize = preferredSize;
-  let spaceW = 18;
+  let spaceW = 16;
   let allLines: Array<Array<{ word: string; idx: number; width: number }>> = [];
 
-  for (let sz = preferredSize; sz >= 44; sz -= 2) {
+  for (let sz = preferredSize; sz >= 34; sz -= 2) {
     fontSize = sz;
-    ctx.font = `900 ${fontSize}px ${fontFamily}`;
-    spaceW = ctx.measureText(' ').width + (isOutlined ? 15 : 10);
+    ctx.font = `${fontWeight} ${fontSize}px ${fontFamily}`;
+    spaceW = ctx.measureText(' ').width + (isOutlined ? 7 : 10);
     const candidate = groupWordsIntoSemanticLines(
       words,
       (w) => ctx.measureText(w).width,
       spaceW,
       innerMaxW,
-      animMode === 'static' ? 5 : isOutlined ? 3 : 4
+      maxWordsPerLine
     );
     const widest = Math.max(
       0,
@@ -325,9 +377,10 @@ export function renderKineticSubtitles(
     }
   }
 
-  // Chunk into 2-line windows centered on active spoken word (max 2 lines)
+  // Chunk into 1-line (2-3 word punchy Shorts style) or 2-line windows centered on active spoken word
   let visibleLines = allLines;
-  if (allLines.length > 2) {
+  const maxVisibleLines = isSingleLineMode ? 1 : 2;
+  if (allLines.length > maxVisibleLines) {
     let activeLineIdx = 0;
     for (let li = 0; li < allLines.length; li++) {
       if (allLines[li].some((item) => item.idx === activeIdx)) {
@@ -335,14 +388,14 @@ export function renderKineticSubtitles(
         break;
       }
     }
-    const pageStart = Math.floor(activeLineIdx / 2) * 2;
-    visibleLines = allLines.slice(pageStart, pageStart + 2);
+    const pageStart = Math.floor(activeLineIdx / maxVisibleLines) * maxVisibleLines;
+    visibleLines = allLines.slice(pageStart, pageStart + maxVisibleLines);
   }
 
-  ctx.font = `900 ${fontSize}px ${fontFamily}`;
+  ctx.font = `${fontWeight} ${fontSize}px ${fontFamily}`;
   const lineH = Math.round(fontSize * (isOutlined ? 1.24 : 1.28));
-  const padX = isOutlined ? 16 : 34;
-  const padY = isOutlined ? 12 : 20;
+  const padX = isOutlined ? 16 : isSoftBand ? 38 : 34;
+  const padY = isOutlined ? 12 : isSoftBand ? 18 : 20;
   const lineWidths = visibleLines.map(
     (ln) => ln.reduce((s, it) => s + it.width, 0) + Math.max(0, ln.length - 1) * spaceW
   );
@@ -355,12 +408,30 @@ export function renderKineticSubtitles(
   const contentFitScale = widestLine > boxW - padX * 2 - 12 ? (boxW - padX * 2 - 12) / widestLine : 1;
   const boxH = visibleLines.length * lineH + padY * 2 + 6;
 
-  // Keep subtitle centered in safe zone (no box fade-in/out so legibility stays crisp)
-  const targetCenterY = isEndDisclaimer
-    ? COMPOSITION_ZONES.subtitleDisclaimerY
-    : isOutlined
-      ? 1515
-      : COMPOSITION_ZONES.subtitleCenterY;
+  // Subtitle vertical placement ('bottom' | 'middle' | 'top')
+  const posMode = textStyle.subtitlePosition ?? 'bottom';
+  let targetCenterY =
+    typeof textStyle.subtitleY === 'number' && Number.isFinite(textStyle.subtitleY)
+      ? clamp(textStyle.subtitleY, 1100, 1520)
+      : options?.channelDataRules === true
+        ? 1300 // v3.6.4: sabit y=1300 (klinik sahnesi dâhil aşağı atlama yapmaz)
+        : isCatNailTrim
+          ? 1344 // 70.0% of 1920 height (strictly within 68-72% safe Shorts band)
+          : isCatFallSurvival || isCatEyeWatering
+            ? 1480 // 77.1% of 1920 height — cleanly below cat & rug, well inside SHORTS_SAFE_AREA.bottom (1620)
+            : isEndDisclaimer
+              ? isOutlined
+                ? 1440
+                : COMPOSITION_ZONES.subtitleDisclaimerY
+              : isOutlined
+                ? 1495
+                : COMPOSITION_ZONES.subtitleCenterY;
+  if (posMode === 'middle') {
+    targetCenterY = 960;
+  } else if (posMode === 'top') {
+    targetCenterY = 305;
+  }
+
   const clampedCenterY = clamp(
     targetCenterY,
     SHORTS_SAFE_AREA.top + boxH / 2 + 12,
@@ -372,7 +443,27 @@ export function renderKineticSubtitles(
 
   ctx.globalAlpha = 1;
 
-  if (!isOutlined) {
+  if (isSoftBand) {
+    // Sleek translucent soft dark band without heavy hard borders
+    ctx.fillStyle = 'rgba(11, 20, 32, 0.72)';
+    roundRectPath(ctx, x, y, boxW, boxH, 24);
+    ctx.fill();
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.16)';
+    ctx.stroke();
+
+    if (animMode !== 'static') {
+      const barPad = 28;
+      const barFull = boxW - barPad * 2;
+      const barW = Math.max(0, barFull * clamp(progress, 0, 1));
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.14)';
+      roundRectPath(ctx, x + barPad, y + boxH - 9, barFull, 4, 2);
+      ctx.fill();
+      ctx.fillStyle = accentColor;
+      roundRectPath(ctx, x + barPad, y + boxH - 9, barW, 4, 2);
+      ctx.fill();
+    }
+  } else if (!isOutlined) {
     // Hard offset shadow + dark petrol brand capsule
     ctx.fillStyle = 'rgba(11, 47, 58, 0.34)';
     roundRectPath(ctx, x + 5, y + 7, boxW, boxH, 30);
@@ -385,7 +476,7 @@ export function renderKineticSubtitles(
     ctx.strokeStyle = P.cream;
     ctx.stroke();
 
-    // Golden phrase progress accent bar along bottom inner edge
+    // Golden/accent phrase progress bar along bottom inner edge
     if (animMode !== 'static') {
       const barPad = 32;
       const barFull = boxW - barPad * 2;
@@ -393,7 +484,7 @@ export function renderKineticSubtitles(
       ctx.fillStyle = 'rgba(255, 248, 230, 0.18)';
       roundRectPath(ctx, x + barPad, y + boxH - 11, barFull, 5, 2.5);
       ctx.fill();
-      ctx.fillStyle = P.gold;
+      ctx.fillStyle = accentColor;
       roundRectPath(ctx, x + barPad, y + boxH - 11, barW, 5, 2.5);
       ctx.fill();
     }
@@ -404,10 +495,10 @@ export function renderKineticSubtitles(
     ctx.lineJoin = 'round';
     ctx.lineCap = 'round';
     ctx.miterLimit = 2;
-    ctx.strokeStyle = '#14181F';
-    ctx.lineWidth = Math.round(outlineWidth * (fontSize / 70));
-    ctx.shadowColor = 'rgba(0, 0, 0, 0.42)';
-    ctx.shadowBlur = 7;
+    ctx.strokeStyle = '#000000';
+    ctx.lineWidth = Math.round(outlineWidth * (fontSize / 58));
+    ctx.shadowColor = 'rgba(0, 0, 0, 0.55)';
+    ctx.shadowBlur = 6;
     ctx.shadowOffsetX = 0;
     ctx.shadowOffsetY = 4;
     ctx.strokeText(word, wx, wy);
@@ -454,9 +545,9 @@ export function renderKineticSubtitles(
             : 'normal';
         if (isActive) {
           const popT = clamp(wordP * 5.6, 0, 1);
-          const spring = 1 + Math.sin(popT * Math.PI) * 0.068;
-          const liftY = -Math.sin(popT * Math.PI) * 2.5;
-          let activeColor = '#FACC15'; // Warm golden-yellow highlight matching reference video
+          const spring = 1 + Math.sin(popT * Math.PI) * 0.045;
+          const liftY = -Math.sin(popT * Math.PI) * 1.8;
+          let activeColor = accentColor;
           if (animMode === 'semanticKinetic') {
             if (role === 'clinicalDanger') activeColor = '#F87171';
             else if (role === 'positiveOutcome') activeColor = '#4ADE80';
@@ -477,6 +568,38 @@ export function renderKineticSubtitles(
         continue;
       }
 
+      if (isSoftBand) {
+        const role: SemanticWordRole =
+          animMode === 'semanticKinetic'
+            ? classifyTurkishSemanticWord(item.word, cue.sceneId)
+            : 'normal';
+        if (isActive) {
+          const popT = clamp(wordP * 5.6, 0, 1);
+          const spring = 1 + Math.sin(popT * Math.PI) * 0.055;
+          const liftY = -Math.sin(popT * Math.PI) * 2.0;
+          let activeColor = accentColor;
+          if (animMode === 'semanticKinetic') {
+            if (role === 'clinicalDanger') activeColor = '#F87171';
+            else if (role === 'positiveOutcome') activeColor = '#4ADE80';
+          }
+          ctx.save();
+          ctx.translate(wx, liftY);
+          ctx.scale(spring, spring);
+          ctx.fillStyle = activeColor;
+          ctx.shadowColor = 'rgba(0,0,0,0.45)';
+          ctx.shadowBlur = 8;
+          ctx.fillText(item.word, 0, 2);
+          ctx.restore();
+        } else {
+          ctx.save();
+          ctx.globalAlpha = animMode === 'static' ? 1 : isSpoken ? 0.96 : 0.86;
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fillText(item.word, wx, 2);
+          ctx.restore();
+        }
+        continue;
+      }
+
       if (isActive) {
         if (animMode === 'semanticKinetic') {
           const role: SemanticWordRole = classifyTurkishSemanticWord(item.word, cue.sceneId);
@@ -486,7 +609,6 @@ export function renderKineticSubtitles(
             role === 'positiveOutcome' ||
             role === 'clinicalDanger';
           const popT = clamp(wordP * 5.8, 0, 1);
-          // Controlled micro-pop ONLY on meaningful words; connectors/helpers stay calm
           const spring = isEmphasis ? 1 + Math.sin(popT * Math.PI) * 0.055 : 1.0;
           const liftY = isEmphasis ? -Math.sin(popT * Math.PI) * 2.4 : 0;
 
@@ -511,18 +633,17 @@ export function renderKineticSubtitles(
             ctx.fillStyle = 'rgba(15, 118, 110, 0.92)';
             roundRectPath(ctx, -pillW / 2, -pillH / 2 + 1, pillW, pillH, 18);
             ctx.fill();
-            ctx.fillStyle = P.gold;
+            ctx.fillStyle = accentColor;
             roundRectPath(ctx, -item.width / 2, pillH / 2 - 7, item.width, 4.5, 2.25);
             ctx.fill();
             ctx.fillStyle = P.cream;
           } else if (role === 'keyInfo') {
-            ctx.fillStyle = P.gold;
+            ctx.fillStyle = accentColor;
             roundRectPath(ctx, -pillW / 2, -pillH / 2 + 1, pillW, pillH, 18);
             ctx.fill();
-            ctx.fillStyle = P.ink;
+            ctx.fillStyle = accentContrastInk;
           } else {
-            // Connector / helper / normal word: subtle crisp underline instead of heavy capsule or bounce
-            ctx.fillStyle = 'rgba(251, 191, 36, 0.72)';
+            ctx.fillStyle = accentColor;
             roundRectPath(ctx, -item.width / 2, Math.round(fontSize * 0.52), item.width, 4, 2);
             ctx.fill();
             ctx.fillStyle = P.cream;
@@ -530,7 +651,6 @@ export function renderKineticSubtitles(
           ctx.fillText(item.word, 0, 2);
           ctx.restore();
         } else {
-          // Short, subtle, crisp pop on active spoken word (karaoke / reveal preserved)
           const popT = clamp(wordP * 5.5, 0, 1);
           const spring = 1 + Math.sin(popT * Math.PI) * 0.065;
           const liftY = -Math.sin(popT * Math.PI) * 3.0;
@@ -542,12 +662,12 @@ export function renderKineticSubtitles(
           if (animMode === 'karaoke') {
             const pillW = item.width + 26;
             const pillH = Math.round(fontSize * 1.12);
-            ctx.fillStyle = P.gold;
+            ctx.fillStyle = accentColor;
             roundRectPath(ctx, -pillW / 2, -pillH / 2 + 1, pillW, pillH, 18);
             ctx.fill();
-            ctx.fillStyle = P.ink;
+            ctx.fillStyle = accentContrastInk;
           } else {
-            ctx.fillStyle = P.gold;
+            ctx.fillStyle = accentColor;
           }
           ctx.fillText(item.word, 0, 2);
           ctx.restore();

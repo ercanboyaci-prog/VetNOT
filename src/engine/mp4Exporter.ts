@@ -1,6 +1,6 @@
 import { renderVetNotFrame } from './canvasRenderer';
 import { renderMixdownBuffer, type SoundMixSettings } from './sfxAndMusic';
-import type { PhraseCue, TextStyleSettings } from './types';
+import type { CharacterDirectionMode, PhraseCue, SceneTimingMode, TextStyleSettings } from './types';
 
 export interface Mp4ExportConfig {
   width: number; // 1080 or 720
@@ -12,6 +12,13 @@ export interface Mp4ExportConfig {
   mix: SoundMixSettings;
   showSubtitles: boolean;
   textStyle?: TextStyleSettings;
+  channelDataRules?: boolean;
+  disclaimerPosition?: 'top' | 'bottom';
+  disclaimerText?: string;
+  /** M1 opt-in V3.7 cue-relative timing mode. Defaults to 'v36_legacy'. */
+  timingMode?: SceneTimingMode;
+  /** M2 opt-in V3.7 directional character rendering mode. Defaults to 'v36_legacy'. */
+  characterDirectionMode?: CharacterDirectionMode;
   onProgress: (pct: number, statusText: string) => void;
   signal: AbortSignal;
 }
@@ -63,6 +70,11 @@ export async function exportVetNotMp4(config: Mp4ExportConfig): Promise<Mp4Expor
     mix,
     showSubtitles,
     textStyle,
+    channelDataRules,
+    disclaimerPosition,
+    disclaimerText,
+    timingMode,
+    characterDirectionMode,
     onProgress,
     signal,
   } = config;
@@ -218,6 +230,12 @@ export async function exportVetNotMp4(config: Mp4ExportConfig): Promise<Mp4Expor
         cues,
         duration,
         textStyle,
+        channelDataRules,
+        disclaimerPosition,
+        disclaimerText,
+        timingMode,
+        characterDirectionMode,
+        fps,
       });
 
       const frame = new VideoFrame(offscreen, {

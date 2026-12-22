@@ -1,0 +1,114 @@
+{
+  "milestone": "M2",
+  "generatedAt": "2026-12-22T14:03:10.845Z",
+  "characterId": "VETNOT_CAT_01",
+  "redesignPerformed": false,
+  "approvedColorPalette": {
+    "furPrimary": "#8A94A6",
+    "furStripe": "#576070",
+    "furShadow": "#6C7688",
+    "furHighlight": "#B4BDCC",
+    "furLight": "#F5F7FA",
+    "pink": "#F9A8B4",
+    "pinkDeep": "#E07D8F",
+    "eyeIris": "#A3D977",
+    "eyeIrisInner": "#D8F28B",
+    "eyeIrisRim": "#5E8D3A",
+    "collar": "#0F766E",
+    "collarHighlight": "#22A89B",
+    "medallion": "#FBBF24",
+    "medallionRim": "#D97706",
+    "outline": "#0B2F3A"
+  },
+  "approvedAssetsVerified": [
+    {
+      "path": "assets/character-references/cat-01.png",
+      "exists": true,
+      "expectedSha256": "38bdc11d3d94918bedab94ad7d31289720971813b5b8a1e9cc2b17c3ba3f9f55",
+      "currentSha256": "38bdc11d3d94918bedab94ad7d31289720971813b5b8a1e9cc2b17c3ba3f9f55",
+      "unchanged": true
+    },
+    {
+      "path": "assets/character-references/dog-01.png",
+      "exists": true,
+      "expectedSha256": "c04222da3032140b94a92e3c0e2652b1ae402d281d1ef67b9b36046df5244f8c",
+      "currentSha256": "c04222da3032140b94a92e3c0e2652b1ae402d281d1ef67b9b36046df5244f8c",
+      "unchanged": true
+    },
+    {
+      "path": "assets/character-references/pet-owners-01.png",
+      "exists": true,
+      "expectedSha256": "57795c62336a06a9e468fc1000a56e70953f1360fa658e0b63042551fb762d49",
+      "currentSha256": "57795c62336a06a9e468fc1000a56e70953f1360fa658e0b63042551fb762d49",
+      "unchanged": true
+    },
+    {
+      "path": "assets/character-references/veterinarian-female-01.png",
+      "exists": true,
+      "expectedSha256": "6256a00172fe652b71c33f1c074f9bbbd63ab3cb8764f6eee935ad631021278b",
+      "currentSha256": "6256a00172fe652b71c33f1c074f9bbbd63ab3cb8764f6eee935ad631021278b",
+      "unchanged": true
+    },
+    {
+      "path": "public/assets/aistudio/Sevimli_Tekir_Kedi_Karakter_Referans_-1_38bdc11d.png",
+      "exists": true,
+      "expectedSha256": "38bdc11d3d94918bedab94ad7d31289720971813b5b8a1e9cc2b17c3ba3f9f55",
+      "currentSha256": "38bdc11d3d94918bedab94ad7d31289720971813b5b8a1e9cc2b17c3ba3f9f55",
+      "unchanged": true
+    },
+    {
+      "path": "public/assets/aistudio/Karakter_Referans_Sayfas___Sevimli_K_pek-2_c04222da.png",
+      "exists": true,
+      "expectedSha256": "c04222da3032140b94a92e3c0e2652b1ae402d281d1ef67b9b36046df5244f8c",
+      "currentSha256": "c04222da3032140b94a92e3c0e2652b1ae402d281d1ef67b9b36046df5244f8c",
+      "unchanged": true
+    },
+    {
+      "path": "public/assets/aistudio/Ne_eli_Evcil_Hayvan_Sahipleri-2_57795c62.png",
+      "exists": true,
+      "expectedSha256": "57795c62336a06a9e468fc1000a56e70953f1360fa658e0b63042551fb762d49",
+      "currentSha256": "57795c62336a06a9e468fc1000a56e70953f1360fa658e0b63042551fb762d49",
+      "unchanged": true
+    },
+    {
+      "path": "public/assets/aistudio/Veteriner_Karakter_Referans_Sayfas_-1_6256a001.png",
+      "exists": true,
+      "expectedSha256": "6256a00172fe652b71c33f1c074f9bbbd63ab3cb8764f6eee935ad631021278b",
+      "currentSha256": "6256a00172fe652b71c33f1c074f9bbbd63ab3cb8764f6eee935ad631021278b",
+      "unchanged": true
+    },
+    {
+      "path": "public/v363-cat-rig.json",
+      "exists": true,
+      "expectedSha256": "06d3b415b8d17860c9dd28b0e6883cb169b80b1a0a367d29f752939f9e5d1a3c",
+      "currentSha256": "06d3b415b8d17860c9dd28b0e6883cb169b80b1a0a367d29f752939f9e5d1a3c",
+      "unchanged": true
+    },
+    {
+      "path": "public/v363-cat-sprite-atlas.png",
+      "exists": true,
+      "expectedSha256": "06e6a1e3f66af2d293f13a4002008166a0b50b764d6ebf610b0366f07b4e0ebf",
+      "currentSha256": "06e6a1e3f66af2d293f13a4002008166a0b50b764d6ebf610b0366f07b4e0ebf",
+      "unchanged": true
+    },
+    {
+      "path": "public/v363-owner-rig.json",
+      "exists": true,
+      "expectedSha256": "4640e75d0e02bfd2d92811c20b5849d73d55c2a46b85323c3a6e0580eb8bdaa1",
+      "currentSha256": "4640e75d0e02bfd2d92811c20b5849d73d55c2a46b85323c3a6e0580eb8bdaa1",
+      "unchanged": true
+    },
+    {
+      "path": "public/v363-owner-sprite-atlas.png",
+      "exists": true,
+      "expectedSha256": "37889d53469acde7f4bfef98c564af3756b7bcc2734ca9bc35528a6fb1f488e8",
+      "currentSha256": "37889d53469acde7f4bfef98c564af3756b7bcc2734ca9bc35528a6fb1f488e8",
+      "unchanged": true
+    }
+  ],
+  "allApprovedAssetsUnchanged": true,
+  "identityPreservationNotes": [
+    "All front, frontThreeQuarter, and sideRight palette tokens, head/ear proportions, tabby M-stripes, emerald irises, pink nose, teal collar, and gold paw medallion remain unchanged.",
+    "Rear views reuse exact furPrimary, furStripe, furShadow, furHighlight, furLight, and collar tokens with pink inner ears, face features, and front gold medallion occluded."
+  ]
+}

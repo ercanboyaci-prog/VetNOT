@@ -1,0 +1,98 @@
+{
+  "milestone": "M2",
+  "generatedAt": "2026-12-22T14:03:10.845Z",
+  "characterId": "VETNOT_CAT_01",
+  "canonicalDrawnCount": 5,
+  "mirroredVariantCount": 3,
+  "totalDeclaredDirections": 8,
+  "directions": [
+    {
+      "direction": "front",
+      "angleDeg": 0,
+      "baseView": "front",
+      "mirrorX": false,
+      "viewVariantSource": "canonical_drawn",
+      "isRear": false,
+      "allowFacialOverlays": true,
+      "allowBlinkOverlay": true,
+      "allowsEyeGaze": true
+    },
+    {
+      "direction": "frontThreeQuarterRight",
+      "angleDeg": 45,
+      "baseView": "frontThreeQuarter",
+      "mirrorX": false,
+      "viewVariantSource": "canonical_drawn",
+      "isRear": false,
+      "allowFacialOverlays": true,
+      "allowBlinkOverlay": true,
+      "allowsEyeGaze": true
+    },
+    {
+      "direction": "rightSide",
+      "angleDeg": 90,
+      "baseView": "sideRight",
+      "mirrorX": false,
+      "viewVariantSource": "canonical_drawn",
+      "isRear": false,
+      "allowFacialOverlays": true,
+      "allowBlinkOverlay": true,
+      "allowsEyeGaze": true
+    },
+    {
+      "direction": "rearThreeQuarterRight",
+      "angleDeg": 135,
+      "baseView": "rearThreeQuarter",
+      "mirrorX": false,
+      "viewVariantSource": "canonical_drawn",
+      "isRear": true,
+      "allowFacialOverlays": false,
+      "allowBlinkOverlay": false,
+      "allowsEyeGaze": false
+    },
+    {
+      "direction": "back",
+      "angleDeg": 180,
+      "baseView": "back",
+      "mirrorX": false,
+      "viewVariantSource": "canonical_drawn",
+      "isRear": true,
+      "allowFacialOverlays": false,
+      "allowBlinkOverlay": false,
+      "allowsEyeGaze": false
+    },
+    {
+      "direction": "rearThreeQuarterLeft",
+      "angleDeg": 225,
+      "baseView": "rearThreeQuarter",
+      "mirrorX": true,
+      "viewVariantSource": "mirrored_variant",
+      "isRear": true,
+      "allowFacialOverlays": false,
+      "allowBlinkOverlay": false,
+      "allowsEyeGaze": false
+    },
+    {
+      "direction": "leftSide",
+      "angleDeg": 270,
+      "baseView": "sideRight",
+      "mirrorX": true,
+      "viewVariantSource": "mirrored_variant",
+      "isRear": false,
+      "allowFacialOverlays": true,
+      "allowBlinkOverlay": true,
+      "allowsEyeGaze": true
+    },
+    {
+      "direction": "frontThreeQuarterLeft",
+      "angleDeg": 315,
+      "baseView": "frontThreeQuarter",
+      "mirrorX": true,
+      "viewVariantSource": "mirrored_variant",
+      "isRear": false,
+      "allowFacialOverlays": true,
+      "allowBlinkOverlay": true,
+      "allowsEyeGaze": true
+    }
+  ]
+}

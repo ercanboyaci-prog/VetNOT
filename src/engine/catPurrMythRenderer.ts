@@ -1,12 +1,18 @@
 import { VET_NOT_PALETTE as P } from './brandPalette';
 import { applyCameraTransform, evaluateCamera, renderEntryTransition } from './cameraEngine';
 import {
+  drawBookshelfAsset,
+  drawCabinetAsset,
   drawClinicCabinetAsset,
+  drawFloorLampAsset,
+  drawHomeDecorBackdrop,
   drawPlantAsset,
   drawRoomBackdropAsset,
   drawRugAsset,
-  drawWindowAsset,
+  drawWallClockAsset,
+  drawWallFrameAsset,
 } from './environmentAssets';
+import { applyTurkishTextCase, formatCanvasFont as fontStr } from './fontCatalog';
 import {
   drawAnimatedVetNotCat,
   drawAnimatedVetNotHuman,
@@ -19,19 +25,12 @@ import type { CatPurrMythSceneId, SceneId, TextStyleSettings } from './types';
 import {
   renderContactShadow,
   renderSoftDirectionalLight,
-  renderWindowLight,
   roundedRectPath,
   withSafeContext,
 } from './visualStyleEngine';
 
 const W = 1080;
 const H = 1920;
-
-const FONT_STACKS: Record<TextStyleSettings['fontPreset'], string> = {
-  sans: '"Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif',
-  rounded: 'ui-rounded, "Trebuchet MS", "Avenir Next", "Segoe UI", Verdana, sans-serif',
-  serif: 'Georgia, Cambria, "Times New Roman", Times, serif',
-};
 
 const CAT_PURR_MYTH_SCENE_SET = new Set<string>([
   'CPM1_HOOK',
@@ -102,11 +101,6 @@ function backOut(t: number): number {
   return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2);
 }
 
-function fontStr(style: TextStyleSettings, weight: number, px: number): string {
-  const fam = FONT_STACKS[style.fontPreset] ?? FONT_STACKS.rounded;
-  return `${weight} ${Math.round(px * style.textScale)}px ${fam}`;
-}
-
 function mcText(
   ctx: CanvasRenderingContext2D,
   text: string,
@@ -155,17 +149,21 @@ function drawTopSceneTag(
   style: TextStyleSettings
 ): void {
   withSafeContext(ctx, (c) => {
+    const text = applyTurkishTextCase(label, style.textCase);
     c.font = fontStr(style, 800, 24);
-    const tw = c.measureText(label).width;
+    const tw = c.measureText(text).width;
     const pw = Math.max(220, tw + 56);
     const ph = 48;
     const x = (W - pw) / 2;
     const y = 136;
-    drawInkCard(c, x, y, pw, ph, 24, bg, P.ink, 3.5, 4);
-    c.fillStyle = fg;
+    const r = style.labelStyle === 'card' ? 14 : 24;
+    const cardBg = style.labelStyle === 'outline' ? 'rgba(255, 248, 230, 0.92)' : bg;
+    const cardFg = style.labelStyle === 'outline' ? P.ink : fg;
+    drawInkCard(c, x, y, pw, ph, r, cardBg, P.ink, style.labelStyle === 'soft' ? 0 : 3.5, style.labelStyle === 'card' ? 4 : 0);
+    c.fillStyle = cardFg;
     c.textAlign = 'center';
     c.textBaseline = 'middle';
-    c.fillText(label, W / 2, y + ph / 2 + 1);
+    c.fillText(text, W / 2, y + ph / 2 + 1);
   });
 }
 
@@ -313,9 +311,10 @@ function renderCPM1Hook(
     applyCameraTransform(c, cam);
     const floorY = 1275;
     drawRoomBackdropAsset(c, W, H, 'wood', { floorY, wainscoting: true });
-    drawWindowAsset(c, 745, 225, 245, 295, { arched: true, withCurtains: true });
-    renderWindowLight(c, 865, 520, 320, 740, 0.14);
-    drawPlantAsset(c, 125, floorY, 0.92);
+    drawFloorLampAsset(c, 130, floorY, 0.96);
+    drawWallClockAsset(c, 845, 760, 52);
+    drawWallFrameAsset(c, 135, 620, 155, 122, P.mint, 'paw');
+    drawPlantAsset(c, 225, floorY, 0.86);
     drawRugAsset(c, W / 2, floorY + 26, 420, 46);
 
     // Full Vet Not human owner standing warmly beside cozy cushion & reaching to cat
@@ -387,8 +386,8 @@ function renderCPM2MythBreak(
     applyCameraTransform(c, cam);
     const floorY = 1275;
     drawRoomBackdropAsset(c, W, H, 'wood', { floorY, wainscoting: true });
-    drawWindowAsset(c, 92, 230, 230, 285, { arched: true, withCurtains: true });
-    drawPlantAsset(c, 955, floorY, 0.92);
+    drawHomeDecorBackdrop(c, floorY, 'lampAndCabinet');
+    drawPlantAsset(c, 955, floorY, 0.84);
     drawRugAsset(c, W / 2, floorY + 24, 380, 44);
     renderSoftDirectionalLight(c, 220, -0.04, 0.12);
 
@@ -454,8 +453,9 @@ function renderCPM3HappyPurr(
     applyCameraTransform(c, cam);
     const floorY = 1275;
     drawRoomBackdropAsset(c, W, H, 'wood', { floorY, wainscoting: true });
-    drawWindowAsset(c, 745, 225, 240, 290, { arched: true, withCurtains: true });
-    drawPlantAsset(c, 125, floorY, 0.9);
+    drawBookshelfAsset(c, 815, floorY, 185, 330);
+    drawFloorLampAsset(c, 125, floorY, 0.94);
+    drawPlantAsset(c, 210, floorY, 0.82);
     drawRugAsset(c, W / 2, floorY + 24, 420, 46);
 
     const pop = backOut(clamp(sceneP * 4.0 + 0.15));
@@ -530,7 +530,8 @@ function renderCPM4StressPain(
     applyCameraTransform(c, cam);
     const floorY = 1275;
     drawRoomBackdropAsset(c, W, H, 'wood', { floorY, wainscoting: true });
-    drawWindowAsset(c, 92, 230, 225, 280, { arched: true, withCurtains: true });
+    drawCabinetAsset(c, 70, floorY, 185, 165);
+    drawWallClockAsset(c, 165, floorY - 260, 48);
     drawPlantAsset(c, 960, floorY, 0.9);
     drawRugAsset(c, W / 2, floorY + 24, 410, 46);
 
@@ -647,7 +648,7 @@ function renderCPM5FrequencyScience(
     applyCameraTransform(c, cam);
     const floorY = 1275;
     drawRoomBackdropAsset(c, W, H, 'wood', { floorY, wainscoting: true });
-    drawWindowAsset(c, 745, 225, 235, 285, { arched: true, withCurtains: true });
+    drawHomeDecorBackdrop(c, floorY, 'minimalCabinet');
     drawPlantAsset(c, 120, floorY, 0.9);
     drawRugAsset(c, W / 2, floorY + 24, 420, 46);
 

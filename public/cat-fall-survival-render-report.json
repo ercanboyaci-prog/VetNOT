@@ -1,0 +1,121 @@
+{
+  "engineVersion": "3.7",
+  "videoId": "catFallSurvival",
+  "title": "Kediler Yüksekten Düşünce Neden Daha Az Yaralanır!",
+  "resolution": "1080x1920",
+  "fps": 30,
+  "durationSec": 42.919125,
+  "totalFrames": 1288,
+  "narrationFile": "ElevenLabs_2026-12-16T06_43_36_Zuhal_-_Turkish_Narrator_pvc_s50_sim75_v4_67bc29bc.mp3",
+  "blackFrameCount": 0,
+  "keyframes": [
+    {
+      "t": 0.45,
+      "sceneId": "CFS1_HOOK",
+      "meanLuma": 199.58,
+      "isBlack": false
+    },
+    {
+      "t": 2.8,
+      "sceneId": "CFS1_HOOK",
+      "meanLuma": 199.83,
+      "isBlack": false
+    },
+    {
+      "t": 6.4,
+      "sceneId": "CFS2_RIGHTING_REFLEX",
+      "meanLuma": 207.68,
+      "isBlack": false
+    },
+    {
+      "t": 11.4,
+      "sceneId": "CFS2_RIGHTING_REFLEX",
+      "meanLuma": 206.25,
+      "isBlack": false
+    },
+    {
+      "t": 16,
+      "sceneId": "CFS3_PARACHUTE_DRAG",
+      "meanLuma": 209.02,
+      "isBlack": false
+    },
+    {
+      "t": 20.6,
+      "sceneId": "CFS3_PARACHUTE_DRAG",
+      "meanLuma": 208.86,
+      "isBlack": false
+    },
+    {
+      "t": 24,
+      "sceneId": "CFS4_PAW_ABSORPTION",
+      "meanLuma": 208.86,
+      "isBlack": false
+    },
+    {
+      "t": 26.8,
+      "sceneId": "CFS4_PAW_ABSORPTION",
+      "meanLuma": 207.49,
+      "isBlack": false
+    },
+    {
+      "t": 30.2,
+      "sceneId": "CFS5_SAFETY_NET_CLINIC",
+      "meanLuma": 216.15,
+      "isBlack": false
+    },
+    {
+      "t": 36.2,
+      "sceneId": "CFS5_SAFETY_NET_CLINIC",
+      "meanLuma": 215.43,
+      "isBlack": false
+    },
+    {
+      "t": 40.6,
+      "sceneId": "CFS6_INTERACTIVE_CTA",
+      "meanLuma": 196.2,
+      "isBlack": false
+    },
+    {
+      "t": 42.4,
+      "sceneId": "CFS6_INTERACTIVE_CTA",
+      "meanLuma": 197.16,
+      "isBlack": false
+    }
+  ],
+  "mp4": {
+    "path": "public/vet-not-kediler-yuksekten-dusunce-neden-daha-az-yaralanir.mp4",
+    "totalFrames": 1288,
+    "totalSec": 87.09,
+    "effectiveFps": 14.79,
+    "sizeBytes": 12728522,
+    "sizeMb": 12.14,
+    "videoDurationSec": 42.9333,
+    "audioDurationSec": 42.919,
+    "avDeltaSec": 0.0143,
+    "videoStream": {
+      "codecType": "video",
+      "codecName": "h264",
+      "width": 1080,
+      "height": 1920,
+      "durationSec": 42.933333,
+      "nbFrames": 1288,
+      "rFrameRate": "30/1"
+    },
+    "audioStream": {
+      "codecType": "audio",
+      "codecName": "aac",
+      "sampleRate": 48000,
+      "channels": 2,
+      "durationSec": 42.919,
+      "nbFrames": 2013,
+      "rFrameRate": "0/0"
+    },
+    "loudness": {
+      "integratedLufs": -14.1,
+      "truePeakDbtp": -2.8,
+      "loudnessRangeLu": 1.9
+    },
+    "narrationLufs": -15.3,
+    "musicRmsDbfs": -48.54
+  }
+}

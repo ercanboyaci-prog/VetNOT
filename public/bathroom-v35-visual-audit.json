@@ -1,7 +1,7 @@
 {
   "engineVersion": "3.5",
   "videoId": "bathroom",
-  "generatedAt": "2026-12-05T13:22:33.583Z",
+  "generatedAt": "2026-12-17T06:15:19.431Z",
   "resolution": "1080x1920",
   "fps": 30,
   "durationSec": 47.568938,
@@ -10,14 +10,14 @@
   "browserAutomationStatus": "NOT_TESTED",
   "browserAutomationNote": "Chromium / Chrome / Playwright kurulu değildir; gerçek piksel rasterizasyonu yerel Skia Canvas 2D ile doğrulanmıştır ve canlı tarayıcı testi yerine geçmez.",
   "performance": {
-    "avgKeyframeRenderMs": 6.31,
-    "maxKeyframeRenderMs": 17.77,
+    "avgKeyframeRenderMs": 5.52,
+    "maxKeyframeRenderMs": 15.1,
     "blackKeyframes": 0,
     "mp4Export": {
       "totalFrames": 1428,
-      "totalSec": 78.9,
-      "effectiveFps": 18.1,
-      "sizeBytes": 13050480,
+      "totalSec": 64.3,
+      "effectiveFps": 22.2,
+      "sizeBytes": 13623082,
       "videoDurationSec": 47.6,
       "audioDurationSec": 47.569,
       "avDurationDeltaSec": 0.031,
@@ -129,121 +129,121 @@
     {
       "t": 0,
       "sceneId": "T1_DOOR_PEEK",
-      "meanLuma": 196.4,
+      "meanLuma": 206.9,
       "isBlack": false,
-      "renderMs": 17.77
+      "renderMs": 15.1
     },
     {
       "t": 0.5,
       "sceneId": "T1_DOOR_PEEK",
-      "meanLuma": 194.8,
+      "meanLuma": 205.1,
       "isBlack": false,
-      "renderMs": 4.82
+      "renderMs": 4.34
     },
     {
       "t": 1,
       "sceneId": "T1_DOOR_PEEK",
-      "meanLuma": 193.4,
+      "meanLuma": 203.6,
       "isBlack": false,
-      "renderMs": 4.37
+      "renderMs": 6.45
     },
     {
       "t": 1.5,
       "sceneId": "T1_DOOR_PEEK",
-      "meanLuma": 192.7,
+      "meanLuma": 201.9,
       "isBlack": false,
-      "renderMs": 10.04
+      "renderMs": 3.5
     },
     {
       "t": 2,
       "sceneId": "T1_DOOR_PEEK",
-      "meanLuma": 191.8,
+      "meanLuma": 200.8,
       "isBlack": false,
-      "renderMs": 8.29
+      "renderMs": 4.44
     },
     {
       "t": 2.5,
       "sceneId": "T1_DOOR_PEEK",
-      "meanLuma": 195.8,
+      "meanLuma": 201.1,
       "isBlack": false,
-      "renderMs": 4.13
+      "renderMs": 2.78
     },
     {
       "t": 3,
       "sceneId": "T1_DOOR_PEEK",
-      "meanLuma": 197,
+      "meanLuma": 203.8,
       "isBlack": false,
-      "renderMs": 4.79
+      "renderMs": 3.1
     },
     {
       "t": 5,
       "sceneId": "T2_THREE_INSTINCTS",
-      "meanLuma": 184.7,
+      "meanLuma": 194.7,
       "isBlack": false,
-      "renderMs": 4.55
+      "renderMs": 4.27
     },
     {
       "t": 10,
       "sceneId": "T3_TERRITORY_HOME",
-      "meanLuma": 194,
+      "meanLuma": 204.2,
       "isBlack": false,
-      "renderMs": 9.13
+      "renderMs": 5.95
     },
     {
       "t": 15,
       "sceneId": "T4_CLOSED_DOOR",
-      "meanLuma": 204,
+      "meanLuma": 212,
       "isBlack": false,
-      "renderMs": 5.28
+      "renderMs": 7.19
     },
     {
       "t": 20,
       "sceneId": "T5_SOCIAL_BOND",
-      "meanLuma": 202.1,
+      "meanLuma": 206.2,
       "isBlack": false,
-      "renderMs": 4.93
+      "renderMs": 4
     },
     {
       "t": 25,
       "sceneId": "T6_BATHROOM_APPEAL",
-      "meanLuma": 215.1,
+      "meanLuma": 225.6,
       "isBlack": false,
-      "renderMs": 5.32
+      "renderMs": 3.06
     },
     {
       "t": 30,
       "sceneId": "T6B_FAUCET_WATER",
-      "meanLuma": 213.2,
-      "isBlack": false,
-      "renderMs": 4.14
-    },
-    {
-      "t": 35,
-      "sceneId": "T7_TRUST_SUMMARY",
-      "meanLuma": 201.4,
-      "isBlack": false,
-      "renderMs": 2.97
-    },
-    {
-      "t": 40,
-      "sceneId": "T8_WATCH_CHANGES",
-      "meanLuma": 202.7,
+      "meanLuma": 225.7,
       "isBlack": false,
       "renderMs": 6.38
     },
     {
+      "t": 35,
+      "sceneId": "T7_TRUST_SUMMARY",
+      "meanLuma": 210,
+      "isBlack": false,
+      "renderMs": 2.64
+    },
+    {
+      "t": 40,
+      "sceneId": "T8_WATCH_CHANGES",
+      "meanLuma": 213.4,
+      "isBlack": false,
+      "renderMs": 3.93
+    },
+    {
       "t": 45,
       "sceneId": "T9_VET_CLOSING",
-      "meanLuma": 205.6,
+      "meanLuma": 216.6,
       "isBlack": false,
-      "renderMs": 6.05
+      "renderMs": 10.93
     },
     {
       "t": 47.56,
       "sceneId": "T9_VET_CLOSING",
-      "meanLuma": 193.5,
+      "meanLuma": 202.2,
       "isBlack": false,
-      "renderMs": 4.23
+      "renderMs": 5.84
     }
   ],
   "preservedWarnings": [

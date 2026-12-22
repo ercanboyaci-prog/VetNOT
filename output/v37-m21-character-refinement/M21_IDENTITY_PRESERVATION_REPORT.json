@@ -1,0 +1,104 @@
+{
+  "milestone": "M2.1",
+  "generatedAt": "2026-12-22T14:20:29.957Z",
+  "characterId": "VETNOT_CAT_01",
+  "frontViewIdentityLock": {
+    "m2BaselineSha256": "cd100fe954f870a051719cc9d2d915ee3ab9da9d48c292ac05f458cdda2723eb",
+    "m21RefinedSha256": "cd100fe954f870a051719cc9d2d915ee3ab9da9d48c292ac05f458cdda2723eb",
+    "byteIdentical": true,
+    "diffPixels": 0
+  },
+  "rearSafetyChecks": {
+    "medallionSuppressedInBackAndRear3Q": true,
+    "zeroGoldMedallionPixelsVerifiedByTest": "M21-T02",
+    "zeroEyeBlinkAndGazeLeakVerifiedByTest": "M21-T03"
+  },
+  "approvedAssetsIntact": true,
+  "approvedAssetsCount": 12,
+  "approvedAssets": [
+    {
+      "path": "assets/character-references/cat-01.png",
+      "sizeBytes": 2129583,
+      "baselineSha256": "38bdc11d3d94918bedab94ad7d31289720971813b5b8a1e9cc2b17c3ba3f9f55",
+      "currentSha256": "38bdc11d3d94918bedab94ad7d31289720971813b5b8a1e9cc2b17c3ba3f9f55",
+      "intact": true
+    },
+    {
+      "path": "assets/character-references/dog-01.png",
+      "sizeBytes": 2249452,
+      "baselineSha256": "c04222da3032140b94a92e3c0e2652b1ae402d281d1ef67b9b36046df5244f8c",
+      "currentSha256": "c04222da3032140b94a92e3c0e2652b1ae402d281d1ef67b9b36046df5244f8c",
+      "intact": true
+    },
+    {
+      "path": "assets/character-references/pet-owners-01.png",
+      "sizeBytes": 1607886,
+      "baselineSha256": "57795c62336a06a9e468fc1000a56e70953f1360fa658e0b63042551fb762d49",
+      "currentSha256": "57795c62336a06a9e468fc1000a56e70953f1360fa658e0b63042551fb762d49",
+      "intact": true
+    },
+    {
+      "path": "assets/character-references/veterinarian-female-01.png",
+      "sizeBytes": 1981422,
+      "baselineSha256": "6256a00172fe652b71c33f1c074f9bbbd63ab3cb8764f6eee935ad631021278b",
+      "currentSha256": "6256a00172fe652b71c33f1c074f9bbbd63ab3cb8764f6eee935ad631021278b",
+      "intact": true
+    },
+    {
+      "path": "public/assets/aistudio/Sevimli_Tekir_Kedi_Karakter_Referans_-1_38bdc11d.png",
+      "sizeBytes": 2129583,
+      "baselineSha256": "38bdc11d3d94918bedab94ad7d31289720971813b5b8a1e9cc2b17c3ba3f9f55",
+      "currentSha256": "38bdc11d3d94918bedab94ad7d31289720971813b5b8a1e9cc2b17c3ba3f9f55",
+      "intact": true
+    },
+    {
+      "path": "public/assets/aistudio/Karakter_Referans_Sayfas___Sevimli_K_pek-2_c04222da.png",
+      "sizeBytes": 2249452,
+      "baselineSha256": "c04222da3032140b94a92e3c0e2652b1ae402d281d1ef67b9b36046df5244f8c",
+      "currentSha256": "c04222da3032140b94a92e3c0e2652b1ae402d281d1ef67b9b36046df5244f8c",
+      "intact": true
+    },
+    {
+      "path": "public/assets/aistudio/Ne_eli_Evcil_Hayvan_Sahipleri-2_57795c62.png",
+      "sizeBytes": 1607886,
+      "baselineSha256": "57795c62336a06a9e468fc1000a56e70953f1360fa658e0b63042551fb762d49",
+      "currentSha256": "57795c62336a06a9e468fc1000a56e70953f1360fa658e0b63042551fb762d49",
+      "intact": true
+    },
+    {
+      "path": "public/assets/aistudio/Veteriner_Karakter_Referans_Sayfas_-1_6256a001.png",
+      "sizeBytes": 1981422,
+      "baselineSha256": "6256a00172fe652b71c33f1c074f9bbbd63ab3cb8764f6eee935ad631021278b",
+      "currentSha256": "6256a00172fe652b71c33f1c074f9bbbd63ab3cb8764f6eee935ad631021278b",
+      "intact": true
+    },
+    {
+      "path": "public/v363-cat-rig.json",
+      "sizeBytes": 85819,
+      "baselineSha256": "06d3b415b8d17860c9dd28b0e6883cb169b80b1a0a367d29f752939f9e5d1a3c",
+      "currentSha256": "06d3b415b8d17860c9dd28b0e6883cb169b80b1a0a367d29f752939f9e5d1a3c",
+      "intact": true
+    },
+    {
+      "path": "public/v363-cat-sprite-atlas.png",
+      "sizeBytes": 1020627,
+      "baselineSha256": "06e6a1e3f66af2d293f13a4002008166a0b50b764d6ebf610b0366f07b4e0ebf",
+      "currentSha256": "06e6a1e3f66af2d293f13a4002008166a0b50b764d6ebf610b0366f07b4e0ebf",
+      "intact": true
+    },
+    {
+      "path": "public/v363-owner-rig.json",
+      "sizeBytes": 105312,
+      "baselineSha256": "4640e75d0e02bfd2d92811c20b5849d73d55c2a46b85323c3a6e0580eb8bdaa1",
+      "currentSha256": "4640e75d0e02bfd2d92811c20b5849d73d55c2a46b85323c3a6e0580eb8bdaa1",
+      "intact": true
+    },
+    {
+      "path": "public/v363-owner-sprite-atlas.png",
+      "sizeBytes": 1825006,
+      "baselineSha256": "37889d53469acde7f4bfef98c564af3756b7bcc2734ca9bc35528a6fb1f488e8",
+      "currentSha256": "37889d53469acde7f4bfef98c564af3756b7bcc2734ca9bc35528a6fb1f488e8",
+      "intact": true
+    }
+  ]
+}

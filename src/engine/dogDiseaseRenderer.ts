@@ -2,14 +2,18 @@ import { VET_NOT_PALETTE as P } from './brandPalette';
 import { applyCameraTransform, evaluateCamera, renderEntryTransition } from './cameraEngine';
 import { drawAnimatedVetNotDog, drawDogNoseCloseUp, evaluateDogMotion } from './dogRig';
 import {
+  drawBookshelfAsset,
+  drawCabinetAsset,
   drawClinicCabinetAsset,
+  drawFloorLampAsset,
   drawPlantAsset,
   drawRoomBackdropAsset,
   drawRugAsset,
   drawSofaAsset,
+  drawWallClockAsset,
   drawWallFrameAsset,
-  drawWindowAsset,
 } from './environmentAssets';
+import { applyTurkishTextCase, formatCanvasFont as fontStr } from './fontCatalog';
 import {
   deterministicBlink,
   drawAnimatedVetNotHuman,
@@ -22,19 +26,12 @@ import {
   applyCentralStroke,
   renderContactShadow,
   renderSoftDirectionalLight,
-  renderWindowLight,
   roundedRectPath,
   withSafeContext,
 } from './visualStyleEngine';
 
 const W = 1080;
 const H = 1920;
-
-const FONT_STACKS: Record<TextStyleSettings['fontPreset'], string> = {
-  sans: '"Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif',
-  rounded: 'ui-rounded, "Trebuchet MS", "Avenir Next", "Segoe UI", Verdana, sans-serif',
-  serif: 'Georgia, Cambria, "Times New Roman", Times, serif',
-};
 
 const DOG_SCENE_SET = new Set<string>([
   'DD1_HOOK',
@@ -118,11 +115,6 @@ function backOut(t: number): number {
   return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2);
 }
 
-function fontStr(style: TextStyleSettings, weight: number, px: number): string {
-  const fam = FONT_STACKS[style.fontPreset] ?? FONT_STACKS.rounded;
-  return `${weight} ${Math.round(px * style.textScale)}px ${fam}`;
-}
-
 function drawInkCard(
   ctx: CanvasRenderingContext2D,
   x: number,
@@ -158,13 +150,16 @@ function drawTopSceneTag(
   y = 196
 ) {
   withSafeContext(ctx, (c) => {
-    const text = style.textCase === 'upper' ? label.toLocaleUpperCase('tr-TR') : label;
+    const text = applyTurkishTextCase(label, style.textCase);
     c.font = fontStr(style, 800, 26);
     const tw = c.measureText(text).width;
     const bw = Math.min(820, tw + 56);
     const bh = 56;
-    drawInkCard(c, W * 0.5 - bw * 0.5, y - bh * 0.5, bw, bh, 18, bg, 4, 5);
-    c.fillStyle = fg;
+    const r = style.labelStyle === 'card' ? 14 : bh * 0.5;
+    const cardBg = style.labelStyle === 'outline' ? 'rgba(255, 248, 230, 0.92)' : bg;
+    const cardFg = style.labelStyle === 'outline' ? P.ink : fg;
+    drawInkCard(c, W * 0.5 - bw * 0.5, y - bh * 0.5, bw, bh, r, cardBg, style.labelStyle === 'soft' ? 0 : 4, style.labelStyle === 'card' ? 5 : 0);
+    c.fillStyle = cardFg;
     c.textAlign = 'center';
     c.textBaseline = 'middle';
     c.fillText(text, W * 0.5, y + 1);
@@ -402,13 +397,9 @@ function renderDD1Hook(
   withSafeContext(ctx, (c) => {
     applyCameraTransform(c, cam);
     drawRoomBackdropAsset(c, W, H, 'wood', { floorY, wainscoting: true });
-    drawWindowAsset(c, 84, 300, 250, 340, {
-      arched: true,
-      withCurtains: true,
-      castBeam: true,
-      beamBottomY: floorY + 60,
-    });
-    drawWallFrameAsset(c, 742, 340, 200, 150, P.mint, 'paw');
+    drawWallFrameAsset(c, 105, 345, 195, 148, P.creamWarm, 'hills');
+    drawWallFrameAsset(c, 735, 345, 200, 148, P.mint, 'paw');
+    drawFloorLampAsset(c, 88, floorY, 0.98);
     drawRugAsset(c, 540, floorY + 26, 405, 58);
     drawPlantAsset(c, 920, floorY, 1.06);
 
@@ -467,7 +458,6 @@ function renderDD1Hook(
       c.restore();
     }
 
-    renderWindowLight(c, 210, 320, 620, floorY + 40, 0.12);
     renderSoftDirectionalLight(c, 260, 420, 560, 'rgba(255, 248, 230, 0.14)', 'rgba(167, 243, 208, 0.04)');
   });
 
@@ -1068,8 +1058,9 @@ function renderDD6BehaviorCues(
   const floorY = 1235;
   withSafeContext(ctx, (c) => {
     drawRoomBackdropAsset(c, W, H, 'wood', { floorY, wainscoting: true });
-    drawWindowAsset(c, 740, 300, 230, 310, { arched: false, withCurtains: true, castBeam: false });
-    drawWallFrameAsset(c, 120, 355, 190, 140, P.sky, 'hills');
+    drawBookshelfAsset(c, 68, floorY, 175, 315);
+    drawWallClockAsset(c, 155, 520, 50);
+    drawWallFrameAsset(c, 735, 345, 200, 148, P.sky, 'hills');
     drawRugAsset(c, 530, floorY + 26, 400, 56);
     drawPlantAsset(c, 960, floorY, 0.95);
 
@@ -1186,13 +1177,10 @@ function renderDD7Payoff(
   withSafeContext(ctx, (c) => {
     applyCameraTransform(c, cam);
     drawRoomBackdropAsset(c, W, H, 'wood', { floorY, wainscoting: true });
-    drawWindowAsset(c, 110, 300, 240, 330, {
-      arched: true,
-      withCurtains: true,
-      castBeam: true,
-      beamBottomY: floorY + 50,
-    });
-    drawWallFrameAsset(c, 730, 355, 200, 145, P.mint, 'leaf');
+    drawCabinetAsset(c, 68, floorY, 185, 165);
+    drawWallFrameAsset(c, 90, 620, 170, 136, P.creamWarm, 'paw');
+    drawWallClockAsset(c, 895, 620, 48);
+    drawWallFrameAsset(c, 735, 345, 200, 148, P.mint, 'leaf');
     drawRugAsset(c, 540, floorY + 24, 385, 56);
     drawPlantAsset(c, 925, floorY, 1.04);
 
@@ -1252,7 +1240,6 @@ function renderDD7Payoff(
       hc.stroke();
     });
 
-    renderWindowLight(c, 230, 320, 620, floorY + 40, 0.12);
     renderSoftDirectionalLight(c, 260, 420, 540, 'rgba(255, 248, 230, 0.12)', 'rgba(167, 243, 208, 0.04)');
   });
 

@@ -1,12 +1,16 @@
 import { VET_NOT_PALETTE as P } from './brandPalette';
 import { applyCameraTransform, evaluateCamera, renderEntryTransition } from './cameraEngine';
 import {
+  drawBookshelfAsset,
+  drawCabinetAsset,
+  drawFloorLampAsset,
   drawPlantAsset,
   drawRoomBackdropAsset,
   drawRugAsset,
+  drawWallClockAsset,
   drawWallFrameAsset,
-  drawWindowAsset,
 } from './environmentAssets';
+import { applyTurkishTextCase, formatCanvasFont as fontStr } from './fontCatalog';
 import {
   drawAnimatedVetNotCat,
   drawAnimatedVetNotHuman,
@@ -17,19 +21,12 @@ import type { CatZoomiesSceneId, SceneId, TextStyleSettings } from './types';
 import {
   renderContactShadow,
   renderSoftDirectionalLight,
-  renderWindowLight,
   roundedRectPath,
   withSafeContext,
 } from './visualStyleEngine';
 
 const W = 1080;
 const H = 1920;
-
-const FONT_STACKS: Record<TextStyleSettings['fontPreset'], string> = {
-  sans: '"Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif',
-  rounded: 'ui-rounded, "Trebuchet MS", "Avenir Next", "Segoe UI", Verdana, sans-serif',
-  serif: 'Georgia, Cambria, "Times New Roman", Times, serif',
-};
 
 const CAT_ZOOMIES_SCENE_SET = new Set<string>([
   'CZ1_CLOCK_HOOK',
@@ -97,11 +94,6 @@ function backOut(t: number): number {
   return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2);
 }
 
-function fontStr(style: TextStyleSettings, weight: number, px: number): string {
-  const fam = FONT_STACKS[style.fontPreset] ?? FONT_STACKS.rounded;
-  return `${weight} ${Math.round(px * style.textScale)}px ${fam}`;
-}
-
 function drawInkCard(
   ctx: CanvasRenderingContext2D,
   x: number,
@@ -135,17 +127,21 @@ function drawTopSceneTag(
   style: TextStyleSettings
 ): void {
   withSafeContext(ctx, (c) => {
+    const text = applyTurkishTextCase(label, style.textCase);
     c.font = fontStr(style, 800, 24);
-    const tw = c.measureText(label).width;
+    const tw = c.measureText(text).width;
     const pw = Math.max(210, tw + 56);
     const ph = 48;
     const x = (W - pw) / 2;
     const y = 136;
-    drawInkCard(c, x, y, pw, ph, 24, bg, P.ink, 3.5, 4);
-    c.fillStyle = fg;
+    const r = style.labelStyle === 'card' ? 14 : 24;
+    const cardBg = style.labelStyle === 'outline' ? 'rgba(255, 248, 230, 0.92)' : bg;
+    const cardFg = style.labelStyle === 'outline' ? P.ink : fg;
+    drawInkCard(c, x, y, pw, ph, r, cardBg, P.ink, style.labelStyle === 'soft' ? 0 : 3.5, style.labelStyle === 'card' ? 4 : 0);
+    c.fillStyle = cardFg;
     c.textAlign = 'center';
     c.textBaseline = 'middle';
-    c.fillText(label, W / 2, y + ph / 2 + 1);
+    c.fillText(text, W / 2, y + ph / 2 + 1);
   });
 }
 
@@ -187,9 +183,9 @@ function drawCrescentMoon(ctx: CanvasRenderingContext2D, cx: number, cy: number,
 
 function drawNightRoomBackdrop(
   ctx: CanvasRenderingContext2D,
-  t: number,
+  _t: number,
   floorY: number,
-  opts?: { withDoor?: boolean; withWindow?: boolean }
+  opts?: { withDoor?: boolean; withNightDecor?: boolean }
 ): void {
   withSafeContext(ctx, (c) => {
     // Deep cozy teal-navy night wall
@@ -206,61 +202,12 @@ function drawNightRoomBackdrop(
     c.fillStyle = '#255F75';
     c.fillRect(0, floorY - 226, W, 10);
 
-    // Moonlit window (optional)
-    if (opts?.withWindow !== false) {
-      const wx = 720;
-      const wy = 285;
-      const ww = 250;
-      const wh = 340;
-      drawInkCard(c, wx - 12, wy - 12, ww + 24, wh + 24, 24, '#244F61', '#071B24', 5, 0);
-      const sky = c.createLinearGradient(wx, wy, wx, wy + wh);
-      sky.addColorStop(0, '#071724');
-      sky.addColorStop(1, '#1A3E59');
-      c.fillStyle = sky;
-      roundedRectPath(c, wx, wy, ww, wh, 16);
-      c.fill();
-
-      // Twinkling stars
-      const stars = [
-        [wx + 48, wy + 68],
-        [wx + 115, wy + 46],
-        [wx + 205, wy + 132],
-        [wx + 74, wy + 160],
-        [wx + 168, wy + 210],
-      ];
-      stars.forEach(([sx, sy], idx) => {
-        const a = 0.45 + 0.5 * Math.sin(t * 2.5 + idx * 1.4);
-        c.fillStyle = `rgba(255, 248, 220, ${a})`;
-        c.beginPath();
-        c.arc(sx, sy, idx % 2 === 0 ? 3.5 : 2.5, 0, Math.PI * 2);
-        c.fill();
-      });
-
-      // Glowing crescent moon
-      drawCrescentMoon(c, wx + 185, wy + 78, 34, '#FDE68A');
-
-      // Window mullions
-      c.strokeStyle = '#244F61';
-      c.lineWidth = 10;
-      c.beginPath();
-      c.moveTo(wx + ww / 2, wy);
-      c.lineTo(wx + ww / 2, wy + wh);
-      c.moveTo(wx, wy + wh * 0.55);
-      c.lineTo(wx + ww, wy + wh * 0.55);
-      c.stroke();
-
-      // Soft diagonal moonlight beam
-      const beam = c.createLinearGradient(wx + ww * 0.4, wy + wh, wx - 220, floorY + 120);
-      beam.addColorStop(0, 'rgba(186, 230, 253, 0.14)');
-      beam.addColorStop(1, 'rgba(186, 230, 253, 0)');
-      c.fillStyle = beam;
-      c.beginPath();
-      c.moveTo(wx, wy + wh);
-      c.lineTo(wx + ww, wy + wh);
-      c.lineTo(wx - 40, floorY + 200);
-      c.lineTo(wx - 340, floorY + 200);
-      c.closePath();
-      c.fill();
+    // Cozy night household furniture & framed wall decor (no window)
+    if (opts?.withNightDecor !== false) {
+      drawCabinetAsset(c, 775, floorY, 200, 175);
+      drawWallFrameAsset(c, 795, 515, 165, 130, '#1A4B5C', 'hills');
+      drawCrescentMoon(c, 898, 560, 18, '#FDE68A');
+      drawWallClockAsset(c, 165, 540, 48);
     }
 
     // Optional bedroom doorway on left
@@ -398,7 +345,7 @@ function renderCZ1ClockHook(
   withSafeContext(ctx, (c) => {
     applyCameraTransform(c, cam);
     const floorY = 1265;
-    drawNightRoomBackdrop(c, t, floorY, { withWindow: true });
+    drawNightRoomBackdrop(c, t, floorY, { withNightDecor: true });
 
     // Wooden nightstand center-bottom
     const tableX = W / 2 - 220;
@@ -529,7 +476,9 @@ function renderCZ2HallwayZoom(
   withSafeContext(ctx, (c) => {
     applyCameraTransform(c, cam);
     const floorY = 1255;
-    drawNightRoomBackdrop(c, t, floorY, { withDoor: true, withWindow: true });
+    drawNightRoomBackdrop(c, t, floorY, { withDoor: true, withNightDecor: false });
+    drawCabinetAsset(c, 745, floorY, 195, 165);
+    drawWallClockAsset(c, 845, 520, 48);
 
     // Corridor rug
     drawRugAsset(c, 590, floorY + 26, 390, 40);
@@ -649,8 +598,8 @@ function renderCZ3NotAngry(
     applyCameraTransform(c, cam);
     const floorY = 1265;
     drawRoomBackdropAsset(c, W, H, 'wood', { floorY, wainscoting: true });
-    drawWindowAsset(c, 745, 225, 250, 305, { arched: true, withCurtains: true });
-    renderWindowLight(c, 870, 520, 320, 740, 0.14);
+    drawBookshelfAsset(c, 815, floorY, 185, 330);
+    drawWallFrameAsset(c, 105, 790, 155, 122, P.mint, 'paw');
     drawPlantAsset(c, 132, floorY, 0.94);
     drawRugAsset(c, W / 2, floorY + 24, 350, 44);
 
@@ -879,7 +828,9 @@ function renderCZ5EnergyPlay(
     applyCameraTransform(c, cam);
     const floorY = 1260;
     drawRoomBackdropAsset(c, W, H, 'wood', { floorY, wainscoting: true });
-    drawWindowAsset(c, 92, 230, 225, 280, { arched: true, withCurtains: true });
+    drawCabinetAsset(c, 75, floorY, 195, 170);
+    drawWallClockAsset(c, 895, 835, 48);
+    drawFloorLampAsset(c, 155, floorY - 170, 0.56);
     drawPlantAsset(c, 960, floorY, 0.9);
     drawRugAsset(c, W / 2, floorY + 24, 370, 44);
 
@@ -1005,7 +956,8 @@ function renderCZ6RoutineClose(
     applyCameraTransform(c, cam);
     const floorY = 1236;
     drawRoomBackdropAsset(c, W, H, 'wood', { floorY, wainscoting: true });
-    drawWindowAsset(c, 770, 220, 225, 275, { arched: true, withCurtains: true });
+    drawBookshelfAsset(c, 815, floorY, 185, 330);
+    drawWallFrameAsset(c, 105, 765, 155, 122, P.mint, 'hills');
     drawPlantAsset(c, 118, floorY, 0.88);
     drawRugAsset(c, W / 2, floorY + 20, 390, 44);
 

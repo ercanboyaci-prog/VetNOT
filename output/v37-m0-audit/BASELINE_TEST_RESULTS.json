@@ -1,0 +1,82 @@
+{
+  "generatedAt": "2026-12-22T05:39:00Z",
+  "milestone": "M0",
+  "environment": {
+    "packagesInstalled": false,
+    "sourceFilesModified": false
+  },
+  "discoveredTestFiles": [
+    "src/script/scriptGate.test.ts",
+    "src/experimental/v37Experimental.test.ts",
+    "src/formats/fastShortFormat.test.ts"
+  ],
+  "excludedFromNpmTest": [
+    "src/formats/fastShortFormat.test.ts"
+  ],
+  "executedCommands": [
+    {
+      "id": "npm_test",
+      "command": "npm test",
+      "resolvedScript": "tsx --test src/script/scriptGate.test.ts src/experimental/v37Experimental.test.ts",
+      "status": "PASS",
+      "exitCode": 0,
+      "testsTotal": 13,
+      "testsPassed": 13,
+      "testsFailed": 0,
+      "durationMs": 6244.29,
+      "summary": "All 13 tests in scriptGate.test.ts and v37Experimental.test.ts passed; fastShortFormat.test.ts was NOT included in npm test."
+    },
+    {
+      "id": "fast_short_format_test",
+      "command": "npx tsx --test src/formats/fastShortFormat.test.ts",
+      "status": "PASS",
+      "exitCode": 0,
+      "testsTotal": 3,
+      "testsPassed": 3,
+      "testsFailed": 0,
+      "durationMs": 1270.59,
+      "summary": "All 3 tests in fastShortFormat.test.ts passed when executed directly."
+    },
+    {
+      "id": "typescript_lint",
+      "command": "npm run lint",
+      "resolvedScript": "tsc --noEmit",
+      "status": "PASS",
+      "exitCode": 0,
+      "summary": "Zero TypeScript errors."
+    },
+    {
+      "id": "production_build",
+      "command": "npm run build",
+      "resolvedScript": "vite build",
+      "status": "PASS",
+      "exitCode": 0,
+      "durationSec": 3.42,
+      "bundleNotes": [
+        "1753 modules transformed",
+        "dist/assets/index-CWdiyCCl.js 1,792.88 kB (gzip: 489.63 kB) — Vite chunk >500 kB warning",
+        "Vite warning: vite.config.ts:22:40 uses __dirname (native configLoader deprecation warning)"
+      ]
+    }
+  ],
+  "notExecuted": [
+    {
+      "id": "standalone_html_build",
+      "command": "npm run build:html",
+      "status": "NOT_EXECUTED",
+      "reason": "Would overwrite generated HTML/QC artifacts under public/; skipped to preserve baseline."
+    },
+    {
+      "id": "cli_mp4_renders",
+      "command": "tsx scripts/render-cat-*.ts",
+      "status": "NOT_EXECUTED",
+      "reason": "Video generation is explicitly DISABLED in M0."
+    },
+    {
+      "id": "browser_e2e_visual_check",
+      "command": "Playwright / live browser MP4 export test",
+      "status": "NOT_EXECUTED",
+      "reason": "Not requested/executed in read-only M0 audit; mp4-muxer CDN fetch remains unverified offline."
+    }
+  ]
+}

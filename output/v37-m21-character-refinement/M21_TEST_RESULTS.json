@@ -1,0 +1,77 @@
+{
+  "milestone": "M2.1",
+  "generatedAt": "2026-12-22T14:20:29.957Z",
+  "commands": [
+    {
+      "command": "npm test",
+      "exitCode": 0,
+      "totalTests": 73,
+      "passed": 73,
+      "failed": 0,
+      "includes": [
+        "scriptGate.test.ts",
+        "v37Experimental.test.ts",
+        "m1TimelineSync.test.ts",
+        "m2CharacterDirection.test.ts",
+        "m21AnatomyRefinement.test.ts"
+      ]
+    },
+    {
+      "command": "npx tsx --test src/formats/fastShortFormat.test.ts",
+      "exitCode": 0,
+      "totalTests": 3,
+      "passed": 3,
+      "failed": 0
+    },
+    {
+      "command": "npm run lint",
+      "exitCode": 0,
+      "tool": "tsc --noEmit",
+      "errors": 0
+    },
+    {
+      "command": "npm run build",
+      "exitCode": 0,
+      "tool": "vite build",
+      "duration": "1.73s"
+    }
+  ],
+  "m21SpecificTests": [
+    {
+      "id": "M21-T01",
+      "description": "Front-seated identity lock byte-identical to M2 baseline",
+      "status": "PASS"
+    },
+    {
+      "id": "M21-T02",
+      "description": "Rear views contain zero gold medallion pixels in sit and stand",
+      "status": "PASS"
+    },
+    {
+      "id": "M21-T03",
+      "description": "Rear eye blink and gaze changes produce zero pixel diff",
+      "status": "PASS"
+    },
+    {
+      "id": "M21-T04",
+      "description": "Refined standing and side/rear-3Q seated poses materially differ from M2",
+      "status": "PASS"
+    },
+    {
+      "id": "M21-T05",
+      "description": "Rendering is strictly deterministic across repeated calls",
+      "status": "PASS"
+    },
+    {
+      "id": "M21-T06",
+      "description": "All 33 required M2.1 PNG deliverables exist and decode cleanly",
+      "status": "PASS"
+    },
+    {
+      "id": "M21-T07",
+      "description": "Legacy V3.6 regression report confirms 5/5 byte-identical frames",
+      "status": "PASS"
+    }
+  ],
+  "buildLogFile": "output/v37-m21-character-refinement/BUILD_LOG.txt"
+}

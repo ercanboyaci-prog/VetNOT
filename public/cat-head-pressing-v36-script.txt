@@ -1,0 +1,43 @@
+VET NOT V3.6 — TASLAK SESLENDİRME METNİ (VIDEO 10 · VIDEO 3 FORMATI · ACİL KLİNİK UYARI)
+Konu: Kediniz Bunu Yapıyorsa Beklemeyin: Veterinere Gidin! (Başını Duvara Bastırma / Head Pressing)
+Video ID: catHeadPressing
+Kategori: vetEmergencies (clinicalWarning)
+Durum: not_recorded_draft | Yayına Hazır: HAYIR (ElevenLabs ses dosyası bekleniyor)
+Tahmini Süre: ~26–29 sn (58 kelime — net, acil bilgilendirme temposu)
+
+--- TAM SESLENDİRME METNİ (ELEVENLABS'E KOPYALA) ---
+Kediniz başını duvara bastırıp öylece duruyorsa beklemeyin; bu masum bir hareket değildir. Bu durum, sinir sistemini etkileyen ciddi bir sağlık sorununun işareti olabilir. Zehirlenmeler, karaciğer yetmezliği ya da beyinle ilgili rahatsızlıklar buna yol açabilir. Normal bir baş sürtünmesinden farklı olarak, kedi alnını duvara dayar ve tepkisiz kalır. Kedinizde bu davranışı görürseniz hiç vakit kaybetmeden veteriner hekime başvurun.
+
+--- 5 SAHNELİ PLAN (VIDEO 3 STANDARDI · CİDDİ KLİNİK TON · KALIN KONTURLU ALTYAZI) ---
+[0.0-4.6s] CHP1_HOOK: Kediniz başını duvara bastırıp öylece duruyorsa beklemeyin; bu masum bir hareket değildir.
+  Görsel: Ev odasında alnını duvara dayayıp hareketsiz duran kedi + kırmızı acil dikkat çerçevesi ("BAŞ BASTIRMA (HEAD PRESSING) ⚠").
+[4.6-9.4s] CHP2_NEURO_SIGN: Bu durum, sinir sistemini etkileyen ciddi bir sağlık sorununun işareti olabilir.
+  Görsel: Kedi baş & sinir sistemi anatomi vurgusu + uyarı nabız halkası ("SİNİR SİSTEMİ UYARISI").
+[9.4-15.2s] CHP3_CAUSES: Zehirlenmeler, karaciğer yetmezliği ya da beyinle ilgili rahatsızlıklar buna yol açabilir.
+  Görsel: 3 net klinik neden kartı ("Zehirlenme", "Karaciğer Yetmezliği", "Beyin Rahatsızlıkları") — eğlence öğesi olmadan temiz tıbbi vektör ikonlarla.
+[15.2-21.0s] CHP4_VS_BUNTING: Normal bir baş sürtünmesinden farklı olarak, kedi alnını duvara dayar ve tepkisiz kalır.
+  Görsel: İki panelli ayrım kartı — Sol (✓ Normal): "Baş Sürtünmesi (Aktif & Mutlu)" vs Sağ (⚠ Acil): "Alnı Duvara Dayayıp Tepkisiz Kalma".
+[21.0-26.5s] CHP5_URGENT_VET: Kedinizde bu davranışı görürseniz hiç vakit kaybetmeden veteriner hekime başvurun.
+  Görsel: Vet Not Acil Kliniği, kırmızı tıbbi haçlı acil değerlendirme kartı ("BEKLEMEYİN · ACİL VETERİNER DEĞERLENDİRMESİ"), veteriner hekim + kedi + alt yasal uyarı bandı.
+
+--- YOUTUBE SHORTS METADATA ---
+Önerilen Başlık: Kediniz Bunu Yapıyorsa Beklemeyin: Veterinere Gidin!
+Alternatif Başlıklar:
+  2. Kediniz Başını Duvara Bastırıyorsa Sakın Normal Sanmayın! ⚠️
+  3. Kedilerde Baş Bastırma (Head Pressing) Nedir? Acil Uyarı!
+  4. Bu Kedi Hareketi Acil Veteriner Gerektirir! 🩺
+Hashtagler: #VetNot #KediSağlığı #Kediler #AcilVeteriner #KediBakımı #VeterinerBilgi #Shorts
+Sabit Yorum: Normal sevgi sürtünmesiyle karıştırılabilen bu belirtiye karşı dikkatli olalım. 🩺🐱
+Kapak Karesi: 1.5 sn | 0. Kare Metni: Bunu Yapıyorsa Beklemeyin ⚠️
+
+Açıklama:
+Kediniz başını duvara ya da sert bir yüzeye bastırıp öylece tepkisiz duruyorsa beklemeyin! 🩺⚠️
+
+Tıpta "head pressing" (baş bastırma) olarak bilinen bu davranış:
+- Sinir sistemini etkileyen ciddi bir sağlık sorununun işareti olabilir.
+- Zehirlenmeler, karaciğer hastalıkları veya beyin kaynaklı rahatsızlıklar buna yol açabilir.
+- Normal sevgi sürtünmesinden farklı olarak kedi alnını yüzeye dayayıp hareketsiz ve tepkisiz kalır.
+
+Bu belirtiyi fark ettiğinizde hiç vakit kaybetmeden bir veteriner hekime başvurun.
+
+Not: Genel bilgilendirme amaçlıdır; tanı ve tedavi yerine geçmez. Acil belirtilerde gecikmeden veteriner kliniğine gidin.

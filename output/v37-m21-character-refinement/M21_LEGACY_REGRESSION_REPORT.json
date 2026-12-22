@@ -1,0 +1,69 @@
+{
+  "milestone": "M2.1",
+  "generatedAt": "2026-12-22T14:17:45.318Z",
+  "defaultTimingMode": "v36_legacy",
+  "defaultCharacterDirectionMode": "v36_legacy",
+  "allByteIdentical": true,
+  "comparisons": [
+    {
+      "id": "dogDisease_legacy_120",
+      "project": "dogDisease",
+      "timestampSec": 1.2,
+      "dimensions": "540x960",
+      "preM21Sha256": "cc5761f84a8af6c7e31ae48c5b637482866a57085f570c9c4bb4c3dd6535f2f4",
+      "postM21Sha256": "cc5761f84a8af6c7e31ae48c5b637482866a57085f570c9c4bb4c3dd6535f2f4",
+      "byteIdentical": true,
+      "diffPixels": 0,
+      "totalPixels": 518400,
+      "pixelDiffPercent": 0
+    },
+    {
+      "id": "catTurnsBack_legacy_120",
+      "project": "catTurnsBack",
+      "timestampSec": 1.2,
+      "dimensions": "540x960",
+      "preM21Sha256": "c0c252da1b48fc9526dbe9a9fdc5fdf53e3ad570a963d11cbe9f08d14d36c609",
+      "postM21Sha256": "c0c252da1b48fc9526dbe9a9fdc5fdf53e3ad570a963d11cbe9f08d14d36c609",
+      "byteIdentical": true,
+      "diffPixels": 0,
+      "totalPixels": 518400,
+      "pixelDiffPercent": 0
+    },
+    {
+      "id": "catTurnsBack_legacy_550",
+      "project": "catTurnsBack",
+      "timestampSec": 5.5,
+      "dimensions": "540x960",
+      "preM21Sha256": "b87f0dca5d635912ee45fa24e55fd8b39144676540acaae1a58c9e781e23e3f6",
+      "postM21Sha256": "b87f0dca5d635912ee45fa24e55fd8b39144676540acaae1a58c9e781e23e3f6",
+      "byteIdentical": true,
+      "diffPixels": 0,
+      "totalPixels": 518400,
+      "pixelDiffPercent": 0
+    },
+    {
+      "id": "catFlehmen_legacy_120",
+      "project": "catFlehmenResponse",
+      "timestampSec": 1.2,
+      "dimensions": "540x960",
+      "preM21Sha256": "1a53b833e9beb06a2fb082388f8c4d6f100739820b3147337057d46eece86e74",
+      "postM21Sha256": "1a53b833e9beb06a2fb082388f8c4d6f100739820b3147337057d46eece86e74",
+      "byteIdentical": true,
+      "diffPixels": 0,
+      "totalPixels": 518400,
+      "pixelDiffPercent": 0
+    },
+    {
+      "id": "catFlehmen_legacy_1650",
+      "project": "catFlehmenResponse",
+      "timestampSec": 16.5,
+      "dimensions": "540x960",
+      "preM21Sha256": "9edfa42a114a71865b4f3c9e603c8108c17bec8acc7a81b6f35e2758e62c027c",
+      "postM21Sha256": "9edfa42a114a71865b4f3c9e603c8108c17bec8acc7a81b6f35e2758e62c027c",
+      "byteIdentical": true,
+      "diffPixels": 0,
+      "totalPixels": 518400,
+      "pixelDiffPercent": 0
+    }
+  ]
+}

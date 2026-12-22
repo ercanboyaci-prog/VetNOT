@@ -6,6 +6,7 @@ import type {
   MusicAtmosphere,
   PhraseCue,
   SceneId,
+  SceneTimingMode,
   SceneTransitionType,
   SemanticEvent,
   VideoProjectSpec,
@@ -659,3 +660,497 @@ export function evaluateSemanticSyncAudit(
     items,
   };
 }
+
+// ============================================================================
+// Vet Not v3.7 — M1 Canonical Cue-Relative Scene Timing Contract & Validation
+// ============================================================================
+
+export type SceneAnimationPhaseName =
+  | 'entrance'
+  | 'anticipation'
+  | 'mainAction'
+  | 'explanation'
+  | 'hold'
+  | 'exit';
+
+export interface NormalizedPhaseRange {
+  start: number;
+  end: number;
+}
+
+export type ScenePhaseSchedule = Partial<Record<SceneAnimationPhaseName, NormalizedPhaseRange>>;
+
+export interface NormalizedPhaseEvaluation {
+  phase: SceneAnimationPhaseName | 'custom';
+  active: boolean;
+  started: boolean;
+  completed: boolean;
+  /** Local progress [0..1] strictly within the configured phase range. */
+  progress: number;
+}
+
+export type TimingDiagnosticCode =
+  | 'empty_cues'
+  | 'invalid_fps'
+  | 'invalid_global_time'
+  | 'invalid_timeline_duration'
+  | 'missing_cue_boundary'
+  | 'non_finite_timestamp'
+  | 'negative_timestamp'
+  | 'zero_duration_scene'
+  | 'negative_duration_scene'
+  | 'duplicate_scene_id'
+  | 'out_of_order_cues'
+  | 'overlapping_cues'
+  | 'unexpected_gap'
+  | 'out_of_range_progress'
+  | 'missing_active_scene'
+  | 'invalid_phase_interval';
+
+export interface SceneTimingDiagnostic {
+  severity: 'error' | 'warning';
+  code: TimingDiagnosticCode;
+  message: string;
+  cueIndex?: number;
+  sceneId?: SceneId;
+  timeSec?: number;
+}
+
+export interface SceneTimingValidationResult {
+  valid: boolean;
+  diagnostics: SceneTimingDiagnostic[];
+  errors: SceneTimingDiagnostic[];
+  warnings: SceneTimingDiagnostic[];
+}
+
+export class TimelineValidationError extends Error {
+  public readonly diagnostics: SceneTimingDiagnostic[];
+
+  constructor(message: string, diagnostics: SceneTimingDiagnostic[]) {
+    super(message);
+    this.name = 'TimelineValidationError';
+    this.diagnostics = diagnostics;
+  }
+}
+
+export interface SceneTimingContext {
+  sceneId: SceneId;
+  sceneIndex: number;
+  cueStart: number;
+  cueEnd: number;
+  sceneDuration: number;
+  globalTime: number;
+  localTime: number;
+  normalizedProgress: number;
+  frameIndex: number;
+  fps: number;
+  timingMode: SceneTimingMode;
+  isFinalFrame: boolean;
+}
+
+export interface ResolveSceneTimingOptions {
+  fps?: number;
+  duration?: number;
+  timingMode?: SceneTimingMode;
+  /** Reject duplicate scene IDs (defaults to true for canonical validation). */
+  disallowDuplicateSceneIds?: boolean;
+  /** Gap threshold above which an explicit warning diagnostic is emitted (seconds). */
+  gapWarningThresholdSec?: number;
+}
+
+const TIMING_EPS = 1e-6;
+
+function clampUnit(value: number): number {
+  return Math.max(0, Math.min(1, value));
+}
+
+function clampRange(value: number, min: number, max: number): number {
+  return Math.max(min, Math.min(max, value));
+}
+
+/**
+ * Explicitly validates a cue timeline without silently repairing invalid data.
+ * Emits errors for impossible geometry/timestamps and warnings for legal-but-notable gaps.
+ */
+export function validateCueTimeline(
+  cues: readonly PhraseCue[],
+  options: Pick<
+    ResolveSceneTimingOptions,
+    'fps' | 'duration' | 'disallowDuplicateSceneIds' | 'gapWarningThresholdSec'
+  > = {}
+): SceneTimingValidationResult {
+  const fps = options.fps ?? 30;
+  const disallowDuplicates = options.disallowDuplicateSceneIds ?? true;
+  const gapWarnThreshold = options.gapWarningThresholdSec ?? 0.02;
+  const diagnostics: SceneTimingDiagnostic[] = [];
+
+  if (!Number.isFinite(fps) || fps <= 0) {
+    diagnostics.push({
+      severity: 'error',
+      code: 'invalid_fps',
+      message: `Invalid fps value (${String(fps)}). FPS must be a finite number > 0.`,
+    });
+  }
+
+  if (options.duration !== undefined && (!Number.isFinite(options.duration) || options.duration <= 0)) {
+    diagnostics.push({
+      severity: 'error',
+      code: 'invalid_timeline_duration',
+      message: `Invalid timeline duration (${String(options.duration)}). Duration must be finite and > 0.`,
+      timeSec: options.duration,
+    });
+  }
+
+  if (!Array.isArray(cues) || cues.length === 0) {
+    diagnostics.push({
+      severity: 'error',
+      code: 'empty_cues',
+      message: 'Cue list must contain at least one scene cue.',
+    });
+  } else {
+    const seenSceneIds = new Set<string>();
+    for (let i = 0; i < cues.length; i++) {
+      const cue = cues[i];
+      if (!cue || typeof cue.start !== 'number' || typeof cue.end !== 'number') {
+        diagnostics.push({
+          severity: 'error',
+          code: 'missing_cue_boundary',
+          message: `Cue index ${i} is missing numeric start or end boundaries.`,
+          cueIndex: i,
+          sceneId: cue?.sceneId,
+        });
+        continue;
+      }
+
+      if (!Number.isFinite(cue.start) || !Number.isFinite(cue.end)) {
+        diagnostics.push({
+          severity: 'error',
+          code: 'non_finite_timestamp',
+          message: `Cue index ${i} (${cue.sceneId}) has non-finite start/end timestamp (${cue.start}, ${cue.end}).`,
+          cueIndex: i,
+          sceneId: cue.sceneId,
+        });
+        continue;
+      }
+
+      if (cue.start < 0 || cue.end < 0) {
+        diagnostics.push({
+          severity: 'error',
+          code: 'negative_timestamp',
+          message: `Cue index ${i} (${cue.sceneId}) has negative timestamp (${cue.start}, ${cue.end}).`,
+          cueIndex: i,
+          sceneId: cue.sceneId,
+        });
+      }
+
+      const dur = cue.end - cue.start;
+      if (dur === 0) {
+        diagnostics.push({
+          severity: 'error',
+          code: 'zero_duration_scene',
+          message: `Cue index ${i} (${cue.sceneId}) has zero duration (${cue.start} -> ${cue.end}).`,
+          cueIndex: i,
+          sceneId: cue.sceneId,
+          timeSec: cue.start,
+        });
+      } else if (dur < 0) {
+        diagnostics.push({
+          severity: 'error',
+          code: 'negative_duration_scene',
+          message: `Cue index ${i} (${cue.sceneId}) has negative duration (${cue.start} -> ${cue.end}).`,
+          cueIndex: i,
+          sceneId: cue.sceneId,
+          timeSec: cue.start,
+        });
+      }
+
+      if (disallowDuplicates && seenSceneIds.has(cue.sceneId)) {
+        diagnostics.push({
+          severity: 'error',
+          code: 'duplicate_scene_id',
+          message: `Duplicate sceneId "${cue.sceneId}" detected at cue index ${i}.`,
+          cueIndex: i,
+          sceneId: cue.sceneId,
+          timeSec: cue.start,
+        });
+      }
+      seenSceneIds.add(cue.sceneId);
+
+      if (i > 0) {
+        const prev = cues[i - 1];
+        if (Number.isFinite(prev.start) && Number.isFinite(prev.end)) {
+          if (cue.start < prev.start - TIMING_EPS) {
+            diagnostics.push({
+              severity: 'error',
+              code: 'out_of_order_cues',
+              message: `Cue index ${i} (${cue.sceneId}, start=${cue.start}) precedes previous cue ${i - 1} (${prev.sceneId}, start=${prev.start}).`,
+              cueIndex: i,
+              sceneId: cue.sceneId,
+              timeSec: cue.start,
+            });
+          } else if (cue.start < prev.end - TIMING_EPS) {
+            diagnostics.push({
+              severity: 'error',
+              code: 'overlapping_cues',
+              message: `Cue index ${i} (${cue.sceneId}, start=${cue.start}) overlaps previous cue ${i - 1} (${prev.sceneId}, end=${prev.end}).`,
+              cueIndex: i,
+              sceneId: cue.sceneId,
+              timeSec: cue.start,
+            });
+          } else if (cue.start - prev.end > gapWarnThreshold) {
+            diagnostics.push({
+              severity: 'warning',
+              code: 'unexpected_gap',
+              message: `Gap of ${(cue.start - prev.end).toFixed(4)}s between cue ${i - 1} (${prev.sceneId}) and cue ${i} (${cue.sceneId}).`,
+              cueIndex: i,
+              sceneId: cue.sceneId,
+              timeSec: prev.end,
+            });
+          }
+        }
+      }
+    }
+  }
+
+  const errors = diagnostics.filter((d) => d.severity === 'error');
+  const warnings = diagnostics.filter((d) => d.severity === 'warning');
+  return {
+    valid: errors.length === 0,
+    diagnostics,
+    errors,
+    warnings,
+  };
+}
+
+/**
+ * Deterministic canonical cue-relative timing resolver.
+ * Uses half-open intervals [cueStart, cueEnd), with explicit final-frame handling
+ * when globalTime reaches or clamps to the end of the final cue.
+ * Throws TimelineValidationError instead of silently emitting NaN/Infinity.
+ */
+export function resolveSceneTimingContext(
+  cues: readonly PhraseCue[],
+  rawGlobalTime: number,
+  options: ResolveSceneTimingOptions = {}
+): SceneTimingContext {
+  const fps = options.fps ?? 30;
+  const timingMode: SceneTimingMode = options.timingMode ?? 'v37_cue_relative';
+
+  if (!Number.isFinite(rawGlobalTime)) {
+    throw new TimelineValidationError(`Invalid globalTime (${String(rawGlobalTime)}).`, [
+      {
+        severity: 'error',
+        code: 'invalid_global_time',
+        message: `globalTime must be finite; received ${String(rawGlobalTime)}.`,
+      },
+    ]);
+  }
+
+  const validation = validateCueTimeline(cues, {
+    fps,
+    duration: options.duration,
+    disallowDuplicateSceneIds: options.disallowDuplicateSceneIds,
+    gapWarningThresholdSec: options.gapWarningThresholdSec,
+  });
+
+  if (!validation.valid) {
+    throw new TimelineValidationError(
+      `Invalid cue timeline: ${validation.errors.map((e) => e.message).join(' | ')}`,
+      validation.diagnostics
+    );
+  }
+
+  const firstCue = cues[0];
+  const lastCue = cues[cues.length - 1];
+  const timelineEnd =
+    options.duration !== undefined && Number.isFinite(options.duration) && options.duration > 0
+      ? Math.max(options.duration, lastCue.end)
+      : lastCue.end;
+
+  const globalTime = clampRange(rawGlobalTime, 0, timelineEnd);
+
+  // Half-open [start, end) search across all scenes; final frame maps deterministically to last cue.
+  let activeIndex = -1;
+  for (let i = 0; i < cues.length; i++) {
+    const cue = cues[i];
+    if (globalTime >= cue.start && globalTime < cue.end) {
+      activeIndex = i;
+      break;
+    }
+  }
+
+  let isFinalFrame = false;
+  if (activeIndex === -1) {
+    if (globalTime >= lastCue.end - TIMING_EPS) {
+      activeIndex = cues.length - 1;
+      isFinalFrame = true;
+    } else if (globalTime < firstCue.start) {
+      // Explicit pre-first-cue edge when first cue starts after 0 (never silent NaN)
+      activeIndex = 0;
+    } else {
+      // Time landed inside a legal silence gap: hold the preceding cue deterministically
+      for (let i = cues.length - 1; i >= 0; i--) {
+        if (globalTime >= cues[i].end) {
+          activeIndex = i;
+          break;
+        }
+      }
+      if (activeIndex === -1) {
+        throw new TimelineValidationError(
+          `No active scene found for globalTime=${globalTime}.`,
+          [
+            {
+              severity: 'error',
+              code: 'missing_active_scene',
+              message: `No active scene covers globalTime=${globalTime}.`,
+              timeSec: globalTime,
+            },
+          ]
+        );
+      }
+    }
+  }
+
+  const activeCue = cues[activeIndex];
+  const sceneDuration = activeCue.end - activeCue.start;
+  if (!Number.isFinite(sceneDuration) || sceneDuration <= 0) {
+    throw new TimelineValidationError(
+      `Invalid active scene duration (${sceneDuration}) for scene ${activeCue.sceneId}.`,
+      [
+        {
+          severity: 'error',
+          code: sceneDuration === 0 ? 'zero_duration_scene' : 'negative_duration_scene',
+          message: `Scene ${activeCue.sceneId} duration must be > 0; got ${sceneDuration}.`,
+          cueIndex: activeIndex,
+          sceneId: activeCue.sceneId,
+        },
+      ]
+    );
+  }
+
+  const localTime = clampRange(globalTime - activeCue.start, 0, sceneDuration);
+  const normalizedProgress = clampUnit(localTime / sceneDuration);
+  const frameIndex = Math.max(0, Math.floor(globalTime * fps + 1e-9));
+  const lastFrameBoundary = Math.max(0, timelineEnd - 1 / fps);
+  if (globalTime >= lastFrameBoundary - TIMING_EPS && activeIndex === cues.length - 1) {
+    isFinalFrame = true;
+  }
+
+  if (!Number.isFinite(normalizedProgress) || normalizedProgress < 0 || normalizedProgress > 1) {
+    throw new TimelineValidationError(
+      `Normalized progress out of range (${normalizedProgress}) for scene ${activeCue.sceneId}.`,
+      [
+        {
+          severity: 'error',
+          code: 'out_of_range_progress',
+          message: `Progress must stay within [0, 1]; received ${normalizedProgress}.`,
+          cueIndex: activeIndex,
+          sceneId: activeCue.sceneId,
+        },
+      ]
+    );
+  }
+
+  return {
+    sceneId: activeCue.sceneId,
+    sceneIndex: activeIndex,
+    cueStart: activeCue.start,
+    cueEnd: activeCue.end,
+    sceneDuration,
+    globalTime,
+    localTime,
+    normalizedProgress,
+    frameIndex,
+    fps,
+    timingMode,
+    isFinalFrame,
+  };
+}
+
+/**
+ * Validates a normalized animation phase interval [start, end] where 0 <= start < end <= 1.
+ */
+export function validatePhaseRange(
+  range: NormalizedPhaseRange,
+  phaseName: string = 'custom'
+): void {
+  if (
+    !range ||
+    !Number.isFinite(range.start) ||
+    !Number.isFinite(range.end) ||
+    range.start < 0 ||
+    range.end > 1 ||
+    range.end <= range.start
+  ) {
+    throw new TimelineValidationError(
+      `Invalid phase interval for "${phaseName}": [${String(range?.start)}, ${String(range?.end)}].`,
+      [
+        {
+          severity: 'error',
+          code: 'invalid_phase_interval',
+          message: `Phase "${phaseName}" must satisfy finite 0 <= start < end <= 1; received [${String(range?.start)}, ${String(range?.end)}].`,
+        },
+      ]
+    );
+  }
+}
+
+/**
+ * Evaluates a normalized scene progress [0..1] against a single phase interval.
+ * Rejects invalid phase intervals explicitly.
+ */
+export function evaluateNormalizedPhase(
+  normalizedProgress: number,
+  range: NormalizedPhaseRange,
+  phaseName: SceneAnimationPhaseName | 'custom' = 'custom'
+): NormalizedPhaseEvaluation {
+  if (!Number.isFinite(normalizedProgress)) {
+    throw new TimelineValidationError(
+      `Invalid normalizedProgress (${String(normalizedProgress)}) for phase "${phaseName}".`,
+      [
+        {
+          severity: 'error',
+          code: 'out_of_range_progress',
+          message: `normalizedProgress must be finite; received ${String(normalizedProgress)}.`,
+        },
+      ]
+    );
+  }
+  validatePhaseRange(range, phaseName);
+
+  const p = clampUnit(normalizedProgress);
+  const span = range.end - range.start;
+  const localP = clampUnit((p - range.start) / span);
+  return {
+    phase: phaseName,
+    active: p >= range.start && p < range.end,
+    started: p >= range.start,
+    completed: p >= range.end,
+    progress: localP,
+  };
+}
+
+/**
+ * Evaluates a named animation phase from a per-scene configurable schedule.
+ */
+export function resolveScenePhaseProgress(
+  timingCtx: Pick<SceneTimingContext, 'normalizedProgress'>,
+  schedule: ScenePhaseSchedule,
+  phaseName: SceneAnimationPhaseName
+): NormalizedPhaseEvaluation {
+  const range = schedule[phaseName];
+  if (!range) {
+    throw new TimelineValidationError(
+      `Phase "${phaseName}" is not configured in the provided ScenePhaseSchedule.`,
+      [
+        {
+          severity: 'error',
+          code: 'invalid_phase_interval',
+          message: `Missing phase configuration for "${phaseName}".`,
+        },
+      ]
+    );
+  }
+  return evaluateNormalizedPhase(timingCtx.normalizedProgress, range, phaseName);
+}
+

@@ -1,0 +1,106 @@
+{
+  "engineVersion": "3.6",
+  "videoId": "catLegRubbing",
+  "title": "Kediniz Neden Ayaklarınıza Sürtünüyor? (Sandığınızdan Farklı!)",
+  "resolution": "1080x1920",
+  "fps": 30,
+  "subtitleStyle": {
+    "appearance": "outlined",
+    "anim": "karaoke",
+    "outlineWidth": 18
+  },
+  "audioDurationSec": 42.919125,
+  "narrationSpeed": "1.0x (untouched)",
+  "alignmentLevel": "estimated_sentence_alignment (ffmpeg silencedetect -34dB + Turkish syllable weights)",
+  "blackFrameCount": 0,
+  "keyframes": [
+    {
+      "t": 0.5,
+      "sceneId": "CLR1_HOOK",
+      "meanLuma": 204.41,
+      "isBlack": false
+    },
+    {
+      "t": 2.8,
+      "sceneId": "CLR1_HOOK",
+      "meanLuma": 206.18,
+      "isBlack": false
+    },
+    {
+      "t": 6.2,
+      "sceneId": "CLR2_MYTH_BREAK",
+      "meanLuma": 215.22,
+      "isBlack": false
+    },
+    {
+      "t": 10.6,
+      "sceneId": "CLR3_SCENT_GLANDS",
+      "meanLuma": 213.12,
+      "isBlack": false
+    },
+    {
+      "t": 12.6,
+      "sceneId": "CLR3_SCENT_GLANDS",
+      "meanLuma": 213.33,
+      "isBlack": false
+    },
+    {
+      "t": 15.2,
+      "sceneId": "CLR4_SAFE_MARKING",
+      "meanLuma": 213.59,
+      "isBlack": false
+    },
+    {
+      "t": 18,
+      "sceneId": "CLR4_SAFE_MARKING",
+      "meanLuma": 214.96,
+      "isBlack": false
+    },
+    {
+      "t": 22.8,
+      "sceneId": "CLR5_DOOR_RETURN",
+      "meanLuma": 205.64,
+      "isBlack": false
+    },
+    {
+      "t": 28,
+      "sceneId": "CLR6_FAMILY_BOND",
+      "meanLuma": 213.97,
+      "isBlack": false
+    },
+    {
+      "t": 33.4,
+      "sceneId": "CLR7_CLINICAL_NOTE",
+      "meanLuma": 220.65,
+      "isBlack": false
+    },
+    {
+      "t": 40.4,
+      "sceneId": "CLR8_INTERACTIVE_CTA",
+      "meanLuma": 204.66,
+      "isBlack": false
+    },
+    {
+      "t": 42,
+      "sceneId": "CLR8_INTERACTIVE_CTA",
+      "meanLuma": 205.07,
+      "isBlack": false
+    }
+  ],
+  "mp4": {
+    "path": "public/vet-not-kediniz-neden-ayaklariniza-surtunuyor.mp4",
+    "totalFrames": 1288,
+    "totalSec": 106.15,
+    "effectiveFps": 12.13,
+    "sizeBytes": 12799195,
+    "sizeMb": 12.21,
+    "videoDurationSec": 42.9333,
+    "audioDurationSec": 42.919,
+    "avDeltaSec": 0.0143,
+    "loudness": {
+      "integratedLufs": -15,
+      "truePeakDbtp": -3.4,
+      "loudnessRangeLu": 1.4
+    }
+  }
+}

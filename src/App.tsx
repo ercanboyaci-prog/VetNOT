@@ -1,5 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
+  Check,
+  Copy,
   Download,
   FileCode2,
   Film,
@@ -13,8 +15,37 @@ import {
 } from 'lucide-react';
 import { CharacterLibraryPanel } from './components/CharacterLibraryPanel';
 import { ContentManagementPanel } from './components/ContentManagementPanel';
+import { V37ExperimentalControlPanel } from './components/V37ExperimentalControlPanel';
+import { VoiceQualityGatePanel } from './components/VoiceQualityGatePanel';
+import {
+  DEFAULT_EXPERIMENTAL_RULE_TOGGLES,
+  type ExperimentalCopyData,
+  type ExperimentalSettingsStore,
+  type TemplateMode,
+  type V37RuleId,
+} from './experimental/v37ExperimentalTypes';
+import {
+  deleteExperimentalCopy,
+  ensureExperimentalProjectSettings,
+  getExportFilenameSuffix,
+  getProjectTemplateMode,
+  loadExperimentalStore,
+  revertToClassicPreserveCopy,
+  saveExperimentalStore,
+  switchProjectTemplateMode,
+  toggleExperimentalRule,
+  updateExperimentalCopy,
+} from './experimental/v37ExperimentalStore';
 import { VET_NOT_SWATCHES } from './engine/brandPalette';
 import { LOGICAL_H, LOGICAL_W, renderVetNotFrame } from './engine/canvasRenderer';
+import {
+  FONT_WEIGHT_OPTIONS,
+  getFontWeightLabel,
+  normalizeFontWeight,
+  resolveFontStack,
+  SUBTITLE_ACCENT_SWATCHES,
+  TURKISH_FONT_CATALOG,
+} from './engine/fontCatalog';
 import { setUseV361Characters } from './engine/motionEngine';
 import { exportVetNotMp4 } from './engine/mp4Exporter';
 import { runQualityControl } from './engine/qualityControlEngine';
@@ -33,6 +64,7 @@ import {
   cloneProjectCues,
   DEFAULT_PROJECT_ID,
   distributeCuesToAudio,
+  getProjectYoutubeMeta,
   VIDEO_PROJECTS,
 } from './engine/timelineData';
 import {
@@ -41,6 +73,8 @@ import {
   type PhraseCue,
   type SubtitleAnimationMode,
   type SubtitleAppearance,
+  type SubtitlePosition,
+  type SubtitleWordsPerBlock,
   type TextStyleSettings,
   type VideoFontPreset,
   type VideoLabelStyle,
@@ -87,8 +121,38 @@ export default function App() {
     message: 'Ses kaydı yükleniyor ve analiz ediliyor...',
   });
   const [activeTab, setActiveTab] = useState<'timeline' | 'mix' | 'sources' | 'content' | 'characters'>('timeline');
+  const [copiedYtKey, setCopiedYtKey] = useState<string | null>(null);
   const [useV361Preview, setUseV361Preview] = useState<boolean>(false);
-  const [lastMp4Url, setLastMp4Url] = useState<{ url: string; label: string } | null>(null);
+  const [lastMp4Url, setLastMp4Url] = useState<{ url: string; label: string; filename: string } | null>(null);
+  const [expStore, setExpStore] = useState<ExperimentalSettingsStore>(() => loadExperimentalStore());
+  const [revertConfirmOpen, setRevertConfirmOpen] = useState<boolean>(false);
+
+  const templateMode: TemplateMode = getProjectTemplateMode(expStore, projectId);
+  const isExperimentalMode = templateMode === 'experimental';
+  const projectExpSettings = useMemo(() => {
+    if (!isExperimentalMode) return null;
+    return ensureExperimentalProjectSettings(expStore, projectId, cues, duration);
+  }, [cues, duration, expStore, isExperimentalMode, projectId]);
+  const activeCues = isExperimentalMode && projectExpSettings?.copy ? projectExpSettings.copy.cues : cues;
+  const activeDuration =
+    isExperimentalMode && projectExpSettings?.copy
+      ? projectExpSettings.copy.duration
+      : duration;
+  const activeTimingMode = isExperimentalMode ? 'v37_cue_relative' as const : 'v36_legacy' as const;
+  const activeCharacterDirectionMode = isExperimentalMode ? 'v37_directional' as const : 'v36_legacy' as const;
+  const activeTextStyle: TextStyleSettings = useMemo(() => {
+    if (!isExperimentalMode || !projectExpSettings?.copy) return textStyle;
+    const layoutEnabled = projectExpSettings.rulesEnabled.layoutSafeArea ?? true;
+    if (!layoutEnabled) return textStyle;
+    return {
+      ...textStyle,
+      subtitleY: Math.round((1920 * projectExpSettings.copy.subtitleYPercent) / 100),
+    };
+  }, [isExperimentalMode, projectExpSettings, textStyle]);
+
+  useEffect(() => {
+    saveExperimentalStore(expStore);
+  }, [expStore]);
 
   // Audio playback refs (single active voiceover guarantee)
   const audioCtxRef = useRef<AudioContext | null>(null);
@@ -101,21 +165,27 @@ export default function App() {
 
   // Latest state refs for deterministic window.renderAt(t) & animation loop
   const stateRef = useRef({
-    cues,
-    duration,
+    project,
+    cues: activeCues,
+    duration: activeDuration,
+    timingMode: activeTimingMode,
+    characterDirectionMode: activeCharacterDirectionMode,
     showSubtitles,
     showSafeGuides,
-    textStyle,
+    textStyle: activeTextStyle,
     currentTime,
     isPlaying,
     mix,
   });
   stateRef.current = {
-    cues,
-    duration,
+    project,
+    cues: activeCues,
+    duration: activeDuration,
+    timingMode: activeTimingMode,
+    characterDirectionMode: activeCharacterDirectionMode,
     showSubtitles,
     showSafeGuides,
-    textStyle,
+    textStyle: activeTextStyle,
     currentTime,
     isPlaying,
     mix,
@@ -134,6 +204,12 @@ export default function App() {
       showSubtitles: s.showSubtitles,
       showSafeGuides: s.showSafeGuides,
       textStyle: s.textStyle,
+      channelDataRules: s.project.channelDataRules,
+      disclaimerPosition: s.project.disclaimerPosition,
+      disclaimerText: s.project.disclaimer,
+      timingMode: s.timingMode,
+      characterDirectionMode: s.characterDirectionMode,
+      fps: 30,
     });
   }, []);
 
@@ -340,13 +416,38 @@ export default function App() {
   // Keep canvas synced & expose window.DURATION / window.renderAt(t)
   useEffect(() => {
     drawAtTime(currentTime);
-    window.DURATION = duration;
+    window.DURATION = activeDuration;
     window.renderAt = (t: number) => {
       const clamped = Math.max(0, Math.min(stateRef.current.duration, Number(t) || 0));
       setCurrentTime(clamped);
       drawAtTime(clamped);
     };
-  }, [cues, currentTime, drawAtTime, duration, showSafeGuides, showSubtitles, textStyle]);
+  }, [activeCharacterDirectionMode, activeCues, activeDuration, activeTextStyle, activeTimingMode, currentTime, drawAtTime, projectId, showSafeGuides, showSubtitles]);
+
+  // Ensure selected Turkish webfont(s) + weight are loaded before redrawing the live 9:16 canvas
+  useEffect(() => {
+    if (typeof document === 'undefined' || !('fonts' in document)) return;
+    const weight = normalizeFontWeight(textStyle.fontWeight);
+    const stack = resolveFontStack(textStyle.fontPreset);
+    const subPreset =
+      !textStyle.subtitleFontPreset || textStyle.subtitleFontPreset === 'inherit'
+        ? textStyle.fontPreset
+        : textStyle.subtitleFontPreset;
+    const subStack = resolveFontStack(subPreset);
+    let cancelled = false;
+    Promise.allSettled([
+      document.fonts.load(`${weight} 48px ${stack}`, 'Şirin Tekir ğüşıöçİ'),
+      document.fonts.load(`${Math.max(400, weight - 100)} 32px ${stack}`, 'Örnek'),
+      document.fonts.load(`${weight} 64px ${subStack}`, 'Şirin Tekir ğüşıöçİ'),
+    ]).then(() => {
+      if (!cancelled) {
+        drawAtTime(stateRef.current.currentTime);
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [drawAtTime, textStyle.fontPreset, textStyle.fontWeight, textStyle.subtitleFontPreset]);
 
   // Revoke previous MP4 object URL on cleanup
   useEffect(() => {
@@ -367,6 +468,17 @@ export default function App() {
     const parsed = Number(rawVal);
     if (Number.isNaN(parsed)) return;
     const clamped = Math.max(0, Math.min(duration, Number(parsed.toFixed(2))));
+    if (isExperimentalMode) {
+      setExpStore((prev) =>
+        updateExperimentalCopy(prev, projectId, (copy) => ({
+          ...copy,
+          cues: copy.cues.map((c, idx) =>
+            idx === index ? { ...c, [field]: clamped, timingSource: 'manual' } : c
+          ),
+        }))
+      );
+      return;
+    }
     setCues((prev) =>
       prev.map((c, idx) =>
         idx === index
@@ -391,17 +503,24 @@ export default function App() {
     exportAbortRef.current = ac;
     setStatus({ kind: 'exporting', message: `${label} başlatılıyor...`, progress: 1 });
 
+    const suffix = getExportFilenameSuffix(templateMode);
+
     try {
       const result = await exportVetNotMp4({
         width,
         height,
         fps: 30,
-        duration,
-        cues,
+        duration: activeDuration,
+        cues: activeCues,
         narrationBuffer: buf,
         mix,
         showSubtitles,
-        textStyle,
+        textStyle: activeTextStyle,
+        channelDataRules: project.channelDataRules,
+        disclaimerPosition: project.disclaimerPosition,
+        disclaimerText: project.disclaimer,
+        timingMode: activeTimingMode,
+        characterDirectionMode: activeCharacterDirectionMode,
         signal: ac.signal,
         onProgress: (progress, message) => {
           setStatus({ kind: 'exporting', message, progress });
@@ -410,8 +529,12 @@ export default function App() {
 
       if (lastMp4Url) URL.revokeObjectURL(lastMp4Url.url);
       const url = URL.createObjectURL(result.blob);
-      const filename = `${project.slug}-${width}x${height}.mp4`;
-      setLastMp4Url({ url, label: `${filename} (${(result.blob.size / (1024 * 1024)).toFixed(2)} MB)` });
+      const filename = `${project.slug}-${width}x${height}${suffix}.mp4`;
+      setLastMp4Url({
+        url,
+        label: `${filename} (${(result.blob.size / (1024 * 1024)).toFixed(2)} MB)`,
+        filename,
+      });
 
       const a = document.createElement('a');
       a.href = url;
@@ -437,6 +560,7 @@ export default function App() {
       setStatus({ kind: 'error', message: 'HTML paketi için ses verisi henüz yüklenmedi.' });
       return;
     }
+    const suffix = getExportFilenameSuffix(templateMode);
     const dataUrl = arrayBufferToBase64DataUrl(
       audioRawRef.current.buffer,
       audioRawRef.current.mimeType
@@ -444,17 +568,17 @@ export default function App() {
     const html = buildStandaloneHtml({
       title: project.title,
       duration,
-      cues,
+      cues: activeCues,
       audioDataUrl: dataUrl,
       mix,
       showSubtitles,
-      textStyle,
+      textStyle: activeTextStyle,
     });
     const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `${project.slug}.html`;
+    a.download = `${project.slug}${suffix}.html`;
     a.click();
     setTimeout(() => URL.revokeObjectURL(url), 5000);
     setStatus({
@@ -464,24 +588,31 @@ export default function App() {
   };
 
   const handleExportPngFrame = () => {
+    const suffix = getExportFilenameSuffix(templateMode);
     const off = document.createElement('canvas');
     off.width = 1080;
     off.height = 1920;
     const octx = off.getContext('2d');
     if (!octx) return;
     renderVetNotFrame(octx, currentTime, 1080, 1920, {
-      duration,
-      cues,
+      duration: activeDuration,
+      cues: activeCues,
       showSubtitles,
       showSafeGuides: false,
-      textStyle,
+      textStyle: activeTextStyle,
+      channelDataRules: project.channelDataRules,
+      disclaimerPosition: project.disclaimerPosition,
+      disclaimerText: project.disclaimer,
+      timingMode: activeTimingMode,
+      characterDirectionMode: activeCharacterDirectionMode,
+      fps: 30,
     });
     off.toBlob((blob) => {
       if (!blob) return;
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `${project.id}-v33-${currentTime.toFixed(2)}s.png`;
+      a.download = `${project.id}-v33-${currentTime.toFixed(2)}s${suffix}.png`;
       a.click();
       setTimeout(() => URL.revokeObjectURL(url), 5000);
       setStatus({
@@ -492,15 +623,15 @@ export default function App() {
   };
 
   const activeCueIndex = useMemo(() => {
-    for (let i = 0; i < cues.length; i++) {
-      if (currentTime >= cues[i].start && (currentTime < cues[i].end || i === cues.length - 1)) {
+    for (let i = 0; i < activeCues.length; i++) {
+      if (currentTime >= activeCues[i].start && (currentTime < activeCues[i].end || i === activeCues.length - 1)) {
         return i;
       }
     }
     return 0;
-  }, [cues, currentTime]);
+  }, [activeCues, currentTime]);
 
-  const activeCue = cues[activeCueIndex];
+  const activeCue = activeCues[activeCueIndex];
 
   // Downsampled waveform bars for clean timeline visualization
   const waveformBars = useMemo(() => {
@@ -526,10 +657,44 @@ export default function App() {
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col">
       {/* Top Bar Contract: 3 clean single-line zones */}
-      <header className="flex items-center justify-between gap-8 px-6 py-3.5 border-b border-slate-800 bg-slate-900">
-        <span className="text-base font-bold tracking-tight text-amber-50 whitespace-nowrap shrink-0">
-          Vet Not Stüdyo
-        </span>
+      <header className="flex items-center justify-between gap-4 px-6 py-3.5 border-b border-slate-800 bg-slate-900">
+        <div className="flex items-center gap-3 shrink-0">
+          <span className="text-base font-bold tracking-tight text-amber-50 whitespace-nowrap shrink-0">
+            Vet Not Stüdyo
+          </span>
+          <div className="inline-flex items-center gap-1 p-0.5 rounded-lg border border-slate-700 bg-slate-950 text-[11px]">
+            <span className="px-1.5 text-slate-400 font-medium whitespace-nowrap">Şablon:</span>
+            <button
+              type="button"
+              onClick={() => {
+                if (templateMode === 'classic') return;
+                setRevertConfirmOpen(true);
+              }}
+              className={`px-2 py-1 rounded-md font-semibold transition-colors cursor-pointer ${
+                templateMode === 'classic'
+                  ? 'bg-teal-600 text-white'
+                  : 'text-slate-400 hover:text-white'
+              }`}
+            >
+              Klasik
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setExpStore((prev) =>
+                  switchProjectTemplateMode(prev, projectId, 'experimental', cues, duration)
+                );
+              }}
+              className={`px-2 py-1 rounded-md font-semibold transition-colors cursor-pointer ${
+                templateMode === 'experimental'
+                  ? 'bg-amber-500 text-slate-950'
+                  : 'text-slate-400 hover:text-white'
+              }`}
+            >
+              Deneysel
+            </button>
+          </div>
+        </div>
 
         <nav className="hidden md:flex items-center gap-6 text-sm font-medium text-slate-300">
           <button
@@ -641,7 +806,7 @@ export default function App() {
         {/* Left: 9:16 Preview & Transport */}
         <section className="bg-slate-900 border border-slate-800 rounded-xl p-4">
           <div className="flex flex-wrap items-center gap-1 p-1 mb-3 bg-slate-950 rounded-lg border border-slate-800">
-            {(['catPurrMyth', 'catBiteLick', 'catZoomies', 'dogPoopWatch', 'catNightWatch', 'dogDisease', 'bathroom', 'urinary'] as VideoProjectId[]).map((pid) => {
+            {(['catFlehmenResponse', 'catTurnsBack', 'catKnowsArrival', 'catLowEnergy', 'catLitterOutside', 'catDoorDash', 'catLilyToxic', 'catDailyTuna', 'catOnionGarlic', 'catEyeWatering', 'catFallSurvival', 'catNailTrim', 'dogHeadTilt', 'catLoveSigns', 'catFeeding', 'catAdoption', 'catPostMealVomit', 'catLegRubbing', 'catTabbyMyth', 'catHeadPressing', 'catPurrMyth', 'catBiteLick', 'catZoomies', 'dogPoopWatch', 'catNightWatch', 'dogDisease', 'bathroom', 'urinary'] as VideoProjectId[]).map((pid) => {
               const pSpec = VIDEO_PROJECTS[pid];
               const active = pid === projectId;
               return (
@@ -812,7 +977,7 @@ export default function App() {
               <div className="pt-1 flex items-center gap-3 text-xs">
                 <a
                   href={lastMp4Url.url}
-                  download="vet-not-kumda-sessiz-tehlike.mp4"
+                  download={lastMp4Url.filename}
                   className="text-emerald-300 underline hover:text-emerald-200"
                 >
                   Son üretilen MP4 dosyasını tekrar indir: {lastMp4Url.label}
@@ -858,7 +1023,18 @@ export default function App() {
                 </div>
                 <button
                   type="button"
-                  onClick={() => setCues(cloneProjectCues(projectId, duration))}
+                  onClick={() => {
+                    if (isExperimentalMode) {
+                      setExpStore((prev) =>
+                        updateExperimentalCopy(prev, projectId, (copy) => ({
+                          ...copy,
+                          cues: cloneProjectCues(projectId, duration),
+                        }))
+                      );
+                    } else {
+                      setCues(cloneProjectCues(projectId, duration));
+                    }
+                  }}
                   className="px-3 py-1.5 text-xs font-medium rounded-lg border border-slate-700 bg-slate-800 text-slate-200 hover:bg-slate-700 whitespace-nowrap shrink-0 cursor-pointer"
                 >
                   Varsayılana Sıfırla
@@ -877,7 +1053,7 @@ export default function App() {
                     </tr>
                   </thead>
                   <tbody>
-                    {cues.map((cue, idx) => {
+                    {activeCues.map((cue, idx) => {
                       const isActive = idx === activeCueIndex;
                       return (
                         <tr
@@ -935,6 +1111,138 @@ export default function App() {
                   </tbody>
                 </table>
               </div>
+
+              {isExperimentalMode && projectExpSettings?.copy && (
+                <V37ExperimentalControlPanel
+                  project={project}
+                  copy={projectExpSettings.copy}
+                  rulesEnabled={
+                    projectExpSettings.rulesEnabled ?? DEFAULT_EXPERIMENTAL_RULE_TOGGLES
+                  }
+                  onToggleRule={(ruleId: V37RuleId, enabled: boolean) =>
+                    setExpStore((prev) => toggleExperimentalRule(prev, projectId, ruleId, enabled))
+                  }
+                  onUpdateCopy={(patch: Partial<ExperimentalCopyData>) =>
+                    setExpStore((prev) =>
+                      updateExperimentalCopy(prev, projectId, (copy) => ({ ...copy, ...patch }))
+                    )
+                  }
+                  onSeekTo={seekTo}
+                  onOpenSourcesTab={() => setActiveTab('sources')}
+                  onRequestRevertToClassic={() => setRevertConfirmOpen(true)}
+                  onDeleteExperimentalCopy={() => {
+                    setExpStore((prev) => deleteExperimentalCopy(prev, projectId));
+                  }}
+                />
+              )}
+
+              {/* YouTube Yayın Paketi (Her video sonunda hazır başlık, kanca, açıklama, sabit yorum ve hashtagler) */}
+              {(() => {
+                const yt = getProjectYoutubeMeta(project);
+                const copyText = (key: string, val: string) => {
+                  navigator.clipboard?.writeText(val).catch(() => {});
+                  setCopiedYtKey(key);
+                  setTimeout(() => setCopiedYtKey((cur) => (cur === key ? null : cur)), 1600);
+                };
+                const allBundle = [
+                  `Başlık: ${yt.title}`,
+                  `Kanca: ${yt.hook}`,
+                  `\nAçıklama:\n${yt.description}`,
+                  `\nSabit Yorum:\n${yt.pinnedComment}`,
+                  `\nHashtagler:\n${yt.hashtags.join(' ')}`,
+                ].join('\n');
+                return (
+                  <div className="pt-4 border-t border-slate-800 space-y-3 text-xs">
+                    <div className="flex items-center justify-between gap-2 flex-wrap">
+                      <div>
+                        <h3 className="text-sm font-bold text-white">
+                          YouTube Shorts Yayın Paketi
+                        </h3>
+                        <p className="text-[11px] text-slate-400">
+                          Başlık, kanca, açıklama, sabit yorum ve hashtagler tek tıkla kopyalanmaya hazır.
+                        </p>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => copyText('all', allBundle)}
+                        className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md bg-teal-600 hover:bg-teal-500 text-white font-semibold transition-colors cursor-pointer"
+                      >
+                        {copiedYtKey === 'all' ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
+                        {copiedYtKey === 'all' ? 'Tümü Kopyalandı' : 'Tümünü Kopyala'}
+                      </button>
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+                      {[
+                        { key: 'title', label: 'YouTube Başlık', value: yt.title },
+                        { key: 'hook', label: 'Kanca (İlk Kare / 0–3 sn)', value: yt.hook },
+                      ].map((row) => (
+                        <div key={row.key} className="p-3 rounded-lg border border-slate-800 bg-slate-950/80 space-y-1">
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="font-semibold text-amber-300">{row.label}</span>
+                            <button
+                              type="button"
+                              onClick={() => copyText(row.key, row.value)}
+                              className="inline-flex items-center gap-1 text-[11px] text-slate-300 hover:text-white cursor-pointer"
+                            >
+                              {copiedYtKey === row.key ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3" />}
+                              {copiedYtKey === row.key ? 'Kopyalandı' : 'Kopyala'}
+                            </button>
+                          </div>
+                          <p className="text-slate-100 font-medium leading-snug">{row.value}</p>
+                        </div>
+                      ))}
+                    </div>
+
+                    <div className="p-3 rounded-lg border border-slate-800 bg-slate-950/80 space-y-1">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="font-semibold text-amber-300">Açıklama</span>
+                        <button
+                          type="button"
+                          onClick={() => copyText('desc', yt.description)}
+                          className="inline-flex items-center gap-1 text-[11px] text-slate-300 hover:text-white cursor-pointer"
+                        >
+                          {copiedYtKey === 'desc' ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3" />}
+                          {copiedYtKey === 'desc' ? 'Kopyalandı' : 'Kopyala'}
+                        </button>
+                      </div>
+                      <p className="text-slate-200 whitespace-pre-line leading-relaxed">{yt.description}</p>
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+                      <div className="p-3 rounded-lg border border-slate-800 bg-slate-950/80 space-y-1">
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="font-semibold text-amber-300">Sabit Yorum</span>
+                          <button
+                            type="button"
+                            onClick={() => copyText('pin', yt.pinnedComment)}
+                            className="inline-flex items-center gap-1 text-[11px] text-slate-300 hover:text-white cursor-pointer"
+                          >
+                            {copiedYtKey === 'pin' ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3" />}
+                            {copiedYtKey === 'pin' ? 'Kopyalandı' : 'Kopyala'}
+                          </button>
+                        </div>
+                        <p className="text-slate-200 leading-snug">{yt.pinnedComment}</p>
+                      </div>
+
+                      <div className="p-3 rounded-lg border border-slate-800 bg-slate-950/80 space-y-1">
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="font-semibold text-amber-300">Hashtagler</span>
+                          <button
+                            type="button"
+                            onClick={() => copyText('tags', yt.hashtags.join(' '))}
+                            className="inline-flex items-center gap-1 text-[11px] text-slate-300 hover:text-white cursor-pointer"
+                          >
+                            {copiedYtKey === 'tags' ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3" />}
+                            {copiedYtKey === 'tags' ? 'Kopyalandı' : 'Kopyala'}
+                          </button>
+                        </div>
+                        <p className="text-sky-300 font-medium leading-relaxed">{yt.hashtags.join(' ')}</p>
+                      </div>
+                    </div>
+                  </div>
+                );
+              })()}
             </div>
           )}
 
@@ -1057,12 +1365,12 @@ export default function App() {
               </div>
 
               {/* Video Yazı Formatı */}
-              <div className="pt-4 border-t border-slate-800 space-y-4">
+              <div className="pt-4 border-t border-slate-800 space-y-3.5">
                 <div className="flex items-center justify-between gap-2">
                   <div>
                     <h3 className="text-sm font-bold text-white">Video Yazı Formatı</h3>
                     <p className="text-xs text-slate-400 mt-0.5">
-                      Başlıklar, sahne etiketleri (ör. Kumda Islak Topak: 0) ve diyagram yazıları anlık güncellenir.
+                      Başlıklar, sahne etiketleri ve altyazı biçimi, boyutu ve yazı karakteri canlı olarak güncellenir.
                     </p>
                   </div>
                   <button
@@ -1074,36 +1382,44 @@ export default function App() {
                   </button>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
-                  <div className="p-3.5 rounded-lg border border-slate-800 bg-slate-950 space-y-2">
-                    <span className="font-semibold text-slate-200 block">Yazı Tipi (Yerel Font)</span>
-                    <div className="flex items-center gap-1 p-1 bg-slate-900 rounded-md border border-slate-800">
-                      {(
-                        [
-                          { id: 'rounded', label: 'Yumuşak' },
-                          { id: 'sans', label: 'Modern' },
-                          { id: 'serif', label: 'Editoryal' },
-                        ] as Array<{ id: VideoFontPreset; label: string }>
-                      ).map((opt) => (
-                        <button
-                          key={opt.id}
-                          type="button"
-                          onClick={() => setTextStyle((ts) => ({ ...ts, fontPreset: opt.id }))}
-                          className={`flex-1 py-1.5 px-2 rounded text-xs font-medium whitespace-nowrap transition-colors cursor-pointer ${
-                            textStyle.fontPreset === opt.id
-                              ? 'bg-sky-500 text-slate-950'
-                              : 'text-slate-300 hover:text-white'
-                          }`}
-                        >
-                          {opt.label}
-                        </button>
-                      ))}
+                {/* Üst Satır: Genel Yazı Karakteri & Etiket Arka Planı */}
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-xs">
+                  <div className="p-3.5 rounded-xl border border-slate-800/90 bg-slate-950/90 space-y-2.5">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-semibold text-slate-200">
+                        Genel Yazı Karakteri (Kartlar &amp; Etiketler)
+                      </span>
+                      <span className="text-[11px] text-sky-400 font-medium whitespace-nowrap">
+                        TR Uyumlu
+                      </span>
+                    </div>
+                    <div className="grid grid-cols-4 gap-1 p-1 bg-slate-900 rounded-lg border border-slate-800">
+                      {TURKISH_FONT_CATALOG.map((opt) => {
+                        const active = textStyle.fontPreset === opt.id;
+                        const activeWeight = normalizeFontWeight(textStyle.fontWeight);
+                        return (
+                          <button
+                            key={opt.id}
+                            type="button"
+                            title={`${opt.name} — ${opt.description} (ç, ğ, ı, İ, ö, ş, ü)`}
+                            onClick={() => setTextStyle((ts) => ({ ...ts, fontPreset: opt.id }))}
+                            style={{ fontFamily: opt.stack, fontWeight: activeWeight }}
+                            className={`py-1.5 px-1.5 rounded-md text-[11px] leading-tight truncate transition-colors cursor-pointer ${
+                              active
+                                ? 'bg-sky-500 text-white shadow-sm'
+                                : 'text-slate-300 hover:text-white'
+                            }`}
+                          >
+                            {opt.name === 'Barlow Condensed' ? 'Barlow C.' : opt.name}
+                          </button>
+                        );
+                      })}
                     </div>
                   </div>
 
-                  <div className="p-3.5 rounded-lg border border-slate-800 bg-slate-950 space-y-2">
+                  <div className="p-3.5 rounded-xl border border-slate-800/90 bg-slate-950/90 space-y-2.5 flex flex-col justify-between">
                     <span className="font-semibold text-slate-200 block">Etiket Arka Planı</span>
-                    <div className="flex items-center gap-1 p-1 bg-slate-900 rounded-md border border-slate-800">
+                    <div className="flex items-center gap-1 p-1 bg-slate-900 rounded-lg border border-slate-800">
                       {(
                         [
                           { id: 'card', label: 'Kâğıt Kart' },
@@ -1115,9 +1431,9 @@ export default function App() {
                           key={opt.id}
                           type="button"
                           onClick={() => setTextStyle((ts) => ({ ...ts, labelStyle: opt.id }))}
-                          className={`flex-1 py-1.5 px-2 rounded text-xs font-medium whitespace-nowrap transition-colors cursor-pointer ${
+                          className={`flex-1 py-2 px-2.5 rounded-md text-xs font-medium whitespace-nowrap transition-colors cursor-pointer ${
                             textStyle.labelStyle === opt.id
-                              ? 'bg-sky-500 text-slate-950'
+                              ? 'bg-sky-500 text-white font-semibold'
                               : 'text-slate-300 hover:text-white'
                           }`}
                         >
@@ -1126,23 +1442,28 @@ export default function App() {
                       ))}
                     </div>
                   </div>
+                </div>
 
-                  <div className="p-3.5 rounded-lg border border-slate-800 bg-slate-950 space-y-2">
-                    <span className="font-semibold text-slate-200 block">Harf Biçimi</span>
-                    <div className="flex items-center gap-1 p-1 bg-slate-900 rounded-md border border-slate-800">
+                {/* İkinci Satır: Genel Harf Biçimi & Genel Yazı Ölçeği */}
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-xs">
+                  <div className="p-3.5 rounded-xl border border-slate-800/90 bg-slate-950/90 space-y-2.5">
+                    <span className="font-semibold text-slate-200 block">Genel Harf Biçimi</span>
+                    <div className="flex items-center gap-1 p-1 bg-slate-900 rounded-lg border border-slate-800">
                       {(
                         [
-                          { id: 'title', label: 'Başlık Düzeni' },
-                          { id: 'upper', label: 'TÜMÜ BÜYÜK' },
+                          { id: 'natural', label: 'Doğal' },
+                          { id: 'upper', label: 'BÜYÜK' },
+                          { id: 'title', label: 'Baş Harf' },
+                          { id: 'lower', label: 'küçük' },
                         ] as Array<{ id: VideoTextCase; label: string }>
                       ).map((opt) => (
                         <button
                           key={opt.id}
                           type="button"
                           onClick={() => setTextStyle((ts) => ({ ...ts, textCase: opt.id }))}
-                          className={`flex-1 py-1.5 px-2 rounded text-xs font-medium whitespace-nowrap transition-colors cursor-pointer ${
+                          className={`flex-1 py-2 px-2 rounded-md text-xs font-medium whitespace-nowrap transition-colors cursor-pointer ${
                             textStyle.textCase === opt.id
-                              ? 'bg-sky-500 text-slate-950'
+                              ? 'bg-sky-500 text-white font-semibold'
                               : 'text-slate-300 hover:text-white'
                           }`}
                         >
@@ -1152,10 +1473,10 @@ export default function App() {
                     </div>
                   </div>
 
-                  <div className="p-3.5 rounded-lg border border-slate-800 bg-slate-950 space-y-2">
+                  <div className="p-3.5 rounded-xl border border-slate-800/90 bg-slate-950/90 space-y-3 flex flex-col justify-between">
                     <div className="flex items-center justify-between font-semibold">
-                      <span className="text-slate-200">Yazı Boyutu</span>
-                      <span className="font-mono tabular-nums text-slate-300">
+                      <span className="text-slate-200">Genel Yazı Ölçeği</span>
+                      <span className="font-mono tabular-nums text-sky-400">
                         {Math.round(textStyle.textScale * 100)}%
                       </span>
                     </div>
@@ -1168,24 +1489,89 @@ export default function App() {
                       onChange={(e) =>
                         setTextStyle((ts) => ({ ...ts, textScale: Number(e.target.value) }))
                       }
-                      className="w-full accent-sky-400"
+                      className="w-full accent-sky-400 cursor-pointer"
                     />
                   </div>
+                </div>
 
-                  <div className="p-3.5 rounded-lg border border-slate-800 bg-slate-950 space-y-2.5 sm:col-span-2">
+                {/* Font Kalınlığı Kontrol Şeridi */}
+                <div className="p-3.5 rounded-xl border border-slate-800/90 bg-slate-950/90 space-y-2.5 text-xs">
+                  <div className="flex items-center justify-between gap-2 flex-wrap">
+                    <span className="font-semibold text-slate-200">Font Kalınlığı</span>
+                    <span
+                      className="text-slate-300 text-xs"
+                      style={{
+                        fontFamily: resolveFontStack(textStyle.fontPreset),
+                        fontWeight: normalizeFontWeight(textStyle.fontWeight),
+                      }}
+                    >
+                      Şirin Tekir · ğüşıöçİ
+                    </span>
+                    <span className="font-mono tabular-nums text-sky-400 font-semibold">
+                      {getFontWeightLabel(textStyle.fontWeight)}
+                    </span>
+                  </div>
+                  <div className="grid grid-cols-1 md:grid-cols-[1fr_auto] gap-3 items-center">
+                    <input
+                      type="range"
+                      min={400}
+                      max={900}
+                      step={100}
+                      value={normalizeFontWeight(textStyle.fontWeight)}
+                      onChange={(e) =>
+                        setTextStyle((ts) => ({
+                          ...ts,
+                          fontWeight: Number(e.target.value),
+                        }))
+                      }
+                      className="w-full accent-sky-400 cursor-pointer"
+                    />
+                    <div className="flex items-center gap-1 p-1 bg-slate-900 rounded-lg border border-slate-800">
+                      {FONT_WEIGHT_OPTIONS.map((wOpt) => {
+                        const active = normalizeFontWeight(textStyle.fontWeight) === wOpt.weight;
+                        return (
+                          <button
+                            key={wOpt.weight}
+                            type="button"
+                            title={wOpt.label}
+                            onClick={() =>
+                              setTextStyle((ts) => ({ ...ts, fontWeight: wOpt.weight }))
+                            }
+                            className={`px-2.5 py-1 rounded-md text-[11px] font-mono tabular-nums transition-colors cursor-pointer ${
+                              active
+                                ? 'bg-sky-500 text-white font-semibold'
+                                : 'text-slate-300 hover:text-white'
+                            }`}
+                          >
+                            {wOpt.shortLabel}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                </div>
+
+                {/* Altyazı Kontrolleri Grubu */}
+                <div className="p-4 rounded-xl border border-slate-800/90 bg-slate-950/90 space-y-4 text-xs">
+                  <div className="space-y-2.5">
                     <div className="flex items-center justify-between gap-2 flex-wrap">
-                      <span className="font-semibold text-slate-200 block">Altyazı Görünümü (Stil)</span>
-                      <span className="text-[11px] text-amber-300/90">
+                      <span className="font-semibold text-slate-200">
+                        Altyazı Görünümü (Biçimi)
+                      </span>
+                      <span className="text-[11px] font-medium text-amber-400">
                         {(textStyle.subtitleAppearance ?? 'outlined') === 'outlined'
-                          ? 'Örnek Video Stili: Kutusuz · Beyaz + Aktif Sarı · Kalın Kontur'
-                          : 'Klasik Vet Not: Koyu Petrol Kapsül + İlerleme Çubuğu'}
+                          ? 'Referans Shorts Stili: Tek Satır · Poppins · Beyaz + Aktif Sarı · Siyah Kontur'
+                          : (textStyle.subtitleAppearance ?? 'outlined') === 'capsule'
+                            ? 'Klasik Vet Not: Koyu Petrol Kapsül + İlerleme Çubuğu'
+                            : 'Yumuşak Bant: Yarı Saydam Koyu Bant + Akıcı Vurgu'}
                       </span>
                     </div>
-                    <div className="flex items-center gap-1 p-1 bg-slate-900 rounded-md border border-slate-800">
+                    <div className="flex items-center gap-1 p-1 bg-slate-900 rounded-lg border border-slate-800">
                       {(
                         [
-                          { id: 'outlined', label: 'Kalın Kontur (Kutusuz · Örnek Video)' },
+                          { id: 'outlined', label: 'Kalın Kontur (Kutusuz)' },
                           { id: 'capsule', label: 'Vet Not Kapsül' },
+                          { id: 'softBand', label: 'Yumuşak Bant' },
                         ] as Array<{ id: SubtitleAppearance; label: string }>
                       ).map((opt) => (
                         <button
@@ -1198,9 +1584,9 @@ export default function App() {
                               subtitleAnim: opt.id === 'outlined' ? 'karaoke' : ts.subtitleAnim,
                             }))
                           }
-                          className={`flex-1 py-1.5 px-2 rounded text-xs font-medium whitespace-nowrap transition-colors cursor-pointer ${
+                          className={`flex-1 py-2 px-2.5 rounded-md text-xs font-medium whitespace-nowrap transition-colors cursor-pointer ${
                             (textStyle.subtitleAppearance ?? 'outlined') === opt.id
-                              ? 'bg-amber-400 text-slate-950 font-semibold'
+                              ? 'bg-amber-500 text-slate-950 font-semibold'
                               : 'text-slate-300 hover:text-white'
                           }`}
                         >
@@ -1208,58 +1594,275 @@ export default function App() {
                         </button>
                       ))}
                     </div>
-
-                    {(textStyle.subtitleAppearance ?? 'outlined') === 'outlined' && (
-                      <div className="pt-1 space-y-1.5">
-                        <div className="flex items-center justify-between font-semibold">
-                          <span className="text-slate-300">Siyah Kontur Kalınlığı</span>
-                          <span className="font-mono tabular-nums text-amber-300">
-                            {textStyle.subtitleOutlineWidth ?? 18} px
-                          </span>
-                        </div>
-                        <input
-                          type="range"
-                          min={10}
-                          max={26}
-                          step={1}
-                          value={textStyle.subtitleOutlineWidth ?? 18}
-                          onChange={(e) =>
-                            setTextStyle((ts) => ({
-                              ...ts,
-                              subtitleOutlineWidth: Number(e.target.value),
-                            }))
-                          }
-                          className="w-full accent-amber-400"
-                        />
-                      </div>
-                    )}
                   </div>
 
-                  <div className="p-3.5 rounded-lg border border-slate-800 bg-slate-950 space-y-2 sm:col-span-2">
-                    <span className="font-semibold text-slate-200 block">Altyazı Animasyonu</span>
-                    <div className="flex items-center gap-1 p-1 bg-slate-900 rounded-md border border-slate-800">
-                      {(
-                        [
-                          { id: 'karaoke', label: 'Karaoke (Sarı Kelime)' },
-                          { id: 'semanticKinetic', label: 'Anlamsal Kinetik' },
-                          { id: 'reveal', label: 'Akış' },
-                          { id: 'static', label: 'Sabit' },
-                        ] as Array<{ id: SubtitleAnimationMode; label: string }>
-                      ).map((opt) => (
-                        <button
-                          key={opt.id}
-                          type="button"
-                          onClick={() => setTextStyle((ts) => ({ ...ts, subtitleAnim: opt.id }))}
-                          className={`flex-1 py-1.5 px-2 rounded text-xs font-medium whitespace-nowrap transition-colors cursor-pointer ${
-                            (textStyle.subtitleAnim ?? 'karaoke') === opt.id
-                              ? 'bg-amber-400 text-slate-950 font-semibold'
-                              : 'text-slate-300 hover:text-white'
-                          }`}
-                        >
-                          {opt.label}
-                        </button>
-                      ))}
+                  {/* Altyazı Yazı Karakteri & Harf Biçimi */}
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                    <div className="space-y-1.5">
+                      <label className="font-semibold text-slate-200 block">
+                        Altyazı Yazı Karakteri
+                      </label>
+                      <select
+                        value={textStyle.subtitleFontPreset ?? 'inherit'}
+                        onChange={(e) =>
+                          setTextStyle((ts) => ({
+                            ...ts,
+                            subtitleFontPreset: e.target.value as 'inherit' | VideoFontPreset,
+                          }))
+                        }
+                        className="w-full px-3 py-2 rounded-lg border border-slate-800 bg-slate-900 text-slate-100 text-xs font-medium focus:outline-none focus:border-amber-400 cursor-pointer"
+                      >
+                        <option value="inherit">Genel Yazı Tipiyle Aynı</option>
+                        {TURKISH_FONT_CATALOG.map((opt) => (
+                          <option key={opt.id} value={opt.id}>
+                            {opt.name} ({opt.description})
+                          </option>
+                        ))}
+                      </select>
                     </div>
+
+                    <div className="space-y-1.5">
+                      <label className="font-semibold text-slate-200 block">
+                        Altyazı Harf Biçimi
+                      </label>
+                      <select
+                        value={textStyle.subtitleTextCase ?? 'inherit'}
+                        onChange={(e) =>
+                          setTextStyle((ts) => ({
+                            ...ts,
+                            subtitleTextCase: e.target.value as 'inherit' | VideoTextCase,
+                          }))
+                        }
+                        className="w-full px-3 py-2 rounded-lg border border-slate-800 bg-slate-900 text-slate-100 text-xs font-medium focus:outline-none focus:border-amber-400 cursor-pointer"
+                      >
+                        <option value="inherit">Genel Harf Biçimiyle Aynı</option>
+                        <option value="natural">Doğal (Cümle Düzeni)</option>
+                        <option value="upper">TÜMÜ BÜYÜK</option>
+                        <option value="title">Baş Harf</option>
+                        <option value="lower">tümü küçük</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  {/* Altyazı Boyutu & Siyah Kontur Kalınlığı */}
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div className="space-y-2">
+                      <div className="flex items-center justify-between font-semibold">
+                        <span className="text-slate-200">Altyazı Boyutu</span>
+                        <span className="font-mono tabular-nums text-amber-400">
+                          {textStyle.subtitleFontSize ?? 58} px
+                        </span>
+                      </div>
+                      <input
+                        type="range"
+                        min={42}
+                        max={88}
+                        step={2}
+                        value={textStyle.subtitleFontSize ?? 58}
+                        onChange={(e) =>
+                          setTextStyle((ts) => ({
+                            ...ts,
+                            subtitleFontSize: Number(e.target.value),
+                          }))
+                        }
+                        className="w-full accent-amber-400 cursor-pointer"
+                      />
+                    </div>
+
+                    <div
+                      className={`space-y-2 transition-opacity ${
+                        (textStyle.subtitleAppearance ?? 'outlined') === 'outlined'
+                          ? 'opacity-100'
+                          : 'opacity-45'
+                      }`}
+                    >
+                      <div className="flex items-center justify-between font-semibold">
+                        <span className="text-slate-200">Siyah Kontur Kalınlığı</span>
+                        <span className="font-mono tabular-nums text-amber-400">
+                          {textStyle.subtitleOutlineWidth ?? 15} px
+                        </span>
+                      </div>
+                      <input
+                        type="range"
+                        min={8}
+                        max={28}
+                        step={1}
+                        value={textStyle.subtitleOutlineWidth ?? 15}
+                        onChange={(e) =>
+                          setTextStyle((ts) => ({
+                            ...ts,
+                            subtitleOutlineWidth: Number(e.target.value),
+                          }))
+                        }
+                        className="w-full accent-amber-400 cursor-pointer"
+                      />
+                    </div>
+                  </div>
+
+                  {/* Altyazı Konumu, Kelime Bloğu & Aktif Vurgu Rengi */}
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                    <div className="space-y-1.5">
+                      <span className="font-semibold text-slate-200 block">Altyazı Konumu</span>
+                      <div className="flex items-center gap-1 p-1 bg-slate-900 rounded-lg border border-slate-800">
+                        {(
+                          [
+                            { id: 'bottom', label: 'Alt' },
+                            { id: 'middle', label: 'Orta' },
+                            { id: 'top', label: 'Üst' },
+                          ] as Array<{ id: SubtitlePosition; label: string }>
+                        ).map((opt) => (
+                          <button
+                            key={opt.id}
+                            type="button"
+                            onClick={() =>
+                              setTextStyle((ts) => ({ ...ts, subtitlePosition: opt.id }))
+                            }
+                            className={`flex-1 py-1.5 px-2 rounded-md text-xs font-medium whitespace-nowrap transition-colors cursor-pointer ${
+                              (textStyle.subtitlePosition ?? 'bottom') === opt.id
+                                ? 'bg-amber-500 text-slate-950 font-semibold'
+                                : 'text-slate-300 hover:text-white'
+                            }`}
+                          >
+                            {opt.label}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="space-y-1.5">
+                      <span className="font-semibold text-slate-200 block">Kelime Bloğu</span>
+                      <div className="flex items-center gap-1 p-1 bg-slate-900 rounded-lg border border-slate-800">
+                        {([2, 3, 4, 6, 8] as SubtitleWordsPerBlock[]).map((count) => (
+                          <button
+                            key={count}
+                            type="button"
+                            onClick={() =>
+                              setTextStyle((ts) => ({ ...ts, subtitleWordsPerBlock: count }))
+                            }
+                            className={`flex-1 py-1.5 px-1.5 rounded-md text-xs font-medium whitespace-nowrap transition-colors cursor-pointer ${
+                              (textStyle.subtitleWordsPerBlock ?? 3) === count
+                                ? 'bg-amber-500 text-slate-950 font-semibold'
+                                : 'text-slate-300 hover:text-white'
+                            }`}
+                          >
+                            {count <= 3 ? `${count} (1 satır)` : `${count}`}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="space-y-1.5">
+                      <span className="font-semibold text-slate-200 block">Aktif Vurgu Rengi</span>
+                      <div className="flex items-center justify-between gap-2 px-2.5 py-1.5 bg-slate-900 rounded-lg border border-slate-800 min-h-[38px]">
+                        {SUBTITLE_ACCENT_SWATCHES.map((sw) => {
+                          const selected =
+                            (textStyle.subtitleAccentColor ?? '#FBBF24').toUpperCase() ===
+                            sw.hex.toUpperCase();
+                          return (
+                            <button
+                              key={sw.hex}
+                              type="button"
+                              title={sw.label}
+                              aria-label={sw.label}
+                              onClick={() =>
+                                setTextStyle((ts) => ({ ...ts, subtitleAccentColor: sw.hex }))
+                              }
+                              style={{ backgroundColor: sw.hex }}
+                              className={`w-6 h-6 rounded-full transition-transform cursor-pointer ${
+                                selected
+                                  ? 'ring-2 ring-white ring-offset-2 ring-offset-slate-900 scale-105'
+                                  : 'opacity-85 hover:opacity-100 hover:scale-105'
+                              }`}
+                            />
+                          );
+                        })}
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* v3.6.4 Altyazı Dikey Konum (subtitleY: 1150–1520 px) */}
+                  <div className="pt-2 border-t border-slate-800/80 space-y-2">
+                    <div className="flex items-center justify-between font-semibold">
+                      <span className="text-slate-200">
+                        Altyazı Dikey Konum (Güvenli Alan: 1150–1520 px)
+                      </span>
+                      <div className="flex items-center gap-2">
+                        <span className="font-mono tabular-nums text-amber-400">
+                          {textStyle.subtitleY ??
+                            (projectId === 'catDoorDash' || projectId === 'catLitterOutside' || projectId === 'catLowEnergy' || projectId === 'catKnowsArrival' || projectId === 'catTurnsBack' || projectId === 'catFlehmenResponse'
+                              ? 1385
+                              : project.channelDataRules
+                                ? 1300
+                                : 1495)}{' '}
+                          px
+                          {textStyle.subtitleY === undefined ? ' (Oto)' : ''}
+                        </span>
+                        {textStyle.subtitleY !== undefined && (
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setTextStyle((ts) => ({ ...ts, subtitleY: undefined }))
+                            }
+                            className="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-[10px] text-slate-200 cursor-pointer"
+                          >
+                            Otomatik
+                          </button>
+                        )}
+                      </div>
+                    </div>
+                    <input
+                      type="range"
+                      min={1150}
+                      max={1520}
+                      step={5}
+                      value={Math.max(
+                        1150,
+                        Math.min(
+                          1520,
+                          textStyle.subtitleY ??
+                            (projectId === 'catDoorDash' || projectId === 'catLitterOutside' || projectId === 'catLowEnergy' || projectId === 'catKnowsArrival' || projectId === 'catTurnsBack' || projectId === 'catFlehmenResponse'
+                              ? 1385
+                              : project.channelDataRules
+                                ? 1300
+                                : 1495)
+                        )
+                      )}
+                      onChange={(e) =>
+                        setTextStyle((ts) => ({
+                          ...ts,
+                          subtitleY: Number(e.target.value),
+                        }))
+                      }
+                      className="w-full accent-amber-400 cursor-pointer"
+                    />
+                  </div>
+                </div>
+
+                {/* Altyazı Animasyonu */}
+                <div className="p-3.5 rounded-xl border border-slate-800/90 bg-slate-950/90 space-y-2.5 text-xs">
+                  <span className="font-semibold text-slate-200 block">Altyazı Animasyonu</span>
+                  <div className="flex items-center gap-1 p-1 bg-slate-900 rounded-lg border border-slate-800">
+                    {(
+                      [
+                        { id: 'karaoke', label: 'Karaoke (Sarı Kelime)' },
+                        { id: 'semanticKinetic', label: 'Anlamsal Kinetik' },
+                        { id: 'reveal', label: 'Akış' },
+                        { id: 'static', label: 'Sabit' },
+                      ] as Array<{ id: SubtitleAnimationMode; label: string }>
+                    ).map((opt) => (
+                      <button
+                        key={opt.id}
+                        type="button"
+                        onClick={() => setTextStyle((ts) => ({ ...ts, subtitleAnim: opt.id }))}
+                        className={`flex-1 py-2 px-2 rounded-md text-xs font-medium whitespace-nowrap transition-colors cursor-pointer ${
+                          (textStyle.subtitleAnim ?? 'karaoke') === opt.id
+                            ? 'bg-amber-500 text-slate-950 font-semibold'
+                            : 'text-slate-300 hover:text-white'
+                        }`}
+                      >
+                        {opt.label}
+                      </button>
+                    ))}
                   </div>
                 </div>
               </div>
@@ -1294,6 +1897,31 @@ export default function App() {
                   ))}
                 </div>
               </div>
+
+              {/* Seslendirme Kalite Kapısı (Önce / Sonra Denetimi & Guarded Ses Üretimi) */}
+              <VoiceQualityGatePanel
+                project={project}
+                cues={cues}
+                audioFileName={audioFileName}
+                onAudioGenerated={(audioBase64) => {
+                  try {
+                    const bin = atob(audioBase64);
+                    const bytes = new Uint8Array(bin.length);
+                    for (let i = 0; i < bin.length; i++) {
+                      bytes[i] = bin.charCodeAt(i);
+                    }
+                    void loadAudioArrayBuffer(
+                      bytes.buffer,
+                      'audio/mpeg',
+                      `${project.slug}-generated.mp3`,
+                      true,
+                      projectId
+                    );
+                  } catch {
+                    // ignore malformed base64
+                  }
+                }}
+              />
             </div>
           )}
 
@@ -1313,10 +1941,58 @@ export default function App() {
                 {project.disclaimer}
               </div>
 
+              {isExperimentalMode && projectExpSettings?.copy && (
+                <div className="rounded-lg border border-amber-500/40 bg-amber-950/15 p-3.5 space-y-2.5 text-xs">
+                  <div className="font-bold text-amber-300">
+                    v3.7 Deneysel Doğruluk Alanı (Deneysel Kopyaya Kaydedilir)
+                  </div>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    <div className="space-y-1">
+                      <label className="text-[11px] font-semibold text-slate-300 block">
+                        Tür / Ürün Adı (Zorunlu Uyarı Alanı)
+                      </label>
+                      <input
+                        type="text"
+                        value={projectExpSettings.copy.speciesOrProductName}
+                        placeholder="ör. Lilium / Hemerocallis ayrımı"
+                        onChange={(e) =>
+                          setExpStore((prev) =>
+                            updateExperimentalCopy(prev, projectId, (copy) => ({
+                              ...copy,
+                              speciesOrProductName: e.target.value,
+                            }))
+                          )
+                        }
+                        className="w-full px-2.5 py-1.5 rounded border border-slate-700 bg-slate-950 text-slate-100"
+                      />
+                    </div>
+                    <div className="space-y-1">
+                      <label className="text-[11px] font-semibold text-slate-300 block">
+                        Bilimsel Kaynak Referansı (Zaman İddiası Doğrulaması)
+                      </label>
+                      <input
+                        type="text"
+                        value={projectExpSettings.copy.scientificSourceRef}
+                        placeholder="ASPCA / Cornell / Merck kaynak adı"
+                        onChange={(e) =>
+                          setExpStore((prev) =>
+                            updateExperimentalCopy(prev, projectId, (copy) => ({
+                              ...copy,
+                              scientificSourceRef: e.target.value,
+                            }))
+                          )
+                        }
+                        className="w-full px-2.5 py-1.5 rounded border border-slate-700 bg-slate-950 text-slate-100"
+                      />
+                    </div>
+                  </div>
+                </div>
+              )}
+
               {(() => {
                 const qc = runQualityControl(
-                  { ...project, cues, duration },
-                  { textScale: textStyle.textScale }
+                  { ...project, cues: activeCues, duration },
+                  { textScale: activeTextStyle.textScale, subtitleY: activeTextStyle.subtitleY }
                 );
                 const handleDownloadQc = () => {
                   const blob = new Blob([JSON.stringify(qc, null, 2)], {
@@ -1382,6 +2058,41 @@ export default function App() {
                         </li>
                       ))}
                     </ul>
+
+                    {qc.channelDataChecks && qc.channelDataChecks.length > 0 && (
+                      <div className="pt-3 border-t border-slate-800/80 space-y-2">
+                        <div className="flex items-center justify-between">
+                          <h4 className="text-xs font-bold text-amber-300">
+                            v3.6.4 Kanal Verisi Kontrolleri (Yalnızca Uyarı Katmanı)
+                          </h4>
+                          <span className="text-[10px] text-slate-400">
+                            readyForRender durumunu değiştirmez
+                          </span>
+                        </div>
+                        <ul className="space-y-1.5 text-xs">
+                          {qc.channelDataChecks.map((item) => (
+                            <li
+                              key={item.id}
+                              className="flex items-start justify-between gap-3 py-1.5 px-2.5 rounded-lg bg-amber-950/20 border border-amber-800/40"
+                            >
+                              <div className="min-w-0">
+                                <span className="font-semibold text-slate-200">{item.label}</span>
+                                <p className="text-[11px] text-slate-400 leading-snug mt-0.5">
+                                  {item.detail}
+                                </p>
+                              </div>
+                              <span
+                                className={`shrink-0 text-[11px] font-bold uppercase ${
+                                  item.status === 'pass' ? 'text-emerald-400' : 'text-amber-300'
+                                }`}
+                              >
+                                {item.status === 'pass' ? 'GEÇTİ' : 'UYARI'}
+                              </span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
                   </div>
                 );
               })()}
@@ -1408,6 +2119,37 @@ export default function App() {
           )}
         </section>
       </main>
+
+      {revertConfirmOpen && (
+        <div className="fixed inset-0 z-50 bg-slate-950/75 flex items-center justify-center p-4">
+          <div className="max-w-md w-full rounded-xl border border-slate-700 bg-slate-900 p-5 space-y-4 shadow-xl">
+            <h3 className="text-base font-bold text-white">Eski Düzene (Klasik v3.6) Dönülsün mü?</h3>
+            <p className="text-xs text-slate-300 leading-relaxed">
+              Deneysel mod kapatılacak ve video orijinal Klasik v3.6 sahnelerine dönecektir. Oluşturulan{' '}
+              <strong className="text-amber-300">Deneysel kopya</strong> silinmez; istediğiniz zaman tekrar Deneysel moda geçebilirsiniz.
+            </p>
+            <div className="flex items-center justify-end gap-2">
+              <button
+                type="button"
+                onClick={() => setRevertConfirmOpen(false)}
+                className="px-3 py-1.5 rounded-lg border border-slate-700 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold cursor-pointer"
+              >
+                Vazgeç
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setExpStore((prev) => revertToClassicPreserveCopy(prev, projectId));
+                  setRevertConfirmOpen(false);
+                }}
+                className="px-3 py-1.5 rounded-lg bg-teal-600 hover:bg-teal-500 text-white text-xs font-semibold cursor-pointer"
+              >
+                Evet, Eski Düzene Dön
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

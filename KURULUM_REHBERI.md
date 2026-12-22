@@ -61,6 +61,6 @@ Eğer ZIP/GitHub taşımak istemiyor, sıfır bir projede sadece aynı video kur
 
 ## Her Yeni Video İçin Günlük Kullanım Akışı (3 Adım)
 
-1. **`yeni video konusu <Konu Başlığı>`** yazın → Kalite kontrolünden geçmiş son seslendirme metni + sahne planı + YouTube metadata gelir.
+1. **`yeni video konusu <Konu Başlığı>`** (veya bir video konusu) yazın → Türkçe yazım ve imla kurallarına uygun, anlamsız cümle içermeyen kalite kontrolünden geçmiş son seslendirme metni + sahne planı + YouTube metadata gelir.
 2. Metni ElevenLabs'te (**Zuhal - Turkish Narrator**) seslendirip MP3 dosyasını sohbete yükleyin ve **`üret`** yazın.
 3. Sistem MP3'ü `1.0x` hızında koruyarak sahneleri senkronlar, kutusuz kalın konturlu altyazıyı işler, `-15.0 LUFS` mastering ile `public/*.mp4` dosyasını ve kopyalanabilir YouTube başlık/açıklama/hashtag bilgilerini teslim eder.

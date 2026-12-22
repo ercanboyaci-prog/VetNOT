@@ -1,0 +1,106 @@
+{
+  "engineVersion": "3.6",
+  "videoId": "catTabbyMyth",
+  "title": "Tekir Bir Kedi Cinsi mi? (Çoğu Kişi Yanılıyor!)",
+  "resolution": "1080x1920",
+  "fps": 30,
+  "subtitleStyle": {
+    "appearance": "outlined",
+    "anim": "karaoke",
+    "outlineWidth": 18
+  },
+  "audioDurationSec": 34.429375,
+  "narrationSpeed": "1.0x (untouched)",
+  "alignmentLevel": "estimated_sentence_alignment (ffmpeg silencedetect -34dB + Turkish syllable weights)",
+  "blackFrameCount": 0,
+  "keyframes": [
+    {
+      "t": 0.5,
+      "sceneId": "CTM1_HOOK",
+      "meanLuma": 209.83,
+      "isBlack": false
+    },
+    {
+      "t": 2.1,
+      "sceneId": "CTM1_HOOK",
+      "meanLuma": 211.27,
+      "isBlack": false
+    },
+    {
+      "t": 4.8,
+      "sceneId": "CTM2_MYTH_BREAK",
+      "meanLuma": 220.58,
+      "isBlack": false
+    },
+    {
+      "t": 8.2,
+      "sceneId": "CTM3_M_MARK",
+      "meanLuma": 214.54,
+      "isBlack": false
+    },
+    {
+      "t": 12.2,
+      "sceneId": "CTM4_BREEDS",
+      "meanLuma": 215.94,
+      "isBlack": false
+    },
+    {
+      "t": 14,
+      "sceneId": "CTM4_BREEDS",
+      "meanLuma": 215.23,
+      "isBlack": false
+    },
+    {
+      "t": 16.2,
+      "sceneId": "CTM4_BREEDS",
+      "meanLuma": 213.61,
+      "isBlack": false
+    },
+    {
+      "t": 20.4,
+      "sceneId": "CTM5_CAMOUFLAGE",
+      "meanLuma": 213.51,
+      "isBlack": false
+    },
+    {
+      "t": 25,
+      "sceneId": "CTM6_CLINICAL_NOTE",
+      "meanLuma": 221.78,
+      "isBlack": false
+    },
+    {
+      "t": 28,
+      "sceneId": "CTM6_CLINICAL_NOTE",
+      "meanLuma": 221.98,
+      "isBlack": false
+    },
+    {
+      "t": 31.8,
+      "sceneId": "CTM7_INTERACTIVE_CTA",
+      "meanLuma": 203.51,
+      "isBlack": false
+    },
+    {
+      "t": 33.6,
+      "sceneId": "CTM7_INTERACTIVE_CTA",
+      "meanLuma": 204.12,
+      "isBlack": false
+    }
+  ],
+  "mp4": {
+    "path": "public/vet-not-tekir-bir-kedi-cinsi-mi.mp4",
+    "totalFrames": 1033,
+    "totalSec": 85.61,
+    "effectiveFps": 12.07,
+    "sizeBytes": 9053251,
+    "sizeMb": 8.63,
+    "videoDurationSec": 34.4333,
+    "audioDurationSec": 34.429,
+    "avDeltaSec": 0.0043,
+    "loudness": {
+      "integratedLufs": -15,
+      "truePeakDbtp": -1.5,
+      "loudnessRangeLu": 1.8
+    }
+  }
+}

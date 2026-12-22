@@ -15,6 +15,21 @@ export const RETENTION_PACING_TARGETS = {
   maxVideoDurationSec: 48,
 } as const;
 
+export const CHANNEL_DATA_V364_PACING_TARGETS = {
+  defaultVideoDurationSec: [22, 30] as const,
+  maxVideoDurationSec: 36,
+  recommendedSceneDurationSec: [3, 6] as const,
+  hardMinSceneDurationSec: 1.5,
+  hookMaxSec: 3.0,
+  criticalClinicalMaxSec: 18.0,
+  criticalClinicalMaxRatio: 0.6,
+  commentCtaMaxSec: 22.0,
+  closingSeriesBridgeSec: [2, 3] as const,
+  maxCardWords: 6,
+  defaultSubtitleY: 1300,
+  subtitleYRange: [1150, 1400] as const,
+} as const;
+
 export interface RetentionPulse {
   /** 0..1 gentle rhythmic pulse every ~1.0s for micro-animations */
   microPulse: number;

@@ -1,0 +1,120 @@
+{
+  "milestone": "M2",
+  "generatedAt": "2026-12-22T14:03:10.845Z",
+  "m1ReportsAllUnchanged": true,
+  "m1ReportsChecked": 15,
+  "m1TimingModeDefaultPreserved": "v36_legacy",
+  "combinedModesVerified": {
+    "timingMode": "v37_cue_relative",
+    "characterDirectionMode": "v37_directional",
+    "testedIn": "T23 (catFlehmenResponse) and pilot-frames/*.png (Pilot A & Pilot B)",
+    "deterministic": true
+  },
+  "m1ReportChecks": [
+    {
+      "path": "output/v37-m1-timeline/BUILD_LOG.txt",
+      "exists": true,
+      "expectedSha256": "4d5904c71d7e82e97ea2a0077ed8dae6dff5a641efef1f57904afd6e0875702e",
+      "currentSha256": "4d5904c71d7e82e97ea2a0077ed8dae6dff5a641efef1f57904afd6e0875702e",
+      "unchanged": true
+    },
+    {
+      "path": "output/v37-m1-timeline/EXPERIMENTAL_CUE_INTEGRATION.md",
+      "exists": true,
+      "expectedSha256": "3b5a1f93ff3ee5fd0904cb8de546729cf820c60b0fbc642b8800f53f60a99c49",
+      "currentSha256": "3b5a1f93ff3ee5fd0904cb8de546729cf820c60b0fbc642b8800f53f60a99c49",
+      "unchanged": true
+    },
+    {
+      "path": "output/v37-m1-timeline/FAST_FORMAT_TIMING_TESTS.json",
+      "exists": true,
+      "expectedSha256": "d53bef6eed2c501986495444a2952a525e831a9f31aa7d4cef60bc6c4b59fc78",
+      "currentSha256": "d53bef6eed2c501986495444a2952a525e831a9f31aa7d4cef60bc6c4b59fc78",
+      "unchanged": true
+    },
+    {
+      "path": "output/v37-m1-timeline/FRAME_VALIDATION_REPORT.json",
+      "exists": true,
+      "expectedSha256": "1a904b468633326ef696e15896771d31d07fb6270e3a7335cdbafd0d74b2bd0b",
+      "currentSha256": "1a904b468633326ef696e15896771d31d07fb6270e3a7335cdbafd0d74b2bd0b",
+      "unchanged": true
+    },
+    {
+      "path": "output/v37-m1-timeline/HARDCODED_TIMING_AUDIT.json",
+      "exists": true,
+      "expectedSha256": "24b94a9c6acf66cc5f2e129729f0095549a6e82a98dd50379e183190cd5df9a3",
+      "currentSha256": "24b94a9c6acf66cc5f2e129729f0095549a6e82a98dd50379e183190cd5df9a3",
+      "unchanged": true
+    },
+    {
+      "path": "output/v37-m1-timeline/LEGACY_COMPATIBILITY_REPORT.json",
+      "exists": true,
+      "expectedSha256": "96d50449cd9c0fd38f304e7b226e212f109ab60e5c9a76fd8dbba36b291f3556",
+      "currentSha256": "96d50449cd9c0fd38f304e7b226e212f109ab60e5c9a76fd8dbba36b291f3556",
+      "unchanged": true
+    },
+    {
+      "path": "output/v37-m1-timeline/M1_ACCEPTANCE_REPORT.json",
+      "exists": true,
+      "expectedSha256": "db01bf1b595790a9348aa6d931e6987bf9edcb91ff09c0397d5e8c8984dd783d",
+      "currentSha256": "db01bf1b595790a9348aa6d931e6987bf9edcb91ff09c0397d5e8c8984dd783d",
+      "unchanged": true
+    },
+    {
+      "path": "output/v37-m1-timeline/M1_BASELINE_MANIFEST.json",
+      "exists": true,
+      "expectedSha256": "43094671735dab13e84b8fbe20db9a171b2367d800d6b7004382cf99f78bf01f",
+      "currentSha256": "43094671735dab13e84b8fbe20db9a171b2367d800d6b7004382cf99f78bf01f",
+      "unchanged": true
+    },
+    {
+      "path": "output/v37-m1-timeline/M1_CHANGED_FILES.json",
+      "exists": true,
+      "expectedSha256": "2bd5621d2b9d4d4c5441a0bf9ed0439f992dbd50aa56692bf631da7de0ef3e0e",
+      "currentSha256": "2bd5621d2b9d4d4c5441a0bf9ed0439f992dbd50aa56692bf631da7de0ef3e0e",
+      "unchanged": true
+    },
+    {
+      "path": "output/v37-m1-timeline/M1_ROLLBACK_PLAN.md",
+      "exists": true,
+      "expectedSha256": "6d20fe9e43a413c3d24d7f6d7daa2d1281db3ab4557bc450b7aab7cd54d0453a",
+      "currentSha256": "6d20fe9e43a413c3d24d7f6d7daa2d1281db3ab4557bc450b7aab7cd54d0453a",
+      "unchanged": true
+    },
+    {
+      "path": "output/v37-m1-timeline/M1_TEST_RESULTS.json",
+      "exists": true,
+      "expectedSha256": "d066d9c3a18eea7f044816f40f7b47a4ac2b842f532d89a8ef7092544960edbc",
+      "currentSha256": "d066d9c3a18eea7f044816f40f7b47a4ac2b842f532d89a8ef7092544960edbc",
+      "unchanged": true
+    },
+    {
+      "path": "output/v37-m1-timeline/PILOT_TIMING_MIGRATION.json",
+      "exists": true,
+      "expectedSha256": "7187fec013f681905aacfaf4bc30b4e05951377bb8134f4e17bd9bd55ef273c4",
+      "currentSha256": "7187fec013f681905aacfaf4bc30b4e05951377bb8134f4e17bd9bd55ef273c4",
+      "unchanged": true
+    },
+    {
+      "path": "output/v37-m1-timeline/RENDER_TIMING_CONSISTENCY.json",
+      "exists": true,
+      "expectedSha256": "8ff48b4aa6a94470b19a19b9168776fd141a991dca7e37eb8a5aee2ebcd91790",
+      "currentSha256": "8ff48b4aa6a94470b19a19b9168776fd141a991dca7e37eb8a5aee2ebcd91790",
+      "unchanged": true
+    },
+    {
+      "path": "output/v37-m1-timeline/TIMELINE_IMPLEMENTATION_REPORT.md",
+      "exists": true,
+      "expectedSha256": "5eb798a1d7cdbd11ce474d07e96f3e6c5712d571baaa3d9936b2d330e83804bc",
+      "currentSha256": "5eb798a1d7cdbd11ce474d07e96f3e6c5712d571baaa3d9936b2d330e83804bc",
+      "unchanged": true
+    },
+    {
+      "path": "output/v37-m1-timeline/TIMING_CONTRACT.md",
+      "exists": true,
+      "expectedSha256": "5c4d2c1b4d420d97eba9932e73a3494b63c4f81b4829ef3e1dbbf769974cd474",
+      "currentSha256": "5c4d2c1b4d420d97eba9932e73a3494b63c4f81b4829ef3e1dbbf769974cd474",
+      "unchanged": true
+    }
+  ]
+}

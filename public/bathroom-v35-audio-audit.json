@@ -1,7 +1,7 @@
 {
   "engineVersion": "3.5",
   "videoId": "bathroom",
-  "generatedAt": "2026-12-05T13:22:33.581Z",
+  "generatedAt": "2026-12-17T06:15:19.429Z",
   "originalNarrationPreserved": true,
   "narrationPlaybackRate": 1,
   "originalNarration": {
@@ -40,7 +40,7 @@
     }
   },
   "mixSystem": {
-    "supportedFoleyCategories": 15,
+    "supportedFoleyCategories": 18,
     "supportedMusicAtmospheres": 8,
     "channels": [
       "narration",
@@ -115,7 +115,7 @@
       "loudnessRangeLu": 2,
       "truePeakDbtp": -1.5
     },
-    "sizeBytes": 13050480
+    "sizeBytes": 13623082
   },
   "shortScriptAlternative": {
     "wordCount": 89,
@@ -129,6 +129,16 @@
     "maxSec": 48,
     "status": "in_target",
     "recommendedWordDelta": 0,
+    "wordsPerSecBudget": {
+      "wordCount": 89,
+      "wordsPerSecUsed": 2,
+      "estimatedSecAtWps": 44.5,
+      "recommended22to30SecWords": [
+        44,
+        60
+      ],
+      "max36SecWords": 72
+    },
     "regenGuard": {
       "requireUserApproval": true,
       "maxRegenAttempts": 2,

@@ -1,10 +1,10 @@
-# VET NOT — RESMİ VİDEO ÜRETİM STANDARDI (v3.6)
-## Viral Content, Storytelling & Audience Retention Engine
+# VET NOT — RESMİ VİDEO ÜRETİM STANDARDI (v3.6.4)
+## Viral Content, Storytelling & Shorts Channel Data Optimization
 
-- **Aktif Sürüm**: `v3.6` (v3.0–v3.5 ile tam geriye dönük uyumlu)
+- **Aktif Sürüm**: `v3.6.4` (v3.0–v3.6.3.1 ile tam geriye dönük uyumlu)
 - **Kanal Kimliği**: Veterinerlik bilim iletişimi (birincil hedef kitle: genel evcil hayvan sahipleri; bilimsel doğruluk asla izlenme uğruna feda edilmez).
 - **Format**: YouTube Shorts `9:16` · `1080 × 1920` · `30 FPS` · Canvas 2D Flat Vector Cartoon
-- **Süre Hedefi**: Varsayılan `35–42 sn` (içerik gerektirirse maks. `48 sn`). Orijinal ElevenLabs ses hızı **ASLA** değiştirilmez (`playbackRate = 1.0`).
+- **Süre Hedefi**: Yeni projelerde (`channelDataRules: true`) varsayılan `22–30 sn`, sert üst sınır `36 sn` (`> 36 sn` senaryolar için otomatik uyarı ve **"2 parçalı seri"** önerisi verilir). Arşiv projelerde (`channelDataRules: false`) eski `35–42 sn` (maks. `48 sn`) kuralı korunur. Orijinal ElevenLabs ses hızı **ASLA** değiştirilmez (`playbackRate = 1.0`).
 - **Dış Varlık Kuralı**: Dış görsel, dış font veya telif durumu belirsiz dış ses dosyası kullanılmaz. Tek dosya offline HTML çıktısı zorunludur.
 
 ---
@@ -43,8 +43,16 @@
 19 alanlı resmi içe aktarma şeması (`public/analytics-import-template.csv`, CSV & JSON destekli). Gerçek veri yokken sahte metrik üretilmez; farklı ölçüm pencereleri ve düşük örneklem (`< 10` video) için otomatik uyarı verilir.
 
 ### 2.6 Stüdyo Arayüzü (`src/App.tsx`, `src/components/ContentManagementPanel.tsx`)
-- **Video Yazı Formatı & Altyazı Paneli**: `Altyazı Görünümü` seçici (`Kalın Kontur (Kutusuz · Örnek Video)` ↔ `Vet Not Kapsül`), `Siyah Kontur Kalınlığı` kaydırıcısı (`10–26 px`, varsayılan `18 px`), `Altyazı Animasyonu` (`Karaoke (Sarı Kelime)` / `Anlamsal Kinetik` / `Satır Satır` / `Sabit`), yazı tipi/büyüklük/harf durumu kontrolleri ve canlı proje seçici (aktif varsayılan proje: `catZoomies`).
-- **İçerik Yönetimi Sekmesi**: Konu, kategori, hedef süre, hook seçimi, senaryo + canlı süre tahmini, sahne planı, görsel tempo, bilimsel kaynak durumu, başlık/açıklama, seslendirme durumu, yayın hazırlık durumu ve Analytics CSV/JSON içe aktarma araçları (tümü kullanıcı tarafından düzenlenebilir).
+- **Video Yazı Formatı & Altyazı Paneli**: `Altyazı Görünümü` seçici (`Kalın Kontur (Kutusuz · Örnek Video)` ↔ `Vet Not Kapsül`), `Siyah Kontur Kalınlığı` kaydırıcısı (`10–26 px`, varsayılan `18 px`), `Altyazı Dikey Konum` kaydırıcısı (`1150–1400 px`, `subtitleY` tanımlı değilse yeni projelerde `1300 px`), `Altyazı Animasyonu` (`Karaoke (Sarı Kelime)` / `Anlamsal Kinetik` / `Satır Satır` / `Sabit`), yazı tipi/büyüklük/harf durumu kontrolleri ve canlı proje seçici.
+- **İçerik Yönetimi Sekmesi**: Konu, kategori, hedef süre, `channelDataRules` bayrağı, seri/bölüm bağlantısı, hook seçimi, senaryo + canlı süre & kelime/sn tahmini, sahne planı, zaman kapıları & Shorts metadata kontrolü, bilimsel kaynak durumu + `Doğrulanacak iddialar`, zaman sınırlı kanal öncelik hipotezi ve Analytics CSV/JSON içe aktarma araçları (tümü kullanıcı tarafından düzenlenebilir).
+
+### 2.7 Kanal Verisi Optimizasyonu (v3.6.4 — `channelDataRules`)
+- **Geriye Dönük Koruma**: Yeni kurallar `channelDataRules` bayrağıyla ayrıştırılır (yeni plan/projelerde `true`, arşiv projelerde `false`). Çekirdek karakter (`src/characters/**`), `1.0x` ses hızı, `-15.0 LUFS / -1.5 dBTP` mastering ve regresyon çıktıları değişmez.
+- **Kelime Bütçesi & Tempo**: Projedeki 19 Zuhal ses kaydından ölçülen ortalama konuşma hızı **`2.105 kelime/sn`** (`1500 kelime / 712.51 sn`); ölçüm yoksa güvenli varsayılan **`2.0 kelime/sn`** (`22–30 sn ≈ 44–60 kelime`). Sahne süresi önerilen `3–6 sn`, sert alt sınır `1.5 sn`; kart metni `≤ 6 kelime` ve seslendirmeyi birebir tekrar etmez.
+- **Anlatım Zaman Kapıları**: Hook `0–3 sn` (ilk 4 kelimede belirti/davranış + ilk 3 sn'de anlamlı görsel olay); kritik klinik bilgi ("ne zaman veteriner?") en geç `min(18 sn, süre × %60)`; yorum çağrısı en geç `22 sn`; son `2–3 sn` seri bağlantısı + tek cümle abone hatırlatması. Uzun sebep listeleri tek videoya sıkıştırılmaz; 2. bölüm özeti üretilir.
+- **Güvenli Alan & Bilgilendirme Konumu**: Alt `%20` (`y > 1536`) ve sağ aksiyon sütunu (`x > 950`, `SHORTS_SAFE_AREA.youtubeActionColumnX = 936`) boş bırakılır. Yeni projelerde altyazı varsayılanı tüm sahnelerde tutarlı `y = 1300` (klinik sahne dâhil zıplama yok) ve genel bilgilendirme notu `disclaimerPosition: 'top'` üst rozettedir.
+- **Shorts Metadata & Türkçe Guard**: 5 başlık (`≤ 60 krk`, `"!"` merak/uyarı + arama S&C başlığı, `"bunu/bu belirtiyi"` yasak, `≤ 1` hashtag), son 3 gün konu çakışma uyarısı, sabit yorumda tek somut A/B veya evet/hayır sorusu, kaynak doğrulanmamış sayısal/klinik ifadelerde otomatik `NEEDS_VERIFICATION` listesi ve Türkçe imla/terim uyarısı.
+- **Zaman Sınırlı Öncelik & Uyarı Katmanı**: Kategori ağırlıkları (`catBehavior: 1.25`, `humanAnimalBond: 1.2`, `nutrition: 1.15`, `dogBehavior: 0.85`, kapsam dışı: `child_videos`, `animal_sound_compilation`) `isRealTrendData: false` ve `expiresAt: 2027-01-16` ile sınırlandırılır. QC raporundaki `channelDataChecks` **yalnızca uyarı katmanıdır**; `readyForRender` kapısını ve 15 temel kontrolü değiştirmez.
 
 ---
 
@@ -112,13 +120,80 @@
 
 ## 8. Kalıcı Üretim & Seslendirme Metni Kuralları (Kullanıcı Onaylı)
 
-1. **Seslendirme Metni Kalite Kontrol Kuralı (Zorunlu)**:
-   - Her yeni seslendirme metni yazıldıktan hemen sonra cümle cümle ve kelime kelime mutlaka kontrol edilir.
-   - Anlamsız kelimeler, çeviri kokan kalıplar, devrik/yapay cümleler, tekrarlar veya kulağa doğal gelmeyen ifadeler tespit edilirse metin **yayınlanmadan önce düzeltilir**; kullanıcıya yalnızca arındırılmış, akıcı ve doğal Türkçe **son hali** sunulur.
+1. **Seslendirme Metni Kalite Kontrol Kuralı, Türkçe İmla & "Önce / Sonra" Onay Kapısı (Zorunlu)**:
+   - **Türkçe Yazım ve İmla Kurallarına Tam Uyum**: Video için seslendirme metni hazırlanırken TDK Türkçe yazım ve imla kurallarına eksiksiz uyulur (`ya da`, `her şey`, `bir şey`, `hiçbir`, `birçok`, `birkaç`, `yalnız`, `yanlış`, `gözyaşı`, `de/da`/`ki`/`mi` yazımı, noktalama ve büyük/küçük harf uyumu).
+   - **Anlamlı ve Akıcı Cümle Yapısı**: Anlamsız, kopuk, özne-yüklem uyumsuz, tekrar eden veya çeviri kokan cümle yapısı **asla** oluşturulmaz.
+   - **Konu Verildiğinde Otomatik Uygulama**: Yeni bir video konusu verildiğinde sahne planı ve metadata ile birlikte seslendirme metni de mutlaka bu Türkçe yazım, imla ve anlamlı cümle kurallarına göre yazılır.
+   - Her yeni seslendirme metni ElevenLabs'a gönderilmeden önce mutlaka **"Önce / Sonra" kontrol tablosuyla** (`src/script/scriptGate.ts`) sunulur; her cümle **okunabilirlik, dil bilgisi, anlam ve bilimsel doğruluk** açısından tek tek denetlenir.
+   - Anlamsız kelime, kopuk cümle, yazım/imla hatası, tekrar veya çeviri kokan ifade tespit edilirse **ses üretimi durdurulur** (`Ses Üret` pasif kalır) ve kullanıcıdan onay istenir.
+   - Son metin ancak **kullanıcı `approveScript()` ile onayladıktan sonra** **`ses üretime hazır`** olarak işaretlenir.
 2. **Aktif Video Standardı**:
    - Tüm yeni video üretimleri **Video 3 (`dogDisease` — V3.6 Canvas 2D)** standardına göre yapılır (`1080×1920`, `30 FPS`, dokunulmamış **`1.0x`** orijinal ElevenLabs ses hızı, `-15.0 LUFS / -1.5 dBTP` iki geçişli mastering).
 3. **YouTube Shorts Metadata Kuralı (Zorunlu)**:
    - Her video teslimatının sonunda kopyala-yapıştır hazır **YouTube Başlık (ve alternatifler), Açıklama ve Hashtag'ler** mutlaka yazılır.
 4. **Varsayılan Altyazı & Panel Standardı (Kullanıcı Onaylı)**:
    - Yeni üretilen tüm videolarda kutusuz, kalın siyah/koyu (`#14181F`) konturlu beyaz (`#FFFFFF`) altyazı ve konuşulan aktif kelimede altın sarısı (`#FACC15`) karaoke vurgusu (`subtitleAppearance: 'outlined'`, `subtitleOutlineWidth: 18`, `subtitleAnim: 'karaoke'`) varsayılan olarak uygulanır; Stüdyodaki *Video Yazı Formatı* bölümünden kontur kalınlığı (`10–26 px`) ve `Vet Not Kapsül` (`capsule`) görünümü isteğe bağlı değiştirilebilir.
+
+
+---
+
+## EK-A: v3.7-deneysel (İsteğe Bağlı Katman)
+
+> **Not**: Resmi standart **`v3.6` (Klasik)** olarak kalır. `v3.7-deneysel` katmanı tamamen isteğe bağlıdır; **Klasik** seçiliyken hiçbir deneysel kural çalışmaz, hiçbir uyarı görünmez ve önizleme/dışa aktarma çıktısı v3.6 ile birebir aynı kalır.
+
+### A.1 Geri Dönüş & Veri İzolasyonu Mekanizması
+- **Anlık Yedek (`v3.6-yedek`)**: Değişiklik öncesi proje çekirdeği `snapshots/v3.6-yedek` altında saklanır.
+- **Üst Çubuk Anahtarı (`Şablon: Klasik | Deneysel`)**: Varsayılan **`Klasik`**'tir. Seçim proje/video bazlı `experimental_settings` içinde saklanır.
+- **Deneysel Kopya**: Deneysel moda geçilip düzenleme yapıldığında orijinal Klasik sahneler silinmez veya üzerine yazılmaz; değişiklikler ayrı bir **`Deneysel kopya`** üzerinde tutulur.
+- **Eski Düzene Dön**: Onay penceresiyle Deneysel modu kapatır ve videoyu orijinal Klasik sahnelerine döndürür; oluşturulan **Deneysel kopyayı silmez** (isteyen tekrar açabilir).
+- **Deneysel Kopyayı Sil**: Yalnızca seçili videonun `Deneysel kopya` verisini siler; Klasik veriye dokunmaz.
+- **Dosya Adı Sonekleri**: Dışa aktarılan MP4/HTML/PNG dosya adlarına Klasik modda **`_v36`**, Deneysel modda **`_v37x`** soneki eklenir.
+
+### A.2 Deneysel Kurallar (Yalnızca Uyarı · Dışa Aktarmayı Engellemez)
+Zaman Çizelgesi altında **`v3.7 kontrol`** panelinde her kural için `✓` / `⚠` durumu ve ihlal saniyesi gösterilir; kullanıcı her kuralı tek tek açıp kapatabilir:
+1. **Süre**: Hedef `19–21 sn`; `25 sn`'yi aşarsa uyarı verir.
+2. **Sahne Ritmi**: Ekranda her `≤ 2,5 sn`'de görsel değişim (zoom, kesim, karakter pozu); aynı görsel `> 2,5 sn` statik kalırsa uyarır.
+3. **Bir Sahne = Bir Fikir**: Kart/bilgi paneli başına en fazla `3 kelime` etiket ve `1080` genişlikte en az `48 px` yazı boyutu.
+4. **Kanca (`0–2,5 sn`)**: Tek satır başlık `≥ 110 px`; üst etiket ve tekrar eden ikinci kart yok; en güçlü bilgi ilk `2 sn` içinde verilir.
+5. **Kelime-Görsel Eşzamanı**: Anlatıdaki her anahtar kavrama (belirtiler, bitki/ürün adları) ayrı ikon/kesim; hepsi tek karta doldurulmaz.
+6. **Yerleşim**: Altyazı kare yüksekliğinin `%60–65` hizasında; alt `%20` Shorts arayüzü için boş güvenli alan; ana karakter kare yüksekliğinin `≥ %30`'u kadar.
+7. **CTA & Loop**: Tek sahne ve `≤ 3 sn`; soru + seri vaadi aynı kartta ve ses tarafından okunur; abone kartı ya `≥ 2,5 sn` ya da `0` (hiç); son kare ilk kareyle aynı (`loop` seçeneği).
+8. **Doğruluk Alanı**: Her videoda **"tür/ürün adı"** (ör. `Lilium / Hemerocallis` ayrımı) ve **"kaynak"** alanı zorunlu uyarı olarak kontrol edilir ve **`Bilimsel Kaynaklar`** sekmesine bağlanır; zaman/süre iddiaları kaynaksızsa uyarılır.
+
+---
+
+## EK-B: Tür Bazlı Paylaşım Çağrısı & Düzenlenebilir Seslendirme Taslağı Kuralı
+
+- **Evcil Hayvan Türüne Göre Kapanış Çağrısı (Zorunlu)**: Her yeni seslendirme metninin kapanış bölümünde videodaki evcil hayvanın türüne uygun kısa bir paylaşım çağrısı yer alır:
+  - **Kedi videoları**: *"Kedisi olan birine gönder!"*
+  - **Köpek videoları**: *"Köpeği olan birine gönder!"*
+  - **Diğer türler**: *"[Tür] olan birine gönder!"*
+- **Düzenlenebilir & Kaydedilebilir Seslendirme Metni**: Stüdyodaki **`Ses ve Görüntü`** sekmesi altındaki **Seslendirme Kalite Kapısı** alanında metin her zaman yeniden düzenlenebilir ve **`Son Değişikliği Kaydet`** düğmesiyle proje bazlı taslak olarak saklanabilir. Metin her değiştiğinde onay sıfırlanır.
+- **Onay Öncesi Koruma**: Kullanıcı açıkça onay vermeden önceki sürümler, mevcut `cues` zaman çizelgeleri, arşiv projeleri, ses dosyaları ve dışa aktarılmış MP4 çıktıları **kesinlikle değiştirilmez**.
+
+---
+
+## EK-C: Hızlı Test Formatı (25–35 sn) & Değer Odaklı Tek Etkileşim Hedefi
+
+> **Not**: Mevcut **`35–48 sn`** formatı korunur. Bu ek bölüm, paralel test edilecek **`25–35 sn`** daha hızlı video akışını ve yeni kapanış etkileşim kuralını tanımlar.
+
+### C.1 Hızlı Test Formatı Zaman Çizelgesi (25–35 sn)
+| Zaman | İçerik |
+| :--- | :--- |
+| **0–2 sn** | Merak uyandıran soru ve güçlü animasyon |
+| **2–5 sn** | Beklenmedik bilgi veya merak boşluğu |
+| **5–15 sn** | Bilimsel açıklama |
+| **15–25 sn** | Görsel örnek ve davranışın anlamı |
+| **25–32 sn** | Sorunun net cevabı |
+| **32–35 sn** | Etkileşim veya abone çağrısı |
+
+### C.2 Değer Odaklı Abone Çağrısı & Tek Etkileşim Hedefi Kuralı
+- Sürekli aynı *"Beğenmeyi ve abone olmayı unutmayın"* kalıbı **kullanılmaz**; izleyiciye takip/abone olması için somut bir neden verilir.
+- **Her videoda yalnızca BİR temel etkileşim hedefi** kullanılır (Takip/Abone **veya** Yorum **veya** Paylaşım).
+- **Onaylı Örnek Çağrılar**:
+  - *"Kedinizin size anlatmaya çalıştığı şeyleri öğrenmek için Vet Not'u takip edin."*
+  - *"Dostunuzun sağlığı için bilmeniz gerekenleri Vet Not'ta keşfedin."*
+  - *"Sizin kediniz de bunu yapıyor mu? Yorumlara yazın."*
+  - *"Bunu kedisi olan bir arkadaşınıza gönderin."*
+
 

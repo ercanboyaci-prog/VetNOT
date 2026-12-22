@@ -271,6 +271,88 @@ export function evaluateTopicIntelligence(input: TopicEvaluationInput): TopicEva
 }
 
 // ---------------------------------------------------------------------------
+// Channel Data Priority Weights (v3.6.4 — Editable, Time-Bounded Hypothesis)
+// ---------------------------------------------------------------------------
+
+export interface ChannelDataPriorityRule {
+  category: VetNotCategoryId;
+  weight: number;
+  noteTr: string;
+}
+
+export interface ChannelDataPriorityConfig {
+  enabled: boolean;
+  isRealTrendData: false;
+  sampleBasisTr: string;
+  expiresAt: string; // YYYY-MM-DD
+  weights: Partial<Record<VetNotCategoryId, number>>;
+  notesTr: Partial<Record<VetNotCategoryId, string>>;
+  outOfScopeCategories: readonly string[];
+}
+
+export const DEFAULT_CHANNEL_DATA_PRIORITY_CONFIG: ChannelDataPriorityConfig = {
+  enabled: true,
+  isRealTrendData: false,
+  sampleBasisTr:
+    'Kanal verisi ağırlıkları Stüdyo verisine dayalı küçük örneklem hipotezidir; genel YouTube trendi veya kesin başarı garantisi değildir.',
+  expiresAt: '2027-01-16',
+  weights: {
+    catBehavior: 1.25,
+    humanAnimalBond: 1.2,
+    nutrition: 1.15,
+    dogBehavior: 0.85,
+  },
+  notesTr: {
+    catBehavior: 'Kedi davranışları önceliklendirildi (yüksek ilk 3 sn tepkisi hipotezi).',
+    humanAnimalBond: 'Kedi-sahip / insan-hayvan bağı konuları önceliklendirildi.',
+    nutrition: 'Beslenme / yasaklı gıdalar yüksek paylaşım potansiyeliyle önceliklendirildi.',
+    dogBehavior: 'Köpek davranışları mevcut küçük örneklem nedeniyle geçici olarak hafif düşürüldü.',
+  },
+  outOfScopeCategories: ['child_videos', 'animal_sound_compilation'],
+};
+
+export function evaluateChannelPriority(
+  category: VetNotCategoryId,
+  config: ChannelDataPriorityConfig = DEFAULT_CHANNEL_DATA_PRIORITY_CONFIG,
+  nowDate: Date = new Date()
+): {
+  activeWeight: number;
+  baseWeight: number;
+  expired: boolean;
+  warningTr: string | null;
+  noteTr: string | null;
+} {
+  if (!config.enabled) {
+    return {
+      activeWeight: 1.0,
+      baseWeight: 1.0,
+      expired: false,
+      warningTr: null,
+      noteTr: 'Kanal verisi ağırlıkları manuel olarak devre dışı bırakıldı (nötr 1.0x).',
+    };
+  }
+  const expMs = Date.parse(`${config.expiresAt}T23:59:59Z`);
+  const expired = Number.isFinite(expMs) && nowDate.getTime() > expMs;
+  const rawWeight = config.weights[category] ?? 1.0;
+  if (expired) {
+    return {
+      activeWeight: 1.0,
+      baseWeight: rawWeight,
+      expired: true,
+      warningTr: `Kanal verisi öncelik varsayımı ${config.expiresAt} tarihinde sona erdi; ağırlık otomatik olarak nötr (1.0x) değere çekildi. Yeni Analytics CSV içe aktararak güncelleyin.`,
+      noteTr: config.notesTr[category] ?? null,
+    };
+  }
+  return {
+    activeWeight: rawWeight,
+    baseWeight: rawWeight,
+    expired: false,
+    warningTr: null,
+    noteTr: config.notesTr[category] ?? null,
+  };
+}
+
+// ---------------------------------------------------------------------------
 // Audience Language Engine (§5)
 // ---------------------------------------------------------------------------
 
@@ -409,12 +491,20 @@ export interface ScientificClaimRecord {
   noteTr: string;
 }
 
+export interface TerminologyIssue {
+  matched: string;
+  suggestionTr: string;
+  severity: 'warn' | 'info';
+}
+
 export interface ScientificGuardResult {
   safeToPublish: boolean;
   allClaimsVerified: boolean;
   verifiedCount: number;
   needsVerificationCount: number;
   unverifiedCount: number;
+  autoClaimsToVerify?: string[];
+  terminologyIssues?: TerminologyIssue[];
   checks: Array<{
     id: string;
     labelTr: string;
@@ -438,6 +528,212 @@ const CLICKBAIT_MISLEADING: RegExp[] = [
   /asla\s+inanamayacaksınız/gi,
 ];
 
+const TURKISH_TERMINOLOGY_RULES: Array<[RegExp, string, 'warn' | 'info']> = [
+  [/\bgöz\s+yaşı\b/gi, '"gözyaşı" bitişik yazılmalıdır (örn. "gözyaşı kanalı tıkanıklığı").', 'warn'],
+  [/gözyaşı\s+kanalı\s+tıkanması/gi, '"gözyaşı kanalı tıkanıklığı" tıbbi olarak daha doğaldır.', 'info'],
+  [/(?<![\p{L}\p{N}_])yada(?![\p{L}\p{N}_])/giu, '"ya da" ayrı yazılmalıdır.', 'warn'],
+  [/(?<![\p{L}\p{N}_])birşey(?![\p{L}\p{N}_])/giu, '"bir şey" ayrı yazılmalıdır.', 'warn'],
+  [/(?<![\p{L}\p{N}_])herşey(?![\p{L}\p{N}_])/giu, '"her şey" ayrı yazılmalıdır.', 'warn'],
+  [/(?<![\p{L}\p{N}_])herkez(?![\p{L}\p{N}_])/giu, '"herkes" doğru yazımına düzeltilmelidir.', 'warn'],
+  [/(?<![\p{L}\p{N}_])pekçok(?![\p{L}\p{N}_])/giu, '"pek çok" ayrı yazılmalıdır.', 'warn'],
+  [/\bvet\s+not\b/g, 'Marka adı "Vet Not" baş harfleri büyük yazılmalıdır.', 'info'],
+  [/\s{2,}/g, 'Metinde çift boşluk bulunuyor.', 'info'],
+  [/\b(muayene\s+etmek\s+gerekir|teşhis\s+koyar)\b/gi, '"veteriner hekime danışın / muayene gerekir" ifadesi daha uygundur.', 'info'],
+];
+
+export function checkTurkishTerminologyAndSpelling(text: string): TerminologyIssue[] {
+  const out: TerminologyIssue[] = [];
+  for (const [rx, suggestionTr, severity] of TURKISH_TERMINOLOGY_RULES) {
+    const m = text.match(rx);
+    if (m) {
+      out.push({ matched: m[0], suggestionTr, severity });
+    }
+  }
+  return out;
+}
+
+const UNSOURCED_CLAIM_PATTERNS: Array<{ rx: RegExp; categoryTr: string }> = [
+  { rx: /\b\d+(?:[.,]\d+)?\s*(?:saat|gün|dakika|ay|hafta|saniye|sn)\b/gi, categoryTr: 'Süre eşiği' },
+  { rx: /\b\d+(?:[.,]\d+)?\s*(?:mg|ml|damla|cc|%|ölçek|kaşık|kat)\b/gi, categoryTr: 'Doz / sayısal oran' },
+  { rx: /\b(?:steril\s+serum|serum\s+fizyolojik|suni\s+gözyaşı|antibiyotik|kortizon|ağrı\s+kesici|süt\s+tozu|insan\s+göz\s+damlası)\b/gi, categoryTr: 'Klinik ürün / etken adı' },
+  { rx: /\b(?:türlerin|kedilerin|köpeklerin)\s+%\s*\d+|\b%\s*\d+\b/gi, categoryTr: 'Sayısal klinik iddia' },
+];
+
+export function detectUnsourcedClaimsInText(
+  scriptText: string,
+  claims: ScientificClaimRecord[]
+): string[] {
+  const verifiedBlob = claims
+    .filter((c) => c.status === 'VERIFIED_PROJECT_SOURCE')
+    .map((c) => c.claimTr.toLocaleLowerCase('tr-TR'))
+    .join(' ');
+  const existingNeeds = new Set(
+    claims
+      .filter((c) => c.status !== 'VERIFIED_PROJECT_SOURCE')
+      .map((c) => c.claimTr)
+  );
+  const flagged: string[] = [];
+  const sentences = scriptText
+    .split(/[.!?…]+/)
+    .map((s) => s.trim())
+    .filter(Boolean);
+
+  for (const sent of sentences) {
+    for (const pat of UNSOURCED_CLAIM_PATTERNS) {
+      const m = sent.match(pat.rx);
+      if (m) {
+        const tokenLower = m[0].toLocaleLowerCase('tr-TR');
+        if (!verifiedBlob.includes(tokenLower)) {
+          const item = `[NEEDS_VERIFICATION · ${pat.categoryTr}] "${m[0]}" — Kaynak doğrulaması olmadan sayı/ürün kesinleştirilmez (${sent})`;
+          if (!flagged.includes(item)) flagged.push(item);
+        }
+      }
+    }
+  }
+  for (const c of existingNeeds) {
+    const item = `[NEEDS_VERIFICATION] ${c}`;
+    if (!flagged.some((f) => f.includes(c))) flagged.push(item);
+  }
+  return flagged;
+}
+
+export interface SentenceAuditRow {
+  index: number;
+  beforeText: string;
+  afterText: string;
+  readabilityOk: boolean;
+  grammarOk: boolean;
+  meaningOk: boolean;
+  scientificOk: boolean;
+  issuesTr: string[];
+  hasBlockingIssue: boolean;
+}
+
+export interface PreTtsScriptAuditResult {
+  rows: SentenceAuditRow[];
+  hasBlockingIssues: boolean;
+  userApproved: boolean;
+  ttsReady: boolean;
+  statusCode: 'BLOCKED_FIX_REQUIRED' | 'NEEDS_USER_APPROVAL' | 'READY_FOR_TTS';
+  statusLabelTr: string;
+}
+
+const TRANSLATIONESE_PATTERNS: Array<[RegExp, string]> = [
+  [/sadece bu değil/gi, 'Çeviri kalıbı ("sadece bu değil"); günlük Türkçe bağlaç kullanın.'],
+  [/bunu yapmak yerine/gi, 'Çeviri kalıbı olabilir; doğrudan eylemi söyleyin.'],
+  [/daha fazla bilgi için/gi, 'Genel kalıp ifade; somut eyleme bağlayın.'],
+  [/bir başka deyişle/gi, 'Shorts için gereksiz dolgu; doğrudan ifade edin.'],
+  [/bilmeniz gereken her şey/gi, 'Tıklama tuzağı/çeviri kalıbı; somut bilgi verin.'],
+  [/günün sonunda/gi, 'Çeviri kalıbı ("at the end of the day"); "sonuçta" veya doğrudan yargı kullanın.'],
+];
+
+/**
+ * ElevenLabs öncesi zorunlu "Önce / Sonra" cümle kontrol tablosu ve ses üretimi durma kapısı.
+ * Her cümleyi okunabilirlik, dil bilgisi, anlam ve bilimsel doğruluk açısından denetler;
+ * bloklayıcı sorun varsa veya kullanıcı onayı yoksa `ttsReady: false` kalır.
+ */
+export function auditTurkishScriptBeforeTts(params: {
+  draftScriptText: string;
+  finalScriptText?: string;
+  claims?: ScientificClaimRecord[];
+  userApproved?: boolean;
+}): PreTtsScriptAuditResult {
+  const splitSentences = (txt: string): string[] =>
+    (txt.match(/[^.!?…]+[.!?…]?/g) ?? [])
+      .map((s) => s.trim())
+      .filter(Boolean);
+
+  const beforeList = splitSentences(params.draftScriptText);
+  const afterList = splitSentences(params.finalScriptText ?? params.draftScriptText);
+  const count = Math.max(beforeList.length, afterList.length);
+  const rows: SentenceAuditRow[] = [];
+
+  for (let i = 0; i < count; i++) {
+    const beforeText = beforeList[i] ?? '';
+    const afterText = afterList[i] ?? beforeText;
+    const issuesTr: string[] = [];
+
+    const words = afterText.split(/\s+/).filter(Boolean);
+    const endsWithPunct = /[.!?…]$/.test(afterText);
+    const startsUpper = /^[A-ZÇĞİÖŞÜ]/.test(afterText);
+    const hasDoubleSpace = /\s{2,}/.test(afterText);
+    const readabilityOk = words.length >= 2 && words.length <= 18 && !hasDoubleSpace;
+    if (words.length < 2) {
+      issuesTr.push('Kopuk/eksik cümle (2 kelimeden kısa).');
+    } else if (words.length > 18) {
+      issuesTr.push(`Uzun cümle (${words.length} kelime); ElevenLabs nefesi için bölün.`);
+    }
+    if (hasDoubleSpace) {
+      issuesTr.push('Çift boşluk var.');
+    }
+
+    const termIssues = checkTurkishTerminologyAndSpelling(afterText);
+    const grammarOk = endsWithPunct && startsUpper && termIssues.filter((t) => t.severity === 'warn').length === 0;
+    if (!endsWithPunct) issuesTr.push('Cümle sonu noktalama işareti eksik.');
+    if (!startsUpper) issuesTr.push('Cümle büyük harfle başlamalı.');
+    for (const ti of termIssues) {
+      issuesTr.push(ti.suggestionTr);
+    }
+
+    const langIssues = analyzeAudienceLanguage(afterText).issues;
+    const transMatch = TRANSLATIONESE_PATTERNS.find(([rx]) => rx.test(afterText));
+    const hasCliché = langIssues.some((l) => l.type === 'ai_cliche');
+    const hasAnthro = langIssues.some((l) => l.type === 'anthropomorphism');
+    const meaningOk = !transMatch && !hasCliché && !hasAnthro;
+    if (transMatch) issuesTr.push(transMatch[1]);
+    for (const li of langIssues) {
+      if (li.type === 'ai_cliche' || li.type === 'anthropomorphism') {
+        issuesTr.push(li.suggestionTr);
+      }
+    }
+
+    const hasOvercertainty = langIssues.some((l) => l.type === 'overcertainty');
+    const dangerousMatch = DANGEROUS_HOME_REMEDIES.find((rx) => rx.test(afterText));
+    const scientificOk = !hasOvercertainty && !dangerousMatch;
+    if (hasOvercertainty) issuesTr.push('Abartılı kesinlik ifadesi olasılık diline çevrilmeli.');
+    if (dangerousMatch) issuesTr.push('Tehlikeli evde uygulama ifadesi tespit edildi!');
+
+    const hasBlockingIssue = !readabilityOk || !grammarOk || !meaningOk || !scientificOk;
+    rows.push({
+      index: i + 1,
+      beforeText,
+      afterText,
+      readabilityOk,
+      grammarOk,
+      meaningOk,
+      scientificOk,
+      issuesTr,
+      hasBlockingIssue,
+    });
+  }
+
+  const hasBlockingIssues = rows.length === 0 || rows.some((r) => r.hasBlockingIssue);
+  const userApproved = Boolean(params.userApproved);
+  const ttsReady = !hasBlockingIssues && userApproved;
+
+  const statusCode: PreTtsScriptAuditResult['statusCode'] = hasBlockingIssues
+    ? 'BLOCKED_FIX_REQUIRED'
+    : userApproved
+      ? 'READY_FOR_TTS'
+      : 'NEEDS_USER_APPROVAL';
+
+  const statusLabelTr =
+    statusCode === 'BLOCKED_FIX_REQUIRED'
+      ? 'SES ÜRETİMİ DURDURULDU — Sorunlu cümleler düzeltilip kullanıcı onayı alınmalı'
+      : statusCode === 'READY_FOR_TTS'
+        ? 'SES ÜRETİME HAZIR (Kullanıcı Onaylı)'
+        : 'KULLANICI ONAYI BEKLENİYOR (Ses Üretime Hazır Değil)';
+
+  return {
+    rows,
+    hasBlockingIssues,
+    userApproved,
+    ttsReady,
+    statusCode,
+    statusLabelTr,
+  };
+}
+
 export function runScientificContentGuard(params: {
   scriptText: string;
   titleText: string;
@@ -448,6 +744,8 @@ export function runScientificContentGuard(params: {
 }): ScientificGuardResult {
   const lower = params.scriptText.toLocaleLowerCase('tr-TR');
   const lang = analyzeAudienceLanguage(params.scriptText);
+  const terminologyIssues = checkTurkishTerminologyAndSpelling(`${params.titleText} ${params.scriptText}`);
+  const autoClaimsToVerify = detectUnsourcedClaimsInText(params.scriptText, params.claims);
   const verifiedCount = params.claims.filter((c) => c.status === 'VERIFIED_PROJECT_SOURCE').length;
   const needsVerificationCount = params.claims.filter((c) => c.status === 'NEEDS_VERIFICATION').length;
   const unverifiedCount = params.claims.filter((c) => c.status === 'UNVERIFIED').length;
@@ -531,6 +829,8 @@ export function runScientificContentGuard(params: {
     verifiedCount,
     needsVerificationCount,
     unverifiedCount,
+    autoClaimsToVerify,
+    terminologyIssues,
     checks,
   };
 }
@@ -561,6 +861,8 @@ export interface YouTubeAnalyticsRecord {
   dataSource: 'youtube_csv_export' | 'youtube_json_export' | 'youtube_api';
   /** Measurement window in days since publish (used to prevent apples-to-oranges comparison). */
   windowDays?: number | null;
+  /** Optional v3.6.4 series grouping ID. */
+  seriesId?: string | null;
 }
 
 export const ANALYTICS_CSV_HEADERS = [
@@ -583,6 +885,15 @@ export const ANALYTICS_CSV_HEADERS = [
   'subscribersGained',
   'measuredAt',
   'dataSource',
+] as const;
+
+export const ANALYTICS_OPTIONAL_V364_HEADERS = [
+  'engaged_views',
+  'stayed_to_watch_pct',
+  'shares',
+  'comments',
+  'subs_gained',
+  'series_id',
 ] as const;
 
 function numOrNull(v: string | undefined): number | null {
@@ -638,36 +949,45 @@ export function importYouTubeAnalyticsData(raw: string): {
       for (const item of arr) {
         if (!item || typeof item !== 'object') continue;
         const r = item as Record<string, unknown>;
-        if (!r.videoId || typeof r.videoId !== 'string') continue;
-        const pubMs = Date.parse(String(r.publishDate ?? ''));
-        const measMs = Date.parse(String(r.measuredAt ?? ''));
+        const rawId = r.videoId ?? r.video_id;
+        if (!rawId || typeof rawId !== 'string') continue;
+        const pubMs = Date.parse(String(r.publishDate ?? r.publish_date ?? ''));
+        const measMs = Date.parse(String(r.measuredAt ?? r.measured_at ?? ''));
         const windowDays =
           Number.isFinite(pubMs) && Number.isFinite(measMs)
             ? Math.max(0, Math.round((measMs - pubMs) / 86400000))
             : null;
+        const rawEngaged = r.engagedViews ?? r.engaged_views;
+        const rawStayed = r.stayedToWatchPct ?? r.stayed_to_watch_pct;
+        const rawSwiped = r.swipedAwayPct ?? r.swiped_away_pct;
+        const rawAvgDur = r.avgViewDurationSec ?? r.avg_view_duration_sec;
+        const rawAvgPct = r.avgPercentageViewed ?? r.avg_percentage_viewed;
+        const rawSubs = r.subscribersGained ?? r.subs_gained ?? r.subscribers_gained;
+        const rawSeries = r.seriesId ?? r.series_id;
         records.push({
-          videoId: String(r.videoId),
-          publishDate: String(r.publishDate ?? ''),
+          videoId: String(rawId),
+          publishDate: String(r.publishDate ?? r.publish_date ?? ''),
           topic: String(r.topic ?? ''),
           category: String(r.category ?? ''),
-          hookType: String(r.hookType ?? ''),
-          durationSec: Number(r.durationSec ?? 0),
+          hookType: String(r.hookType ?? r.hook_type ?? ''),
+          durationSec: Number(r.durationSec ?? r.duration_sec ?? 0),
           views: Number(r.views ?? 0),
-          engagedViews: r.engagedViews != null ? Number(r.engagedViews) : null,
-          stayedToWatchPct: r.stayedToWatchPct != null ? Number(r.stayedToWatchPct) : null,
-          swipedAwayPct: r.swipedAwayPct != null ? Number(r.swipedAwayPct) : null,
-          avgViewDurationSec: r.avgViewDurationSec != null ? Number(r.avgViewDurationSec) : null,
-          avgPercentageViewed: r.avgPercentageViewed != null ? Number(r.avgPercentageViewed) : null,
+          engagedViews: rawEngaged != null ? Number(rawEngaged) : null,
+          stayedToWatchPct: rawStayed != null ? Number(rawStayed) : null,
+          swipedAwayPct: rawSwiped != null ? Number(rawSwiped) : null,
+          avgViewDurationSec: rawAvgDur != null ? Number(rawAvgDur) : null,
+          avgPercentageViewed: rawAvgPct != null ? Number(rawAvgPct) : null,
           audienceRetentionCurve: Array.isArray(r.audienceRetentionCurve)
             ? r.audienceRetentionCurve.map(Number).filter(Number.isFinite)
             : null,
           likes: Number(r.likes ?? 0),
           comments: Number(r.comments ?? 0),
           shares: Number(r.shares ?? 0),
-          subscribersGained: Number(r.subscribersGained ?? 0),
-          measuredAt: String(r.measuredAt ?? ''),
+          subscribersGained: Number(rawSubs ?? 0),
+          measuredAt: String(r.measuredAt ?? r.measured_at ?? ''),
           dataSource: 'youtube_json_export',
           windowDays,
+          seriesId: rawSeries != null && String(rawSeries).trim() !== '' ? String(rawSeries).trim() : null,
         });
       }
       if (records.length === 0) {
@@ -689,53 +1009,66 @@ export function importYouTubeAnalyticsData(raw: string): {
     };
   }
   const headers = parseCsvLine(lines[0]).map((h) => h.trim());
-  const idx = (name: string) => headers.indexOf(name);
-  if (idx('videoId') === -1) {
+  const idxAny = (...names: string[]) => {
+    for (const n of names) {
+      const found = headers.indexOf(n);
+      if (found !== -1) return found;
+    }
+    return -1;
+  };
+  const colVal = (cols: string[], ...names: string[]): string | undefined => {
+    const i = idxAny(...names);
+    return i === -1 ? undefined : cols[i];
+  };
+
+  if (idxAny('videoId', 'video_id') === -1) {
     return { records: [], warnings, error: 'CSV içinde zorunlu "videoId" sütunu bulunamadı.' };
   }
 
   const records: YouTubeAnalyticsRecord[] = [];
   for (let i = 1; i < lines.length; i++) {
     const cols = parseCsvLine(lines[i]);
-    const videoId = (cols[idx('videoId')] ?? '').trim();
+    const videoId = (colVal(cols, 'videoId', 'video_id') ?? '').trim();
     if (!videoId) continue;
-    const pub = (cols[idx('publishDate')] ?? '').trim();
-    const meas = (cols[idx('measuredAt')] ?? '').trim();
+    const pub = (colVal(cols, 'publishDate', 'publish_date') ?? '').trim();
+    const meas = (colVal(cols, 'measuredAt', 'measured_at') ?? '').trim();
     const pubMs = Date.parse(pub);
     const measMs = Date.parse(meas);
     const windowDays =
       Number.isFinite(pubMs) && Number.isFinite(measMs)
         ? Math.max(0, Math.round((measMs - pubMs) / 86400000))
         : null;
-    const curveRaw = (cols[idx('audienceRetentionCurve')] ?? '').trim();
+    const curveRaw = (colVal(cols, 'audienceRetentionCurve', 'audience_retention_curve') ?? '').trim();
     const curve = curveRaw
       ? curveRaw
           .split('|')
           .map(Number)
           .filter(Number.isFinite)
       : null;
+    const rawSeries = (colVal(cols, 'seriesId', 'series_id') ?? '').trim();
 
     records.push({
       videoId,
       publishDate: pub,
-      topic: (cols[idx('topic')] ?? '').trim(),
-      category: (cols[idx('category')] ?? '').trim(),
-      hookType: (cols[idx('hookType')] ?? '').trim(),
-      durationSec: numOrNull(cols[idx('durationSec')]) ?? 0,
-      views: numOrNull(cols[idx('views')]) ?? 0,
-      engagedViews: numOrNull(cols[idx('engagedViews')]),
-      stayedToWatchPct: numOrNull(cols[idx('stayedToWatchPct')]),
-      swipedAwayPct: numOrNull(cols[idx('swipedAwayPct')]),
-      avgViewDurationSec: numOrNull(cols[idx('avgViewDurationSec')]),
-      avgPercentageViewed: numOrNull(cols[idx('avgPercentageViewed')]),
+      topic: (colVal(cols, 'topic') ?? '').trim(),
+      category: (colVal(cols, 'category') ?? '').trim(),
+      hookType: (colVal(cols, 'hookType', 'hook_type') ?? '').trim(),
+      durationSec: numOrNull(colVal(cols, 'durationSec', 'duration_sec')) ?? 0,
+      views: numOrNull(colVal(cols, 'views')) ?? 0,
+      engagedViews: numOrNull(colVal(cols, 'engagedViews', 'engaged_views')),
+      stayedToWatchPct: numOrNull(colVal(cols, 'stayedToWatchPct', 'stayed_to_watch_pct')),
+      swipedAwayPct: numOrNull(colVal(cols, 'swipedAwayPct', 'swiped_away_pct')),
+      avgViewDurationSec: numOrNull(colVal(cols, 'avgViewDurationSec', 'avg_view_duration_sec')),
+      avgPercentageViewed: numOrNull(colVal(cols, 'avgPercentageViewed', 'avg_percentage_viewed')),
       audienceRetentionCurve: curve && curve.length > 0 ? curve : null,
-      likes: numOrNull(cols[idx('likes')]) ?? 0,
-      comments: numOrNull(cols[idx('comments')]) ?? 0,
-      shares: numOrNull(cols[idx('shares')]) ?? 0,
-      subscribersGained: numOrNull(cols[idx('subscribersGained')]) ?? 0,
+      likes: numOrNull(colVal(cols, 'likes')) ?? 0,
+      comments: numOrNull(colVal(cols, 'comments')) ?? 0,
+      shares: numOrNull(colVal(cols, 'shares')) ?? 0,
+      subscribersGained: numOrNull(colVal(cols, 'subscribersGained', 'subs_gained', 'subscribers_gained')) ?? 0,
       measuredAt: meas,
       dataSource: 'youtube_csv_export',
       windowDays,
+      seriesId: rawSeries || null,
     });
   }
 

@@ -2,11 +2,13 @@ import { drawBrandIcon } from './brandIcons';
 import { VET_NOT_PALETTE as P } from './brandPalette';
 import { applyCameraTransform, evaluateCamera, renderEntryTransition } from './cameraEngine';
 import {
+  drawBookshelfAsset,
   drawCabinetAsset,
   drawClinicCabinetAsset,
   drawDoorwayAsset,
   drawExamLampAsset,
   drawExamTableAsset,
+  drawFloorLampAsset,
   drawMirrorAsset,
   drawPatientMonitorAsset,
   drawPlantAsset,
@@ -14,9 +16,10 @@ import {
   drawSinkAndFaucetAsset,
   drawSofaAsset,
   drawTowelRackAsset,
+  drawWallClockAsset,
   drawWallFrameAsset,
-  drawWindowAsset,
 } from './environmentAssets';
+import { applyTurkishTextCase, resolveFontStack, resolveScaledFontWeight } from './fontCatalog';
 import {
   chooseHumanArmForWorldTarget,
   computeCatAnchors,
@@ -40,17 +43,11 @@ import { getClosingTemplate } from './storyEngine';
 import type { BathroomSceneId, TextStyleSettings } from './types';
 import {
   renderSoftDirectionalLight,
-  renderWindowLight,
 } from './visualStyleEngine';
 
 const W = 1080;
 const H = 1920;
-
-const FONT_STACKS: Record<TextStyleSettings['fontPreset'], string> = {
-  sans: '"Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif',
-  rounded: 'ui-rounded, "Trebuchet MS", "Avenir Next", "Segoe UI", Verdana, sans-serif',
-  serif: 'Georgia, Cambria, "Times New Roman", Times, serif',
-};
+let activeBathroomStyle: TextStyleSettings | undefined;
 
 const LOWER_TR = new Set(['ve', 'veya', 'ile', 'mı?', 'mi?', 'mu?', 'mü?', 'mı', 'mi', 'için', 'ya', 'da', 'de']);
 
@@ -70,18 +67,7 @@ function easeInOut(t: number) {
 }
 
 function fmtLabel(txt: string, style: TextStyleSettings): string {
-  if (style.textCase === 'upper') return txt.toLocaleUpperCase('tr-TR');
-  return txt
-    .toLocaleLowerCase('tr-TR')
-    .split(/(\s+|·|\/|–)/)
-    .map((part, idx) => {
-      if (!part || /^(\s+|·|\/|–)$/.test(part)) return part;
-      if (idx > 0 && LOWER_TR.has(part)) return part;
-      const ch = Array.from(part);
-      ch[0] = ch[0].toLocaleUpperCase('tr-TR');
-      return ch.join('');
-    })
-    .join('');
+  return applyTurkishTextCase(txt, style.textCase);
 }
 
 function rr(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number) {
@@ -208,11 +194,12 @@ function drawFit(
 ) {
   ctx.save();
   let sz = Math.round(baseSize * scale);
-  ctx.font = `${weight} ${sz}px ${fontStack}`;
+  const resolvedW = resolveScaledFontWeight(weight, activeBathroomStyle);
+  ctx.font = `${resolvedW} ${sz}px ${fontStack}`;
   const tw = ctx.measureText(text).width;
   if (tw > maxW) {
     sz = Math.max(16, Math.floor(sz * (maxW / tw)));
-    ctx.font = `${weight} ${sz}px ${fontStack}`;
+    ctx.font = `${resolvedW} ${sz}px ${fontStack}`;
   }
   ctx.fillStyle = color;
   ctx.textAlign = 'center';
@@ -229,15 +216,16 @@ function drawTopBanner(
   style: TextStyleSettings,
   pulse = 0
 ) {
-  const font = FONT_STACKS[style.fontPreset] ?? FONT_STACKS.rounded;
+  const font = resolveFontStack(style.fontPreset);
+  const bannerWeight = resolveScaledFontWeight(900, style);
   const disp = fmtLabel(rawLabel, style).replace(/\s*·\s*/g, ' – ');
   ctx.save();
   let sz = Math.round(35 * (style.textScale || 1));
-  ctx.font = `900 ${sz}px ${font}`;
+  ctx.font = `${bannerWeight} ${sz}px ${font}`;
   const tw = ctx.measureText(disp).width;
   if (tw > 800) {
     sz = Math.max(22, Math.floor(sz * (800 / tw)));
-    ctx.font = `900 ${sz}px ${font}`;
+    ctx.font = `${bannerWeight} ${sz}px ${font}`;
   }
   const w = Math.min(890, ctx.measureText(disp).width + 82);
   const h = Math.max(82, sz + 44);
@@ -399,7 +387,7 @@ function drawOwner(
   mood: 'curious' | 'happy' | 'worried',
   t: number,
   flipX = false,
-  fontStack = FONT_STACKS.rounded
+  fontStack = resolveFontStack('rounded')
 ) {
   ctx.save();
   ctx.translate(x, y);
@@ -470,7 +458,7 @@ function drawOwner(
     ctx.strokeStyle = P.white;
     ctx.stroke();
     ctx.fillStyle = P.white;
-    ctx.font = `900 34px ${fontStack}`;
+    ctx.font = `${resolveScaledFontWeight(900, activeBathroomStyle)} 34px ${fontStack}`;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillText('?', 0, 2);
@@ -967,7 +955,7 @@ function drawCompactChip(
   ctx.arc(-w / 2 + 36, 0, 22, 0, Math.PI * 2);
   ctx.fill();
   ctx.fillStyle = P.gold;
-  ctx.font = `900 22px ${font}`;
+  ctx.font = `${resolveScaledFontWeight(900, activeBathroomStyle)} 22px ${font}`;
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   ctx.fillText(badgeText, -w / 2 + 36, 2);
@@ -1279,7 +1267,8 @@ export function renderBathroomScene(
   style: TextStyleSettings,
   totalDuration = 47.568938
 ): void {
-  const font = FONT_STACKS[style.fontPreset] ?? FONT_STACKS.rounded;
+  activeBathroomStyle = style;
+  const font = resolveFontStack(style.fontPreset);
   const scTxt = style.textScale || 1;
   const pulse = evaluateRetentionPulse(t);
 
@@ -1304,7 +1293,7 @@ export function renderBathroomScene(
       ctx.save();
       applyCameraTransform(ctx, cam, 0.48);
       drawRoomBackdropAsset(ctx, W, H, 'wood', { withRug: true, panX: cam.parallaxOffsetX });
-      renderWindowLight(ctx, -40, 120, 340, 1340, 290, 0.11, 'gold');
+      drawWallClockAsset(ctx, 244, 305, 48);
       drawWallFrameAsset(ctx, 138, 415, 212, 255, P.mint, 'paw');
       drawPlantAsset(ctx, 118, 1205, 1.06);
       ctx.restore();
@@ -1497,14 +1486,10 @@ export function renderBathroomScene(
       ctx.save();
       applyCameraTransform(ctx, cam, 0.48);
       drawRoomBackdropAsset(ctx, W, H, 'wood', { withRug: true, panX: cam.parallaxOffsetX });
-      drawWindowAsset(ctx, 84, 330, 260, 345, {
-        arched: true,
-        withCurtains: true,
-        castBeam: true,
-        beamBottomY: 1320,
-      });
+      drawWallClockAsset(ctx, 225, 535, 52);
       drawWallFrameAsset(ctx, 418, 560, 165, 190, P.gold, 'hills');
       drawSofaAsset(ctx, 86, 1148, 495, 225);
+      drawFloorLampAsset(ctx, 108, 1148, 0.94);
       ctx.restore();
 
       // Layer 2: Territory trail + architectural closed WC door + patrolling cat + scent graphic
@@ -1617,7 +1602,6 @@ export function renderBathroomScene(
       ctx.save();
       applyCameraTransform(ctx, cam, 0.48);
       drawRoomBackdropAsset(ctx, W, H, 'wood', { withRug: false, panX: cam.parallaxOffsetX });
-      renderWindowLight(ctx, 180, 120, 260, 1340, 240, 0.09, 'gold');
       drawWallFrameAsset(ctx, 98, 420, 178, 224, P.sky, 'leaf');
       drawWallFrameAsset(ctx, 355, 420, 178, 224, P.mint, 'paw');
       drawCabinetAsset(ctx, 130, 1148, 225, 170);
@@ -1714,12 +1698,8 @@ export function renderBathroomScene(
       ctx.save();
       applyCameraTransform(ctx, cam, 0.48);
       drawRoomBackdropAsset(ctx, W, H, 'wood', { withRug: true, panX: cam.parallaxOffsetX });
-      drawWindowAsset(ctx, 112, 345, 224, 305, {
-        arched: true,
-        withCurtains: true,
-        castBeam: true,
-        beamBottomY: 1360,
-      });
+      drawBookshelfAsset(ctx, 88, 1148, 185, 325);
+      drawWallClockAsset(ctx, 182, 650, 50);
       drawWallFrameAsset(ctx, 752, 430, 174, 206, P.gold, 'paw');
       renderSoftDirectionalLight(ctx, 545, 980, 440, 'rgba(251, 191, 36, 0.28)', 'rgba(167, 243, 208, 0.18)');
       ctx.restore();
@@ -2054,12 +2034,8 @@ export function renderBathroomScene(
       ctx.save();
       applyCameraTransform(ctx, cam, 0.48);
       drawRoomBackdropAsset(ctx, W, H, 'wood', { withRug: true, panX: cam.parallaxOffsetX });
-      drawWindowAsset(ctx, 120, 315, 232, 312, {
-        arched: true,
-        withCurtains: true,
-        castBeam: true,
-        beamBottomY: 1350,
-      });
+      drawBookshelfAsset(ctx, 88, 1148, 185, 325);
+      drawWallFrameAsset(ctx, 108, 600, 160, 135, P.mint, 'paw');
       drawWallFrameAsset(ctx, 755, 388, 175, 215, P.gold, 'leaf');
 
       ctx.fillStyle = 'rgba(167, 243, 208, 0.46)';
@@ -2261,7 +2237,7 @@ export function renderBathroomScene(
         ctx.save();
         ctx.globalAlpha = loopW;
         drawRoomBackdropAsset(ctx, W, H, 'wood', { withRug: true, panX: -12 });
-        renderWindowLight(ctx, -40, 120, 340, 1340, 290, 0.11, 'gold');
+        drawWallClockAsset(ctx, 244, 305, 48);
         drawWallFrameAsset(ctx, 138, 415, 212, 255, P.mint, 'paw');
         drawPlantAsset(ctx, 118, 1185, 1.04);
         drawDoorCloseHookMidground(ctx, 0.0, t, font, scTxt, lerp(vetGroundY + 12, 1242, loopW));

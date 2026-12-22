@@ -1,0 +1,27 @@
+VET NOT V3.6.4 — TASLAK SESLENDİRME METNİ (YENİDEN DÜZENLENMİŞ ÖNCE / SONRA)
+Konu: Kedinize Soğan ve Sarımsak Neden Verilmez? Sebebi Ciddi!
+Video ID: catOnionGarlic (Taslak)
+Kategori: vetEmergencies / nutrition (clinicalWarning)
+TTS Durumu: SES ÜRETİME HAZIR (Kullanıcı Onaylı · ElevenLabs MP3 yüklemesi bekleniyor)
+Tahmini Süre: ~25–28.5 sn (57 kelime · 2.0 kelime/sn ile 28.5 sn · Zuhal ort. 2.105 k/sn ile 27.1 sn · 1.0x hız)
+
+--- ÖNCE / SONRA KONTROL TABLOSU (ELEVENLABS ÖNCESİ ZORUNLU) ---
+1) Önce:  Kedinize soğan ve sarımsak sakın vermeyin!
+   Sonra: Kedinize sakın soğan ve sarımsak vermeyin!
+2) Önce:  Çiğ, pişmiş veya toz hâli fark etmez; kırmızı kan hücrelerine zarar verip kansızlık yapabilir.
+   Sonra: Çiğ ya da pişmiş olması fark etmez; kedinizin kan hücrelerine zarar verip kansızlığa yol açabilir.
+3) Önce:  Kediniz yediyse beklemeyin; halsizlik, solgun diş eti veya koyu idrarda hemen acil veterinere başvurun.
+   Sonra: Kediniz az da olsa yediyse beklemeyin; hemen acil bir veteriner kliniğine gidin.
+4) Önce:  Ev yemeklerini paylaşmayın; kedinize yalnızca kendi mamasını verin.
+   Sonra: Ev yemeklerini paylaşmayın; ona yalnızca kedi maması verin.
+5) Önce:  Kediniz mutfakta yemeğinize yaklaşıyor mu? Yorumda yazın.
+   Sonra: Kediniz sofradan yemek istiyor mu? Yorumlarda yazın.
+6) Önce:  Zehirli Gıdalar ikinci bölüm yarın; devamı için abone olun.
+   Sonra: Zararlı gıdaların ikinci bölümü yarın; kaçırmamak için abone olun.
+
+--- SON METİN (SES ÜRETİME HAZIR · KULLANICI ONAYLI · 57 KELİME) ---
+Kedinize sakın soğan ve sarımsak vermeyin! Çiğ ya da pişmiş olması fark etmez; kedinizin kan hücrelerine zarar verip kansızlığa yol açabilir. Kediniz az da olsa yediyse beklemeyin; hemen acil bir veteriner kliniğine gidin. Ev yemeklerini paylaşmayın; ona yalnızca kedi maması verin. Kediniz sofradan yemek istiyor mu? Yorumlarda yazın. Zararlı gıdaların ikinci bölümü yarın; kaçırmamak için abone olun.
+
+--- DOĞRULANACAK İDDİALAR (NEEDS_VERIFICATION) ---
+- [NEEDS_VERIFICATION] Soğan ve sarımsağın (Allium türleri) çiğ ya da pişmiş formda kedilerde kan hücrelerine zarar vererek hemolitik anemiye yol açabileceği (ASPCA Poison Control / Merck Veterinary Manual kaynağı bağlanmalı).
+- [NEEDS_VERIFICATION] Yutma şüphesinde belirtileri beklemeden acil veteriner müdahalesi gerekliliği (klinik toksikoloji kaynağı bağlanmalı).

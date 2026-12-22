@@ -1,0 +1,384 @@
+{
+  "generatedAt": "2026-12-22T13:55:57.564Z",
+  "milestone": "M2",
+  "previousMilestones": {
+    "m0ReportsCount": 13,
+    "m1ReportsCount": 15
+  },
+  "approvedCatCharacterId": "VETNOT_CAT_01",
+  "existingCharacterIds": [
+    "VETNOT_CAT_01",
+    "VETNOT_DOG_01",
+    "VETNOT_VET_FEMALE_01",
+    "VETNOT_OWNER_FEMALE_01",
+    "VETNOT_OWNER_MALE_01"
+  ],
+  "existingRegistryDeclaredViews": {
+    "VETNOT_CAT_01": [
+      "front",
+      "frontThreeQuarter",
+      "sideLeft",
+      "sideRight",
+      "rearThreeQuarter",
+      "back"
+    ],
+    "VETNOT_DOG_01": [
+      "front",
+      "frontThreeQuarter",
+      "sideLeft",
+      "sideRight",
+      "rearThreeQuarter",
+      "back"
+    ],
+    "VETNOT_VET_FEMALE_01": [
+      "front",
+      "frontThreeQuarter",
+      "sideLeft",
+      "sideRight",
+      "rearThreeQuarter",
+      "back"
+    ],
+    "VETNOT_OWNER_FEMALE_01": [
+      "front",
+      "frontThreeQuarter",
+      "sideLeft",
+      "sideRight",
+      "rearThreeQuarter",
+      "back"
+    ],
+    "VETNOT_OWNER_MALE_01": [
+      "front",
+      "frontThreeQuarter",
+      "sideLeft",
+      "sideRight",
+      "rearThreeQuarter",
+      "back"
+    ]
+  },
+  "runtimeFlagsBeforeM2": {
+    "useV361CharactersDefault": false,
+    "timingModeDefault": "v36_legacy",
+    "characterDirectionMode": "not_yet_implemented"
+  },
+  "sourceSnapshots": [
+    {
+      "path": "src/characters/registry/characterRegistry.ts",
+      "sizeBytes": 17480,
+      "sha256": "f92aa8c742f1ab7c80712fb44e2893cc341aee5f3543b3ba8624c02ac433f6bc"
+    },
+    {
+      "path": "src/characters/renderers/catRenderer.ts",
+      "sizeBytes": 28912,
+      "sha256": "7bc903ff87d2afe4aba19158520e71acef9257f2863eec22a4b2178732a196b6"
+    },
+    {
+      "path": "src/characters/animations/actingEngine.ts",
+      "sizeBytes": 17041,
+      "sha256": "af7166a200d652e0ec75538e8356435dabf9bebe6ef3bae81027a73b4fb39df9"
+    },
+    {
+      "path": "src/characters/spriteRig/catFacialRig.ts",
+      "sizeBytes": 16447,
+      "sha256": "8d74b5a687d29a228ea86f40176de05b32dfdeb9e137af8c4e44ae7691bbf910"
+    },
+    {
+      "path": "src/characters/spriteRig/hybridCharacterRenderer.ts",
+      "sizeBytes": 35840,
+      "sha256": "e2c4c00d7a685f40c41d4212a106b7a1562e79a3a49b4a934d12a1b49e729488"
+    },
+    {
+      "path": "src/characters/spriteRig/skeletalRigEngine.ts",
+      "sizeBytes": 10986,
+      "sha256": "0f8ecd40282bef299853defa020d609123cfa02ef7775d46706672f9ca0444ec"
+    },
+    {
+      "path": "src/characters/spriteRig/locomotionEngine.ts",
+      "sizeBytes": 9565,
+      "sha256": "3793df8dc373fc0c11f792fc76a95243e184c4b7730a25a5c33116e5f2a24745"
+    },
+    {
+      "path": "src/characters/spriteRig/poseTransitionEngine.ts",
+      "sizeBytes": 2871,
+      "sha256": "99e9ab5fa2e0c4d7e995fe5e58602e8d424245c5b96b6798534d4e83230b6253"
+    },
+    {
+      "path": "src/engine/types.ts",
+      "sizeBytes": 15821,
+      "sha256": "b53b65930e7fc9d8fd9b316f733c9df41d299fe3119b768104d383f5a37b20e3"
+    },
+    {
+      "path": "src/engine/motionEngine.ts",
+      "sizeBytes": 69999,
+      "sha256": "96250847883968be306a2f9f35c02452afe182bea43d2017eb4dd79d258a51d9"
+    },
+    {
+      "path": "src/engine/canvasRenderer.ts",
+      "sizeBytes": 102716,
+      "sha256": "6d04710b0705a44d4a50acc209079a20966bc7775d92a2af5a12957acce269bf"
+    },
+    {
+      "path": "src/engine/mp4Exporter.ts",
+      "sizeBytes": 8288,
+      "sha256": "f1a1d0f165cd36e8cb6d8a50cf117fb2a50282980bc7ec8e6b72366e95e03372"
+    },
+    {
+      "path": "src/engine/catTurnsBackRenderer.ts",
+      "sizeBytes": 31872,
+      "sha256": "3e757e1cb4716f8c575f1479604ac4c2b7b2ab79c6cad722b3ecd6a841589c71"
+    },
+    {
+      "path": "src/engine/catFlehmenResponseRenderer.ts",
+      "sizeBytes": 38307,
+      "sha256": "1765a015a054b50d8f0d4fe6462f0a27ae9b86ad4b05d41164c66c379a157bf8"
+    },
+    {
+      "path": "src/experimental/v37ExperimentalTypes.ts",
+      "sizeBytes": 2695,
+      "sha256": "fcbba06c6dc46e3ac57c8503d5ff82985f8065259edc3424992f870644f11783"
+    },
+    {
+      "path": "src/experimental/v37ExperimentalStore.ts",
+      "sizeBytes": 6894,
+      "sha256": "d77e3c2bd0f240637ce3360525b419a2c40d411a6bccd732465c27647c3670c2"
+    },
+    {
+      "path": "src/experimental/v37Experimental.test.ts",
+      "sizeBytes": 10812,
+      "sha256": "55674b1bf6cafd4ad1e2bcafcb4875634abfda068c201a7186e906dc6bc75e6d"
+    },
+    {
+      "path": "src/App.tsx",
+      "sizeBytes": 97671,
+      "sha256": "8d37bc64f7ce8dc2f7d75913c23b77983e9a8478b064aa185064264761213549"
+    },
+    {
+      "path": "package.json",
+      "sizeBytes": 1104,
+      "sha256": "2061abc06c87783be30d51819b9d1f7f026a403af059d01d3b9386a6129de1f3"
+    }
+  ],
+  "approvedAssetHashes": [
+    {
+      "path": "assets/character-references/cat-01.png",
+      "sizeBytes": 2129583,
+      "sha256": "38bdc11d3d94918bedab94ad7d31289720971813b5b8a1e9cc2b17c3ba3f9f55"
+    },
+    {
+      "path": "assets/character-references/dog-01.png",
+      "sizeBytes": 2249452,
+      "sha256": "c04222da3032140b94a92e3c0e2652b1ae402d281d1ef67b9b36046df5244f8c"
+    },
+    {
+      "path": "assets/character-references/pet-owners-01.png",
+      "sizeBytes": 1607886,
+      "sha256": "57795c62336a06a9e468fc1000a56e70953f1360fa658e0b63042551fb762d49"
+    },
+    {
+      "path": "assets/character-references/veterinarian-female-01.png",
+      "sizeBytes": 1981422,
+      "sha256": "6256a00172fe652b71c33f1c074f9bbbd63ab3cb8764f6eee935ad631021278b"
+    },
+    {
+      "path": "public/assets/aistudio/Sevimli_Tekir_Kedi_Karakter_Referans_-1_38bdc11d.png",
+      "sizeBytes": 2129583,
+      "sha256": "38bdc11d3d94918bedab94ad7d31289720971813b5b8a1e9cc2b17c3ba3f9f55"
+    },
+    {
+      "path": "public/assets/aistudio/Karakter_Referans_Sayfas___Sevimli_K_pek-2_c04222da.png",
+      "sizeBytes": 2249452,
+      "sha256": "c04222da3032140b94a92e3c0e2652b1ae402d281d1ef67b9b36046df5244f8c"
+    },
+    {
+      "path": "public/assets/aistudio/Ne_eli_Evcil_Hayvan_Sahipleri-2_57795c62.png",
+      "sizeBytes": 1607886,
+      "sha256": "57795c62336a06a9e468fc1000a56e70953f1360fa658e0b63042551fb762d49"
+    },
+    {
+      "path": "public/assets/aistudio/Veteriner_Karakter_Referans_Sayfas_-1_6256a001.png",
+      "sizeBytes": 1981422,
+      "sha256": "6256a00172fe652b71c33f1c074f9bbbd63ab3cb8764f6eee935ad631021278b"
+    },
+    {
+      "path": "public/v363-cat-rig.json",
+      "sizeBytes": 85819,
+      "sha256": "06d3b415b8d17860c9dd28b0e6883cb169b80b1a0a367d29f752939f9e5d1a3c"
+    },
+    {
+      "path": "public/v363-cat-sprite-atlas.png",
+      "sizeBytes": 1020627,
+      "sha256": "06e6a1e3f66af2d293f13a4002008166a0b50b764d6ebf610b0366f07b4e0ebf"
+    },
+    {
+      "path": "public/v363-owner-rig.json",
+      "sizeBytes": 105312,
+      "sha256": "4640e75d0e02bfd2d92811c20b5849d73d55c2a46b85323c3a6e0580eb8bdaa1"
+    },
+    {
+      "path": "public/v363-owner-sprite-atlas.png",
+      "sizeBytes": 1825006,
+      "sha256": "37889d53469acde7f4bfef98c564af3756b7bcc2734ca9bc35528a6fb1f488e8"
+    }
+  ],
+  "m0AuditSnapshots": [
+    {
+      "path": "output/v37-m0-audit/ARCHITECTURE_MAP.md",
+      "sizeBytes": 9422,
+      "sha256": "9a6ce86e3d6f4a1ddc0f2ab86e2d37f5276456380c7947d56fa0ebc86be39f36"
+    },
+    {
+      "path": "output/v37-m0-audit/BASELINE_INVENTORY.json",
+      "sizeBytes": 42653,
+      "sha256": "85357d9d0f0e027bc20dbb8cb54d79c513073141dfde9b0dd9a98ead14fb2f47"
+    },
+    {
+      "path": "output/v37-m0-audit/BASELINE_TEST_RESULTS.json",
+      "sizeBytes": 2601,
+      "sha256": "c0ed6752550814e0ebc558d82b0c60f7cf2a69bd5e319cd936386249c3da9b67"
+    },
+    {
+      "path": "output/v37-m0-audit/CAMERA_CAPABILITY_MATRIX.json",
+      "sizeBytes": 4578,
+      "sha256": "31163e0102a22972d9a4ed0c001e110020302e04419f2096166a502d4bb67648"
+    },
+    {
+      "path": "output/v37-m0-audit/CHARACTER_CAPABILITY_MATRIX.json",
+      "sizeBytes": 5777,
+      "sha256": "71eb9100ec95f969467486e97e432360d8f775866168f5202306637fb9dc4dbe"
+    },
+    {
+      "path": "output/v37-m0-audit/EXPERIMENTAL_INTEGRATION_AUDIT.md",
+      "sizeBytes": 2255,
+      "sha256": "830df9ab68148447cd1559b812492be1bd0e70593c6598ce4be3cd65d01444e7"
+    },
+    {
+      "path": "output/v37-m0-audit/FAST_FORMAT_INTEGRATION_AUDIT.md",
+      "sizeBytes": 2405,
+      "sha256": "087dd5662f5237cf668af75455145145fef3fa721d4f5f41828e83292137dddc"
+    },
+    {
+      "path": "output/v37-m0-audit/M0_ACCEPTANCE_REPORT.json",
+      "sizeBytes": 3280,
+      "sha256": "3fc05a08c55bdda2f9b8e3477da77344629e68b82a732a043945bee66e9c4ac9"
+    },
+    {
+      "path": "output/v37-m0-audit/RENDER_PIPELINE_AUDIT.md",
+      "sizeBytes": 3400,
+      "sha256": "e500c9d36f3e2da9949814ccc6c1cd85165858d9bd66dc48130a98ec02ccfe0e"
+    },
+    {
+      "path": "output/v37-m0-audit/SCIENTIFIC_ACCURACY_AUDIT.md",
+      "sizeBytes": 4231,
+      "sha256": "63eee22a016ed4688e7d4de3543747d3913d538191e99c2a584254756c74386f"
+    },
+    {
+      "path": "output/v37-m0-audit/SOURCE_CODE_AUDIT.md",
+      "sizeBytes": 11370,
+      "sha256": "2b3733656273e284426fce2ba90a94cd40683748153e4a9988d2a19bdfb58358"
+    },
+    {
+      "path": "output/v37-m0-audit/TIMELINE_SYNC_AUDIT.md",
+      "sizeBytes": 4576,
+      "sha256": "d68c97761ba180442011c888ce2221ed1e62070f7843e3193a6f5c23da118074"
+    },
+    {
+      "path": "output/v37-m0-audit/V37_IMPLEMENTATION_PLAN.md",
+      "sizeBytes": 4065,
+      "sha256": "5e4b3b60d0cab629706ab37edef6fe70a91cbd348bbe78c9b3b18444e43ba0b4"
+    }
+  ],
+  "m1ReportSnapshots": [
+    {
+      "path": "output/v37-m1-timeline/BUILD_LOG.txt",
+      "sizeBytes": 11559,
+      "sha256": "4d5904c71d7e82e97ea2a0077ed8dae6dff5a641efef1f57904afd6e0875702e"
+    },
+    {
+      "path": "output/v37-m1-timeline/EXPERIMENTAL_CUE_INTEGRATION.md",
+      "sizeBytes": 1456,
+      "sha256": "3b5a1f93ff3ee5fd0904cb8de546729cf820c60b0fbc642b8800f53f60a99c49"
+    },
+    {
+      "path": "output/v37-m1-timeline/FAST_FORMAT_TIMING_TESTS.json",
+      "sizeBytes": 5238,
+      "sha256": "d53bef6eed2c501986495444a2952a525e831a9f31aa7d4cef60bc6c4b59fc78"
+    },
+    {
+      "path": "output/v37-m1-timeline/FRAME_VALIDATION_REPORT.json",
+      "sizeBytes": 27230,
+      "sha256": "1a904b468633326ef696e15896771d31d07fb6270e3a7335cdbafd0d74b2bd0b"
+    },
+    {
+      "path": "output/v37-m1-timeline/HARDCODED_TIMING_AUDIT.json",
+      "sizeBytes": 16101,
+      "sha256": "24b94a9c6acf66cc5f2e129729f0095549a6e82a98dd50379e183190cd5df9a3"
+    },
+    {
+      "path": "output/v37-m1-timeline/LEGACY_COMPATIBILITY_REPORT.json",
+      "sizeBytes": 1410,
+      "sha256": "96d50449cd9c0fd38f304e7b226e212f109ab60e5c9a76fd8dbba36b291f3556"
+    },
+    {
+      "path": "output/v37-m1-timeline/M1_ACCEPTANCE_REPORT.json",
+      "sizeBytes": 2097,
+      "sha256": "db01bf1b595790a9348aa6d931e6987bf9edcb91ff09c0397d5e8c8984dd783d"
+    },
+    {
+      "path": "output/v37-m1-timeline/M1_BASELINE_MANIFEST.json",
+      "sizeBytes": 5893,
+      "sha256": "43094671735dab13e84b8fbe20db9a171b2367d800d6b7004382cf99f78bf01f"
+    },
+    {
+      "path": "output/v37-m1-timeline/M1_CHANGED_FILES.json",
+      "sizeBytes": 4232,
+      "sha256": "2bd5621d2b9d4d4c5441a0bf9ed0439f992dbd50aa56692bf631da7de0ef3e0e"
+    },
+    {
+      "path": "output/v37-m1-timeline/M1_ROLLBACK_PLAN.md",
+      "sizeBytes": 1481,
+      "sha256": "6d20fe9e43a413c3d24d7f6d7daa2d1281db3ab4557bc450b7aab7cd54d0453a"
+    },
+    {
+      "path": "output/v37-m1-timeline/M1_TEST_RESULTS.json",
+      "sizeBytes": 1594,
+      "sha256": "d066d9c3a18eea7f044816f40f7b47a4ac2b842f532d89a8ef7092544960edbc"
+    },
+    {
+      "path": "output/v37-m1-timeline/PILOT_TIMING_MIGRATION.json",
+      "sizeBytes": 3625,
+      "sha256": "7187fec013f681905aacfaf4bc30b4e05951377bb8134f4e17bd9bd55ef273c4"
+    },
+    {
+      "path": "output/v37-m1-timeline/RENDER_TIMING_CONSISTENCY.json",
+      "sizeBytes": 1655,
+      "sha256": "8ff48b4aa6a94470b19a19b9168776fd141a991dca7e37eb8a5aee2ebcd91790"
+    },
+    {
+      "path": "output/v37-m1-timeline/TIMELINE_IMPLEMENTATION_REPORT.md",
+      "sizeBytes": 3326,
+      "sha256": "5eb798a1d7cdbd11ce474d07e96f3e6c5712d571baaa3d9936b2d330e83804bc"
+    },
+    {
+      "path": "output/v37-m1-timeline/TIMING_CONTRACT.md",
+      "sizeBytes": 3678,
+      "sha256": "5c4d2c1b4d420d97eba9932e73a3494b63c4f81b4829ef3e1dbbf769974cd474"
+    }
+  ],
+  "plannedModifications": [
+    "src/characters/registry/characterRegistry.ts",
+    "src/characters/renderers/catRenderer.ts",
+    "src/engine/types.ts",
+    "src/engine/motionEngine.ts",
+    "src/engine/canvasRenderer.ts",
+    "src/engine/mp4Exporter.ts",
+    "src/engine/catTurnsBackRenderer.ts",
+    "src/engine/catFlehmenResponseRenderer.ts",
+    "src/experimental/v37Experimental.test.ts",
+    "src/App.tsx",
+    "package.json"
+  ],
+  "plannedAdditions": [
+    "src/characters/direction/characterDirectionContract.ts",
+    "src/engine/m2CharacterDirection.test.ts"
+  ],
+  "dependenciesWillNotChange": true
+}

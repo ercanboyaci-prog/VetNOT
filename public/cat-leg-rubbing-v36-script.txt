@@ -1,0 +1,43 @@
+VET NOT V3.6 — TASLAK SESLENDİRME METNİ (VIDEO 12 · VIDEO 3 FORMATI · KEDİ DAVRANIŞI)
+Konu: Kediniz Neden Ayaklarınıza Sürtünüyor? (Sandığınızdan Farklı!)
+Video ID: catLegRubbing
+Kategori: catBehavior (behaviorTruth)
+Durum: not_recorded_draft | Yayına Hazır: HAYIR (ElevenLabs ses dosyası bekleniyor)
+Tahmini Süre: ~36–39 sn (91 kelime — akıcı, merak uyandırıcı bilgilendirme temposu)
+
+--- TAM SESLENDİRME METNİ (ELEVENLABS'E KOPYALA) ---
+Kediniz ayaklarınıza sürtünürken sadece mama istediğini mi sanıyorsunuz? Aslında bunun arkasında sandığınızdan çok daha ilginç bir neden var. Kedilerin yanaklarında, çenesinde ve kuyruk dibinde özel koku bezleri bulunur. Bacaklarınıza sürtünerek size kendi kokusunu bırakır; yani sizi güvenli ve tanıdık olarak işaretler. Özellikle eve döndüğünüzde, dışarıdan getirdiğiniz yabancı kokuları kendi kokusuyla değiştirir. Kısacası bu hareket, kedinizin sizi ailesinin bir parçası olarak gördüğünü gösterir. Ancak kediniz temastan aniden kaçınıyor ya da dokunulmasına tepki veriyorsa, veteriner hekiminize danışın. Peki sizin kediniz en çok ne zaman ayaklarınıza sürtünüyor? Eve döndüğünüzde mi, yoksa mama saatinde mi?
+
+--- 7 SAHNELİ PLAN (VIDEO 3 STANDARDI · KALIN KONTURLU KARAOKE ALTYAZI) ---
+[0.0-4.2s] CLR1_HOOK: Kediniz ayaklarınıza sürtünürken sadece mama istediğini mi sanıyorsunuz?
+  Görsel: Ev girişinde sahibinin bacaklarına yanak sürten sarman/tekir kedi + sağ üstte merak kartı ("SADECE MAMA İÇİN Mİ?").
+[4.2-8.2s] CLR2_MYTH_BREAK: Aslında bunun arkasında sandığınızdan çok daha ilginç bir neden var.
+  Görsel: Mit vs Gerçek kartı ("✗ SADECE AÇLIK" vs "✓ KOKU İLETİŞİMİ") + baş eğen meraklı kedi.
+[8.2-13.2s] CLR3_SCENT_GLANDS: Kedilerin yanaklarında, çenesinde ve kuyruk dibinde özel koku bezleri bulunur.
+  Görsel: Bilimsel anatomi kartı — kedi silueti üzerinde yanak, çene ve kuyruk dibi koku bezlerinin altın/turkuaz işaretli diyagramı.
+[13.2-19.0s] CLR4_SAFE_MARKING: Bacaklarınıza sürtünerek size kendi kokusunu bırakır; yani sizi güvenli ve tanıdık olarak işaretler.
+  Görsel: Sahibinin ayak bileğine yanağını sürten kedi + parlayan feromon dalgaları ("GÜVENLİ & TANIDIK İŞARETİ").
+[19.0-24.2s] CLR5_DOOR_RETURN: Özellikle eve döndüğünüzde, dışarıdan getirdiğiniz yabancı kokuları kendi kokusuyla değiştirir.
+  Görsel: Ev kapısından yeni girmiş ayakkabı/pantolon paçası yanında yabancı koku baloncuklarının kedinin tanıdık kokusuna dönüşmesi.
+[24.2-29.2s] CLR6_FAMILY_BOND: Kısacası bu hareket, kedinizin sizi ailesinin bir parçası olarak gördüğünü gösterir.
+  Görsel: Yan yana huzurlu sahip ve kedi + "GRUP KOKUSU · AİLE BAĞI" sıcak özet kartı.
+[29.2-34.0s] CLR7_CLINICAL_NOTE: Ancak kediniz temastan aniden kaçınıyor ya da dokunulmasına tepki veriyorsa, veteriner hekiminize danışın.
+  Görsel: Vet Not Kliniği, veteriner hekim + dikkat kartı ("ANİ DAVRANIŞ DEĞİŞİMİ") + alt yasal uyarı bandı.
+[34.0-38.5s] CLR8_INTERACTIVE_CTA: Peki sizin kediniz en çok ne zaman ayaklarınıza sürtünüyor? Eve döndüğünüzde mi, yoksa mama saatinde mi?
+  Görsel: İki seçenekli interaktif yorum kartı ("1. EVE DÖNÜNCE" vs "2. MAMA SAATİNDE").
+
+--- BİLİMSEL KAYNAKÇA ---
+1. Feline Scent Marking & Allorubbing (Bunting) Behavior — Cornell Feline Health Center / AAFP
+   Kedilerin yanak (perioral), çene (submandibular), alın ve kuyruk dibi (supracaudal) koku bezleri aracılığıyla feromon bırakarak tanıdık sosyal grup kokusu (group scent) oluşturması.
+2. Bradshaw, J. (2016) — Sociality in cats: A comparative review (Journal of Veterinary Behavior)
+   Kedilerin eve dönen sahiplerinin bacaklarına sürtünerek yabancı kokuları kendi tanıdık feromonlarıyla harmanlaması ve bağ kurması.
+3. Feline Pain & Behavioral Change Guidelines — AAFP / ISFM
+   Dokunmaya ani hassasiyet veya sürtünme davranışında beklenmedik azalmanın ağrı ya da stres göstergesi olabileceği ve veteriner değerlendirmesi gerektirdiği bilgisi.
+
+--- YOUTUBE SHORTS METADATA (TASLAK) ---
+Önerilen Başlık: Kediniz Neden Ayaklarınıza Sürtünüyor? (Sandığınızdan Farklı!) 🐱
+Alternatif Başlıklar:
+  2. Kediniz Bunu Sadece Mama İçin Yapmıyor! Gerçek Sebebi 🐾
+  3. Eve Gelince Ayaklarınıza Sürtünmesinin Bilimsel Nedeni ✨
+Hashtagler: #VetNot #Kediler #KediDavranışları #KediBilgileri #KediBakımı #Veteriner #Shorts
+Sabit Yorum: Sizin kediniz en çok ne zaman ayaklarınıza sürtünüyor? Eve dönünce mi, mama saatinde mi? 👇🐱

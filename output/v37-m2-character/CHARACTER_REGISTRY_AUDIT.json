@@ -1,0 +1,114 @@
+{
+  "milestone": "M2",
+  "generatedAt": "2026-12-22T14:03:10.845Z",
+  "m0Corrections": [
+    {
+      "component": "src/characters/spriteRig/hybridCharacterRenderer.ts",
+      "finding": "Verified that drawHybridCatV363 DOES support front, rearThreeQuarter, and back via public/v363-cat-rig.json (cat_turn_front, cat_turn_rear34, cat_turn_back exist). It is drawHybridOwnerV363 (public/v363-owner-rig.json) that lacks rear views and returns NOT_READY."
+    }
+  ],
+  "characters": [
+    {
+      "id": "VETNOT_CAT_01",
+      "displayNameTr": "Tekir Kedi",
+      "supportedViews": [
+        "front",
+        "frontThreeQuarter",
+        "sideLeft",
+        "sideRight",
+        "rearThreeQuarter",
+        "back"
+      ],
+      "rearViewStatus": "SUPPORTED",
+      "runtimeViewCapabilities": {
+        "front": "SUPPORTED",
+        "frontThreeQuarter": "SUPPORTED",
+        "sideRight": "SUPPORTED",
+        "sideLeft": "SUPPORTED",
+        "rearThreeQuarter": "SUPPORTED",
+        "back": "SUPPORTED"
+      },
+      "runtimeCapabilityNotes": "VETNOT_CAT_01 drawVetNotCatV361 uses 5 canonical drawn views (front, frontThreeQuarterRight, rightSide, rearThreeQuarterRight, back) plus 3 horizontally mirrored variants (frontThreeQuarterLeft, leftSide, rearThreeQuarterLeft). catFacialRig supports threeQuarter & side only (UNSUPPORTED for rear). hybridCharacterRenderer atlas includes cat_turn_front/cat_turn_rear34/cat_turn_back sprites (NOT_VERIFIED in default live Studio). V3.6 legacy default stays unchanged."
+    },
+    {
+      "id": "VETNOT_DOG_01",
+      "displayNameTr": "Mavi-Gri Köpek",
+      "supportedViews": [
+        "front",
+        "frontThreeQuarter",
+        "sideLeft",
+        "sideRight"
+      ],
+      "rearViewStatus": "NOT_VERIFIED",
+      "runtimeViewCapabilities": {
+        "front": "PARTIALLY_SUPPORTED",
+        "frontThreeQuarter": "SUPPORTED",
+        "sideRight": "SUPPORTED",
+        "sideLeft": "SUPPORTED",
+        "rearThreeQuarter": "NOT_VERIFIED",
+        "back": "NOT_VERIFIED"
+      },
+      "runtimeCapabilityNotes": "M2 production directional integration targets VETNOT_CAT_01 only. VETNOT_DOG_01 rear views have not been verified in M2 and motionEngine blocks rear directional requests for non-pilot characters."
+    },
+    {
+      "id": "VETNOT_VET_FEMALE_01",
+      "displayNameTr": "Veteriner Hekim",
+      "supportedViews": [
+        "front",
+        "frontThreeQuarter",
+        "sideLeft",
+        "sideRight"
+      ],
+      "rearViewStatus": "UNSUPPORTED",
+      "runtimeViewCapabilities": {
+        "front": "SUPPORTED",
+        "frontThreeQuarter": "SUPPORTED",
+        "sideRight": "SUPPORTED",
+        "sideLeft": "SUPPORTED",
+        "rearThreeQuarter": "UNSUPPORTED",
+        "back": "UNSUPPORTED"
+      },
+      "runtimeCapabilityNotes": "M2 excludes veterinarian rear-view integration. Rear directional requests are explicitly rejected."
+    },
+    {
+      "id": "VETNOT_OWNER_FEMALE_01",
+      "displayNameTr": "Kadın Hayvan Sahibi",
+      "supportedViews": [
+        "front",
+        "frontThreeQuarter",
+        "sideLeft",
+        "sideRight"
+      ],
+      "rearViewStatus": "UNSUPPORTED",
+      "runtimeViewCapabilities": {
+        "front": "SUPPORTED",
+        "frontThreeQuarter": "SUPPORTED",
+        "sideRight": "SUPPORTED",
+        "sideLeft": "SUPPORTED",
+        "rearThreeQuarter": "UNSUPPORTED",
+        "back": "UNSUPPORTED"
+      },
+      "runtimeCapabilityNotes": "hybridCharacterRenderer and public/v363-owner-rig.json explicitly lack rearThreeQuarter and back assets (return NOT_READY). M2 preserves honest NOT_READY behavior."
+    },
+    {
+      "id": "VETNOT_OWNER_MALE_01",
+      "displayNameTr": "Erkek Hayvan Sahibi",
+      "supportedViews": [
+        "front",
+        "frontThreeQuarter",
+        "sideLeft",
+        "sideRight"
+      ],
+      "rearViewStatus": "UNSUPPORTED",
+      "runtimeViewCapabilities": {
+        "front": "SUPPORTED",
+        "frontThreeQuarter": "SUPPORTED",
+        "sideRight": "SUPPORTED",
+        "sideLeft": "SUPPORTED",
+        "rearThreeQuarter": "UNSUPPORTED",
+        "back": "UNSUPPORTED"
+      },
+      "runtimeCapabilityNotes": "M2 excludes male owner rear-view integration. Rear directional requests are explicitly rejected."
+    }
+  ]
+}

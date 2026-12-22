@@ -1,0 +1,121 @@
+{
+  "engineVersion": "3.7",
+  "videoId": "catNailTrim",
+  "title": "Kedinizin Tırnağını Böyle Kesmeyin! Doğru Yöntem 20 Saniyede",
+  "resolution": "1080x1920",
+  "fps": 30,
+  "durationSec": 20,
+  "totalFrames": 600,
+  "narrationFile": "vet_not_cat_nail_trim_20s_narration.mp3",
+  "blackFrameCount": 0,
+  "keyframes": [
+    {
+      "t": 0.05,
+      "sceneId": "CNT1_HOOK",
+      "meanLuma": 224.96,
+      "isBlack": false
+    },
+    {
+      "t": 0.35,
+      "sceneId": "CNT1_HOOK",
+      "meanLuma": 198.83,
+      "isBlack": false
+    },
+    {
+      "t": 2.2,
+      "sceneId": "CNT1_HOOK",
+      "meanLuma": 199.81,
+      "isBlack": false
+    },
+    {
+      "t": 3.8,
+      "sceneId": "CNT2_PAW_CLIPPER",
+      "meanLuma": 209.88,
+      "isBlack": false
+    },
+    {
+      "t": 6.8,
+      "sceneId": "CNT2_PAW_CLIPPER",
+      "meanLuma": 208.42,
+      "isBlack": false
+    },
+    {
+      "t": 9.5,
+      "sceneId": "CNT3_QUICK_ANATOMY",
+      "meanLuma": 208.44,
+      "isBlack": false
+    },
+    {
+      "t": 11.6,
+      "sceneId": "CNT3_QUICK_ANATOMY",
+      "meanLuma": 208.25,
+      "isBlack": false
+    },
+    {
+      "t": 13.4,
+      "sceneId": "CNT4_INTERACTIVE_CTA",
+      "meanLuma": 197.86,
+      "isBlack": false
+    },
+    {
+      "t": 14.3,
+      "sceneId": "CNT4_INTERACTIVE_CTA",
+      "meanLuma": 199.2,
+      "isBlack": false
+    },
+    {
+      "t": 16.5,
+      "sceneId": "CNT5_CLINICAL_SAFETY",
+      "meanLuma": 219.33,
+      "isBlack": false
+    },
+    {
+      "t": 19.3,
+      "sceneId": "CNT6_LOOP",
+      "meanLuma": 224.34,
+      "isBlack": false
+    },
+    {
+      "t": 19.97,
+      "sceneId": "CNT6_LOOP",
+      "meanLuma": 225.2,
+      "isBlack": false
+    }
+  ],
+  "mp4": {
+    "path": "public/vet-not-kedinizin-tirnagini-boyle-kesmeyin-dogru-yontem.mp4",
+    "totalFrames": 600,
+    "totalSec": 62.14,
+    "effectiveFps": 9.66,
+    "sizeBytes": 6605528,
+    "sizeMb": 6.3,
+    "videoDurationSec": 20,
+    "audioDurationSec": 20,
+    "avDeltaSec": 0,
+    "videoStream": {
+      "codecType": "video",
+      "codecName": "h264",
+      "width": 1080,
+      "height": 1920,
+      "durationSec": 20,
+      "nbFrames": 600,
+      "rFrameRate": "30/1"
+    },
+    "audioStream": {
+      "codecType": "audio",
+      "codecName": "aac",
+      "sampleRate": 48000,
+      "channels": 2,
+      "durationSec": 20,
+      "nbFrames": 939,
+      "rFrameRate": "0/0"
+    },
+    "loudness": {
+      "integratedLufs": -14,
+      "truePeakDbtp": -1.9,
+      "loudnessRangeLu": 3.7
+    },
+    "narrationLufs": -15.3,
+    "musicRmsDbfs": -48.09
+  }
+}

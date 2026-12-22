@@ -1,0 +1,104 @@
+{
+  "generatedAt": "2026-12-22T13:49:56.960Z",
+  "milestone": "M1",
+  "summary": {
+    "modifiedCount": 9,
+    "addedCount": 1,
+    "deletedCount": 0,
+    "dependenciesModified": false
+  },
+  "protectedAssetVerification": {
+    "m0AuditReportsCount": 13,
+    "m0AuditBaselineExpected": 13,
+    "m0AuditUnchanged": true,
+    "characterFilesCount": 26,
+    "audioAssetsCount": 32,
+    "imageAssetsCount": 10,
+    "snapshotsV36YedekUntouched": true,
+    "note": "v37Experimental.test.ts also verified byte-for-byte identity of src/characters, src/script, VET_NOT_FORMAT.md, VET_NOT_KURULUM_SKILL.md, and all non-allowlisted src/engine files against snapshots/v3.6-yedek."
+  },
+  "files": [
+    {
+      "path": "src/engine/types.ts",
+      "changeType": "modified",
+      "beforeSizeBytes": 15518,
+      "afterSizeBytes": 15821,
+      "beforeSha256": "abed40e29c827e8198a7f2ad3ef5ef3e04b6aafc338ecbc8be59fcfb2d50c322",
+      "afterSha256": "b53b65930e7fc9d8fd9b316f733c9df41d299fe3119b768104d383f5a37b20e3"
+    },
+    {
+      "path": "src/engine/masterTimelineEngine.ts",
+      "changeType": "modified",
+      "beforeSizeBytes": 25814,
+      "afterSizeBytes": 41263,
+      "beforeSha256": "4095675b0bd8586a651f23bd0d23e8b3254ae27899d7440c12c8986ff0470515",
+      "afterSha256": "56b7469a587e33fb3e3de171e6f8d6901fd334e5b162f4c5fd178af0da3039f7"
+    },
+    {
+      "path": "src/engine/canvasRenderer.ts",
+      "changeType": "modified",
+      "beforeSizeBytes": 101971,
+      "afterSizeBytes": 102716,
+      "beforeSha256": "ad9bc9d835b418c769676f6ebd3a467c284a7dc52331105b02bcf2485943a4ac",
+      "afterSha256": "6d04710b0705a44d4a50acc209079a20966bc7775d92a2af5a12957acce269bf"
+    },
+    {
+      "path": "src/engine/catTurnsBackRenderer.ts",
+      "changeType": "modified",
+      "beforeSizeBytes": 25931,
+      "afterSizeBytes": 31872,
+      "beforeSha256": "8300c057f90102fd11347f4072395fe0a33202a2fb9b785cee2ef87a6cdd8465",
+      "afterSha256": "3e757e1cb4716f8c575f1479604ac4c2b7b2ab79c6cad722b3ecd6a841589c71"
+    },
+    {
+      "path": "src/engine/catFlehmenResponseRenderer.ts",
+      "changeType": "modified",
+      "beforeSizeBytes": 32099,
+      "afterSizeBytes": 38307,
+      "beforeSha256": "bb33e3373f4bddad86d45458950188724a89baafbf2dcb73803a1366213fa021",
+      "afterSha256": "1765a015a054b50d8f0d4fe6462f0a27ae9b86ad4b05d41164c66c379a157bf8"
+    },
+    {
+      "path": "src/engine/mp4Exporter.ts",
+      "changeType": "modified",
+      "beforeSizeBytes": 8114,
+      "afterSizeBytes": 8288,
+      "beforeSha256": "e4e017c6318256de210118381bcebe3e61c909e5b86c6167f51f581d1b413a9f",
+      "afterSha256": "f1a1d0f165cd36e8cb6d8a50cf117fb2a50282980bc7ec8e6b72366e95e03372"
+    },
+    {
+      "path": "src/App.tsx",
+      "changeType": "modified",
+      "beforeSizeBytes": 97137,
+      "afterSizeBytes": 97671,
+      "beforeSha256": "dd3d07ee5b41c804fd5c96c671bed2d8614899ae1551dc7b4307f301bdfe5d6b",
+      "afterSha256": "8d37bc64f7ce8dc2f7d75913c23b77983e9a8478b064aa185064264761213549"
+    },
+    {
+      "path": "package.json",
+      "changeType": "modified",
+      "beforeSizeBytes": 1070,
+      "afterSizeBytes": 1104,
+      "beforeSha256": "bea839712d1bdcb8965d0db8bfa0b0748eddcf1bfaa4eb032635788e09a063cb",
+      "afterSha256": "2061abc06c87783be30d51819b9d1f7f026a403af059d01d3b9386a6129de1f3"
+    },
+    {
+      "path": "src/experimental/v37Experimental.test.ts",
+      "changeType": "modified",
+      "note": "Added masterTimelineEngine.ts and mp4Exporter.ts to V3.6 snapshot registryFiles allowlist for M1 opt-in cue-relative timing contract; all other 50+ V3.6 engine files, characters, scripts, and dogDisease render parity remain strictly enforced.",
+      "beforeSizeBytes": null,
+      "afterSizeBytes": 10812,
+      "beforeSha256": null,
+      "afterSha256": "55674b1bf6cafd4ad1e2bcafcb4875634abfda068c201a7186e906dc6bc75e6d"
+    },
+    {
+      "path": "src/engine/m1TimelineSync.test.ts",
+      "changeType": "added",
+      "note": "New M1 automated test suite implementing T01-T25 against real production modules.",
+      "beforeSizeBytes": 0,
+      "afterSizeBytes": 26099,
+      "beforeSha256": null,
+      "afterSha256": "c70f137df78c740ee448a2ef0e4a614a0bad2dc06922e412548299ed1e02d3ec"
+    }
+  ]
+}

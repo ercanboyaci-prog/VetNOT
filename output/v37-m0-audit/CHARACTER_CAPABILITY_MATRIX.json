@@ -1,0 +1,126 @@
+{
+  "generatedAt": "2026-12-22T05:39:00Z",
+  "milestone": "M0",
+  "registryClaimedSupport": {
+    "source": "src/characters/registry/characterRegistry.ts",
+    "claimedCharacterIds": [
+      "VETNOT_CAT_01",
+      "VETNOT_DOG_01",
+      "VETNOT_VET_FEMALE_01",
+      "VETNOT_OWNER_FEMALE_01",
+      "VETNOT_OWNER_MALE_01"
+    ],
+    "claimedSupportedViewsAllCharacters": [
+      "front",
+      "frontThreeQuarter",
+      "sideLeft",
+      "sideRight",
+      "rearThreeQuarter",
+      "back"
+    ],
+    "matchesActualRuntimeSupport": false,
+    "mismatchNote": "Registry declares all 6 views on all 5 characters, but active runtime motionEngine.ts defaults to legacy v3.3 rig (no view param) and even with _useV361Characters=true never passes rearThreeQuarter/back. Hybrid v3.6.3 and catFacialRig also lack rear views."
+  },
+  "catDirectionalTurnAndViews": {
+    "front": {
+      "legacyV33Inline_motionEngineDefault": false,
+      "catRenderer_v361_drawVetNotCatV361": true,
+      "motionEngine_v361Bridge": false,
+      "catFacialRig_drawIndependentCatHead": false,
+      "hybridCharacterRenderer_drawHybridCatV363": "NOT_READY",
+      "evidence": "catRenderer.ts:689-918; motionEngine.ts:1039-1043; catFacialRig.ts:37; hybridCharacterRenderer.ts:229,312-321"
+    },
+    "frontThreeQuarter": {
+      "legacyV33Inline_motionEngineDefault": true,
+      "catRenderer_v361_drawVetNotCatV361": true,
+      "motionEngine_v361Bridge": true,
+      "catFacialRig_drawIndependentCatHead": true,
+      "hybridCharacterRenderer_drawHybridCatV363": "READY",
+      "evidence": "motionEngine.ts:1039-1040; catFacialRig.ts:37 ('threeQuarter'); hybridCharacterRenderer.ts:572"
+    },
+    "sideLeftAndSideRight": {
+      "legacyV33Inline_motionEngineDefault": "MIRROR_ONLY_FACING_1_OR_MINUS_1",
+      "catRenderer_v361_drawVetNotCatV361": true,
+      "motionEngine_v361Bridge": true,
+      "catFacialRig_drawIndependentCatHead": "SIDE_ONLY_NO_LR_SEPARATION",
+      "hybridCharacterRenderer_drawHybridCatV363": "READY",
+      "evidence": "motionEngine.ts:1041-1043; catRenderer.ts:210-212,704-705"
+    },
+    "rearThreeQuarter": {
+      "legacyV33Inline_motionEngineDefault": false,
+      "catRenderer_v361_drawVetNotCatV361": true,
+      "motionEngine_v361Bridge": false,
+      "catFacialRig_drawIndependentCatHead": false,
+      "hybridCharacterRenderer_drawHybridCatV363": "NOT_READY",
+      "evidence": "catRenderer.ts:209,707,839; motionEngine.ts:1039-1043 never selects rearThreeQuarter; hybridCharacterRenderer.ts:312-321 returns NOT_READY"
+    },
+    "back": {
+      "legacyV33Inline_motionEngineDefault": false,
+      "catRenderer_v361_drawVetNotCatV361": true,
+      "motionEngine_v361Bridge": false,
+      "catFacialRig_drawIndependentCatHead": false,
+      "hybridCharacterRenderer_drawHybridCatV363": "NOT_READY",
+      "evidence": "catRenderer.ts:208,349,706,896; motionEngine.ts:1039-1043 never selects back; hybridCharacterRenderer.ts:312-321 returns NOT_READY"
+    },
+    "rearSittingPose": {
+      "legacyV33Inline_motionEngineDefault": false,
+      "catRenderer_v361_drawVetNotCatV361": true,
+      "motionEngine_v361Bridge": false,
+      "pilotUsedInCTB1_HOOK": false,
+      "evidence": "catRenderer.ts:839-918 supports isBack/isRear34 seated torso; CTB1_HOOK (catTurnsBackRenderer.ts:312) calls drawAnimatedVetNotCat(..., -1, sitPose) which mirrors instead"
+    },
+    "directionalTurnTransition": {
+      "supportedAnywhere": false,
+      "evidence": "No yaw/angle interpolation across views in motionEngine.ts, catRenderer.ts, poseTransitionEngine.ts, or catTurnsBackRenderer.ts"
+    },
+    "overTheShoulderLook": {
+      "supportedAnywhere": false,
+      "evidence": "No independent head-yaw turn over rear/3-4-rear torso; registry lists 'lookBack' animation name (characterRegistry.ts:133) but motionEngine.ts never maps it"
+    }
+  },
+  "flehmenFacialCapabilities": {
+    "sniffing": {
+      "catRenderer_v361": "PARTIAL (sniffPulse shifts nose slightly -1.4px, catRenderer.ts:454)",
+      "legacyV33Inline_motionEngine": "BASIC (sniffBobY in motionEngine.ts:268)",
+      "catFacialRig": false,
+      "pilotUsedInCFR": false
+    },
+    "headLowering": {
+      "supportedInRig": false,
+      "pilotUsedInCFR": false,
+      "note": "No sniff-down-to-prop pitch curve in catFlehmenResponseRenderer.ts (uses static sit)"
+    },
+    "headRaising": {
+      "supportedInRig": false,
+      "pilotUsedInCFR": false
+    },
+    "controlledJawOpening": {
+      "catRenderer_v361": false,
+      "catFacialRig": false,
+      "supportedMouthModes": {
+        "catRenderer_v361": ["catOpenHappy", "openSmile", "openSurprised", "felineMeow", "tenseClosed", "slightFrown", "default_w_smile"],
+        "catFacialRig": ["happyOpen", "smileW", "surprisedO", "worried", "fearOpen", "grimace"],
+        "motionEngineLegacy": ["smile", "open", "curious", "lick", "drink", "flat", "meow"]
+      }
+    },
+    "upperLipMovement": {
+      "supportedAnywhere": false,
+      "note": "No upper-lip curl/lift deformation path exists in catRenderer.ts, catFacialRig.ts, or motionEngine.ts"
+    },
+    "flehmenExpression": {
+      "mainCharacterRigSupport": false,
+      "representedInPilotBy": "Auxiliary floating circular badge drawFlehmenFaceBadge(c, 255, 912, 66, t) at catFlehmenResponseRenderer.ts:278,526"
+    },
+    "returnToNeutral": {
+      "supportedInRig": false,
+      "pilotUsedInCFR": false
+    }
+  },
+  "ownerViewSupport": {
+    "hybridCharacterRenderer_drawHybridOwnerV363": {
+      "rearThreeQuarter": "NOT_READY (hybridCharacterRenderer.ts:610-623)",
+      "back": "NOT_READY (hybridCharacterRenderer.ts:610-623)"
+    },
+    "motionEngine_v361Bridge": "frontThreeQuarter / sideLeft / sideRight only; mirrors with ctx.scale(-1, 1) when facing === -1 (motionEngine.ts:1879-1890)"
+  }
+}
